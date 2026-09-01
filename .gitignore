@@ -1,0 +1,9 @@
+# Backup files
+*.bak*
+*.bak
+
+# OS
+.DS_Store
+
+# Logs
+*.log
