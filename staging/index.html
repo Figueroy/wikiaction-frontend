@@ -858,6 +858,33 @@
                 padding: 0.8rem 1rem; border-bottom: 1px solid #eee;
             }
             .nav-right-header .lang-select { padding: 3px 8px; border: 1px solid #ddd; border-radius: 6px; font-size: 0.85rem; background: white; }
+
+            /* Wikipedia-style language globe button + dropdown */
+            .wiki-lang-btn {
+                display: inline-flex; align-items: center; justify-content: center;
+                width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid #ccc;
+                background: transparent; cursor: pointer; font-size: 1rem; color: #555;
+                transition: background 0.15s, border-color 0.15s; position: relative; padding: 0;
+            }
+            .wiki-lang-btn:hover, .wiki-lang-btn[aria-expanded="true"] { background: #f0f0f0; border-color: #888; }
+            .wiki-lang-btn svg { display: block; }
+            .wiki-lang-dropdown {
+                display: none; position: absolute; top: 100%; right: 0; margin-top: 6px;
+                background: #fff; border: 1px solid #ddd; border-radius: 8px;
+                box-shadow: 0 4px 16px rgba(0,0,0,0.12); min-width: 160px; z-index: 9999;
+                padding: 0.3rem 0; font-size: 0.95rem;
+            }
+            .wiki-lang-dropdown.open { display: block; }
+            .wiki-lang-dropdown button {
+                display: flex; align-items: center; gap: 0.6rem;
+                width: 100%; padding: 0.5rem 1rem; border: none; background: none;
+                cursor: pointer; font-size: 0.95rem; color: #333; text-align: left;
+                box-sizing: border-box;
+            }
+            .wiki-lang-dropdown button:hover { background: #f5f5f5; }
+            .wiki-lang-dropdown button.active-lang { font-weight: 700; color: #1a5276; }
+            .wiki-lang-dropdown button .lang-code { font-size: 0.8rem; color: #888; min-width: 22px; }
+            .wiki-lang-wrap { position: relative; display: inline-flex; align-items: center; }
             .nav-right-close { background: none; border: none; font-size: 1.4rem; cursor: pointer; color: var(--gray); padding: 4px 8px; }
             /* Menu items */
             .nav-right a, .nav-right button {
@@ -1197,6 +1224,13 @@
         body.dark-theme .toast { background: #1a1a2e; color: #e8e8e8; }
         body.dark-theme nav { background: #16213e; border-color: #2a2a4a; }
         body.dark-theme .lang-select { background: #1a1a2e !important; color: var(--dark); border-color: #2a2a4a !important; }
+        body.dark-theme .wiki-lang-btn { color: #ccc; border-color: #3a3a5a; }
+        body.dark-theme .wiki-lang-btn:hover, body.dark-theme .wiki-lang-btn[aria-expanded="true"] { background: #2a2a4a; border-color: #5a5a7a; }
+        body.dark-theme .wiki-lang-dropdown { background: #1a1a2e; border-color: #2a2a4a; box-shadow: 0 4px 16px rgba(0,0,0,0.4); }
+        body.dark-theme .wiki-lang-dropdown button { color: #e8e8e8; }
+        body.dark-theme .wiki-lang-dropdown button:hover { background: #2a2a4a; }
+        body.dark-theme .wiki-lang-dropdown button.active-lang { color: #6db3f2; }
+        body.dark-theme .wiki-lang-dropdown button .lang-code { color: #888; }
         body.dark-theme nav .nav-links { background: #16213e; }
         body.dark-theme .nav-right { background: #16213e; }
         body.dark-theme nav .btn-gold { color: var(--gold); border-color: var(--gold); }
@@ -2099,7 +2133,22 @@ body.dark-theme .metro-tag-pill { background:#5a4a20; }
         <button class="theme-toggle-permanent" onclick="toggleTheme()" id="theme-toggle-perm" title="Theme">&#9790;</button>
         <button class="nav-search-mobile" onclick="navigate('projects')" title="Rechercher"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
         <div class="nav-links" id="nav-links">
-            <select id="lang-select" class="lang-select" onchange="switchLang(this.value)" style="padding:3px 8px;border:1px solid #ddd;border-radius:6px;background:white;font-size:1rem;cursor:pointer">
+            <div class="wiki-lang-wrap">
+                <button class="wiki-lang-btn" aria-label="Language" aria-expanded="false" onclick="toggleLangDropdown('desktop')">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                    </svg>
+                </button>
+                <div class="wiki-lang-dropdown" id="lang-dropdown-desktop">
+                    <button data-lang="fr" onclick="switchLang('fr');closeLangDropdowns()"><span class="lang-code">FR</span><span>Français</span></button>
+                    <button data-lang="en" onclick="switchLang('en');closeLangDropdowns()"><span class="lang-code">EN</span><span>English</span></button>
+                    <button data-lang="es" onclick="switchLang('es');closeLangDropdowns()"><span class="lang-code">ES</span><span>Español</span></button>
+                    <button data-lang="it" onclick="switchLang('it');closeLangDropdowns()"><span class="lang-code">IT</span><span>Italiano</span></button>
+                    <button data-lang="hi" onclick="switchLang('hi');closeLangDropdowns()"><span class="lang-code">HI</span><span>हिन्दी</span></button>
+                </div>
+            </div>
+            <select id="lang-select" class="lang-select" onchange="switchLang(this.value)" style="padding:3px 8px;border:1px solid #ddd;border-radius:6px;background:white;font-size:1rem;cursor:pointer;display:none">
                 <option value="fr">FR</option>
                 <option value="en">EN</option>
                 <option value="es">ES</option>
@@ -2112,7 +2161,22 @@ body.dark-theme .metro-tag-pill { background:#5a4a20; }
         </div>
         <div class="nav-right">
             <div class="nav-right-header">
-                <select id="lang-select-mobile" class="lang-select" onchange="switchLang(this.value)" style="padding:8px 14px;border:1px solid #ddd;border-radius:8px;background:white;font-size:1rem;cursor:pointer;min-width:140px;width:auto;appearance:auto;-webkit-appearance:menulist">
+                <div class="wiki-lang-wrap">
+                    <button class="wiki-lang-btn" aria-label="Language" aria-expanded="false" onclick="toggleLangDropdown('mobile')" style="width:38px;height:38px">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                        </svg>
+                    </button>
+                    <div class="wiki-lang-dropdown" id="lang-dropdown-mobile" style="left:0;right:auto">
+                        <button data-lang="fr" onclick="switchLang('fr');closeLangDropdowns()"><span class="lang-code">FR</span><span>Français</span></button>
+                        <button data-lang="en" onclick="switchLang('en');closeLangDropdowns()"><span class="lang-code">EN</span><span>English</span></button>
+                        <button data-lang="es" onclick="switchLang('es');closeLangDropdowns()"><span class="lang-code">ES</span><span>Español</span></button>
+                        <button data-lang="it" onclick="switchLang('it');closeLangDropdowns()"><span class="lang-code">IT</span><span>Italiano</span></button>
+                        <button data-lang="hi" onclick="switchLang('hi');closeLangDropdowns()"><span class="lang-code">HI</span><span>हिन्दी</span></button>
+                    </div>
+                </div>
+                <select id="lang-select-mobile" class="lang-select" onchange="switchLang(this.value)" style="display:none">
                     <option value="fr">Français</option>
                     <option value="en">English</option>
                     <option value="es">Español</option>
@@ -2250,6 +2314,12 @@ body.dark-theme .metro-tag-pill { background:#5a4a20; }
                     <input type="text" id="signup-postal" data-i18n-placeholder="signup.postal-placeholder" placeholder="Ex: H2X 1Y4" maxlength="20">
                 </div>
 
+                <div class="form-group" style="margin-top:0.5rem">
+                    <label style="display:flex;align-items:flex-start;gap:0.5rem;font-size:0.85rem;cursor:pointer;line-height:1.4">
+                        <input type="checkbox" id="signup-cgu" required style="width:18px;height:18px;margin-top:2px;accent-color:var(--gold)">
+                        <span>J'ai lu et j'accepte les <a href="/conditions" onclick="event.preventDefault();navigate('conditions')" style="color:var(--gold)">conditions d'utilisation et la charte</a> de Wikiaction.</span>
+                    </label>
+                </div>
                 <div id="signup-error" class="form-error"></div>
                 <button type="submit" class="btn btn-primary" data-i18n="signup.btn">S'inscrire</button>
             </form>
@@ -2376,6 +2446,11 @@ body.dark-theme .metro-tag-pill { background:#5a4a20; }
             </div>
 
             <div id="create-project-error" class="form-error"></div>
+
+            <!-- Charter reminder -->
+            <div id="charter-reminder" style="max-width:620px;margin:1.5rem auto;padding:1rem;background:var(--card-bg, #f9f9f6);border-left:4px solid var(--gold);border-radius:0 8px 8px 0;font-size:0.85rem;line-height:1.5;color:var(--gray)">
+                <p style="margin:0">En publiant ce projet, vous confirmez &ecirc;tre l'auteur de son contenu et qu'il respecte la <a href="/conditions" onclick="event.preventDefault();navigate('conditions')" style="color:var(--gold)">charte de conduite</a> de Wikiaction. Vous en assumez l'enti&egrave;re responsabilit&eacute;.</p>
+            </div>
 
             <!-- Mobile step indicator (hidden on desktop) -->
             <div class="mobile-step-indicator" id="mobile-step-indicator" style="display:none">
@@ -2760,9 +2835,91 @@ body.dark-theme .metro-tag-pill { background:#5a4a20; }
         </div>
     </div>
 
+    <!-- CONDITIONS PAGE -->
+    <div class="page" id="page-conditions">
+        <div style="max-width:760px;margin:0 auto;padding:2rem 1.5rem">
+            <h2>Conditions d'utilisation &amp; Charte</h2>
+            <p style="color:var(--gray);font-size:0.85rem;margin-bottom:2rem">Derni&egrave;re mise &agrave; jour : septembre 2026</p>
+
+            <h3 style="margin-top:2rem">1. Objet</h3>
+            <p>Wikiaction est une plateforme citoyenne qui permet &agrave; des individus et organisations de cr&eacute;er, publier et promouvoir des projets d'engagement collectif. Les pr&eacute;sentes conditions r&eacute;gissent l'utilisation de la plateforme.</p>
+
+            <h3 style="margin-top:2rem">2. Statut de la plateforme</h3>
+            <p>Wikiaction agit en qualit&eacute; d'<strong>h&eacute;bergeur</strong>. La plateforme assure le stockage et la mise &agrave; disposition des contenus publi&eacute;s par les utilisateurs, sans exercer de contr&ocirc;le &eacute;ditorial a priori.</p>
+            <p>Wikiaction n'est pas responsable des contenus publi&eacute;s par les utilisateurs, sous r&eacute;serve des obligations l&eacute;gales de retrait applicables.</p>
+
+            <h3 style="margin-top:2rem">3. Responsabilit&eacute; des utilisateurs</h3>
+            <p>Chaque utilisateur est <strong>seul responsable</strong> des contenus qu'il publie :</p>
+            <ul><li>Projets (titre, description, actions, images)</li><li>Commentaires et ressources dans les forums</li><li>Messages via la messagerie</li><li>Informations de profil</li></ul>
+            <p>L'utilisateur garantit qu'il d&eacute;tient les droits n&eacute;cessaires sur tout contenu publi&eacute;.</p>
+
+            <h3 style="margin-top:2rem">4. Acceptation de la charte</h3>
+            <p>L'inscription implique l'acceptation de la charte. La cr&eacute;ation d'un projet constitue une confirmation suppl&eacute;mentaire.</p>
+            <p>Wikiaction peut modifier la charte &agrave; tout moment.</p>
+
+            <h3 style="margin-top:2rem">5. Mod&eacute;ration</h3>
+            <p>Wikiaction se r&eacute;serve le droit de :</p>
+            <ul><li>Supprimer tout contenu non conforme</li><li>Suspendre un compte temporairement</li><li>Bannir d&eacute;finitivement en cas de manquement grave</li><li>Signaler aux autorit&eacute;s tout contenu criminel</li></ul>
+
+            <h3 style="margin-top:2rem">6. Signalement</h3>
+            <p>Tout utilisateur peut signaler un contenu contraire &agrave; la charte. Wikiaction examine les signalements dans un d&eacute;lai raisonnable.</p>
+
+            <h3 style="margin-top:2rem">7. Donn&eacute;es personnelles</h3>
+            <p>Traitement conform&eacute;ment &agrave; la Loi 25 (Qu&eacute;bec) et au RGPD (UE).</p>
+
+            <h3 style="margin-top:2rem">8. Propri&eacute;t&eacute; intellectuelle</h3>
+            <p>Les &eacute;l&eacute;ments de la plateforme sont la propri&eacute;t&eacute; de Wikiaction. Les contenus utilisateurs restent leur propri&eacute;t&eacute;. En publiant, l'utilisateur accorde une licence non exclusive de diffusion.</p>
+
+            <h3 style="margin-top:2rem">9. Disponibilit&eacute;</h3>
+            <p>Wikiaction s'efforce d'assurer la disponibilit&eacute; mais ne garantit pas un acc&egrave;s ininterrompu.</p>
+
+            <h3 style="margin-top:2rem">10. Droit applicable</h3>
+            <p>Droit qu&eacute;b&eacute;cois et canadien. Tribunaux comp&eacute;tents du Qu&eacute;bec.</p>
+
+            <hr style="margin:3rem 0;border:none;border-top:1px solid var(--gray-light)">
+
+            <h2>Charte de conduite</h2>
+
+            <h3 style="margin-top:1.5rem;color:var(--gold-dark)">Les projets doivent :</h3>
+            <ul>
+                <li>&#x2705; Viser un engagement citoyen r&eacute;el et constructif</li>
+                <li>&#x2705; &Ecirc;tre d&eacute;crits honn&ecirc;tement et transparentement</li>
+                <li>&#x2705; Respecter les lois en vigueur</li>
+            </ul>
+
+            <h3 style="margin-top:1.5rem;color:#c62828">Sont strictement interdits :</h3>
+            <ul>
+                <li>&#x274C; <strong>Contenu ill&eacute;gal</strong></li>
+                <li>&#x274C; <strong>Haine et discrimination</strong> (racisme, sexisme, homophobie...)</li>
+                <li>&#x274C; <strong>Harc&egrave;lement et intimidation</strong></li>
+                <li>&#x274C; <strong>Spam et publicit&eacute; d&eacute;guis&eacute;e</strong></li>
+                <li>&#x274C; <strong>Arnaques et fraudes</strong></li>
+                <li>&#x274C; <strong>D&eacute;sinformation</strong></li>
+                <li>&#x274C; <strong>Liens malveillants</strong> (phishing, malware)</li>
+                <li>&#x274C; <strong>Usurpation d'identit&eacute;</strong></li>
+                <li>&#x274C; <strong>Atteinte &agrave; la vie priv&eacute;e</strong></li>
+            </ul>
+
+            <h3 style="margin-top:1.5rem">Dans les forums :</h3>
+            <ul>
+                <li>Privil&eacute;giez les <strong>arguments</strong> plut&ocirc;t que les attaques personnelles</li>
+                <li>Citez vos sources</li>
+                <li>Le d&eacute;bat est encourag&eacute;, l'agressivit&eacute; non</li>
+            </ul>
+
+            <h3 style="margin-top:1.5rem">Sanctions :</h3>
+            <table style="width:100%;border-collapse:collapse;margin-top:1rem">
+                <tr style="border-bottom:1px solid var(--gray-light)"><td style="padding:0.5rem;font-weight:600">1er manquement</td><td style="padding:0.5rem">Avertissement + suppression</td></tr>
+                <tr style="border-bottom:1px solid var(--gray-light)"><td style="padding:0.5rem;font-weight:600">R&eacute;cidive</td><td style="padding:0.5rem">Suspension (7 &agrave; 30 jours)</td></tr>
+                <tr><td style="padding:0.5rem;font-weight:600">Grave ou r&eacute;p&eacute;t&eacute;</td><td style="padding:0.5rem">Bannissement permanent</td></tr>
+            </table>
+        </div>
+    </div>
+
     <!-- FOOTER -->
     <footer>
         <p data-i18n="home.intro" style="max-width:620px;margin:0 auto 0.8rem;font-size:0.9rem;line-height:1.6;text-align:center;color:var(--gray)">Wikiaction est une plateforme expérimentale d’engagement collectif. Au lieu de vous demander d’agir tout de suite, nous vous proposons de conditionner votre engagement à l’efficacité d’un projet collectif. Les engagements prennent effet lorsque suffisamment de personnes sont mobilisées.</p>
+        <p style="margin-bottom:0.5rem"><a href="/conditions" onclick="event.preventDefault();navigate('conditions')">Conditions d'utilisation &amp; Charte</a></p>
         <p><a href="mailto:contact@wikiaction.org">contact@wikiaction.org</a></p>
     </footer>
 
@@ -2823,6 +2980,7 @@ document.addEventListener('click', function(e) {
             'projects.title': 'परियोजनाएं', 'projects.subtitle': 'चल रही परियोजनाएं देखें और शामिल हों',
                 'search-actions.title': 'कार्रवाई द्वारा खोजें',
                 'search-actions.subtitle': 'कौशल, स्थान या प्रकार के अनुसार कार्रवाइयाँ खोजें',
+                'sa.scope.all': '\u0938\u092d\u0940 \u0938\u094d\u0925\u093e\u0928', 'sa.scope.local': '\u0938\u094d\u0925\u093e\u0928\u093f\u0915', 'sa.scope.regional': '\u0915\u094d\u0937\u0947\u0924\u094d\u0930\u0940\u092f', 'sa.scope.national': '\u0930\u093e\u0937\u094d\u091f\u094d\u0930\u0940\u092f', 'sa.scope.international': '\u0905\u0902\u0924\u0930\u094d\u0930\u093e\u0937\u094d\u091f\u094d\u0930\u0940\u092f', 'sa.scope.worldwide': '\u0935\u0948\u0936\u094d\u0935\u093f\u0915', 'sa.type.all': '\u0938\u092d\u0940 \u092a\u094d\u0930\u0915\u093e\u0930', 'sa.type.onetime': '\u090f\u0915\u0915\u093e\u0932\u093f\u0915', 'sa.type.repeated': '\u092a\u0941\u0928\u0930\u093e\u0935\u0943\u0924\u094d\u0924', 'sa.type.ongoing': '\u0938\u094d\u0925\u093e\u092f\u0940', 'sa.paid.all': '\u0938\u092d\u0940', 'sa.paid.yes': '\u0938\u0935\u0947\u0924\u0928', 'sa.paid.no': '\u0938\u094d\u0935\u0948\u091a\u094d\u091b\u093f\u0915', 'sa.found': '{count} \u0915\u093e\u0930\u094d\u0930\u0935\u093e\u0907\u092f\u093e\u0901 \u092e\u093f\u0932\u0940\u0902',
             'projects.map-btn': '🗺️ नक्शा',
             'projects.sort-votes': '🔥 प्राथमिक',
             'projects.upvote': 'सकारात्मक वोट',
@@ -3180,6 +3338,7 @@ document.addEventListener('click', function(e) {
                 'projects.subtitle': 'Explorez les projets en cours et engagez-vous',
                 'search-actions.title': 'Recherche par action',
                 'search-actions.subtitle': 'Trouvez des actions par compétence, lieu ou type',
+                'sa.scope.all': 'Tous lieux', 'sa.scope.local': 'Local', 'sa.scope.regional': 'R\u00e9gional', 'sa.scope.national': 'National', 'sa.scope.international': 'International', 'sa.scope.worldwide': 'Mondial', 'sa.type.all': 'Tous types', 'sa.type.onetime': 'Ponctuel', 'sa.type.repeated': 'R\u00e9p\u00e9t\u00e9', 'sa.type.ongoing': 'Permanent', 'sa.paid.all': 'Toutes', 'sa.paid.yes': 'R\u00e9mun\u00e9r\u00e9es', 'sa.paid.no': 'B\u00e9n\u00e9voles', 'sa.found': '{count} actions trouv\u00e9es',
                 'projects.title': 'Projets collectifs',
                 'projects.map-btn': '🗺️ Carte',
                 'projects.sort-votes': '🔥 Prioritaires',
@@ -3526,6 +3685,7 @@ en: {
                 'projects.subtitle': 'Explore ongoing projects and get involved',
                 'search-actions.title': 'Search by action',
                 'search-actions.subtitle': 'Find actions by skill, location or type',
+                'sa.scope.all': 'All locations', 'sa.scope.local': 'Local', 'sa.scope.regional': 'Regional', 'sa.scope.national': 'National', 'sa.scope.international': 'International', 'sa.scope.worldwide': 'Worldwide', 'sa.type.all': 'All types', 'sa.type.onetime': 'One-time', 'sa.type.repeated': 'Repeated', 'sa.type.ongoing': 'Ongoing', 'sa.paid.all': 'All', 'sa.paid.yes': 'Paid', 'sa.paid.no': 'Volunteer', 'sa.found': '{count} actions found',
                 'projects.title': 'Collective projects',
                 'projects.map-btn': '🗺️ Map',
                 'projects.sort-votes': '🔥 Top rated',
@@ -3849,6 +4009,7 @@ es: {
                 'projects.subtitle': 'Explora los proyectos en curso y comprométete',
                 'search-actions.title': 'Búsqueda por acción',
                 'search-actions.subtitle': 'Encuentra acciones por competencia, lugar o tipo',
+                'sa.scope.all': 'Todos los lugares', 'sa.scope.local': 'Local', 'sa.scope.regional': 'Regional', 'sa.scope.national': 'Nacional', 'sa.scope.international': 'Internacional', 'sa.scope.worldwide': 'Mundial', 'sa.type.all': 'Todos los tipos', 'sa.type.onetime': 'Puntual', 'sa.type.repeated': 'Repetido', 'sa.type.ongoing': 'Permanente', 'sa.paid.all': 'Todas', 'sa.paid.yes': 'Remuneradas', 'sa.paid.no': 'Voluntarias', 'sa.found': '{count} acciones encontradas',
                 'projects.title': 'Proyectos colectivos',
                 'projects.map-btn': '🗺️ Mapa',
                 'projects.sort-votes': '🔥 Prioritarios',
@@ -4172,6 +4333,7 @@ it: {
                 'projects.subtitle': 'Esplora i progetti in corso e impegnati',
                 'search-actions.title': 'Ricerca per azione',
                 'search-actions.subtitle': 'Trova azioni per competenza, luogo o tipo',
+                'sa.scope.all': 'Tutti i luoghi', 'sa.scope.local': 'Locale', 'sa.scope.regional': 'Regionale', 'sa.scope.national': 'Nazionale', 'sa.scope.international': 'Internazionale', 'sa.scope.worldwide': 'Mondiale', 'sa.type.all': 'Tutti i tipi', 'sa.type.onetime': 'Una tantum', 'sa.type.repeated': 'Ripetuto', 'sa.type.ongoing': 'Permanente', 'sa.paid.all': 'Tutte', 'sa.paid.yes': 'Retribuite', 'sa.paid.no': 'Volontarie', 'sa.found': '{count} azioni trovate',
                 'projects.title': 'Progetti collettivi',
                 'projects.map-btn': '🗺️ Mappa',
                 'projects.sort-votes': '🔥 Prioritari',
@@ -4462,6 +4624,35 @@ hi: hi_TRANSLATIONS,
                 });
             }, 100);
         }
+
+        // Wikipedia-style language globe dropdown functions
+        function toggleLangDropdown(type) {
+            const dropdown = document.getElementById('lang-dropdown-' + type);
+            const btn = dropdown?.previousElementSibling;
+            if (!dropdown) return;
+            const isOpen = dropdown.classList.contains('open');
+            closeLangDropdowns();
+            if (!isOpen) {
+                dropdown.classList.add('open');
+                if (btn) btn.setAttribute('aria-expanded', 'true');
+                // Mark active language
+                dropdown.querySelectorAll('button').forEach(b => {
+                    b.classList.toggle('active-lang', b.dataset.lang === currentLang);
+                });
+            }
+        }
+
+        function closeLangDropdowns() {
+            document.querySelectorAll('.wiki-lang-dropdown').forEach(d => d.classList.remove('open'));
+            document.querySelectorAll('.wiki-lang-btn').forEach(b => b.setAttribute('aria-expanded', 'false'));
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.wiki-lang-wrap')) {
+                closeLangDropdowns();
+            }
+        });
         const API = window.location.origin + basePath;
         let currentUser = null;
         let authToken = localStorage.getItem('wikiaction_token');
@@ -4569,6 +4760,7 @@ hi: hi_TRANSLATIONS,
             'engage': '/engage',
             'profile': '/profile',
             'stats': '/stats',
+            'conditions': '/conditions',
         };
 
         function navigate(page, pushState = true) {
@@ -4589,7 +4781,7 @@ hi: hi_TRANSLATIONS,
             if (page === 'profile') { var _profileUserId = window._viewProfileUserId; if (_profileUserId) loadPublicProfile(_profileUserId); else viewMyProfile(); }
             // Update unread messages badge on any page load
             if (localStorage.getItem('wikiaction_token')) { msgUpdateUnreadBadge(); }
-            if (page === 'signup' || page === 'login' || page === 'create-project' || page === 'create-action' || page === 'engage') { applyI18n(); window.scrollTo(0, 0); }
+            if (page === 'signup' || page === 'login' || page === 'create-project' || page === 'create-action' || page === 'engage' || page === 'conditions' || page === 'about') { applyI18n(); window.scrollTo(0, 0); }
             if (page === 'create-project') { buildMetroLines(); cpRenderCurrentView(); 
                 // Show/hide parent banner
                 var banner = document.getElementById('cp-parent-banner');
@@ -4663,6 +4855,7 @@ hi: hi_TRANSLATIONS,
             if (path === '/forum') return 'forum';
             if (path.startsWith('/stats/')) return 'stats';
             if (path === '/about') return 'about';
+            if (path === '/conditions') return 'conditions';
             if (path === '/search-actions') return 'search-actions';
             if (path.startsWith('/profile/')) return 'profile';
             if (path === '/profile') return 'profile';
@@ -4828,16 +5021,19 @@ hi: hi_TRANSLATIONS,
         
         
         // ========== LABEL SYSTEM ==========
-        var LABELS = {"culturel": {"icon": "🎭", "color": "#8B5CF6", "name_fr": "Culturel", "name_en": "Culture"}, "autonomie-alimentaire": {"icon": "🥕", "color": "#16A34A", "name_fr": "Autonomie alimentaire", "name_en": "Food sovereignty"}, "autonomie-vestimentaire": {"icon": "👕", "color": "#D97706", "name_fr": "Autonomie vestimentaire", "name_en": "Clothing sovereignty"}, "bien-commun": {"icon": "🌐", "color": "#2563EB", "name_fr": "Bien commun", "name_en": "Commons"}, "environnement": {"icon": "🌿", "color": "#059669", "name_fr": "Environnement", "name_en": "Environment"}, "education": {"icon": "📚", "color": "#7C3AED", "name_fr": "Éducation", "name_en": "Education"}, "social": {"icon": "🤝", "color": "#DC2626", "name_fr": "Social", "name_en": "Social"}, "sante": {"icon": "🏥", "color": "#E11D48", "name_fr": "Santé", "name_en": "Health"}, "mobilite": {"icon": "🚲", "color": "#0891B2", "name_fr": "Mobilité", "name_en": "Mobility"}, "hospitalite": {"icon": "🏠", "color": "#CA8A04", "name_fr": "Hospitalité", "name_en": "Hospitality"}, "technologie": {"icon": "💻", "color": "#4F46E5", "name_fr": "Technologie", "name_en": "Technology"}, "souverainete-pharma": {"icon": "💊", "color": "#BE185D", "name_fr": "Souveraineté pharma", "name_en": "Pharma sovereignty"}, "sensibilisation": {"icon": "📢", "color": "#F59E0B", "name_fr": "Sensibilisation", "name_en": "Awareness"}, "habitudes-de-consommation": {"icon": "🛒", "color": "#10B981", "name_fr": "Habitudes de consommation", "name_en": "Consumption habits"}, "solidarite": {"icon": "❤️", "color": "#EF4444", "name_fr": "Solidarité", "name_en": "Solidarity"}, "construction-collaborative": {"icon": "🔨", "color": "#6366F1", "name_fr": "Construction collaborative", "name_en": "Collaborative building"}};
+        var LABELS = {"culturel": {"icon": "🎭", "color": "#8B5CF6", "name_fr": "Culturel", "name_en": "Culture", "name_es": "Cultural", "name_it": "Culturale", "name_hi": "सांस्कृतिक"}, "autonomie-alimentaire": {"icon": "🥕", "color": "#16A34A", "name_fr": "Autonomie alimentaire", "name_en": "Food sovereignty", "name_es": "Soberanía alimentaria", "name_it": "Sovranità alimentare", "name_hi": "खाद्य संप्रभुता"}, "autonomie-vestimentaire": {"icon": "👕", "color": "#D97706", "name_fr": "Autonomie vestimentaire", "name_en": "Clothing sovereignty", "name_es": "Soberanía textil", "name_it": "Sovranità dell'abbigliamento", "name_hi": "वस्त्र संप्रभुता"}, "bien-commun": {"icon": "🌐", "color": "#2563EB", "name_fr": "Bien commun", "name_en": "Commons", "name_es": "Bien común", "name_it": "Bene comune", "name_hi": "सामान्य हित"}, "environnement": {"icon": "🌿", "color": "#059669", "name_fr": "Environnement", "name_en": "Environment", "name_es": "Medio ambiente", "name_it": "Ambiente", "name_hi": "पर्यावरण"}, "education": {"icon": "📚", "color": "#7C3AED", "name_fr": "Éducation", "name_en": "Education", "name_es": "Educación", "name_it": "Istruzione", "name_hi": "शिक्षा"}, "social": {"icon": "🤝", "color": "#DC2626", "name_fr": "Social", "name_en": "Social", "name_es": "Social", "name_it": "Sociale", "name_hi": "सामाजिक"}, "sante": {"icon": "🏥", "color": "#E11D48", "name_fr": "Santé", "name_en": "Health", "name_es": "Salud", "name_it": "Salute", "name_hi": "स्वास्थ्य"}, "mobilite": {"icon": "🚲", "color": "#0891B2", "name_fr": "Mobilité", "name_en": "Mobility", "name_es": "Movilidad", "name_it": "Mobilità", "name_hi": "गतिशीलता"}, "hospitalite": {"icon": "🏠", "color": "#CA8A04", "name_fr": "Hospitalité", "name_en": "Hospitality", "name_es": "Hospitalidad", "name_it": "Ospitalità", "name_hi": "आतिथ्य"}, "technologie": {"icon": "💻", "color": "#4F46E5", "name_fr": "Technologie", "name_en": "Technology", "name_es": "Tecnología", "name_it": "Tecnologia", "name_hi": "प्रौद्योगिकी"}, "souverainete-pharma": {"icon": "💊", "color": "#BE185D", "name_fr": "Souveraineté pharma", "name_en": "Pharma sovereignty", "name_es": "Soberanía farmacéutica", "name_it": "Sovranità farmaceutica", "name_hi": "औषधीय संप्रभुता"}, "sensibilisation": {"icon": "📢", "color": "#F59E0B", "name_fr": "Sensibilisation", "name_en": "Awareness", "name_es": "Sensibilización", "name_it": "Sensibilizzazione", "name_hi": "जागरूकता"}, "habitudes-de-consommation": {"icon": "🛒", "color": "#10B981", "name_fr": "Habitudes de consommation", "name_en": "Consumption habits", "name_es": "Hábitos de consumo", "name_it": "Abitudini di consumo", "name_hi": "उपभोग की आदतें"}, "solidarite": {"icon": "❤️", "color": "#EF4444", "name_fr": "Solidarité", "name_en": "Solidarity", "name_es": "Solidaridad", "name_it": "Solidarietà", "name_hi": "एकजुटता"}, "construction-collaborative": {"icon": "🔨", "color": "#6366F1", "name_fr": "Construction collaborative", "name_en": "Collaborative building", "name_es": "Construcción colaborativa", "name_it": "Costruzione collaborativa", "name_hi": "सहयोगी निर्माण"}};
 
-        var SKILLS = {"jardinage":{"icon":"\ud83c\udf31","name_fr":"Jardinage"},"construction":{"icon":"\ud83e\uddf1","name_fr":"Construction"},"menuiserie":{"icon":"\ud83e\ude9a","name_fr":"Menuiserie"},"plomberie":{"icon":"\ud83d\udd27","name_fr":"Plomberie"},"electricite":{"icon":"\u26a1","name_fr":"\u00c9lectricit\u00e9"},"couture":{"icon":"\ud83e\uddf5","name_fr":"Couture"},"cuisine":{"icon":"\ud83c\udf73","name_fr":"Cuisine"},"soins":{"icon":"\ud83e\ude7a","name_fr":"Soins"},"enseignement":{"icon":"\ud83d\udcd6","name_fr":"Enseignement"},"communication":{"icon":"\ud83d\udce3","name_fr":"Communication"},"informatique":{"icon":"\ud83d\udcbb","name_fr":"Informatique"},"design":{"icon":"\ud83c\udfa8","name_fr":"Design"},"logistique":{"icon":"\ud83d\udefb","name_fr":"Logistique"},"comptabilite":{"icon":"\ud83d\udcca","name_fr":"Comptabilit\u00e9"},"juridique":{"icon":"\u2696\ufe0f","name_fr":"Juridique"},"mecanique":{"icon":"\ud83d\udd29","name_fr":"M\u00e9canique"},"soudure":{"icon":"\ud83d\udd25","name_fr":"Soudure"},"peinture":{"icon":"\ud83d\udd8c\ufe0f","name_fr":"Peinture"},"musique":{"icon":"\ud83c\udfb5","name_fr":"Musique"},"photo-video":{"icon":"\ud83d\udcf7","name_fr":"Photo/Vid\u00e9o"}};
+        var SKILLS = {"jardinage":{"icon":"\ud83c\udf31","name_fr":"Jardinage","name_en":"Gardening","name_es":"Jardiner\u00eda","name_it":"Giardinaggio","name_hi":"\u092c\u093e\u0917\u0935\u093e\u0928\u0940"},"construction":{"icon":"\ud83e\uddf1","name_fr":"Construction","name_en":"Construction","name_es":"Construcci\u00f3n","name_it":"Costruzione","name_hi":"\u0928\u093f\u0930\u094d\u092e\u093e\u0923"},"menuiserie":{"icon":"\ud83e\ude9a","name_fr":"Menuiserie","name_en":"Carpentry","name_es":"Carpinter\u00eda","name_it":"Falegnameria","name_hi":"\u092c\u0922\u093c\u0908\u0917\u093f\u0930\u0940"},"plomberie":{"icon":"\ud83d\udd27","name_fr":"Plomberie","name_en":"Plumbing","name_es":"Fontaner\u00eda","name_it":"Idraulica","name_hi":"\u0928\u0932\u0938\u093e\u091c\u0940"},"electricite":{"icon":"\u26a1","name_fr":"\u00c9lectricit\u00e9","name_en":"Electricity","name_es":"Electricidad","name_it":"Elettricit\u00e0","name_hi":"\u092c\u093f\u091c\u0932\u0940"},"couture":{"icon":"\ud83e\uddf5","name_fr":"Couture","name_en":"Sewing","name_es":"Costura","name_it":"Cucito","name_hi":"\u0938\u093f\u0932\u093e\u0908"},"cuisine":{"icon":"\ud83c\udf73","name_fr":"Cuisine","name_en":"Cooking","name_es":"Cocina","name_it":"Cucina","name_hi":"\u0916\u093e\u0928\u093e \u092a\u0915\u093e\u0928\u093e"},"soins":{"icon":"\ud83e\ude7a","name_fr":"Soins","name_en":"Care","name_es":"Cuidados","name_it":"Cura","name_hi":"\u0926\u0947\u0916\u092d\u093e\u0932"},"enseignement":{"icon":"\ud83d\udcd6","name_fr":"Enseignement","name_en":"Teaching","name_es":"Ense\u00f1anza","name_it":"Insegnamento","name_hi":"\u0936\u093f\u0915\u094d\u0937\u0923"},"communication":{"icon":"\ud83d\udce3","name_fr":"Communication","name_en":"Communication","name_es":"Comunicaci\u00f3n","name_it":"Comunicazione","name_hi":"\u0938\u0902\u091a\u093e\u0930"},"informatique":{"icon":"\ud83d\udcbb","name_fr":"Informatique","name_en":"IT","name_es":"Inform\u00e1tica","name_it":"Informatica","name_hi":"\u0938\u0942\u091a\u0928\u093e \u092a\u094d\u0930\u094c\u0926\u094d\u092f\u094b\u0917\u093f\u0915\u0940"},"design":{"icon":"\ud83c\udfa8","name_fr":"Design","name_en":"Design","name_es":"Dise\u00f1o","name_it":"Design","name_hi":"\u0921\u093f\u091c\u093c\u093e\u0907\u0928"},"logistique":{"icon":"\ud83d\udefb","name_fr":"Logistique","name_en":"Logistics","name_es":"Log\u00edstica","name_it":"Logistica","name_hi":"\u0930\u0938\u0926"},"comptabilite":{"icon":"\ud83d\udcca","name_fr":"Comptabilit\u00e9","name_en":"Accounting","name_es":"Contabilidad","name_it":"Contabilit\u00e0","name_hi":"\u0932\u0947\u0916\u093e\u0902\u0915\u0928"},"juridique":{"icon":"\u2696\ufe0f","name_fr":"Juridique","name_en":"Legal","name_es":"Jur\u00eddico","name_it":"Legale","name_hi":"\u0915\u093e\u0928\u0942\u0928\u0940"},"mecanique":{"icon":"\ud83d\udd29","name_fr":"M\u00e9canique","name_en":"Mechanics","name_es":"Mec\u00e1nica","name_it":"Meccanica","name_hi":"\u092f\u093e\u0902\u0924\u094d\u0930\u093f\u0915\u0940"},"soudure":{"icon":"\ud83d\udd25","name_fr":"Soudure","name_en":"Welding","name_es":"Soldadura","name_it":"Saldatura","name_hi":"\u0935\u0947\u0932\u094d\u0921\u093f\u0902\u0917"},"peinture":{"icon":"\ud83d\udd8c\ufe0f","name_fr":"Peinture","name_en":"Painting","name_es":"Pintura","name_it":"Pittura","name_hi":"\u091a\u093f\u0924\u094d\u0930\u0915\u0932\u093e"},"musique":{"icon":"\ud83c\udfb5","name_fr":"Musique","name_en":"Music","name_es":"M\u00fasica","name_it":"Musica","name_hi":"\u0938\u0902\u0917\u0940\u0924"},"photo-video":{"icon":"\ud83d\udcf7","name_fr":"Photo/Vid\u00e9o","name_en":"Photo/Video","name_es":"Foto/Video","name_it":"Foto/Video","name_hi":"\u092b\u094b\u091f\u094b/\u0935\u0940\u0921\u093f\u092f\u094b"}};
+
+        function labelName(l) { if (!l) return ''; return l['name_' + currentLang] || l.name_en || l.name_fr; }
+        function skillName(s) { if (!s) return ''; return s['name_' + currentLang] || s.name_en || s.name_fr; }
 
         var labelFilterActive = [];
         
         function getLabelBadge(key) {
             var l = LABELS[key];
             if (!l) return '';
-            return '<span class="label-badge" style="background:' + l.color + '15;color:' + l.color + ';border:1px solid ' + l.color + '40;cursor:pointer" onclick="event.stopPropagation();navigateToSearchByLabel(\'' + key + '\')" title="' + l.name_fr + '"><span class="label-icon">' + l.icon + '</span>' + l.name_fr + '</span>';
+            return '<span class="label-badge" style="background:' + l.color + '15;color:' + l.color + ';border:1px solid ' + l.color + '40;cursor:pointer" onclick="event.stopPropagation();navigateToSearchByLabel(\'' + key + '\')" title="' + labelName(l) + '"><span class="label-icon">' + l.icon + '</span>' + labelName(l) + '</span>';
         }
         
         function getLabelBadges(labels) {
@@ -4875,7 +5071,7 @@ hi: hi_TRANSLATIONS,
             var html = '<div class="label-filter-bar">';
             Object.keys(LABELS).forEach(function(key) {
                 var l = LABELS[key];
-                html += '<button class="label-filter-btn" onclick="toggleLabelFilter(\'' + key + '\', this)"><span class="filter-icon">' + l.icon + '</span>' + l.name_fr + '</button>';
+                html += '<button class="label-filter-btn" onclick="toggleLabelFilter(\'' + key + '\', this)"><span class="filter-icon">' + l.icon + '</span>' + labelName(l) + '</button>';
             });
             html += '</div>';
             return html;
@@ -5725,7 +5921,7 @@ hi: hi_TRANSLATIONS,
                 let skillsPills = '';
                 (a.skills || []).forEach(function(sk, si) {
                     var skDef = SKILLS[sk];
-                    var label = skDef ? (skDef.icon + ' ' + skDef.name_fr) : sk;
+                    var label = skDef ? (skDef.icon + ' ' + skillName(skDef)) : sk;
                     skillsPills += '<span class="metro-tag-pill" style="background:#d4edda;color:#155724;border-color:#c3e6cb" onclick="cpRemoveSkill(' + idx + ',' + si + ')">' + label + ' \u2715</span>';
                 });
                 // Skills grid (clickable)
@@ -5733,7 +5929,7 @@ hi: hi_TRANSLATIONS,
                 Object.keys(SKILLS).forEach(function(key) {
                     var sk = SKILLS[key];
                     var isSelected = (a.skills || []).includes(key);
-                    skillsGrid += '<button type="button" onclick="cpToggleSkill(' + idx + ',\'' + key + '\')" style="display:inline-flex;align-items:center;gap:0.2rem;padding:0.2rem 0.5rem;border-radius:12px;font-size:0.78rem;cursor:pointer;border:1px solid ' + (isSelected ? '#28a745' : '#ddd') + ';background:' + (isSelected ? '#28a745' : 'white') + ';color:' + (isSelected ? 'white' : '#495057') + ';transition:all 0.15s">' + sk.icon + ' ' + sk.name_fr + '</button>';
+                    skillsGrid += '<button type="button" onclick="cpToggleSkill(' + idx + ',\'' + key + '\')" style="display:inline-flex;align-items:center;gap:0.2rem;padding:0.2rem 0.5rem;border-radius:12px;font-size:0.78rem;cursor:pointer;border:1px solid ' + (isSelected ? '#28a745' : '#ddd') + ';background:' + (isSelected ? '#28a745' : 'white') + ';color:' + (isSelected ? 'white' : '#495057') + ';transition:all 0.15s">' + sk.icon + ' ' + skillName(sk) + '</button>';
                 });
                 skillsGrid += '</div>';
 
@@ -6317,7 +6513,7 @@ hi: hi_TRANSLATIONS,
                             subs.forEach(function(sub) {
                                 var subLabels = (sub.labels || []).map(function(l) {
                                     var lbl = (typeof LABELS !== 'undefined' && LABELS[l]) ? LABELS[l] : null;
-                                    return lbl ? '<span class="label-badge" style="background:' + lbl.color + '15;color:' + lbl.color + ';border:1px solid ' + lbl.color + '40;font-size:0.68rem;padding:0.1rem 0.4rem;border-radius:10px">' + lbl.icon + ' ' + lbl.name_fr + '</span>' : '';
+                                    return lbl ? '<span class="label-badge" style="background:' + lbl.color + '15;color:' + lbl.color + ';border:1px solid ' + lbl.color + '40;font-size:0.68rem;padding:0.1rem 0.4rem;border-radius:10px">' + lbl.icon + ' ' + labelName(l) + '</span>' : '';
                                 }).join(' ');
                                 html += '<a class="sub-project-card" onclick="event.preventDefault();viewProject(\'' + sub.id + '\')" href="' + basePath + '/projets/' + sub.id + '">';
                                 html += '<h3>' + escapeHtml(sub.title) + '</h3>';
@@ -6384,7 +6580,7 @@ hi: hi_TRANSLATIONS,
                                             <span class="stat-icon">${a.actionLocation === 'public' ? '📍' : a.actionLocation === 'home' ? '🏠' : '🌐'}</span>
                                             <span>${a.actionLocation === 'public' ? escapeHtml(a.actionAddress || '') : a.actionLocation === 'home' ? t('metro.loc-home') : t('metro.loc-online')}</span>
                                         </span>${a.isPaid ? '<span class="action-stat-badge paid" title="' + escapeHtml(a.payDescription || '') + '"><span class="stat-icon">💰</span><span>' + escapeHtml(a.payDescription || t('action.paid') || 'Rémunéré') + '</span></span>' : ''}${a.engagementUnit ? '<span class="action-stat-badge" style="background:#e3f2fd;color:#1565c0;border-color:#bbdefb"><span class="stat-icon">📦</span><span>Par ' + escapeHtml(a.engagementUnit) + (a.maxPerPerson ? ' (max ' + a.maxPerPerson + ')' : '') + '</span></span>' : ''}
-                                    </div>${((a.skills && a.skills.length) || (a.tags && a.tags.length)) ? '<div style="display:flex;flex-wrap:wrap;gap:4px;margin:0.5rem 0">' + (a.skills || []).map(function(sk) { var s=SKILLS[sk]; return '<span class="action-tag-pill" style="background:#d4edda;color:#155724;border-color:#c3e6cb">' + (s ? s.icon + ' ' + s.name_fr : sk) + '</span>'; }).join('') + (a.tags || []).map(function(tg) { return '<span class="action-tag-pill">' + escapeHtml(tg) + '</span>'; }).join('') + '</div>' : ''}
+                                    </div>${((a.skills && a.skills.length) || (a.tags && a.tags.length)) ? '<div style="display:flex;flex-wrap:wrap;gap:4px;margin:0.5rem 0">' + (a.skills || []).map(function(sk) { var s=SKILLS[sk]; return '<span class="action-tag-pill" style="background:#d4edda;color:#155724;border-color:#c3e6cb">' + (s ? s.icon + ' ' + skillName(s) : sk) + '</span>'; }).join('') + (a.tags || []).map(function(tg) { return '<span class="action-tag-pill">' + escapeHtml(tg) + '</span>'; }).join('') + '</div>' : ''}
                                     <div class="progress-bar"><div class="fill" style="width:${pct}%"></div></div>
                                     ${(() => {
                                         // Show validation status for launched projects
@@ -7224,7 +7420,7 @@ async function cpDeleteProject() {
             Object.keys(LABELS).forEach(function(key) {
                 var l = LABELS[key];
                 var sel = _cpSelectedLabels.includes(key);
-                html += '<div class="metro-scope-btn' + (sel ? ' selected' : '') + '" onclick="cpToggleLabel(\'' + key + '\', this)" style="padding:0.35rem 0.7rem;font-size:0.82rem;cursor:pointer;min-width:auto;display:inline-flex;align-items:center;gap:0.25rem">' + l.icon + ' ' + l.name_fr + '</div>';
+                html += '<div class="metro-scope-btn' + (sel ? ' selected' : '') + '" onclick="cpToggleLabel(\'' + key + '\', this)" style="padding:0.35rem 0.7rem;font-size:0.82rem;cursor:pointer;min-width:auto;display:inline-flex;align-items:center;gap:0.25rem">' + l.icon + ' ' + labelName(l) + '</div>';
             });
             grid.innerHTML = html;
         }
@@ -9776,7 +9972,7 @@ function renderPublicProfile(data) {
         declaredSkills.forEach(function(key) {
             var sk = typeof SKILLS !== 'undefined' ? SKILLS[key] : null;
             var icon = sk ? sk.icon : '🔧';
-            var name = sk ? sk.name_fr : key;
+            var name = sk ? skillName(sk) : key;
             var total = skillActionCounts[key] || 0;
             var realized = skillRealizedCounts[key] || 0;
             var fbCount = (feedbacksBySkill[key] || []).length;
@@ -9797,7 +9993,7 @@ function renderPublicProfile(data) {
         if (feedbacks.length > 0) {
             feedbacks.forEach(function(fb) {
                 var sk = typeof SKILLS !== 'undefined' ? SKILLS[fb.skillKey] : null;
-                var skName = sk ? sk.icon + ' ' + sk.name_fr : fb.skillKey;
+                var skName = sk ? sk.icon + ' ' + skillName(sk) : fb.skillKey;
                 var stars = '';
                 for (var s = 0; s < 5; s++) stars += s < fb.rating ? '★' : '☆';
                 html += '<div style="padding:0.8rem 1rem;border-radius:10px;border:1px solid var(--gold-light);background:var(--warm-2);margin-bottom:0.5rem">';
@@ -9823,7 +10019,7 @@ function renderPublicProfile(data) {
             html += '<select id="fb-skill" style="width:100%;padding:0.5rem;border-radius:8px;border:1px solid #ddd;margin-top:0.2rem">';
             declaredSkills.forEach(function(key) {
                 var sk = typeof SKILLS !== 'undefined' ? SKILLS[key] : null;
-                html += '<option value="' + key + '">' + (sk ? sk.icon + ' ' + sk.name_fr : key) + '</option>';
+                html += '<option value="' + key + '">' + (sk ? sk.icon + ' ' + skillName(sk) : key) + '</option>';
             });
             html += '</select></div>';
             html += '<div style="margin-bottom:0.5rem"><label style="font-size:0.85rem;font-weight:600">' + (t('profile.feedback-rating') || 'Note') + '</label>';
@@ -9924,7 +10120,7 @@ function toggleProfileActionPrivate(actionId, btn) {
 function showSkillFeedbacks(skillKey) {
     var fbs = (window._profileFeedbacksBySkill || {})[skillKey] || [];
     var sk = typeof SKILLS !== 'undefined' ? SKILLS[skillKey] : null;
-    var name = sk ? sk.icon + ' ' + sk.name_fr : skillKey;
+    var name = sk ? sk.icon + ' ' + skillName(sk) : skillKey;
     var overlay = document.createElement('div');
     overlay.id = '_skill-fb-overlay';
     overlay.style.cssText = 'position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);z-index:9999;display:flex;align-items:center;justify-content:center;padding:1rem';
@@ -10034,7 +10230,7 @@ function loadSettings() {
                 Object.keys(SKILLS).forEach(function(key) {
                     var sk = SKILLS[key];
                     var isSelected = userSkills.indexOf(key) >= 0;
-                    gridHtml += '<button type="button" onclick="toggleSettingsSkill(\'' + key + '\', this)" style="display:inline-flex;align-items:center;gap:0.2rem;padding:0.3rem 0.7rem;border-radius:14px;font-size:0.82rem;cursor:pointer;border:1.5px solid ' + (isSelected ? '#28a745' : '#ddd') + ';background:' + (isSelected ? '#28a745' : 'white') + ';color:' + (isSelected ? 'white' : '#495057') + ';transition:all 0.15s" data-key="' + key + '">' + sk.icon + ' ' + sk.name_fr + '</button>';
+                    gridHtml += '<button type="button" onclick="toggleSettingsSkill(\'' + key + '\', this)" style="display:inline-flex;align-items:center;gap:0.2rem;padding:0.3rem 0.7rem;border-radius:14px;font-size:0.82rem;cursor:pointer;border:1.5px solid ' + (isSelected ? '#28a745' : '#ddd') + ';background:' + (isSelected ? '#28a745' : 'white') + ';color:' + (isSelected ? 'white' : '#495057') + ';transition:all 0.15s" data-key="' + key + '">' + sk.icon + ' ' + skillName(sk) + '</button>';
                 });
             }
             skillsGrid.innerHTML = gridHtml;
@@ -10689,7 +10885,7 @@ function initAutocompleteOnInputs() {
 
             // Scope filters
             html += '<div class="label-filter-bar" style="margin-bottom:0.6rem">';
-            var scopes = [['', '\ud83c\udf0d Tous lieux'], ['local', '\ud83d\udccd Local'], ['regional', '\ud83c\udfd8\ufe0f R\u00e9gional'], ['national', '\ud83c\udff3\ufe0f National'], ['international', '\ud83c\udf10 International'], ['mondiale', '\ud83c\udf0d Mondial']];
+            var scopes = [['', '\ud83c\udf0d ' + (t('sa.scope.all') || 'Tous lieux')], ['local', '\ud83d\udccd ' + (t('sa.scope.local') || 'Local')], ['regional', '\ud83c\udfd8\ufe0f ' + (t('sa.scope.regional') || 'R\u00e9gional')], ['national', '\ud83c\udff3\ufe0f ' + (t('sa.scope.national') || 'National')], ['international', '\ud83c\udf10 ' + (t('sa.scope.international') || 'International')], ['mondiale', '\ud83c\udf0d ' + (t('sa.scope.worldwide') || 'Mondial')]];
             scopes.forEach(function(s) {
                 var active = _saSelectedScope === s[0] ? ' active' : '';
                 html += '<button class="label-filter-btn' + active + '" onclick="toggleSaScope(\'' + s[0] + '\')">' + s[1] + '</button>';
@@ -10698,7 +10894,7 @@ function initAutocompleteOnInputs() {
 
             // Action type filters
             html += '<div class="label-filter-bar" style="margin-bottom:0.6rem">';
-            var types = [['', '\ud83d\udccb Tous types'], ['one-time', '\u26a1 Ponctuel'], ['repeated', '\ud83d\udd04 R\u00e9p\u00e9t\u00e9'], ['ongoing', '\u267e\ufe0f Permanent']];
+            var types = [['', '\ud83d\udccb ' + (t('sa.type.all') || 'Tous types')], ['one-time', '\u26a1 ' + (t('sa.type.onetime') || 'Ponctuel')], ['repeated', '\ud83d\udd04 ' + (t('sa.type.repeated') || 'R\u00e9p\u00e9t\u00e9')], ['ongoing', '\u267e\ufe0f ' + (t('sa.type.ongoing') || 'Permanent')]];
             types.forEach(function(t) {
                 var active = _saSelectedType === t[0] ? ' active' : '';
                 html += '<button class="label-filter-btn' + active + '" onclick="toggleSaType(\'' + t[0] + '\')">' + t[1] + '</button>';
@@ -10707,7 +10903,7 @@ function initAutocompleteOnInputs() {
 
             // Paid filters
             html += '<div class="label-filter-bar" style="margin-bottom:0.6rem">';
-            var paids = [['', '\ud83d\udcbc Toutes'], ['yes', '\ud83d\udcb0 R\u00e9mun\u00e9r\u00e9es'], ['no', '\ud83e\udd1d B\u00e9n\u00e9voles']];
+            var paids = [['', '\ud83d\udcbc ' + (t('sa.paid.all') || 'Toutes')], ['yes', '\ud83d\udcb0 ' + (t('sa.paid.yes') || 'R\u00e9mun\u00e9r\u00e9es')], ['no', '\ud83e\udd1d ' + (t('sa.paid.no') || 'B\u00e9n\u00e9voles')]];
             paids.forEach(function(p) {
                 var active = _saSelectedPaid === p[0] ? ' active' : '';
                 html += '<button class="label-filter-btn' + active + '" onclick="toggleSaPaid(\'' + p[0] + '\')">' + p[1] + '</button>';
@@ -10719,7 +10915,7 @@ function initAutocompleteOnInputs() {
             Object.keys(LABELS).forEach(function(key) {
                 var l = LABELS[key];
                 var active = _saSelectedLabels.indexOf(key) >= 0 ? ' active' : '';
-                html += '<button class="label-filter-btn' + active + '" onclick="toggleSaLabel(\'' + key + '\')"><span class="filter-icon">' + l.icon + '</span>' + l.name_fr + '</button>';
+                html += '<button class="label-filter-btn' + active + '" onclick="toggleSaLabel(\'' + key + '\')"><span class="filter-icon">' + l.icon + '</span>' + labelName(l) + '</button>';
             });
             html += '</div>';
 
@@ -10828,7 +11024,7 @@ function initAutocompleteOnInputs() {
                     badgesHtml = '<div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:0.3rem">';
                     (a.skills || []).forEach(function(sk) {
                         var s = (typeof SKILLS !== 'undefined' && SKILLS) ? SKILLS[sk] : null;
-                        badgesHtml += '<span class="action-tag-pill" style="background:#d4edda;color:#155724;border:1px solid #c3e6cb">' + (s ? s.icon + ' ' + s.name_fr : sk) + '</span>';
+                        badgesHtml += '<span class="action-tag-pill" style="background:#d4edda;color:#155724;border:1px solid #c3e6cb">' + (s ? s.icon + ' ' + skillName(s) : sk) + '</span>';
                     });
                     (a.tags || []).forEach(function(tg) {
                         badgesHtml += '<span class="action-tag-pill" style="background:#f5f0e0;color:#8B6914;border:1px solid #DDA965">' + escapeHtml(tg) + '</span>';
