@@ -471,70 +471,76 @@
 
         .actions-section { margin-top: 2rem; max-width: 1400px; margin-left: auto; margin-right: auto; padding: 0 1rem; }
         .actions-section h2 { margin-bottom: 1rem; color: var(--dark); }
-        .actions-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 1rem;
-            justify-content: center;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
+
         .action-card {
-            background: white;
-            border-radius: 20px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-            padding: 1.8rem;
+            background: #FFFFFF;
+            border-radius: 16px;
+            border: 1px solid #EFE3D4;
+            border-top: 4px solid #D9A35E;
+            box-shadow: 0 1px 2px rgba(58,42,30,.06), 0 8px 24px rgba(58,42,30,.05);
+            padding: 28px;
             display: flex;
             flex-direction: column;
-            gap: 1rem;
-            transition: all 0.2s ease;
+            gap: 18px;
             width: 100%;
         }
-        .action-card:hover {
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-            transform: translateY(-2px);
-        }
-        .action-card .action-metadata {
+        .action-card .action-badges {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.8rem;
-            font-size: 0.85rem;
-            color: var(--gray);
-            margin-bottom: 0.5rem;
-        }
-        .action-card .action-metadata > span {
-            display: flex;
+            gap: 8px;
             align-items: center;
-            gap: 0.3rem;
         }
-        .action-card h3 {
-            color: var(--dark);
-            font-size: 1.3rem;
-            margin: 0 0 0.5rem 0;
-            line-height: 1.3;
-        }
-        .action-card .action-desc {
-            color: var(--gray);
-            font-size: 0.95rem;
-            line-height: 1.5;
-            margin: 0 0 0.8rem 0;
-        }
-        .action-card .btn-primary {
-            width: 100%;
-            padding: 0.8rem 1.2rem;
-            font-size: 1rem;
+        .action-card .action-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
             border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
         }
-        .action-card .action-stats {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 1.5rem;
-            font-size: 0.85rem;
-            color: var(--gray);
-            margin-bottom: 0.8rem;
+        .action-card .action-badge-type { background: #FBEAD4; color: #8A5A1C; }
+        .action-card .action-badge-location { background: #F6EEE4; color: #76604F; }
+        .action-card .action-badge-paid { background: #DDF1E3; color: #1D6A3A; }
+        .action-card .action-badge svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+        .action-card h3 { color: #3A2A1E; font-size: 22px; font-weight: 700; margin: 0; line-height: 1.25; }
+        .action-card .action-desc {
+            color: #76604F; font-size: 14px; line-height: 1.6; margin: 0;
+            display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
         }
-        .action-card .action-stats > span:not(.action-avatars):not(.avatars-more) { display: flex; align-items: center; gap: 0.3rem; }
+        .action-card .action-metrics {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 16px;
+            padding: 16px 0; border-top: 1px solid #EFE3D4; border-bottom: 1px solid #EFE3D4;
+        }
+        .action-card .action-metric { text-align: center; }
+        .action-card .action-metric-value { font-size: 19px; font-weight: 700; color: #3A2A1E; margin-bottom: 4px; }
+        .action-card .action-metric-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: #76604F; }
+        .action-card .action-mobilization { display: flex; flex-direction: column; gap: 8px; flex-grow: 1; }
+        .action-card .action-mobilization-header { display: flex; justify-content: space-between; font-size: 14px; }
+        .action-card .action-mobilization-header strong { color: #3A2A1E; }
+        .action-card .action-mobilization-header span:last-child { color: #76604F; }
+        .action-card .progress-bar { height: 8px; background: #F0E7DB; border-radius: 4px; overflow: hidden; }
+        .action-card .progress-bar .fill { height: 100%; background: #D9A35E; border-radius: 4px; transition: width 0.3s ease; }
+        .action-card .action-deadline { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #76604F; }
+        .action-card .action-deadline svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; }
+        .action-card .action-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; }
+        .action-card .btn-engage {
+            flex: 1; min-height: 46px; padding: 0 24px; background: #D9A35E; color: #2E1F10;
+            border: none; border-radius: 23px; font-size: 15px; font-weight: 600; cursor: pointer; transition: all 0.2s ease;
+        }
+        .action-card .btn-engage:hover { background: #C8924D; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(217,163,94,0.3); }
+        .action-card .btn-engage:disabled { background: #E8E0D5; color: #A8A095; cursor: not-allowed; }
+        .action-card .btn-unengage-action {
+            padding: 4px 12px; background: #fff3e0; color: #e65100; border: 1px solid #ff9800;
+            border-radius: 12px; font-size: 12px; cursor: pointer; transition: all 0.2s ease;
+        }
+        .action-card .btn-unengage-action:hover { background: #ffe0b2; }
+        body.dark-theme .action-card .btn-unengage-action { background: #3B2E1A; color: #FFB74D; border-color: #FF9800; }
+        .action-card .link-participants { color: #9A6420; font-size: 14px; text-decoration: none; white-space: nowrap; }
+        .action-card .link-participants:hover { text-decoration: underline; }
+        .actions-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+        @media (max-width: 1024px) { .actions-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 768px) { .actions-grid { grid-template-columns: 1fr; } }
         .action-stat-badge { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.25rem 0.6rem; background: #f8f9fa; border: 1px solid #e9ecef; border-radius: 6px; font-size: 0.82rem; color: #495057; white-space: nowrap; }
         .action-stat-badge .stat-icon { font-size: 0.9rem; }
         .action-stat-badge.paid { background: #d4edda; border-color: #c3e6cb; color: #155724; font-weight: 600; }
@@ -1331,11 +1337,20 @@
         body.dark-theme .eff-label { color: var(--dark); }
         body.dark-theme .eff-label strong { color: var(--gold); }
         body.dark-theme .actions-section h2 { color: var(--dark); }
-        body.dark-theme .action-card { background: #16213e; border: 1px solid #2a2a4a; border-left: 4px solid var(--gold);
-            width: 100%; }
-        body.dark-theme .action-card h3 { color: var(--dark); }
-        body.dark-theme .action-card .action-desc { color: var(--gray); }
-        body.dark-theme .action-card .action-stats { color: var(--gray); }
+        body.dark-theme .action-card { background: #1B2240; border-color: #2E3760; box-shadow: none; }
+        body.dark-theme .action-card .action-badge-type { background: #3B3350; color: #F2C88E; }
+        body.dark-theme .action-card .action-badge-location { background: #262E52; color: #AEB3C9; }
+        body.dark-theme .action-card .action-badge-paid { background: #1E3D31; color: #94DDB0; }
+        body.dark-theme .action-card h3 { color: #F3EEE7; }
+        body.dark-theme .action-card .action-desc { color: #AEB3C9; }
+        body.dark-theme .action-card .action-metrics { border-color: #2E3760; }
+        body.dark-theme .action-card .action-metric-value { color: #F3EEE7; }
+        body.dark-theme .action-card .action-metric-label { color: #AEB3C9; }
+        body.dark-theme .action-card .action-mobilization-header strong { color: #F3EEE7; }
+        body.dark-theme .action-card .action-mobilization-header span:last-child { color: #AEB3C9; }
+        body.dark-theme .action-card .progress-bar { background: #2E3760; }
+        body.dark-theme .action-card .action-deadline { color: #AEB3C9; }
+        body.dark-theme .action-card .link-participants { color: #E8B876; }
         body.dark-theme .progress-bar { background: #2a2a4a; }
         body.dark-theme .progress-bar .fill { background: var(--gold); }
         /* Dark theme — Stats chart */
@@ -3385,7 +3400,7 @@ document.addEventListener('click', function(e) {
                 'login.link': 'Pas de compte ?',
                 'signup.title': "S'inscrire", 'signup.btn': "S'inscrire", 'signup.postal-label': 'Code postal', 'signup.postal-placeholder': 'Ex: H2X 1Y4',
                 'signup.link': 'Déjà un compte ?',
-                'action.one-time': 'Ponctuel', 'action.repeated': 'Repete',
+                'action.one-time': 'Ponctuel', 'action.repeated': 'Récurrent', 'action.ongoing': 'Continu', 'action.public-location': 'Lieu à préciser',
                 'dashboard.title': 'Tableau de bord',
                 'dashboard.calendar': 'Calendrier des engagements', 'dashboard.upcoming': 'À venir', 'dashboard.past': 'Passés', 'dashboard.no-calendar': 'Aucun engagement à venir', 'dashboard.deadlines': 'À réaliser', 'dashboard.completed': 'Réalisé', 'dashboard.overdue': 'En retard',
                 'dashboard.my-projects': 'Mes projets créés',
@@ -4054,7 +4069,7 @@ es: {
                 'login.link': 'Sin cuenta?',
                 'signup.title': 'Registrarse', 'signup.btn': 'Registrarse', 'signup.postal-label': 'Código postal', 'signup.postal-placeholder': 'Ej: 28001',
                 'signup.link': 'Ya tienes cuenta?',
-                'action.one-time': 'Puntual', 'action.repeated': 'Repetido',
+                'action.one-time': 'Puntual', 'action.repeated': 'Repetido', 'action.ongoing': 'Continuo', 'action.public-location': 'Lugar por definir',
                 'dashboard.title': 'Panel de control',
                 'dashboard.calendar': 'Calendario de compromisos', 'dashboard.upcoming': 'Próximos', 'dashboard.past': 'Pasados', 'dashboard.no-calendar': 'Sin compromisos próximos', 'dashboard.deadlines': 'Por realizar', 'dashboard.completed': 'Realizado', 'dashboard.overdue': 'Atrasado',
                 'dashboard.my-projects': 'Mis proyectos',
@@ -4378,7 +4393,7 @@ it: {
                 'login.link': 'Nessun account?',
                 'signup.title': 'Registrati', 'signup.btn': 'Registrati', 'signup.postal-label': 'Codice postale', 'signup.postal-placeholder': 'Es: 00100',
                 'signup.link': 'Hai gia un account?',
-                'action.one-time': 'Una tantum', 'action.repeated': 'Ripetuto',
+                'action.one-time': 'Una tantum', 'action.repeated': 'Ricorrente', 'action.ongoing': 'Continuativo', 'action.public-location': 'Luogo da definire',
                 'dashboard.title': 'Cruscotto',
                 'dashboard.calendar': 'Calendario impegni', 'dashboard.upcoming': 'In arrivo', 'dashboard.past': 'Passati', 'dashboard.no-calendar': 'Nessun impegno in arrivo', 'dashboard.deadlines': 'Da realizzare', 'dashboard.completed': 'Realizzato', 'dashboard.overdue': 'In ritardo',
                 'dashboard.my-projects': 'I miei progetti',
@@ -6410,7 +6425,7 @@ hi: hi_TRANSLATIONS,
                     <div class="project-header">
                         <div style="margin-bottom:1rem">${project.ParentProject ? `<button class="btn btn-outline-light btn-small" href="${basePath}/projets/${project.ParentProject.id}" onclick="event.preventDefault();viewProject('${project.ParentProject.id}')" style="font-size:0.8rem;padding:0.4rem 0.8rem">← ${escapeHtml(project.ParentProject.title)}</button>` : `<button class="btn btn-outline-light btn-small" href="/projects" onclick="event.preventDefault();navigate('projects')" style="font-size:0.8rem;padding:0.4rem 0.8rem">← ${t('project.back-list')}</button>`}</div>
                         <h1 style="text-align:center">${escapeHtml(_pTitle)}</h1>
-                        <div class="dates" style="font-size:0.85rem;color:var(--gray);display:flex;align-items:center;justify-content:center;gap:0.5rem"><span class="qr-icon-inline" data-pid="${id}" data-ptitle="${escapeHtml(_pTitle)}" onclick="showProjectQR(this.dataset.pid, this.dataset.ptitle)" title="QR Code" style="cursor:pointer;display:inline-flex;opacity:0.6;transition:opacity 0.2s" onmouseenter="this.style.opacity='1'" onmouseleave="this.style.opacity='0.6'"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="16" y="16" width="2" height="2"/><rect x="18" y="16" width="2" height="2"/><rect x="20" y="16" width="2" height="2"/><rect x="16" y="18" width="2" height="2"/><rect x="20" y="18" width="2" height="2"/><rect x="16" y="20" width="2" height="2"/><rect x="18" y="20" width="2" height="2"/><rect x="20" y="20" width="2" height="2"/></svg></span>${t('project.created-by', {date: new Date(project.createdAt).toLocaleDateString(getLocale()), user: project.User ? escapeHtml(project.User.username) : ''})}</div>
+                        <div class="dates" style="font-size:0.85rem;color:var(--gray);display:flex;align-items:center;justify-content:center;gap:0.5rem"><span class="qr-icon-inline" data-pid="${id}" data-ptitle="${escapeHtml(_pTitle)}" onclick="showProjectQR(this.dataset.pid, this.dataset.ptitle)" title="QR Code" style="cursor:pointer;display:inline-flex;opacity:0.6;transition:opacity 0.2s" onmouseenter="this.style.opacity='1'" onmouseleave="this.style.opacity='0.6'"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="16" y="16" width="2" height="2"/><rect x="18" y="16" width="2" height="2"/><rect x="20" y="16" width="2" height="2"/><rect x="16" y="18" width="2" height="2"/><rect x="20" y="18" width="2" height="2"/><rect x="16" y="20" width="2" height="2"/><rect x="18" y="20" width="2" height="2"/><rect x="20" y="20" width="2" height="2"/></svg></span>${t('project.created-by', {date: new Date(project.createdAt).toLocaleDateString(getLocale()), user: project.User ? (escapeHtml(project.User.username) + getBotIcon(project.User)) : ''})}</div>
                         <div style="display:flex;flex-wrap:wrap;gap:0.3rem;justify-content:center;margin-top:0.3rem">${getLabelBadges(project.labels)}</div>${project.delegatedTo && project.DelegatedUser ? '<div class="dates" style="font-size:0.85rem;color:var(--gray);display:flex;align-items:center;justify-content:center;gap:0.5rem;margin-top:0.2rem">🤝 ' + t('project.delegated-to', {date: new Date(project.delegatedAt).toLocaleDateString(getLocale()), user: escapeHtml(project.DelegatedUser.username)}) + '</div>' : ''}
                                                 <div class="desc-row">
                             <div class="desc-col">
@@ -6498,51 +6513,60 @@ hi: hi_TRANSLATIONS,
                             return `
 
                                 <div class="action-card">
-                                    <div class="action-metadata">
-                                        <span>
-                                            <span style="font-size:1rem">🔄</span>
+                                    <div class="action-badges">
+                                        <span class="action-badge action-badge-type">
+                                            <svg viewBox="0 0 24 24"><path d="${a.actionType === 'repeated' ? 'M17 1l4 4-4 4' : a.actionType === 'ongoing' ? 'M12 2v20M2 12h20' : 'M5 12h14M12 5l7 7-7 7'}"/></svg>
                                             <span>${t('action.' + (a.actionType || 'one-time'))}</span>
                                         </span>
-                                        <span>
-                                            <span style="font-size:1rem">${a.actionLocation === 'public' ? '📍' : a.actionLocation === 'home' ? '🏠' : '🌐'}</span>
+                                        <span class="action-badge action-badge-location">
+                                            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
                                             <span>${a.actionLocation === 'public' ? escapeHtml(a.actionAddress || t('action.public-location')) : a.actionLocation === 'home' ? t('metro.loc-home') : t('metro.loc-online')}</span>
                                         </span>
-                                        <span>
-                                            <span style="font-size:1rem">📅</span>
-                                            <span>${a.start || a.end || t('action.flexible')}</span>
-                                        </span>
+                                        ${a.isPaid ? '<span class="action-badge action-badge-paid"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><span>' + escapeHtml(a.payDescription || t('action.paid')) + '</span></span>' : ''}
                                     </div>
                                     <h3>${escapeHtml((a.translations && a.translations[_lang] && a.translations[_lang].title) || a.title || '')}</h3>
                                     <p class="action-desc">${escapeHtml((a.translations && a.translations[_lang] && a.translations[_lang].contains) || a.contains || '')}</p>
-                                    <div class="action-stats" style="display:flex;flex-wrap:wrap;gap:0.5rem;margin:0.8rem 0;">
-                                        <span class="action-stat-badge" style="cursor:pointer;text-decoration:underline;text-decoration-color:var(--gold)" onclick="showActionSigners('${a.id}')" title="Voir les participants">
-                                            <span class="stat-icon">👥</span>
-                                            <span>${t('action.participants', {signed, needed})}</span>
-                                        </span>${(() => {
-                                            const uas = a.UserActions || [];
-                                            if (!uas.length) return '';
-                                            const colors = ['#E8BB6E','#8BC34A','#42A5F5','#AB47BC','#EF5350','#26A69A','#FF7043','#5C6BC0'];
-                                            const maxShow = 5;
-                                            const shown = uas.slice(0, maxShow);
-                                            const remaining = uas.length - maxShow;
-                                            let avHtml = '<span class="action-avatars" style="display:inline-flex;align-items:center;margin-left:0.3rem">';
-                                            shown.forEach((ua, i) => {
-                                                const uname = (ua.User && ua.User.username) ? ua.User.username : 'U' + ua.userId;
-                                                const initial = uname.charAt(0).toUpperCase();
-                                                const color = colors[ua.userId % colors.length];
-                                                const actionName = a.title || '';
-                                                avHtml += '<span class="action-avatar" style="background:' + color + '" onclick="event.stopPropagation();viewProfile(' + ua.userId + ')"><span class="action-avatar-tooltip">' + escapeHtml(uname) + ' \u2014 ' + escapeHtml(actionName) + '</span>' + initial + '</span>';
-                                            });
-                                            if (remaining > 0) {
-                                                avHtml += '<span class="avatars-more" onclick="event.stopPropagation();showActionSigners(\''+ a.id + '\')">+' + remaining + '</span>';
-                                            }
-                                            avHtml += '</span>';
-                                            return avHtml;
-                                        })()}${a.isPaid ? '<span class="action-stat-badge paid" title="' + escapeHtml(a.payDescription || '') + '"><span class="stat-icon">💰</span><span>' + escapeHtml(a.payDescription || t('action.paid') || 'Rémunéré') + '</span></span>' : ''}${a.engagementUnit ? '<span class="action-stat-badge" style="background:#e3f2fd;color:#1565c0;border-color:#bbdefb"><span class="stat-icon">📦</span><span>Par ' + escapeHtml(a.engagementUnit) + (a.maxPerPerson ? ' (max ' + a.maxPerPerson + ')' : '') + '</span></span>' : ''}
-                                    </div>${((a.skills && a.skills.length) || (a.tags && a.tags.length)) ? '<div style="display:flex;flex-wrap:wrap;gap:4px;margin:0.5rem 0">' + (a.skills || []).map(function(sk) { var s=SKILLS[sk]; return '<span class="action-tag-pill" style="background:#d4edda;color:#155724;border-color:#c3e6cb">' + (s ? s.icon + ' ' + skillName(s) : sk) + '</span>'; }).join('') + (a.tags || []).map(function(tg) { return '<span class="action-tag-pill">' + escapeHtml(tg) + '</span>'; }).join('') + '</div>' : ''}
-                                    <div class="progress-bar"><div class="fill" style="width:${pct}%"></div></div>
                                     ${(() => {
-                                        // Show validation status for launched projects
+                                        const metrics = [];
+                                        if (a.engagementUnit && a.maxPerPerson) {
+                                            metrics.push({value: a.maxPerPerson, label: 'Par ' + escapeHtml(a.engagementUnit)});
+                                        }
+                                        if (a.workDurationValue) {
+                                            metrics.push({value: a.workDurationValue + ' ' + (a.workDurationUnit || 'h'), label: 'Durée'});
+                                        }
+                                        if (metrics.length > 0) {
+                                            return '<div class="action-metrics">' + metrics.map(m => '<div class="action-metric"><div class="action-metric-value">' + m.value + '</div><div class="action-metric-label">' + m.label + '</div></div>').join('') + '</div>';
+                                        }
+                                        return '';
+                                    })()}
+                                    <div class="action-mobilization">
+                                        <div class="action-mobilization-header">
+                                            <strong>${signed.toLocaleString('fr-FR')} engagé${signed > 1 ? 's' : ''}${signed === 0 ? ' · soyez le premier à vous engager' : ''}</strong>
+                                            <span>seuil : ${needed.toLocaleString('fr-FR')}</span>
+                                        </div>
+                                        <div class="progress-bar"><div class="fill" style="width:${pct}%"></div></div>
+                                        <div class="action-deadline">
+                                            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                                            <span>${a.start || a.end || 'Échéance flexible'}</span>
+                                        </div>
+                                    </div>
+                                    <div class="action-footer">
+                                        ${(() => {
+                                            const isSigned = currentUser && (a.UserActions || []).some(ua => ua.userId === currentUser.id);
+                                            if (isSigned) {
+                                                return '<span style="display:inline-flex;align-items:center;gap:8px"><span style="background:#e8f5e9;color:#2e7d32;padding:4px 12px;border-radius:12px;font-size:13px;font-weight:600">✅ ' + t('project.signed') + '</span><button class="btn-unengage-action" onclick="unsignActionInProject(\'' + a.id + '\',\'' + id + '\')">' + (t('dashboard.unengage') || 'Se désengager') + '</button></span>';
+                                            }
+                                            const signedCount = (a.UserActions || []).length;
+                                            const thresholdMet = signedCount >= (a.peopleNeeded || 0);
+                                            if (thresholdMet && !a.allowExtraSigners) {
+                                                return '<span style="background:#e8f5e9;color:#2e7d32;padding:6px 16px;border-radius:12px;font-size:13px;font-weight:600;border:1px solid #c8e6c9">✅ Seuil atteint</span>';
+                                            }
+                                            return '<button class="btn-engage" onclick="showEngagePage(\'' + a.id + '\', \'' + escapeHtml(a.title).replace(/'/g, "\\'") + '\', \'' + id + '\')">' + t('project.engage') + '</button>';
+                                        })()}
+                                        <a href="#" class="link-participants" onclick="event.preventDefault();showActionSigners('${a.id}')">Voir les participants</a>
+                                        ${isOwner ? '<button onclick="deleteActionFromProject(\'' + a.id + '\',\'' + id + '\')" style="background:#ffebee;color:#c62828;border:1px solid #ef9a9a;padding:3px 10px;font-size:0.75rem;border-radius:6px;cursor:pointer" title="' + (t('project.delete-action') || 'Supprimer') + '">✕</button>' : ''}
+                                    </div>
+                                    ${(() => {
                                         if (project.isLaunched) {
                                             const uas = a.UserActions || [];
                                             const declared = uas.filter(ua => ua.realized && !ua.validatedBy).length;
@@ -6557,19 +6581,6 @@ hi: hi_TRANSLATIONS,
                                         }
                                         return '';
                                     })()}
-                                    <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-top:0.5rem">
-                                        <div style="flex:1">${(() => {
-                                        const isSigned = currentUser && (a.UserActions || []).some(ua => ua.userId === currentUser.id);
-                                        if (isSigned) {
-                                            return `<span class="badge-engaged" style="display:inline-block;background:#e8f5e9;color:#2e7d32;padding:0.3rem 0.8rem;border-radius:6px;font-size:0.85rem;font-weight:600">✅ ${t('project.signed')}</span> <button class="btn btn-small btn-unengage" onclick="unsignActionInProject('${a.id}','${id}')" style="background:#fff3e0;color:#e65100;border:1px solid #ff9800;padding:3px 10px;font-size:0.75rem;border-radius:6px;cursor:pointer;margin-left:4px">${t('dashboard.unengage')}</button>`;
-                                        }
-                                        const signedCount = (a.UserActions || []).length;
-                                        const thresholdMet = signedCount >= (a.peopleNeeded || 0);
-                                        if (thresholdMet && !a.allowExtraSigners) {
-                                            return `<span style="display:inline-block;background:#e8f5e9;color:#2e7d32;padding:0.3rem 0.8rem;border-radius:6px;font-size:0.85rem;font-weight:600;border:1px solid #c8e6c9">✅ Seuil atteint</span>`;
-                                        }
-                                        return `<button class="btn btn-primary btn-small" onclick="showEngagePage('${a.id}', '${escapeHtml(a.title).replace(/'/g, "\\'")}', '${id}')">${t('project.engage')}</button>`;
-                                    })()}</div>${isOwner ? '<button onclick="deleteActionFromProject(\'' + a.id + '\',\'' + id + '\')" style="background:#ffebee;color:#c62828;border:1px solid #ef9a9a;padding:3px 10px;font-size:0.75rem;border-radius:6px;cursor:pointer;flex-shrink:0" title="' + (t('project.delete-action') || 'Supprimer') + '">✕ ' + (t('project.delete-action') || 'Supprimer') + '</button>' : ''}</div>
                                 </div>
                             `;
                         }).join('')}</div>` : '<div class="empty-state"><p>'+t('project.no-actions')+'</p></div>'}
@@ -8586,7 +8597,7 @@ async function cpDeleteProject() {
                             actionsHtml += '</div>';
                         }
                         
-                        html += '<div class="signer-row" style="flex-wrap:wrap"><div style="display:flex;align-items:center;gap:6px"><span class="signer-name" style="cursor:pointer;text-decoration:underline;text-decoration-color:var(--gold)" onclick="viewProfile(' + s.id + ')">' + s.username + '</span><span class="signer-cred" style="font-size:0.75rem;padding:2px 8px;border-radius:10px;background:' + credColor + ';color:white">' + credPct + '%</span><span class="signer-date">' + dateStr + '</span></div>' + actionsHtml + '</div>';
+                        html += '<div class="signer-row" style="flex-wrap:wrap"><div style="display:flex;align-items:center;gap:6px"><span class="signer-name" style="cursor:pointer;text-decoration:underline;text-decoration-color:var(--gold)" onclick="viewProfile(' + s.id + ')">' + s.username + getBotIcon(s) + '</span><span class="signer-cred" style="font-size:0.75rem;padding:2px 8px;border-radius:10px;background:' + credColor + ';color:white">' + credPct + '%</span><span class="signer-date">' + dateStr + '</span></div>' + actionsHtml + '</div>';
                     });
                 }
 
@@ -8649,7 +8660,7 @@ async function cpDeleteProject() {
                             }
                         }
                         
-                        html += '<div class="signer-row"><span class="signer-name" style="cursor:pointer;text-decoration:underline;text-decoration-color:var(--gold)" onclick="viewProfile(' + s.id + ')">' + s.username + '</span><span class="signer-cred" style="font-size:0.75rem;padding:2px 8px;border-radius:10px;background:' + credColor + ';color:white;margin-left:6px">' + credPct + '%</span>' + statusBadge + '<span class="signer-date">' + dateStr + '</span></div>';
+                        html += '<div class="signer-row"><span class="signer-name" style="cursor:pointer;text-decoration:underline;text-decoration-color:var(--gold)" onclick="viewProfile(' + s.id + ')">' + s.username + getBotIcon(s) + '</span><span class="signer-cred" style="font-size:0.75rem;padding:2px 8px;border-radius:10px;background:' + credColor + ';color:white;margin-left:6px">' + credPct + '%</span>' + statusBadge + '<span class="signer-date">' + dateStr + '</span></div>';
                     });
                 }
 
@@ -8861,7 +8872,7 @@ function openChatWithSigner(userId, username, projectName, actionsList) {
                         <div class="comment-card">
                             <div style="display:flex;justify-content:space-between;align-items:start;gap:0.5rem">
                                 <div style="flex:1">
-                                    <strong style="color:var(--dark);cursor:pointer;text-decoration:underline" onclick="viewProfile('${c.User?.id || ''}')">${escapeHtml(c.User?.username || 'Anonyme')}</strong>
+                                    <strong style="color:var(--dark);cursor:pointer;text-decoration:underline" onclick="viewProfile('${c.User?.id || ''}')">${escapeHtml(c.User?.username || 'Anonyme')}${getBotIcon(c.User)}</strong>
                                     <span style="font-size:0.7rem;color:var(--gray);margin-left:0.5rem">${new Date(c.createdAt).toLocaleDateString(getLocale())}</span>
                                     ${isForumEngaged && currentUser && currentUser.id === c.User?.id ? `<button onclick="deleteForumComment('${c.id}')" style="background:none;border:none;color:var(--danger);cursor:pointer;font-size:0.75rem;padding:0;margin-left:0.5rem" title="${t('forum.delete')}">✕</button>` : ''}
                                     ${c.type === 'resource' ? '<span style="display:inline-block;background:var(--gold-light);color:var(--gold-dark);font-size:0.7rem;font-weight:600;padding:0.1rem 0.5rem;border-radius:8px;margin-bottom:0.2rem">📎 Ressource</span>' : ''}
@@ -9500,7 +9511,12 @@ function openChatWithSigner(userId, username, projectName, actionsList) {
         }
         
         // ========== UTILS ==========
-        function escapeHtml(text) {
+        
+function getBotIcon(user) {
+    return user && user.isBot ? ' 🤖' : '';
+}
+
+function escapeHtml(text) {
             const div = document.createElement('div');
             div.textContent = text;
             return div.innerHTML;
@@ -9875,7 +9891,7 @@ function renderPublicProfile(data) {
         html += '<div style="margin-bottom:1rem"><button onclick="history.back()" style="padding:0.4rem 1rem;border-radius:15px;border:2px solid var(--gold);background:var(--gold-light);color:var(--gold-dark);cursor:pointer;font-size:0.9rem;font-weight:600">← ' + (t('back') || 'Retour') + '</button></div>';
     }
     html += '<div style="text-align:center;margin-bottom:2rem">';
-    html += '<h1 style="font-size:1.8rem;margin-bottom:0.3rem;color:var(--dark)">' + data.username + '</h1>';
+    html += '<h1 style="font-size:1.8rem;margin-bottom:0.3rem;color:var(--dark)">' + data.username + getBotIcon(data) + '</h1>';
     html += '<div style="color:var(--gray);font-size:0.9rem;margin-bottom:1rem">' + t('profile.member-since') + ' ' + memberDate + '</div>';
 
     // Credibility badge
