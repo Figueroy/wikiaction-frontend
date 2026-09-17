@@ -14,10 +14,10 @@ git push origin main
 ### Étape 2 : Déployer sur Cloudflare Pages
 ```bash
 # Production
-cd prod && CLOUDFLARE_API_TOKEN=*** ~/.hermes/secrets/cf_token.txt) CLOUDFLARE_ACCOUNT_ID=467c2cb1fd6c9debee232698d0f8e434 wrangler pages deploy . --project-name=wikiaction
+cd prod && CLOUDFLARE_API_TOKEN=$(cat ~/.hermes/secrets/cf_token.txt) CLOUDFLARE_ACCOUNT_ID=467c2cb1fd6c9debee232698d0f8e434 wrangler pages deploy . --project-name=wikiaction
 
-# Staging (beta)
-cd staging && CLOUDFLARE_API_TOKEN=*** ~/.hermes/secrets/cf_token.txt) CLOUDFLARE_ACCOUNT_ID=467c2cb1fd6c9debee232698d0f8e434 wrangler pages deploy . --project-name=wikiaction
+# Staging
+cd staging && CLOUDFLARE_API_TOKEN=$(cat ~/.hermes/secrets/cf_token.txt) CLOUDFLARE_ACCOUNT_ID=467c2cb1fd6c9debee232698d0f8e434 wrangler pages deploy . --project-name=wikiaction --branch=staging
 ```
 
 **Sans l'étape 2, les changements sont sur GitHub mais PAS en ligne.** C'est la cause #1 des "je vois aucun changement".
@@ -28,21 +28,23 @@ cd staging && CLOUDFLARE_API_TOKEN=*** ~/.hermes/secrets/cf_token.txt) CLOUDFLAR
 |---|---|
 | **Frontend** | Cloudflare Pages (static HTML/JS/CSS) |
 | **URL prod** | https://wikiaction.org → CNAME wikiaction.pages.dev |
-| **URL staging** | https://wikiaction.org/beta/ |
+| **URL staging** | https://staging.wikiaction.pages.dev |
 | **Backend** | Railway (auto-deploy from GitHub) |
 | **Repo** | Figueroy/wikiaction-frontend — dossiers prod/ et staging/ |
 
 ## ⛔ Pièges à éviter
 
-1. **NE JAMAIS modifier des fichiers sur Gaia** (/var/www/html/wikiaction-site/, /tmp/wikiaction-frontend/) — ces fichiers ne sont servis par rien. Tout passe par ce repo GitHub + wrangler.
+1. **NE JAMAIS modifier des fichiers sur Gaia** (/var/www/html/wikiaction-site/, /tmp/wikiaction-frontend/) — ces fichiers ne sont servis par rien. Tout passe par ce repo GitHub + wrangler. Gaia ne fait plus partie de l'architecture Wikiaction.
 
 2. **NE JAMAIS déployer uniquement index.html** — il faut déployer TOUT le dossier (index.html + logo-w.png + og-banner.png + autres assets).
 
-3. **Toujours vérifier que wrangler est installé** : npm install -g wrangler.
+3. **Toujours vérifier que wrangler est installé** : `npm install -g wrangler`.
 
 4. **Cache navigateur** : Après déploiement, l'utilisateur doit faire Ctrl+Shift+R (hard refresh).
 
-5. **Staging = dossier staging/**, pas un sous-domaine. URL = wikiaction.org/beta/ mais contenu vient du dossier staging/ déployé séparément.
+5. **Staging = dossier staging/**. URL de vérification = https://staging.wikiaction.pages.dev (PAS wikiaction.org/beta/ qui sert le même contenu que la prod depuis la migration CF Pages).
+
+6. **Workflow staging-first** : toujours tester en staging → vérifier sur staging.wikiaction.pages.dev → si OK, copier vers prod → déployer prod.
 
 ## Frontend API routing — ⛔ NE PAS TOUCHER
 
