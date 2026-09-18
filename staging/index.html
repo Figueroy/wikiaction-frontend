@@ -4719,7 +4719,7 @@ hi: hi_TRANSLATIONS,
                 closeLangDropdowns();
             }
         });
-        const API = window.location.origin + basePath;
+        const API = (window.location.hostname === 'wikiaction.org' || window.location.hostname === 'www.wikiaction.org' || window.location.hostname.includes('pages.dev')) ? 'https://wikiaction-backend-production.up.railway.app' : window.location.origin + basePath;
         let currentUser = null;
         let authToken = localStorage.getItem('wikiaction_token');
 
