@@ -1001,17 +1001,9 @@
             .nav-right-header .wiki-lang-dropdown button {
                 width: 100% !important; border-bottom: none !important;
             }
-            /* Allow dropdown to escape overflow */
+            /* Allow dropdown to escape overflow - positioning handled by JS */
             .nav-right-header .wiki-lang-wrap {
                 position: static !important;
-            }
-            .nav-right-header .wiki-lang-dropdown {
-                position: fixed !important;
-                top: auto !important;
-                left: 1rem !important;
-                right: 1rem !important;
-                width: auto !important;
-                z-index: 10000 !important;
             }
             .nav-right-close { background: none; border: none; font-size: 1.4rem; cursor: pointer; color: var(--gray); padding: 4px 8px; }
             /* Menu items */
@@ -4778,6 +4770,16 @@ hi: hi_TRANSLATIONS,
             const isOpen = dropdown.classList.contains('open');
             closeLangDropdowns();
             if (!isOpen) {
+                // Position dropdown dynamically on mobile
+                if (type === 'mobile' && btn) {
+                    const rect = btn.getBoundingClientRect();
+                    dropdown.style.position = 'fixed';
+                    dropdown.style.top = (rect.bottom + 8) + 'px';
+                    dropdown.style.left = '1rem';
+                    dropdown.style.right = '1rem';
+                    dropdown.style.width = 'auto';
+                    dropdown.style.zIndex = '10000';
+                }
                 dropdown.classList.add('open');
                 if (btn) btn.setAttribute('aria-expanded', 'true');
                 // Mark active language
