@@ -91,6 +91,22 @@
             font-size: 0.95rem;
             font-weight: 500;
         }
+        /* Reset dropdown buttons inside wiki-lang-dropdown */
+        .wiki-lang-dropdown button {
+            display: flex !important;
+            align-items: center !important;
+            gap: 0.6rem !important;
+            width: 100% !important;
+            padding: 0.5rem 1rem !important;
+            border: none !important;
+            background: none !important;
+            cursor: pointer !important;
+            font-size: 0.95rem !important;
+            color: #333 !important;
+            text-align: left !important;
+            box-sizing: border-box !important;
+            border-radius: 0 !important;
+        }
         nav .nav-links a svg, .nav-right a svg { vertical-align: middle; }
         nav .nav-links a:hover, nav .nav-links button:hover {
             background: var(--warm-2);
@@ -223,13 +239,6 @@
         }
         .btn-primary { background: var(--gold); color: var(--dark); border-color: var(--gold); }
         .btn-primary:hover { background: var(--gold-dark); transform: translateY(-2px); box-shadow: 0 4px 15px rgba(221,169,101,0.4); }
-        .settings-btn { padding: 0.65rem 1.6rem; font-size: 0.95rem; font-weight: 600; border-radius: 8px; border: 2px solid; cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; gap: 0.4rem; }
-        .settings-btn-save { background: var(--gold); color: var(--dark); border-color: var(--gold); }
-        .settings-btn-save:hover { background: var(--gold-dark); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(232,187,110,0.3); }
-        .settings-btn-change { background: #6c757d; color: white; border-color: #6c757d; }
-        .settings-btn-change:hover { background: #5a6268; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(108,117,125,0.3); }
-        .settings-btn-skills { background: #28a745; color: white; border-color: #28a745; }
-        .settings-btn-skills:hover { background: #218838; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(40,167,69,0.3); }
         .btn-outline { background: transparent; color: white; border-color: rgba(255,255,255,0.3); }
         .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
         .btn-secondary { background: var(--dark-3); color: white; border-color: var(--dark-3); }
@@ -751,6 +760,21 @@
         }
         .desc-col h3 { font-size: 1.15rem; margin-bottom: 0.4rem; color: var(--dark); }
         .desc-col p { font-size: 1.1rem; color: var(--dark-2); line-height: 1.5; }
+        /* Project prose — markdown rendering for description/solution/mobilization */
+        .project-prose { font-size: 1.1rem; color: var(--dark-2); line-height: 1.6; word-wrap: break-word; }
+        .project-prose .project-table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.95rem; }
+        .project-prose .project-table th { background: var(--gold-light, #f0e6d2); color: var(--gold-dark, #5c4a1e); padding: 0.6rem 0.8rem; text-align: left; font-weight: 700; border-bottom: 2px solid var(--gold, #d4a843); }
+        .project-prose .project-table td { padding: 0.5rem 0.8rem; border-bottom: 1px solid rgba(0,0,0,0.08); }
+        .project-prose .project-table tr:nth-child(even) td { background: rgba(0,0,0,0.02); }
+        .project-prose .project-list { margin: 0.8rem 0; padding-left: 1.5rem; }
+        .project-prose .project-list li { margin-bottom: 0.4rem; line-height: 1.5; }
+        .project-prose strong { color: var(--dark); font-weight: 700; }
+        body.dark-theme .project-prose { color: var(--dark-2); }
+        body.dark-theme .project-prose .project-table th { background: #2a2a3e; color: var(--gold-light); border-bottom-color: var(--gold); }
+        body.dark-theme .project-prose .project-table td { border-bottom-color: rgba(255,255,255,0.08); }
+        body.dark-theme .project-prose .project-table tr:nth-child(even) td { background: rgba(255,255,255,0.03); }
+        body.dark-theme .project-prose strong { color: var(--dark); }
+
         .desc-col-solution { text-align: right; }
         .desc-gauge-col {
             flex: 0 0 auto;
@@ -863,6 +887,38 @@
         .theme-toggle-permanent { display: none; }
         .theme-toggle-btn { background: none; border: 1px solid #ddd; border-radius: 6px; padding: 4px 10px; font-size: 1.2rem; cursor: pointer; }
         .hamburger { display: none; background: none; border: none; cursor: pointer; padding: 0.5rem 0.6rem; color: var(--dark); line-height: 1; }
+        /* Desktop language dropdown styles */
+        .wiki-lang-btn {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid #ccc;
+            background: transparent; cursor: pointer; font-size: 1rem; color: #555;
+            transition: background 0.15s, border-color 0.15s; position: relative; padding: 0;
+        }
+        nav .nav-links .wiki-lang-btn {
+            display: inline-flex !important; align-items: center !important; justify-content: center !important;
+            width: 34px !important; height: 34px !important; border-radius: 50% !important; border: 1.5px solid #ccc !important;
+            background: transparent !important; cursor: pointer !important; font-size: 1rem !important; color: #555 !important;
+            padding: 0 !important;
+        }
+        .wiki-lang-btn:hover, .wiki-lang-btn[aria-expanded="true"] { background: #f0f0f0; border-color: #888; }
+        .wiki-lang-btn svg { display: block; }
+        .wiki-lang-dropdown {
+            display: none; position: absolute; top: 100%; left: 0; margin-top: 6px;
+            background: #fff; border: 1px solid #ddd; border-radius: 8px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.12); min-width: 160px; z-index: 9999;
+            padding: 0.3rem 0; font-size: 0.95rem;
+        }
+        .wiki-lang-dropdown.open { display: block; }
+        .wiki-lang-dropdown button {
+            display: flex; align-items: center; gap: 0.6rem;
+            width: 100%; padding: 0.5rem 1rem; border: none; background: none;
+            cursor: pointer; font-size: 0.95rem; color: #333; text-align: left;
+            box-sizing: border-box;
+        }
+        .wiki-lang-dropdown button:hover { background: #f5f5f5; }
+        .wiki-lang-dropdown button.active-lang { font-weight: 700; color: #1a5276; }
+        .wiki-lang-dropdown button .lang-code { font-size: 0.8rem; color: #888; min-width: 22px; }
+        .wiki-lang-wrap { position: relative; display: inline-flex; align-items: center; }
         @media (max-width: 768px) {
             body { font-size: 17px; }
             p, li, label, input, textarea, select, span, a { font-size: inherit; }
@@ -907,6 +963,33 @@
                 padding: 0.8rem 1rem; border-bottom: 1px solid #eee;
             }
             .nav-right-header .lang-select { padding: 3px 8px; border: 1px solid #ddd; border-radius: 6px; font-size: 0.85rem; background: white; }
+
+            /* Wikipedia-style language globe button + dropdown */
+            .wiki-lang-btn {
+                display: inline-flex; align-items: center; justify-content: center;
+                width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid #ccc;
+                background: transparent; cursor: pointer; font-size: 1rem; color: #555;
+                transition: background 0.15s, border-color 0.15s; position: relative; padding: 0;
+            }
+            .wiki-lang-btn:hover, .wiki-lang-btn[aria-expanded="true"] { background: #f0f0f0; border-color: #888; }
+            .wiki-lang-btn svg { display: block; }
+            .wiki-lang-dropdown {
+                display: none; position: absolute; top: 100%; left: 0; margin-top: 6px;
+                background: #fff; border: 1px solid #ddd; border-radius: 8px;
+                box-shadow: 0 4px 16px rgba(0,0,0,0.12); min-width: 160px; z-index: 9999;
+                padding: 0.3rem 0; font-size: 0.95rem;
+            }
+            .wiki-lang-dropdown.open { display: block; }
+            .wiki-lang-dropdown button {
+                display: flex; align-items: center; gap: 0.6rem;
+                width: 100%; padding: 0.5rem 1rem; border: none; background: none;
+                cursor: pointer; font-size: 0.95rem; color: #333; text-align: left;
+                box-sizing: border-box;
+            }
+            .wiki-lang-dropdown button:hover { background: #f5f5f5; }
+            .wiki-lang-dropdown button.active-lang { font-weight: 700; color: #1a5276; }
+            .wiki-lang-dropdown button .lang-code { font-size: 0.8rem; color: #888; min-width: 22px; }
+            .wiki-lang-wrap { position: relative; display: inline-flex; align-items: center; }
             .nav-right-close { background: none; border: none; font-size: 1.4rem; cursor: pointer; color: var(--gray); padding: 4px 8px; }
             /* Menu items */
             .nav-right a, .nav-right button {
@@ -1246,6 +1329,13 @@
         body.dark-theme .toast { background: #1a1a2e; color: #e8e8e8; }
         body.dark-theme nav { background: #16213e; border-color: #2a2a4a; }
         body.dark-theme .lang-select { background: #1a1a2e !important; color: var(--dark); border-color: #2a2a4a !important; }
+        body.dark-theme .wiki-lang-btn { color: #ccc; border-color: #3a3a5a; }
+        body.dark-theme .wiki-lang-btn:hover, body.dark-theme .wiki-lang-btn[aria-expanded="true"] { background: #2a2a4a; border-color: #5a5a7a; }
+        body.dark-theme .wiki-lang-dropdown { background: #1a1a2e; border-color: #2a2a4a; box-shadow: 0 4px 16px rgba(0,0,0,0.4); }
+        body.dark-theme .wiki-lang-dropdown button { color: #e8e8e8; }
+        body.dark-theme .wiki-lang-dropdown button:hover { background: #2a2a4a; }
+        body.dark-theme .wiki-lang-dropdown button.active-lang { color: #6db3f2; }
+        body.dark-theme .wiki-lang-dropdown button .lang-code { color: #888; }
         body.dark-theme nav .nav-links { background: #16213e; }
         body.dark-theme .nav-right { background: #16213e; }
         body.dark-theme nav .btn-gold { color: var(--gold); border-color: var(--gold); }
@@ -2063,6 +2153,14 @@ body.dark-theme .profile-action-row { background: #16213e !important; border-col
 .settings-actions {
     margin-top: 1rem;
 }
+        .settings-btn { padding: 0.65rem 1.6rem; font-size: 0.95rem; font-weight: 600; border-radius: 8px; border: 2px solid; cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; gap: 0.4rem; }
+        .settings-btn-save { background: var(--gold); color: var(--dark); border-color: var(--gold); }
+        .settings-btn-save:hover { background: var(--gold-dark); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(232,187,110,0.3); }
+        .settings-btn-change { background: #6c757d; color: white; border-color: #6c757d; }
+        .settings-btn-change:hover { background: #5a6268; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(108,117,125,0.3); }
+        .settings-btn-skills { background: #28a745; color: white; border-color: #28a745; }
+        .settings-btn-skills:hover { background: #218838; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(40,167,69,0.3); }
+
 .settings-msg {
     margin-top: 0.8rem;
     padding: 0.6rem 1rem;
@@ -2157,7 +2255,22 @@ body.dark-theme .metro-tag-pill { background:#5a4a20; }
         <button class="theme-toggle-permanent" onclick="toggleTheme()" id="theme-toggle-perm" title="Theme">&#9790;</button>
         <button class="nav-search-mobile" onclick="navigate('projects')" title="Rechercher"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
         <div class="nav-links" id="nav-links">
-            <select id="lang-select" class="lang-select" onchange="switchLang(this.value)" style="padding:3px 8px;border:1px solid #ddd;border-radius:6px;background:white;font-size:1rem;cursor:pointer">
+            <div class="wiki-lang-wrap">
+                <button class="wiki-lang-btn" aria-label="Language" aria-expanded="false" onclick="toggleLangDropdown('desktop')">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                        <text x="2" y="18" font-size="16" font-family="serif" font-weight="bold">文</text>
+                        <text x="14" y="16" font-size="10" font-family="serif" font-weight="bold">A</text>
+                    </svg>
+                </button>
+                <div class="wiki-lang-dropdown" id="lang-dropdown-desktop">
+                    <button data-lang="fr" onclick="switchLang('fr');closeLangDropdowns()"><span class="lang-code">FR</span><span>Français</span></button>
+                    <button data-lang="en" onclick="switchLang('en');closeLangDropdowns()"><span class="lang-code">EN</span><span>English</span></button>
+                    <button data-lang="es" onclick="switchLang('es');closeLangDropdowns()"><span class="lang-code">ES</span><span>Español</span></button>
+                    <button data-lang="it" onclick="switchLang('it');closeLangDropdowns()"><span class="lang-code">IT</span><span>Italiano</span></button>
+                    <button data-lang="hi" onclick="switchLang('hi');closeLangDropdowns()"><span class="lang-code">HI</span><span>हिन्दी</span></button>
+                </div>
+            </div>
+            <select id="lang-select" class="lang-select" onchange="switchLang(this.value)" style="padding:3px 8px;border:1px solid #ddd;border-radius:6px;background:white;font-size:1rem;cursor:pointer;display:none">
                 <option value="fr">FR</option>
                 <option value="en">EN</option>
                 <option value="es">ES</option>
@@ -2170,7 +2283,22 @@ body.dark-theme .metro-tag-pill { background:#5a4a20; }
         </div>
         <div class="nav-right">
             <div class="nav-right-header">
-                <select id="lang-select-mobile" class="lang-select" onchange="switchLang(this.value)" style="padding:8px 14px;border:1px solid #ddd;border-radius:8px;background:white;font-size:1rem;cursor:pointer;min-width:140px;width:auto;appearance:auto;-webkit-appearance:menulist">
+                <div class="wiki-lang-wrap">
+                    <button class="wiki-lang-btn" aria-label="Language" aria-expanded="false" onclick="toggleLangDropdown('mobile')" style="width:38px;height:38px">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <text x="2" y="18" font-size="16" font-family="serif" font-weight="bold">文</text>
+                            <text x="14" y="16" font-size="10" font-family="serif" font-weight="bold">A</text>
+                        </svg>
+                    </button>
+                    <div class="wiki-lang-dropdown" id="lang-dropdown-mobile" style="left:0;right:auto">
+                        <button data-lang="fr" onclick="switchLang('fr');closeLangDropdowns()"><span class="lang-code">FR</span><span>Français</span></button>
+                        <button data-lang="en" onclick="switchLang('en');closeLangDropdowns()"><span class="lang-code">EN</span><span>English</span></button>
+                        <button data-lang="es" onclick="switchLang('es');closeLangDropdowns()"><span class="lang-code">ES</span><span>Español</span></button>
+                        <button data-lang="it" onclick="switchLang('it');closeLangDropdowns()"><span class="lang-code">IT</span><span>Italiano</span></button>
+                        <button data-lang="hi" onclick="switchLang('hi');closeLangDropdowns()"><span class="lang-code">HI</span><span>हिन्दी</span></button>
+                    </div>
+                </div>
+                <select id="lang-select-mobile" class="lang-select" onchange="switchLang(this.value)" style="display:none">
                     <option value="fr">Français</option>
                     <option value="en">English</option>
                     <option value="es">Español</option>
@@ -4038,7 +4166,7 @@ es: {
                 'stats.error': 'Error de carga',
                 'project.back-list': 'Volver',
                 'project.problem': 'Problema identificado',
-                'project.solution': 'Solucion propuesta',
+                'project.solution': 'Solución propuesta',
                 'project.mobilization': 'Movilizacion',
                 'project.actions': 'Acciones', 'project.edit': 'Editar',
         'project.delete-project': '🗑 Eliminar proyecto',
@@ -4361,7 +4489,7 @@ it: {
                 'stats.no-engagement': 'Nessun impegno per questo progetto',
                 'stats.error': 'Errore di caricamento',
                 'project.back-list': 'Indietro',
-                'project.problem': 'Problema identificato',
+                'project.problem': 'Problema identificado',
                 'project.solution': 'Soluzione proposta',
                 'project.mobilization': 'Mobilitazione',
                 'project.actions': 'Azioni', 'project.edit': 'Modifica',
@@ -4618,7 +4746,36 @@ hi: hi_TRANSLATIONS,
                 });
             }, 100);
         }
-        const API = (window.location.hostname === 'wikiaction.org' || window.location.hostname === 'www.wikiaction.org') ? 'https://wikiaction-backend-production.up.railway.app' : window.location.origin + basePath;
+
+        // Wikipedia-style language globe dropdown functions
+        function toggleLangDropdown(type) {
+            const dropdown = document.getElementById('lang-dropdown-' + type);
+            const btn = dropdown?.previousElementSibling;
+            if (!dropdown) return;
+            const isOpen = dropdown.classList.contains('open');
+            closeLangDropdowns();
+            if (!isOpen) {
+                dropdown.classList.add('open');
+                if (btn) btn.setAttribute('aria-expanded', 'true');
+                // Mark active language
+                dropdown.querySelectorAll('button').forEach(b => {
+                    b.classList.toggle('active-lang', b.dataset.lang === currentLang);
+                });
+            }
+        }
+
+        function closeLangDropdowns() {
+            document.querySelectorAll('.wiki-lang-dropdown').forEach(d => d.classList.remove('open'));
+            document.querySelectorAll('.wiki-lang-btn').forEach(b => b.setAttribute('aria-expanded', 'false'));
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.wiki-lang-wrap')) {
+                closeLangDropdowns();
+            }
+        });
+        const API = (window.location.hostname === 'wikiaction.org' || window.location.hostname === 'www.wikiaction.org' || window.location.hostname.includes('pages.dev')) ? 'https://wikiaction-backend-production.up.railway.app' : window.location.origin + basePath;
         let currentUser = null;
         let authToken = localStorage.getItem('wikiaction_token');
 
@@ -4700,20 +4857,13 @@ hi: hi_TRANSLATIONS,
         }
 
         function applyI18n() {
-            document.querySelectorAll("[data-i18n]").forEach(el => {
-                const key = el.getAttribute("data-i18n");
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
                 if (key) el.textContent = t(key);
             });
-            document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
-                const key = el.getAttribute("data-i18n-placeholder");
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
                 if (key) el.placeholder = t(key);
-            });
-            // Traduire aussi les compétences
-            document.querySelectorAll("#set-skills-grid button[data-key]").forEach(el => {
-                const key = el.getAttribute("data-key");
-                if (typeof SKILLS !== "undefined" && SKILLS[key]) {
-                    el.innerHTML = SKILLS[key].icon + " " + skillName(SKILLS[key]);
-                }
             });
         }
         
@@ -6430,7 +6580,7 @@ hi: hi_TRANSLATIONS,
                                                 <div class="desc-row">
                             <div class="desc-col">
                                 <h3>${t('project.problem')}</h3>
-                                <p>${escapeHtml(_pDesc || '')}</p>
+                                <div class="project-prose">${renderMarkdown(_pDesc || '')}</div>
                             </div>
                             <div class="desc-gauge-col">
                                 <div class="eff-gauge" id="eff-gauge-${project.id}">
@@ -6455,12 +6605,12 @@ hi: hi_TRANSLATIONS,
                             </div>
                             <div class="desc-col desc-col-solution">
                                 <h3>${t('project.solution')}</h3>
-                                <p>${escapeHtml(_pSol || '')}</p>
+                                <div class="project-prose">${renderMarkdown(_pSol || '')}</div>
                             </div>
                         </div>
                         <div class="desc" style="margin-top:0.5rem">
                             <h3 style="text-align:center">${t('project.mobilization')}</h3>
-                            <p style="text-align:center;font-size:0.95rem;line-height:1.6">${escapeHtml(_pMob || '')}</p>
+                            <p style="text-align:center;font-size:0.95rem;line-height:1.6">${renderMarkdown(_pMob || '')}</p>
                         </div>
                         ${isOwner ? `
                         <div class="owner-actions" style="margin-top:1.5rem;margin-bottom:1.5rem;padding:1rem;border-radius:10px;background:var(--warm-2,#faf6f0);border:1px solid var(--gold-light,#f0e6d2);display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center">
@@ -7595,14 +7745,14 @@ async function cpDeleteProject() {
 
                     <div class="aw-step" id="aw-step-1">
                         <p style="font-size:1.1rem;color:var(--dark);margin-bottom:0.3rem">Q1. Titre de l'action</p>
-                        <p style="font-size:0.85rem;color:var(--gray);margin-bottom:1rem">Donnez un titre clair et descriptif.</p>
+                        <p style="font-size:0.85rem;color:var(--gray);margin-bottom:1rem" data-i18n="settings.skills-hint">Donnez un titre clair et descriptif.</p>
                         <input type="text" id="aw-title" placeholder="Ex: Distribution de repas" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;font-size:1rem">
                         <div style="margin-top:1.2rem"><button type="button" class="btn btn-primary" onclick="awNext()">Suivant</button></div>
                     </div>
 
                     <div class="aw-step" id="aw-step-2" style="display:none">
                         <p style="font-size:1.1rem;color:var(--dark);margin-bottom:0.3rem">Q2. Description détaillée</p>
-                        <p style="font-size:0.85rem;color:var(--gray);margin-bottom:1rem">Décrivez ce qu'il faut faire concrètement.</p>
+                        <p style="font-size:0.85rem;color:var(--gray);margin-bottom:1rem" data-i18n="settings.skills-hint">Décrivez ce qu'il faut faire concrètement.</p>
                         <textarea id="aw-contains" placeholder="Ce qu'il faut faire..." style="width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;font-size:1rem;min-height:100px"></textarea>
                         <div style="margin-top:1.2rem;display:flex;gap:0.8rem">
                             <button type="button" class="btn btn-outline" onclick="awGoTo(1)">Retour</button>
@@ -7612,7 +7762,7 @@ async function cpDeleteProject() {
 
                     <div class="aw-step" id="aw-step-3" style="display:none">
                         <p style="font-size:1.1rem;color:var(--dark);margin-bottom:0.3rem">Q3. Participants requis</p>
-                        <p style="font-size:0.85rem;color:var(--gray);margin-bottom:1rem">Combien de personnes doivent s'engager pour que l'action soit viable ?</p>
+                        <p style="font-size:0.85rem;color:var(--gray);margin-bottom:1rem" data-i18n="settings.skills-hint">Combien de personnes doivent s'engager pour que l'action soit viable ?</p>
                         <input type="number" id="aw-peopleNeeded" min="1" value="5" placeholder="5" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;font-size:1rem">
                         <div style="margin-top:1.2rem;display:flex;gap:0.8rem">
                             <button type="button" class="btn btn-outline" onclick="awGoTo(2)">Retour</button>
@@ -7622,7 +7772,7 @@ async function cpDeleteProject() {
 
                     <div class="aw-step" id="aw-step-4" style="display:none">
                         <p style="font-size:1.1rem;color:var(--dark);margin-bottom:0.3rem">Q4. Seuil de participation</p>
-                        <p style="font-size:0.85rem;color:var(--gray);margin-bottom:1rem">Quel pourcentage ou nombre exact déclenche l'action ?</p>
+                        <p style="font-size:0.85rem;color:var(--gray);margin-bottom:1rem" data-i18n="settings.skills-hint">Quel pourcentage ou nombre exact déclenche l'action ?</p>
                         <input type="text" id="aw-peopleThreshold" value="100%" placeholder="Ex: 100% ou 500" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;font-size:1rem">
                         <div style="margin-top:1.2rem;display:flex;gap:0.8rem">
                             <button type="button" class="btn btn-outline" onclick="awGoTo(3)">Retour</button>
@@ -7632,7 +7782,7 @@ async function cpDeleteProject() {
 
                     <div class="aw-step" id="aw-step-5" style="display:none">
                         <p style="font-size:1.1rem;color:var(--dark);margin-bottom:0.3rem">Q5. Type d'action</p>
-                        <p style="font-size:0.85rem;color:var(--gray);margin-bottom:1rem">Quelle est la fréquence de cette action ?</p>
+                        <p style="font-size:0.85rem;color:var(--gray);margin-bottom:1rem" data-i18n="settings.skills-hint">Quelle est la fréquence de cette action ?</p>
                         <div style="display:flex;flex-direction:column;gap:0.6rem">
                             <button type="button" class="aw-type-opt" onclick="awSetType('one-time')">🔵 Une fois — l'action se déroule sur une période définie</button>
                             <button type="button" class="aw-type-opt" onclick="awSetType('repeated')">🟡 Répétée — l'action se répète certains jours</button>
@@ -7657,7 +7807,7 @@ async function cpDeleteProject() {
 
                     <div class="aw-step" id="aw-step-6b" style="display:none">
                         <p style="font-size:1.1rem;color:var(--dark);margin-bottom:0.3rem">Q6b. Jours de l'action</p>
-                        <p style="font-size:0.85rem;color:var(--gray);margin-bottom:1rem">Quels jours l'action se déroule-t-elle ? (1=Lun, 2=Mar, ... 7=Dim)</p>
+                        <p style="font-size:0.85rem;color:var(--gray);margin-bottom:1rem" data-i18n="settings.skills-hint">Quels jours l'action se déroule-t-elle ? (1=Lun, 2=Mar, ... 7=Dim)</p>
                         <div id="aw-days-checkboxes" style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1rem">
                             ${['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'].map((d,i) => '<label style="display:flex;align-items:center;gap:0.3rem;padding:8px 14px;border:2px solid #eee;border-radius:8px;cursor:pointer"><input type="checkbox" value="'+(i+1)+'" class="aw-day-cb" '+(i<5?'checked':'')+'>'+d+'</label>').join('')}
                         </div>
@@ -7669,7 +7819,7 @@ async function cpDeleteProject() {
 
                     <div class="aw-step" id="aw-step-7" style="display:none">
                         <p style="font-size:1.1rem;color:var(--dark);margin-bottom:0.3rem">Q7. Participation avant le seuil</p>
-                        <p style="font-size:0.85rem;color:var(--gray);margin-bottom:1rem">Peut-on s'engager avant que le seuil de participants soit atteint ?</p>
+                        <p style="font-size:0.85rem;color:var(--gray);margin-bottom:1rem" data-i18n="settings.skills-hint">Peut-on s'engager avant que le seuil de participants soit atteint ?</p>
                         <div style="display:flex;gap:0.8rem">
                             <button type="button" class="aw-type-opt" id="aw-actb4-0" onclick="awSetActB4('0')" style="flex:1;justify-content:center">Non — attendre le seuil</button>
                             <button type="button" class="aw-type-opt" id="aw-actb4-1" onclick="awSetActB4('1')" style="flex:1;justify-content:center">Oui — participation immédiate</button>
@@ -7682,7 +7832,7 @@ async function cpDeleteProject() {
                     
                     <div class="aw-step" id="aw-step-9" style="display:none">
                         <p style="font-size:1.1rem;color:var(--dark);margin-bottom:0.3rem">Q9. Après le seuil</p>
-                        <p style="font-size:0.85rem;color:var(--gray);margin-bottom:1rem">Une fois le seuil atteint, acceptez-vous encore des participants ?</p>
+                        <p style="font-size:0.85rem;color:var(--gray);margin-bottom:1rem" data-i18n="settings.skills-hint">Une fois le seuil atteint, acceptez-vous encore des participants ?</p>
                         <div style="display:flex;gap:0.8rem">
                             <button type="button" class="aw-type-opt" id="aw-extra-0" onclick="awSetExtraSigners(false)" style="flex:1;justify-content:center">Non — fermer au seuil</button>
                             <button type="button" class="aw-type-opt" id="aw-extra-1" onclick="awSetExtraSigners(true)" style="flex:1;justify-content:center">Oui — toujours ouvert</button>
@@ -7694,7 +7844,7 @@ async function cpDeleteProject() {
 
 <div class="aw-step" id="aw-step-8" style="display:none">
                         <p style="font-size:1.1rem;color:var(--dark);margin-bottom:0.3rem">Q8. Dépendance</p>
-                        <p style="font-size:0.85rem;color:var(--gray);margin-bottom:1rem">Cette action est-elle conditionnée à d'autres actions du projet ?</p>
+                        <p style="font-size:0.85rem;color:var(--gray);margin-bottom:1rem" data-i18n="settings.skills-hint">Cette action est-elle conditionnée à d'autres actions du projet ?</p>
                         <div style="display:flex;gap:0.8rem;margin-bottom:1.2rem">
                             <button type="button" class="aw-type-opt aw-dep-btn" id="aw-dep-0" onclick="awSetDependence('0')" style="flex:1;justify-content:center">Non — action autonome</button>
                             <button type="button" class="aw-type-opt aw-dep-btn" id="aw-dep-1" onclick="awSetDependence('1')" style="flex:1;justify-content:center">Oui — dépend d'autres actions</button>
@@ -9522,6 +9672,63 @@ function escapeHtml(text) {
             return div.innerHTML;
         }
 
+
+function renderMarkdown(text) {
+    if (!text) return '';
+    var safe = escapeHtml(text);
+    
+    // Tables: | col | col |\n|---|---|\n| val | val |
+    safe = safe.replace(/(\|[^\n]+\|\n\|[-| :]+\|\n(?:\|[^\n]+\|\n?)+)/gm, function(block) {
+        var rows = block.trim().split('\n').filter(function(r) { return r.trim(); });
+        if (rows.length < 3) return block;
+        var h = '<table class="project-table"><thead><tr>';
+        rows[0].split('|').filter(function(c){return c.trim();}).forEach(function(c){
+            h += '<th>' + c.trim() + '</th>';
+        });
+        h += '</tr></thead><tbody>';
+        for (var i = 2; i < rows.length; i++) {
+            var cells = rows[i].split('|').filter(function(c){return c.trim();});
+            h += '<tr>';
+            cells.forEach(function(c){ h += '<td>' + c.trim() + '</td>'; });
+            h += '</tr>';
+        }
+        h += '</tbody></table>';
+        return '\n' + h + '\n';
+    });
+    
+    // Bullet lists: lines starting with - or *
+    safe = safe.replace(/((?:^|\n)[-*]\s+[^\n]+(?:\n[-*]\s+[^\n]+)*)/g, function(block) {
+        if (block.indexOf('<table') !== -1) return block;
+        var items = block.trim().split('\n');
+        var h = '<ul class="project-list">';
+        items.forEach(function(item) {
+            h += '<li>' + item.replace(/^[-*]\s+/, '') + '</li>';
+        });
+        h += '</ul>';
+        return '\n' + h + '\n';
+    });
+    
+    // Numbered lists: 1. item
+    safe = safe.replace(/((?:^|\n)\d+\.\s+[^\n]+(?:\n\d+\.\s+[^\n]+)*)/g, function(block) {
+        if (block.indexOf('<table') !== -1 || block.indexOf('<ul') !== -1) return block;
+        var items = block.trim().split('\n');
+        var h = '<ol class="project-list">';
+        items.forEach(function(item) {
+            h += '<li>' + item.replace(/^\d+\.\s+/, '') + '</li>';
+        });
+        h += '</ol>';
+        return '\n' + h + '\n';
+    });
+    
+    // Bold: **text**
+    safe = safe.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+    
+    // Line breaks for remaining \n (not inside tags)
+    safe = safe.replace(/\n/g, '<br>');
+    
+    return safe;
+}
+
         function toast(message, type = 'success') {
             const el = document.createElement('div');
             el.className = `toast ${type}`;
@@ -9847,7 +10054,7 @@ function viewMyProfile() {
 
 async function loadPublicProfile(userId) {
     try {
-        var res = await fetch(API + '/user/public-profile?userId=' + userId);
+        var res = await fetch('/user/public-profile?userId=' + userId);
         if (!res.ok) {
             document.getElementById('profile-content').innerHTML = '<div style="text-align:center;padding:3rem;color:var(--gray)">' + t('profile.not-found') + '</div>';
             return;
@@ -10070,7 +10277,7 @@ function renderPublicProfile(data) {
 function toggleProfileActionPrivate(actionId, btn) {
     var token = localStorage.getItem('wikiaction_token');
     if (!token) return;
-    fetch(API + '/userAction/togglePrivate', {
+    fetch('/userAction/togglePrivate', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
         body: JSON.stringify({ actionId: actionId })
@@ -10373,7 +10580,7 @@ async function msgLoadConversations() {
     try {
         const token = localStorage.getItem('wikiaction_token');
         if (!token) return;
-        const res = await fetch(API + '/message/conversations', { headers: { 'Authorization': 'Bearer ' + token } });
+        const res = await fetch('/message/conversations', { headers: { 'Authorization': 'Bearer ' + token } });
         if (!res.ok) return;
         const data = await res.json();
         const convs = data.conversations || [];
@@ -10425,7 +10632,7 @@ function msgSearchUsers() {
         if (q.length < 2) { results.innerHTML = ''; return; }
         try {
             const token = localStorage.getItem('wikiaction_token');
-            const res = await fetch(API + '/message/search?q=' + encodeURIComponent(q), { headers: { 'Authorization': 'Bearer ' + token } });
+            const res = await fetch('/message/search?q=' + encodeURIComponent(q), { headers: { 'Authorization': 'Bearer ' + token } });
             if (!res.ok) { results.innerHTML = ''; return; }
             const data = await res.json();
             const users = data.users || [];
@@ -10481,7 +10688,7 @@ async function msgLoadMessages() {
     if (!msgCurrentPartnerId) return;
     try {
         const token = localStorage.getItem('wikiaction_token');
-        const res = await fetch(API + '/message/conversation/' + msgCurrentPartnerId, { headers: { 'Authorization': 'Bearer ' + token } });
+        const res = await fetch('/message/conversation/' + msgCurrentPartnerId, { headers: { 'Authorization': 'Bearer ' + token } });
         if (!res.ok) return;
         const data = await res.json();
         const msgs = data.messages || [];
@@ -10514,7 +10721,7 @@ async function msgSend() {
     input.value = '';
     try {
         const token = localStorage.getItem('wikiaction_token');
-        const res = await fetch(API + '/message/send', {
+        const res = await fetch('/message/send', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
             body: JSON.stringify({ recipientId: msgCurrentPartnerId, content })
@@ -10536,7 +10743,7 @@ async function msgUpdateUnreadBadge() {
     try {
         const token = localStorage.getItem('wikiaction_token');
         if (!token) return;
-        const res = await fetch(API + '/message/conversations', { headers: { 'Authorization': 'Bearer ' + token } });
+        const res = await fetch('/message/conversations', { headers: { 'Authorization': 'Bearer ' + token } });
         if (!res.ok) return;
         const data = await res.json();
         let total = 0;
