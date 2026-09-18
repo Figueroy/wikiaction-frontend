@@ -734,6 +734,28 @@
             .dashboard-grid { flex-direction: column; }
         }
 
+        /* Project prose — markdown rendering for description/solution/mobilization */
+        .project-prose { font-size: 1.1rem; color: var(--dark-2); line-height: 1.6; word-wrap: break-word; }
+        .project-prose table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.95rem; }
+        .project-prose table th { background: var(--gold-light, #f0e6d2); color: var(--gold-dark, #5c4a1e); padding: 0.6rem 0.8rem; text-align: left; font-weight: 700; border-bottom: 2px solid var(--gold, #d4a843); }
+        .project-prose table td { padding: 0.5rem 0.8rem; border-bottom: 1px solid rgba(0,0,0,0.08); }
+        .project-prose table tr:nth-child(even) td { background: rgba(0,0,0,0.02); }
+        .project-prose ul, .project-prose ol { margin: 0.8rem 0; padding-left: 1.5rem; }
+        .project-prose li { margin-bottom: 0.4rem; line-height: 1.5; }
+        .project-prose strong { color: var(--dark); font-weight: 700; }
+        body.dark-theme .project-prose { color: var(--dark-2); }
+        body.dark-theme .project-prose table th { background: #2a2a3e; color: var(--gold-light); border-bottom-color: var(--gold); }
+        body.dark-theme .project-prose table td { border-bottom-color: rgba(255,255,255,0.08); }
+        body.dark-theme .project-prose table tr:nth-child(even) td { background: rgba(255,255,255,0.03); }
+        body.dark-theme .project-prose strong { color: var(--dark); }
+
+        /* Mobile responsive */
+        @media (max-width: 768px) {
+            .project-prose { font-size: 1rem; }
+            .project-prose table { font-size: 0.85rem; }
+            .project-prose table th, .project-prose table td { padding: 0.4rem 0.6rem; }
+        }
+
         /* 3-column layout: problem | gauge | solution */
         .desc-row {
             display: flex; gap: 1.5rem; align-items: flex-start;
@@ -6509,7 +6531,7 @@ hi: hi_TRANSLATIONS,
                                                 <div class="desc-row">
                             <div class="desc-col">
                                 <h3>${t('project.problem')}</h3>
-                                <p>${escapeHtml(_pDesc || '')}</p>
+                                <div class="project-prose">${renderMarkdown(_pDesc || '')}</div>
                             </div>
                             <div class="desc-gauge-col">
                                 <div class="eff-gauge" id="eff-gauge-${project.id}">
@@ -6534,12 +6556,12 @@ hi: hi_TRANSLATIONS,
                             </div>
                             <div class="desc-col desc-col-solution">
                                 <h3>${t('project.solution')}</h3>
-                                <p>${escapeHtml(_pSol || '')}</p>
+                                <div class="project-prose">${renderMarkdown(_pSol || '')}</div>
                             </div>
                         </div>
                         <div class="desc" style="margin-top:0.5rem">
                             <h3 style="text-align:center">${t('project.mobilization')}</h3>
-                            <p style="text-align:center;font-size:0.95rem;line-height:1.6">${escapeHtml(_pMob || '')}</p>
+                            <div class="project-prose" style="text-align:center;font-size:0.95rem;line-height:1.6">${renderMarkdown(_pMob || '')}</div>
                         </div>
                         ${isOwner ? `
                         <div class="owner-actions" style="margin-top:1.5rem;margin-bottom:1.5rem;padding:1rem;border-radius:10px;background:var(--warm-2,#faf6f0);border:1px solid var(--gold-light,#f0e6d2);display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center">
@@ -9596,10 +9618,70 @@ function getBotIcon(user) {
 }
 
 function escapeHtml(text) {
-            const div = document.createElement('div');
-            div.textContent = text;
-            return div.innerHTML;
+    if (!text) return '';
+    return String(text)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+}
+
+function renderMarkdown(text) {
+    if (!text) return '';
+    var safe = escapeHtml(text);
+    
+    // Tables: | col | col |\n|---|---|\n| val | val |
+    safe = safe.replace(/(\|[^\n]+\|\n\|[-| :]+\|\n(?:\|[^\n]+\|\n?)+)/gm, function(block) {
+        var rows = block.trim().split('\n').filter(function(r) { return r.trim(); });
+        if (rows.length < 3) return block;
+        var h = '<table class="project-table"><thead><tr>';
+        rows[0].split('|').filter(function(c){return c.trim();}).forEach(function(c){
+            h += '<th>' + c.trim() + '</th>';
+        });
+        h += '</tr></thead><tbody>';
+        for (var i = 2; i < rows.length; i++) {
+            var cells = rows[i].split('|').filter(function(c){return c.trim();});
+            h += '<tr>';
+            cells.forEach(function(c){ h += '<td>' + c.trim() + '</td>'; });
+            h += '</tr>';
         }
+        h += '</tbody></table>';
+        return '\n' + h + '\n';
+    });
+    
+    // Bullet lists: lines starting with - or *
+    safe = safe.replace(/((?:^|\n)[-*]\s+[^\n]+(?:\n[-*]\s+[^\n]+)*)/g, function(block) {
+        if (block.indexOf('<table') !== -1) return block;
+        var items = block.trim().split('\n');
+        var h = '<ul class="project-list">';
+        items.forEach(function(item) {
+            h += '<li>' + item.replace(/^[-*]\s+/, '') + '</li>';
+        });
+        h += '</ul>';
+        return '\n' + h + '\n';
+    });
+    
+    // Numbered lists: 1. item
+    safe = safe.replace(/((?:^|\n)\d+\.\s+[^\n]+(?:\n\d+\.\s+[^\n]+)*)/g, function(block) {
+        if (block.indexOf('<table') !== -1 || block.indexOf('<ul') !== -1) return block;
+        var items = block.trim().split('\n');
+        var h = '<ol class="project-list">';
+        items.forEach(function(item) {
+            h += '<li>' + item.replace(/^\d+\.\s+/, '') + '</li>';
+        });
+        h += '</ol>';
+        return '\n' + h + '\n';
+    });
+    
+    // Bold: **text**
+    safe = safe.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+    
+    // Line breaks for remaining \n (not inside tags)
+    safe = safe.replace(/\n/g, '<br>');
+    
+    return safe;
+}
 
         function toast(message, type = 'success') {
             const el = document.createElement('div');
