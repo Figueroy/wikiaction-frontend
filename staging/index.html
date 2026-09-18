@@ -734,28 +734,6 @@
             .dashboard-grid { flex-direction: column; }
         }
 
-        /* Project prose — markdown rendering for description/solution/mobilization */
-        .project-prose { font-size: 1.1rem; color: var(--dark-2); line-height: 1.6; word-wrap: break-word; }
-        .project-prose table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.95rem; }
-        .project-prose table th { background: var(--gold-light, #f0e6d2); color: var(--gold-dark, #5c4a1e); padding: 0.6rem 0.8rem; text-align: left; font-weight: 700; border-bottom: 2px solid var(--gold, #d4a843); }
-        .project-prose table td { padding: 0.5rem 0.8rem; border-bottom: 1px solid rgba(0,0,0,0.08); }
-        .project-prose table tr:nth-child(even) td { background: rgba(0,0,0,0.02); }
-        .project-prose ul, .project-prose ol { margin: 0.8rem 0; padding-left: 1.5rem; }
-        .project-prose li { margin-bottom: 0.4rem; line-height: 1.5; }
-        .project-prose strong { color: var(--dark); font-weight: 700; }
-        body.dark-theme .project-prose { color: var(--dark-2); }
-        body.dark-theme .project-prose table th { background: #2a2a3e; color: var(--gold-light); border-bottom-color: var(--gold); }
-        body.dark-theme .project-prose table td { border-bottom-color: rgba(255,255,255,0.08); }
-        body.dark-theme .project-prose table tr:nth-child(even) td { background: rgba(255,255,255,0.03); }
-        body.dark-theme .project-prose strong { color: var(--dark); }
-
-        /* Mobile responsive */
-        @media (max-width: 768px) {
-            .project-prose { font-size: 1rem; }
-            .project-prose table { font-size: 0.85rem; }
-            .project-prose table th, .project-prose table td { padding: 0.4rem 0.6rem; }
-        }
-
         /* 3-column layout: problem | gauge | solution */
         .desc-row {
             display: flex; gap: 1.5rem; align-items: flex-start;
@@ -766,6 +744,21 @@
         }
         .desc-col h3 { font-size: 1.15rem; margin-bottom: 0.4rem; color: var(--dark); }
         .desc-col p { font-size: 1.1rem; color: var(--dark-2); line-height: 1.5; }
+        /* Project prose — markdown rendering for description/solution/mobilization */
+        .project-prose { font-size: 1.1rem; color: var(--dark-2); line-height: 1.6; word-wrap: break-word; }
+        .project-prose .project-table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.95rem; }
+        .project-prose .project-table th { background: var(--gold-light, #f0e6d2); color: var(--gold-dark, #5c4a1e); padding: 0.6rem 0.8rem; text-align: left; font-weight: 700; border-bottom: 2px solid var(--gold, #d4a843); }
+        .project-prose .project-table td { padding: 0.5rem 0.8rem; border-bottom: 1px solid rgba(0,0,0,0.08); }
+        .project-prose .project-table tr:nth-child(even) td { background: rgba(0,0,0,0.02); }
+        .project-prose .project-list { margin: 0.8rem 0; padding-left: 1.5rem; }
+        .project-prose .project-list li { margin-bottom: 0.4rem; line-height: 1.5; }
+        .project-prose strong { color: var(--dark); font-weight: 700; }
+        body.dark-theme .project-prose { color: var(--dark-2); }
+        body.dark-theme .project-prose .project-table th { background: #2a2a3e; color: var(--gold-light); border-bottom-color: var(--gold); }
+        body.dark-theme .project-prose .project-table td { border-bottom-color: rgba(255,255,255,0.08); }
+        body.dark-theme .project-prose .project-table tr:nth-child(even) td { background: rgba(255,255,255,0.03); }
+        body.dark-theme .project-prose strong { color: var(--dark); }
+
         .desc-col-solution { text-align: right; }
         .desc-gauge-col {
             flex: 0 0 auto;
@@ -3445,8 +3438,8 @@ document.addEventListener('click', function(e) {
                 'stats.no-engagement': 'Aucun engagement pour ce projet',
                 'stats.error': 'Erreur de chargement',
                 'project.back-list': 'Retour',
-                'project.problem': 'Problème identifié',
-                'project.solution': 'Solution proposée',
+                'project.problem': 'Problème',
+                'project.solution': 'Solution',
                 'project.mobilization': 'Mobilisation',
                 'project.actions': 'Actions', 'project.edit': 'Modifier',
         'project.delete-project': '🗑 Supprimer le projet',
@@ -3792,8 +3785,8 @@ en: {
                 'stats.no-engagement': 'No engagement for this project',
                 'stats.error': 'Loading error',
                 'project.back-list': 'Back',
-                'project.problem': 'Identified problem',
-                'project.solution': 'Proposed solution',
+                'project.problem': 'Problem',
+                'project.solution': 'Solution',
                 'project.mobilization': 'Mobilization',
                 'project.actions': 'Actions', 'project.edit': 'Edit',
         'project.delete-project': '🗑 Delete project',
@@ -4116,8 +4109,8 @@ es: {
                 'stats.no-engagement': 'Ningun compromiso para este proyecto',
                 'stats.error': 'Error de carga',
                 'project.back-list': 'Volver',
-                'project.problem': 'Problema identificado',
-                'project.solution': 'Solucion propuesta',
+                'project.problem': 'Problema',
+                'project.solution': 'Solución',
                 'project.mobilization': 'Movilizacion',
                 'project.actions': 'Acciones', 'project.edit': 'Editar',
         'project.delete-project': '🗑 Eliminar proyecto',
@@ -4440,8 +4433,8 @@ it: {
                 'stats.no-engagement': 'Nessun impegno per questo progetto',
                 'stats.error': 'Errore di caricamento',
                 'project.back-list': 'Indietro',
-                'project.problem': 'Problema identificato',
-                'project.solution': 'Soluzione proposta',
+                'project.problem': 'Problema',
+                'project.solution': 'Soluzione',
                 'project.mobilization': 'Mobilitazione',
                 'project.actions': 'Azioni', 'project.edit': 'Modifica',
         'project.delete-project': '🗑 Elimina progetto',
@@ -6561,7 +6554,7 @@ hi: hi_TRANSLATIONS,
                         </div>
                         <div class="desc" style="margin-top:0.5rem">
                             <h3 style="text-align:center">${t('project.mobilization')}</h3>
-                            <div class="project-prose" style="text-align:center;font-size:0.95rem;line-height:1.6">${renderMarkdown(_pMob || '')}</div>
+                            <p style="text-align:center;font-size:0.95rem;line-height:1.6">${renderMarkdown(_pMob || '')}</p>
                         </div>
                         ${isOwner ? `
                         <div class="owner-actions" style="margin-top:1.5rem;margin-bottom:1.5rem;padding:1rem;border-radius:10px;background:var(--warm-2,#faf6f0);border:1px solid var(--gold-light,#f0e6d2);display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center">
@@ -9618,14 +9611,11 @@ function getBotIcon(user) {
 }
 
 function escapeHtml(text) {
-    if (!text) return '';
-    return String(text)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#039;');
-}
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
 
 function renderMarkdown(text) {
     if (!text) return '';
@@ -10684,6 +10674,12 @@ async function msgSend() {
             msgLoadMessages();
         }
     } catch(e) { console.error('msgSend', e); }
+}
+
+function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
 }
 
 
