@@ -24,6 +24,16 @@ import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ACCOUNT = '467c2cb1fd6c9debee232698d0f8e434'
+def nvm_dir():
+    """nvm n'est pas toujours dans $HOME/.nvm (sur Gaia il est dans le profil Hermes)."""
+    for p in (os.path.expanduser('~/.nvm'),
+              '/home/gaia/.hermes/profiles/hermes-g/home/.nvm',
+              '/home/hermeswebui/.nvm'):
+        if os.path.isdir(os.path.join(p, 'versions')):
+            return p
+    return os.path.expanduser('~/.nvm')
+
+
 PROJECT = 'khawa'
 
 # Regles de marque : reproduisent exactement ce que le khawa.org actuel applique.
@@ -91,8 +101,9 @@ def main():
             return
 
         env = dict(os.environ, CLOUDFLARE_API_TOKEN=token(), CLOUDFLARE_ACCOUNT_ID=ACCOUNT)
-        cmd = ('export NVM_DIR="$HOME/.nvm" && [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh" && '
-               'cd %s && wrangler pages deploy . --project-name=%s --commit-dirty=true' % (work, PROJECT))
+        cmd = ('export NVM_DIR="%s" && [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh" && '
+               'cd %s && wrangler pages deploy . --project-name=%s --commit-dirty=true'
+               % (nvm_dir(), work, PROJECT))
         r = subprocess.run(['bash', '-lc', cmd], env=env, capture_output=True, text=True, timeout=600)
         print(r.stdout[-500:] if r.returncode == 0 else (r.stdout[-300:] + r.stderr[-600:]))
         if r.returncode != 0:

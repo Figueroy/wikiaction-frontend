@@ -19,6 +19,16 @@ import subprocess
 import sys
 import urllib.request
 
+def nvm_dir():
+    """nvm n'est pas toujours dans $HOME/.nvm (sur Gaia il est dans le profil Hermes)."""
+    for p in (os.path.expanduser('~/.nvm'),
+              '/home/gaia/.hermes/profiles/hermes-g/home/.nvm',
+              '/home/hermeswebui/.nvm'):
+        if os.path.isdir(os.path.join(p, 'versions')):
+            return p
+    return os.path.expanduser('~/.nvm')
+
+
 PROJECT = 'wikiaction'
 ACCOUNT = '467c2cb1fd6c9debee232698d0f8e434'
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -38,8 +48,9 @@ def deploy(folder):
     if not os.path.isdir(path):
         sys.exit('Dossier absent : %s' % path)
     env = dict(os.environ, CLOUDFLARE_API_TOKEN=token(), CLOUDFLARE_ACCOUNT_ID=ACCOUNT)
-    cmd = ('export NVM_DIR="$HOME/.nvm" && [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh" && '
-           'cd %s && wrangler pages deploy . --project-name=%s --commit-dirty=true' % (path, PROJECT))
+    cmd = ('export NVM_DIR="%s" && [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh" && '
+           'cd %s && wrangler pages deploy . --project-name=%s --commit-dirty=true'
+           % (nvm_dir(), path, PROJECT))
     r = subprocess.run(['bash', '-lc', cmd], env=env, capture_output=True, text=True, timeout=600)
     ok = r.returncode == 0
     print(r.stdout[-600:] if ok else (r.stdout[-400:] + r.stderr[-600:]))
