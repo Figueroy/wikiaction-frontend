@@ -1,0 +1,58 @@
+# Wikiaction.org
+
+## Description
+Wikiaction is a collective action platform where users create and manage community projects. People can create projects, define actions with specific skills needed, and engage by signing up to participate in actions that match their skills.
+
+## Purpose
+- Connect people who want to take collective action on local, regional, national, or international issues
+- Match project needs (skills required) with volunteers who have those skills
+- Track engagement and project progress through participation metrics
+
+## Key Features
+- Project creation with detailed action plans
+- Skill-based volunteer matching
+- Multi-language support (FR, EN, ES, IT, HI)
+- Public project directory with search and filters
+- User messaging system for coordination
+- Engagement tracking and statistics
+
+## Public API Endpoints
+
+### Projects
+- `GET /project/bubbleData` - Lightweight list for the home bubble chart (id, title, signers, threshold)
+- `GET /project/listData` - Lightweight list for the projects page (accepts ?userId= for votes)
+- `GET /project/readAllProjects` - Full list of published projects with engagements (~19 MB, prefer the light endpoints)
+- `GET /project/readOneProjectById/:id` - Get details of a specific project
+- `GET /project/mapMarkers` - Get projects with geolocation data for map display
+
+### Actions
+- `GET /action/readAllActions` - List all actions across published projects
+
+### Users
+- `GET /user/public-profile/:id` - Get public user profile information
+
+## Project Structure
+- **Projects** have a scope (local, regional, national, international) and location
+- **Actions** are tasks within projects, requiring specific skills and number of participants
+- **Users** can create projects and engage in actions by signing up
+- **Skills** are categories like gardening, coding, teaching, medical, etc.
+
+## Language
+Primary language is French, with full support for English, Spanish, Italian, and Hindi.
+
+## Current Statistics
+- 115 published projects (last checked 2026-09-20; the live count is available at
+  https://wikiaction-backend-production.up.railway.app/meta/llms.txt)
+
+## Bot accounts
+Accounts may be flagged as bots (`isBot` on the user). Bot accounts can sign up, engage in
+actions and create projects like any other account; the flag exempts them from the
+anti-abuse rules meant for humans and displays a "Bot" badge on their public profile.
+
+## Contact
+For API access or partnership inquiries: contact@wikiaction.org
+
+## Technical Notes
+- API base URL: https://wikiaction-backend-production.up.railway.app
+- Most endpoints are public and don't require authentication
+- User-specific operations (creating projects, engaging in actions) require JWT authentication
