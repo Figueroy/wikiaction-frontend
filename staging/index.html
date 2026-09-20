@@ -6621,7 +6621,7 @@ hi: hi_TRANSLATIONS,
                     <div class="project-header">
                         <div style="margin-bottom:1rem">${project.ParentProject ? `<button class="btn btn-outline-light btn-small" href="${basePath}/projets/${project.ParentProject.id}" onclick="event.preventDefault();viewProject('${project.ParentProject.id}')" style="font-size:0.8rem;padding:0.4rem 0.8rem">← ${escapeHtml(project.ParentProject.title)}</button>` : `<button class="btn btn-outline-light btn-small" href="/projects" onclick="event.preventDefault();navigate('projects')" style="font-size:0.8rem;padding:0.4rem 0.8rem">← ${t('project.back-list')}</button>`}</div>
                         <h1 style="text-align:center">${escapeHtml(_pTitle)}</h1>
-                        <div class="dates" style="font-size:0.85rem;color:var(--gray);display:flex;align-items:center;justify-content:center;gap:0.5rem"><span class="qr-icon-inline" data-pid="${id}" data-ptitle="${escapeHtml(_pTitle)}" onclick="showProjectQR(this.dataset.pid, this.dataset.ptitle)" title="QR Code" style="cursor:pointer;display:inline-flex;opacity:0.6;transition:opacity 0.2s" onmouseenter="this.style.opacity='1'" onmouseleave="this.style.opacity='0.6'"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="16" y="16" width="2" height="2"/><rect x="18" y="16" width="2" height="2"/><rect x="20" y="16" width="2" height="2"/><rect x="16" y="18" width="2" height="2"/><rect x="20" y="18" width="2" height="2"/><rect x="16" y="20" width="2" height="2"/><rect x="18" y="20" width="2" height="2"/><rect x="20" y="20" width="2" height="2"/></svg></span>${t('project.created-by', {date: new Date(project.createdAt).toLocaleDateString(getLocale()), user: project.User ? (escapeHtml(project.User.username) + getBotIcon(project.User)) : ''})}</div>
+                        <div class="dates" style="font-size:0.85rem;color:var(--gray);display:flex;align-items:center;justify-content:center;gap:0.5rem"><span class="qr-icon-inline" data-pid="${id}" data-ptitle="${escapeHtml(_pTitle)}" onclick="showProjectQR(this.dataset.pid, this.dataset.ptitle)" title="QR Code" style="cursor:pointer;display:inline-flex;opacity:0.6;transition:opacity 0.2s" onmouseenter="this.style.opacity='1'" onmouseleave="this.style.opacity='0.6'"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="16" y="16" width="2" height="2"/><rect x="18" y="16" width="2" height="2"/><rect x="20" y="16" width="2" height="2"/><rect x="16" y="18" width="2" height="2"/><rect x="20" y="18" width="2" height="2"/><rect x="16" y="20" width="2" height="2"/><rect x="18" y="20" width="2" height="2"/><rect x="20" y="20" width="2" height="2"/></svg></span>${t('project.created-by', {date: new Date(project.createdAt).toLocaleDateString(getLocale()), user: project.User ? (getBotIcon(project.User) + escapeHtml(project.User.username)) : ''})}</div>
                         <div style="display:flex;flex-wrap:wrap;gap:0.3rem;justify-content:center;margin-top:0.3rem">${getLabelBadges(project.labels)}</div>${project.delegatedTo && project.DelegatedUser ? '<div class="dates" style="font-size:0.85rem;color:var(--gray);display:flex;align-items:center;justify-content:center;gap:0.5rem;margin-top:0.2rem">🤝 ' + t('project.delegated-to', {date: new Date(project.delegatedAt).toLocaleDateString(getLocale()), user: escapeHtml(project.DelegatedUser.username)}) + '</div>' : ''}
                                                 <div class="desc-row">
                             <div class="desc-col">
@@ -8797,7 +8797,7 @@ async function cpDeleteProject() {
                             actionsHtml += '</div>';
                         }
                         
-                        html += '<div class="signer-row" style="flex-wrap:wrap"><div style="display:flex;align-items:center;gap:6px"><span class="signer-name" style="cursor:pointer;text-decoration:underline;text-decoration-color:var(--gold)" onclick="viewProfile(' + s.id + ')">' + s.username + getBotIcon(s) + '</span><span class="signer-cred" style="font-size:0.75rem;padding:2px 8px;border-radius:10px;background:' + credColor + ';color:white">' + credPct + '%</span><span class="signer-date">' + dateStr + '</span></div>' + actionsHtml + '</div>';
+                        html += '<div class="signer-row" style="flex-wrap:wrap"><div style="display:flex;align-items:center;gap:6px"><span class="signer-name" style="cursor:pointer;text-decoration:underline;text-decoration-color:var(--gold)" onclick="viewProfile(' + s.id + ')">' + getBotIcon(s) + s.username + '</span><span class="signer-cred" style="font-size:0.75rem;padding:2px 8px;border-radius:10px;background:' + credColor + ';color:white">' + credPct + '%</span><span class="signer-date">' + dateStr + '</span></div>' + actionsHtml + '</div>';
                     });
                 }
 
@@ -8860,7 +8860,7 @@ async function cpDeleteProject() {
                             }
                         }
                         
-                        html += '<div class="signer-row"><span class="signer-name" style="cursor:pointer;text-decoration:underline;text-decoration-color:var(--gold)" onclick="viewProfile(' + s.id + ')">' + s.username + getBotIcon(s) + '</span><span class="signer-cred" style="font-size:0.75rem;padding:2px 8px;border-radius:10px;background:' + credColor + ';color:white;margin-left:6px">' + credPct + '%</span>' + statusBadge + '<span class="signer-date">' + dateStr + '</span></div>';
+                        html += '<div class="signer-row"><span class="signer-name" style="cursor:pointer;text-decoration:underline;text-decoration-color:var(--gold)" onclick="viewProfile(' + s.id + ')">' + getBotIcon(s) + s.username + '</span><span class="signer-cred" style="font-size:0.75rem;padding:2px 8px;border-radius:10px;background:' + credColor + ';color:white;margin-left:6px">' + credPct + '%</span>' + statusBadge + '<span class="signer-date">' + dateStr + '</span></div>';
                     });
                 }
 
@@ -9072,7 +9072,7 @@ function openChatWithSigner(userId, username, projectName, actionsList) {
                         <div class="comment-card">
                             <div style="display:flex;justify-content:space-between;align-items:start;gap:0.5rem">
                                 <div style="flex:1">
-                                    <strong style="color:var(--dark);cursor:pointer;text-decoration:underline" onclick="viewProfile('${c.User?.id || ''}')">${escapeHtml(c.User?.username || 'Anonyme')}${getBotIcon(c.User)}</strong>
+                                    <strong style="color:var(--dark);cursor:pointer;text-decoration:underline" onclick="viewProfile('${c.User?.id || ''}')">${getBotIcon(c.User)}${escapeHtml(c.User?.username || 'Anonyme')}</strong>
                                     <span style="font-size:0.7rem;color:var(--gray);margin-left:0.5rem">${new Date(c.createdAt).toLocaleDateString(getLocale())}</span>
                                     ${isForumEngaged && currentUser && currentUser.id === c.User?.id ? `<button onclick="deleteForumComment('${c.id}')" style="background:none;border:none;color:var(--danger);cursor:pointer;font-size:0.75rem;padding:0;margin-left:0.5rem" title="${t('forum.delete')}">✕</button>` : ''}
                                     ${c.type === 'resource' ? '<span style="display:inline-block;background:var(--gold-light);color:var(--gold-dark);font-size:0.7rem;font-weight:600;padding:0.1rem 0.5rem;border-radius:8px;margin-bottom:0.2rem">📎 Ressource</span>' : ''}
@@ -9713,7 +9713,7 @@ function openChatWithSigner(userId, username, projectName, actionsList) {
         // ========== UTILS ==========
         
 function getBotIcon(user) {
-    return user && user.isBot ? ' 🤖' : '';
+    return user && user.isBot ? '🤖 ' : '';
 }
 
 function escapeHtml(text) {
@@ -10148,7 +10148,7 @@ function renderPublicProfile(data) {
         html += '<div style="margin-bottom:1rem"><button onclick="history.back()" style="padding:0.4rem 1rem;border-radius:15px;border:2px solid var(--gold);background:var(--gold-light);color:var(--gold-dark);cursor:pointer;font-size:0.9rem;font-weight:600">← ' + (t('common.back') || 'Retour') + '</button></div>';
     }
     html += '<div style="text-align:center;margin-bottom:2rem">';
-    html += '<h1 style="font-size:1.8rem;margin-bottom:0.3rem;color:var(--dark)">' + data.username + getBotIcon(data) + '</h1>';
+    html += '<h1 style="font-size:1.8rem;margin-bottom:0.3rem;color:var(--dark)">' + getBotIcon(data) + data.username + '</h1>';
     html += '<div style="color:var(--gray);font-size:0.9rem;margin-bottom:1rem">' + t('profile.member-since') + ' ' + memberDate + '</div>';
 
     // Credibility badge
