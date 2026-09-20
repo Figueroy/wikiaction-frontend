@@ -3101,6 +3101,67 @@ document.addEventListener('click', function(e) {
         // ========== I18N ==========
         const LANGUAGES = ['fr', 'en', 'es', 'it', 'hi'];
         const hi_TRANSLATIONS = {
+                'create-action.btn': 'कार्य बनाएँ',
+                'create-action.title': 'कार्य बनाएँ',
+                'engage.cancel': 'रद्द करें',
+                'engage.email-label': 'आपका ईमेल',
+                'engage.password-label': 'पासवर्ड',
+                'engage.sign': 'जुड़ें',
+                'engage.username-label': 'उपयोगकर्ता नाम',
+                'form.lang-en': 'English',
+                'form.lang-fr': 'Français',
+                'forum.pending': 'तर्क प्रस्तुत - मॉडरेशन की प्रतीक्षा में',
+                'forum.published': 'तर्क प्रकाशित हुआ!',
+                'home.bubble-legend': 'सीमा',
+                'profile.feedback-comment': 'टिप्पणी',
+                'profile.feedback-placeholder': 'अपना अनुभव साझा करें...',
+                'profile.feedback-rating': 'रेटिंग',
+                'profile.feedback-skill': 'कौशल',
+                'profile.feedback-submit': 'भेजें',
+                'profile.feedback-success': 'प्रशंसापत्र भेजा गया!',
+                'profile.leave-testimonial': 'प्रशंसापत्र छोड़ें',
+                'profile.no-testimonials': 'अभी कोई प्रशंसापत्र नहीं।',
+                'profile.testimonials': 'प्रशंसापत्र',
+                'project.add-action': '+ कार्य जोड़ें',
+                'project.back-list': 'वापस',
+                'project.confirm-delete-action': 'इस कार्य को हटाएं?',
+                'project.delete-action': 'हटाएं',
+                'project.delete-engagements-warning': 'संबंधित भागीदारियाँ भी हटा दी जाएंगी।',
+                'project.edit': 'संपादित करें',
+                'project.edit-project': 'परियोजना संपादित करें',
+                'settings.my-skills': 'मेरे कौशल',
+                'settings.save-skills': 'कौशल सहेजें',
+                'settings.skills-hint': 'अपने कौशल चुनें। वे आपकी सार्वजनिक प्रोफ़ाइल पर दिखाई देंगे।',
+                'settings.skills-saved': 'कौशल सहेजे गए!',
+                'stats.back': 'परियोजना पर वापस',
+                'stats.back-list': 'परियोजनाओं की सूची पर वापस',
+                'stats.engagement': '{signed} भागीदारी, {needed} आवश्यक · सीमा का {pct}%',
+                'stats.no-engagement': 'इस परियोजना के लिए कोई भागीदारी नहीं',
+                'stats.title': 'प्रगति',
+                'action.engaged-singular': 'जुड़ा हुआ',
+                'action.first-to-engage': 'पहले जुड़ने वाले बनें',
+                'action.threshold': 'सीमा',
+                'action.view-participants': 'प्रतिभागियों को देखें',
+                'action.threshold-met': 'सीमा पूरी',
+                'action.per': 'प्रति',
+                'action.duration': 'अवधि',
+                'engage.threshold-closed': 'इस कार्य ने सहभागियों की सीमा पूरी कर ली है। भागीदारी बंद है।',
+                'validation.declared': 'घोषित',
+                'validation.engaged': 'जुड़ा हुआ',
+                'validation.validate-btn': 'सत्यापित करें',
+                'validation.validated': 'सत्यापित',
+                'project.sub-projects': 'उप-परियोजनाएं — समाधान का विभाजन',
+                'lang.en': 'English',
+                'lang.es': 'Español',
+                'lang.fr': 'Français',
+                'lang.hi': 'हिन्दी',
+                'lang.it': 'Italiano',
+                'nav.theme-dark': 'गहरी थीम',
+                'nav.theme-light': 'हल्की थीम',
+                'metro.step2-title-intl': 'कौन से देश?',
+                'metro.step2-hint-intl': 'एक या अधिक संबंधित देश चुनें।',
+                'action.public-location': 'स्थान निर्दिष्ट करें',
+                'action.engaged': 'जुड़े हुए',
             'nav.home': 'होम', 'nav.projects': 'परियोजनाएं', 'nav.login': 'लॉगिन',
             'nav.signup': 'पंजीकरण', 'nav.dashboard': 'डैशबोर्ड', 'nav.add-project': 'परियोजना बनाएं',
             'nav.logout': 'लॉग आउट',
@@ -3374,6 +3435,14 @@ document.addEventListener('click', function(e) {
         };
         const TRANSLATIONS = {
             fr: {
+                'action.engaged-singular': 'engagé',
+                'action.first-to-engage': 'soyez le premier à vous engager',
+                'action.threshold': 'Seuil',
+                'action.view-participants': 'Voir les participants',
+                'action.threshold-met': 'Seuil atteint',
+                'action.per': 'Par',
+                'action.duration': 'Durée',
+                'engage.threshold-closed': 'Cette action a atteint son seuil de participants. Les engagements sont fermés.',
                 'nav.feedback': 'Donner votre avis',
                 'nav.about': 'À propos',
                 'about.title': 'À propos de Wikiaction',
@@ -3703,6 +3772,21 @@ document.addEventListener('click', function(e) {
                 'project.create-subproject': 'Créer un sous-projet',
             },
 en: {
+                'action.engaged-singular': 'engaged',
+                'action.first-to-engage': 'be the first to engage',
+                'action.threshold': 'Threshold',
+                'action.view-participants': 'View participants',
+                'action.threshold-met': 'Threshold met',
+                'action.per': 'Per',
+                'action.duration': 'Duration',
+                'engage.threshold-closed': 'This action has reached its participant threshold. Sign-ups are closed.',
+                'validation.declared': 'Declared',
+                'validation.engaged': 'Engaged',
+                'validation.validate-btn': 'Validate',
+                'validation.validated': 'Validated',
+                'form.password-placeholder': 'Choose a password',
+                'action.public-location': 'Location to be specified',
+                'action.ongoing': 'Ongoing',
                 'nav.feedback': 'Your feedback',
                 'nav.about': 'About',
                 'about.title': 'About Wikiaction',
@@ -4050,6 +4134,29 @@ en: {
                 'project.create-subproject': 'Create sub-project',
             },
 es: {
+                'action.engaged-singular': 'comprometido',
+                'action.first-to-engage': 'sea el primero en comprometerse',
+                'action.threshold': 'Umbral',
+                'action.view-participants': 'Ver participantes',
+                'action.threshold-met': 'Umbral alcanzado',
+                'action.per': 'Por',
+                'action.duration': 'Duración',
+                'engage.threshold-closed': 'Esta acción ha alcanzado su umbral de participantes. Las inscripciones están cerradas.',
+                'validation.declared': 'Declarado',
+                'validation.engaged': 'Comprometido',
+                'validation.validate-btn': 'Validar',
+                'validation.validated': 'Validado',
+                'project.sub-projects': 'Subproyectos — Reparto de la solución',
+                'lang.en': 'English',
+                'lang.es': 'Español',
+                'lang.fr': 'Français',
+                'lang.hi': 'हिन्दी',
+                'lang.it': 'Italiano',
+                'nav.theme-dark': 'Tema oscuro',
+                'nav.theme-light': 'Tema claro',
+                'metro.step2-title-intl': '¿Qué países?',
+                'metro.step2-hint-intl': 'Seleccione uno o varios países afectados.',
+                'form.password-placeholder': 'Elija una contraseña',
                 'nav.feedback': 'Tu opinión',
                 'nav.about': 'Acerca de',
                 'about.title': 'Acerca de Wikiaction',
@@ -4375,6 +4482,47 @@ es: {
                 'project.create-subproject': 'Crear subproyecto',
             },
 it: {
+                'create-project.actions-title': 'Azioni',
+                'project.confirm-link': 'Conferma il collegamento',
+                'project.create-from-action': 'Crea da un\'azione',
+                'project.create-subproject': 'Crea un sottoprogetto',
+                'project.link-existing': 'Collega un progetto esistente',
+                'project.link-subproject': 'Collega un sottoprogetto',
+                'project.link-subproject-title': 'Collega un sottoprogetto',
+                'project.no-subprojects-yet': 'Nessun sottoprogetto per ora',
+                'project.search-project': 'Cerca un progetto',
+                'project.select-action': 'Seleziona un\'azione',
+                'project.subproject-created': 'Sottoprogetto creato con successo',
+                'project.subproject-desc': 'Descrizione del sottoprogetto',
+                'project.subproject-linked': 'Sottoprogetto collegato con successo',
+                'project.subproject-location': 'Localizzazione del sottoprogetto',
+                'project.subproject-mobilization': 'Mobilitazione del sottoprogetto',
+                'project.subproject-scope': 'Ambito del sottoprogetto',
+                'project.subproject-solution': 'Soluzione del sottoprogetto',
+                'project.subproject-title': 'Titolo del sottoprogetto',
+                'action.engaged-singular': 'impegnato',
+                'action.first-to-engage': 'sii il primo a impegnarti',
+                'action.threshold': 'Soglia',
+                'action.view-participants': 'Vedi i partecipanti',
+                'action.threshold-met': 'Soglia raggiunta',
+                'action.per': 'Per',
+                'action.duration': 'Durata',
+                'engage.threshold-closed': 'Questa azione ha raggiunto la soglia di partecipanti. Le iscrizioni sono chiuse.',
+                'validation.declared': 'Dichiarato',
+                'validation.engaged': 'Impegnato',
+                'validation.validate-btn': 'Convalida',
+                'validation.validated': 'Convalidato',
+                'project.sub-projects': 'Sottoprogetti — Ripartizione della soluzione',
+                'lang.en': 'English',
+                'lang.es': 'Español',
+                'lang.fr': 'Français',
+                'lang.hi': 'हिन्दी',
+                'lang.it': 'Italiano',
+                'nav.theme-dark': 'Tema scuro',
+                'nav.theme-light': 'Tema chiaro',
+                'metro.step2-title-intl': 'Quali paesi?',
+                'metro.step2-hint-intl': 'Seleziona uno o più paesi interessati.',
+                'form.password-placeholder': 'Scegli una password',
                 'nav.feedback': 'La tua opinione',
                 'nav.about': 'Chi siamo',
                 'about.title': 'Chi siamo - Wikiaction',
@@ -6714,7 +6862,7 @@ hi: hi_TRANSLATIONS,
                     <div class="project-header">
                         <div style="margin-bottom:1rem">${project.ParentProject ? `<button class="btn btn-outline-light btn-small" href="${basePath}/projets/${project.ParentProject.id}" onclick="event.preventDefault();viewProject('${project.ParentProject.id}')" style="font-size:0.8rem;padding:0.4rem 0.8rem">← ${escapeHtml(project.ParentProject.title)}</button>` : `<button class="btn btn-outline-light btn-small" href="/projects" onclick="event.preventDefault();navigate('projects')" style="font-size:0.8rem;padding:0.4rem 0.8rem">← ${t('project.back-list')}</button>`}</div>
                         <h1 style="text-align:center">${escapeHtml(_pTitle)}</h1>
-                        <div class="dates" style="font-size:0.85rem;color:var(--gray);display:flex;align-items:center;justify-content:center;gap:0.5rem"><span class="qr-icon-inline" data-pid="${id}" data-ptitle="${escapeHtml(_pTitle)}" onclick="showProjectQR(this.dataset.pid, this.dataset.ptitle)" title="QR Code" style="cursor:pointer;display:inline-flex;opacity:0.6;transition:opacity 0.2s" onmouseenter="this.style.opacity='1'" onmouseleave="this.style.opacity='0.6'"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="16" y="16" width="2" height="2"/><rect x="18" y="16" width="2" height="2"/><rect x="20" y="16" width="2" height="2"/><rect x="16" y="18" width="2" height="2"/><rect x="20" y="18" width="2" height="2"/><rect x="16" y="20" width="2" height="2"/><rect x="18" y="20" width="2" height="2"/><rect x="20" y="20" width="2" height="2"/></svg></span>${t('project.created-by', {date: new Date(project.createdAt).toLocaleDateString(getLocale()), user: project.User ? (getBotIcon(project.User) + escapeHtml(project.User.username)) : ''})}</div>
+                        <div class="dates" style="font-size:0.85rem;color:var(--gray);display:flex;align-items:center;justify-content:center;gap:0.5rem"><span class="qr-icon-inline" data-pid="${id}" data-ptitle="${escapeHtml(_pTitle)}" onclick="showProjectQR(this.dataset.pid, this.dataset.ptitle)" title="QR Code" style="cursor:pointer;display:inline-flex;opacity:0.6;transition:opacity 0.2s" onmouseenter="this.style.opacity='1'" onmouseleave="this.style.opacity='0.6'"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="16" y="16" width="2" height="2"/><rect x="18" y="16" width="2" height="2"/><rect x="20" y="16" width="2" height="2"/><rect x="16" y="18" width="2" height="2"/><rect x="20" y="18" width="2" height="2"/><rect x="16" y="20" width="2" height="2"/><rect x="18" y="20" width="2" height="2"/><rect x="20" y="20" width="2" height="2"/></svg></span>${t('project.created-by', {date: new Date(project.createdAt).toLocaleDateString(getLocale()), user: project.User ? (escapeHtml(project.User.username) + getBotIcon(project.User)) : ''})}</div>
                         <div style="display:flex;flex-wrap:wrap;gap:0.3rem;justify-content:center;margin-top:0.3rem">${getLabelBadges(project.labels)}</div>${project.delegatedTo && project.DelegatedUser ? '<div class="dates" style="font-size:0.85rem;color:var(--gray);display:flex;align-items:center;justify-content:center;gap:0.5rem;margin-top:0.2rem">🤝 ' + t('project.delegated-to', {date: new Date(project.delegatedAt).toLocaleDateString(getLocale()), user: escapeHtml(project.DelegatedUser.username)}) + '</div>' : ''}
                                                 <div class="desc-row">
                             <div class="desc-col">
@@ -6818,10 +6966,10 @@ hi: hi_TRANSLATIONS,
                                     ${(() => {
                                         const metrics = [];
                                         if (a.engagementUnit && a.maxPerPerson) {
-                                            metrics.push({value: a.maxPerPerson, label: 'Par ' + escapeHtml(a.engagementUnit)});
+                                            metrics.push({value: a.maxPerPerson, label: t('action.per') + ' ' + escapeHtml(a.engagementUnit)});
                                         }
                                         if (a.workDurationValue) {
-                                            metrics.push({value: a.workDurationValue + ' ' + (a.workDurationUnit || 'h'), label: 'Durée'});
+                                            metrics.push({value: a.workDurationValue + ' ' + (a.workDurationUnit || 'h'), label: t('action.duration')});
                                         }
                                         if (metrics.length > 0) {
                                             return '<div class="action-metrics">' + metrics.map(m => '<div class="action-metric"><div class="action-metric-value">' + m.value + '</div><div class="action-metric-label">' + m.label + '</div></div>').join('') + '</div>';
@@ -6830,13 +6978,13 @@ hi: hi_TRANSLATIONS,
                                     })()}
                                     <div class="action-mobilization">
                                         <div class="action-mobilization-header">
-                                            <strong>${signed.toLocaleString('fr-FR')} engagé${signed > 1 ? 's' : ''}${signed === 0 ? ' · soyez le premier à vous engager' : ''}</strong>
-                                            <span>seuil : ${needed.toLocaleString('fr-FR')}</span>
+                                            <strong>${signed.toLocaleString(getLocale())} ${signed > 1 ? t('action.engaged') : t('action.engaged-singular')}${signed === 0 ? ' · ' + t('action.first-to-engage') : ''}</strong>
+                                            <span>${t('action.threshold').toLowerCase()} : ${needed.toLocaleString(getLocale())}</span>
                                         </div>
                                         <div class="progress-bar"><div class="fill" style="width:${pct}%"></div></div>
                                         <div class="action-deadline">
                                             <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                                            <span>${a.start || a.end || 'Échéance flexible'}</span>
+                                            <span>${a.start || a.end || t('action.flexible')}</span>
                                         </div>
                                     </div>
                                     <div class="action-footer">
@@ -6848,11 +6996,11 @@ hi: hi_TRANSLATIONS,
                                             const signedCount = (a.UserActions || []).length;
                                             const thresholdMet = signedCount >= (a.peopleNeeded || 0);
                                             if (thresholdMet && !a.allowExtraSigners) {
-                                                return '<span style="background:#e8f5e9;color:#2e7d32;padding:6px 16px;border-radius:12px;font-size:13px;font-weight:600;border:1px solid #c8e6c9">✅ Seuil atteint</span>';
+                                                return '<span style="background:#e8f5e9;color:#2e7d32;padding:6px 16px;border-radius:12px;font-size:13px;font-weight:600;border:1px solid #c8e6c9">✅ ' + t('action.threshold-met') + '</span>';
                                             }
                                             return '<button class="btn-engage" onclick="showEngagePage(\'' + a.id + '\', \'' + escapeHtml(a.title).replace(/'/g, "\\'") + '\', \'' + id + '\')">' + t('project.engage') + '</button>';
                                         })()}
-                                        <a href="#" class="link-participants" onclick="event.preventDefault();showActionSigners('${a.id}')">Voir les participants</a>
+                                        <a href="#" class="link-participants" onclick="event.preventDefault();showActionSigners('${a.id}')">${t('action.view-participants')}</a>
                                         ${isOwner ? '<button onclick="deleteActionFromProject(\'' + a.id + '\',\'' + id + '\')" style="background:#ffebee;color:#c62828;border:1px solid #ef9a9a;padding:3px 10px;font-size:0.75rem;border-radius:6px;cursor:pointer" title="' + (t('project.delete-action') || 'Supprimer') + '">✕</button>' : ''}
                                     </div>
                                     ${(() => {
@@ -8417,10 +8565,10 @@ async function cpDeleteProject() {
                                         // Block engagement if threshold met and no extra signers
                                         if (signedCount >= (action.peopleNeeded || 0) && !action.allowExtraSigners) {
                                             document.getElementById('engage-submit-btn').disabled = true;
-                                            document.getElementById('engage-submit-btn').textContent = 'Seuil atteint';
+                                            document.getElementById('engage-submit-btn').textContent = t('action.threshold-met');
                                             document.getElementById('engage-submit-btn').style.background = '#ccc';
                                             var errEl = document.getElementById('engage-error');
-                                            errEl.textContent = 'Cette action a atteint son seuil de participants. Les engagements sont fermés.';
+                                            errEl.textContent = t('engage.threshold-closed');
                                             errEl.style.color = '#2e7d32';
                                         }
                                         // Check action dependency (dep: format) - warning only, no blocking
@@ -8912,7 +9060,7 @@ async function cpDeleteProject() {
                             actionsHtml += '</div>';
                         }
                         
-                        html += '<div class="signer-row" style="flex-wrap:wrap"><div style="display:flex;align-items:center;gap:6px"><span class="signer-name" style="cursor:pointer;text-decoration:underline;text-decoration-color:var(--gold)" onclick="viewProfile(' + s.id + ')">' + getBotIcon(s) + s.username + '</span><span class="signer-cred" style="font-size:0.75rem;padding:2px 8px;border-radius:10px;background:' + credColor + ';color:white">' + credPct + '%</span><span class="signer-date">' + dateStr + '</span></div>' + actionsHtml + '</div>';
+                        html += '<div class="signer-row" style="flex-wrap:wrap"><div style="display:flex;align-items:center;gap:6px"><span class="signer-name" style="cursor:pointer;text-decoration:underline;text-decoration-color:var(--gold)" onclick="viewProfile(' + s.id + ')">' + s.username + getBotIcon(s) + '</span><span class="signer-cred" style="font-size:0.75rem;padding:2px 8px;border-radius:10px;background:' + credColor + ';color:white">' + credPct + '%</span><span class="signer-date">' + dateStr + '</span></div>' + actionsHtml + '</div>';
                     });
                 }
 
@@ -8948,7 +9096,7 @@ async function cpDeleteProject() {
                 const actionTitle = data.actionTitle || '';
 
                 let html = `<button class="signers-close" onclick="document.getElementById('signers-overlay').remove()">✕</button>`;
-                html += `<h3>${actionTitle} — ${signers.length} ${signers.length === 1 ? 'engagé' : 'engagés'}</h3>`;
+                html += `<h3>${actionTitle} — ${signers.length} ${signers.length === 1 ? t('action.engaged-singular') : t('action.engaged')}</h3>`;
 
                 if (signers.length === 0) {
                     html += `<div class="signers-empty">${t('project.no-signers') || 'Aucun engagé'}</div>`;
@@ -8975,7 +9123,7 @@ async function cpDeleteProject() {
                             }
                         }
                         
-                        html += '<div class="signer-row"><span class="signer-name" style="cursor:pointer;text-decoration:underline;text-decoration-color:var(--gold)" onclick="viewProfile(' + s.id + ')">' + getBotIcon(s) + s.username + '</span><span class="signer-cred" style="font-size:0.75rem;padding:2px 8px;border-radius:10px;background:' + credColor + ';color:white;margin-left:6px">' + credPct + '%</span>' + statusBadge + '<span class="signer-date">' + dateStr + '</span></div>';
+                        html += '<div class="signer-row"><span class="signer-name" style="cursor:pointer;text-decoration:underline;text-decoration-color:var(--gold)" onclick="viewProfile(' + s.id + ')">' + s.username + getBotIcon(s) + '</span><span class="signer-cred" style="font-size:0.75rem;padding:2px 8px;border-radius:10px;background:' + credColor + ';color:white;margin-left:6px">' + credPct + '%</span>' + statusBadge + '<span class="signer-date">' + dateStr + '</span></div>';
                     });
                 }
 
@@ -9187,7 +9335,7 @@ function openChatWithSigner(userId, username, projectName, actionsList) {
                         <div class="comment-card">
                             <div style="display:flex;justify-content:space-between;align-items:start;gap:0.5rem">
                                 <div style="flex:1">
-                                    <strong style="color:var(--dark);cursor:pointer;text-decoration:underline" onclick="viewProfile('${c.User?.id || ''}')">${getBotIcon(c.User)}${escapeHtml(c.User?.username || 'Anonyme')}</strong>
+                                    <strong style="color:var(--dark);cursor:pointer;text-decoration:underline" onclick="viewProfile('${c.User?.id || ''}')">${escapeHtml(c.User?.username || 'Anonyme')}${getBotIcon(c.User)}</strong>
                                     <span style="font-size:0.7rem;color:var(--gray);margin-left:0.5rem">${new Date(c.createdAt).toLocaleDateString(getLocale())}</span>
                                     ${isForumEngaged && currentUser && currentUser.id === c.User?.id ? `<button onclick="deleteForumComment('${c.id}')" style="background:none;border:none;color:var(--danger);cursor:pointer;font-size:0.75rem;padding:0;margin-left:0.5rem" title="${t('forum.delete')}">✕</button>` : ''}
                                     ${c.type === 'resource' ? '<span style="display:inline-block;background:var(--gold-light);color:var(--gold-dark);font-size:0.7rem;font-weight:600;padding:0.1rem 0.5rem;border-radius:8px;margin-bottom:0.2rem">📎 Ressource</span>' : ''}
@@ -9828,7 +9976,7 @@ function openChatWithSigner(userId, username, projectName, actionsList) {
         // ========== UTILS ==========
         
 function getBotIcon(user) {
-    return user && user.isBot ? '🤖 ' : '';
+    return user && user.isBot ? ' 🤖' : '';
 }
 
 function escapeHtml(text) {
@@ -10263,7 +10411,7 @@ function renderPublicProfile(data) {
         html += '<div style="margin-bottom:1rem"><button onclick="history.back()" style="padding:0.4rem 1rem;border-radius:15px;border:2px solid var(--gold);background:var(--gold-light);color:var(--gold-dark);cursor:pointer;font-size:0.9rem;font-weight:600">← ' + (t('common.back') || 'Retour') + '</button></div>';
     }
     html += '<div style="text-align:center;margin-bottom:2rem">';
-    html += '<h1 style="font-size:1.8rem;margin-bottom:0.3rem;color:var(--dark)">' + getBotIcon(data) + data.username + '</h1>';
+    html += '<h1 style="font-size:1.8rem;margin-bottom:0.3rem;color:var(--dark)">' + data.username + getBotIcon(data) + '</h1>';
     html += '<div style="color:var(--gray);font-size:0.9rem;margin-bottom:1rem">' + t('profile.member-since') + ' ' + memberDate + '</div>';
 
     // Credibility badge
