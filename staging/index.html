@@ -5286,21 +5286,21 @@ hi: hi_TRANSLATIONS,
 
             try {
                 const uid = authToken ? (currentUser ? currentUser.id : '') : '';
-                const res = await fetch(`${API}/project/readAllProjects${uid ? '?userId=' + uid : ''}`);
+                const res = await fetch(`${API}/project/listData${uid ? '?userId=' + uid : ''}`);
                 const data = await res.json();
-                let projects = (data.allProjects || data.projects || data || []).filter(function(p) { return p.isPublished !== false; });
+                let projects = (data.projects || []).filter(function(p) { return p.isPublished !== false; });
                 
                 // Sort
                 if (currentSort === 'size') {
                     projects.sort((a, b) => {
-                        const neededA = (a.Actions || []).reduce((s, ac) => s + (ac.peopleNeeded || 0), 0);
-                        const neededB = (b.Actions || []).reduce((s, ac) => s + (ac.peopleNeeded || 0), 0);
+                        const neededA = a.needed || 0;
+                        const neededB = b.needed || 0;
                         return projectSortDir * (neededB - neededA);
                     });
                 } else if (currentSort === 'engaged') {
                     projects.sort((a, b) => {
-                        const signedA = weightedSigned(a.Actions);
-                        const signedB = weightedSigned(b.Actions);
+                        const signedA = a.weighted || 0;
+                        const signedB = b.weighted || 0;
                         return projectSortDir * (signedB - signedA);
                     });
                 } else if (currentSort === 'scope') {
@@ -5308,14 +5308,12 @@ hi: hi_TRANSLATIONS,
                     projects.sort((a, b) => projectSortDir * ((scopeOrder[a.scope] || 9) - (scopeOrder[b.scope] || 9)));
                 } else if (currentSort === 'seuil') {
                     projects.sort((a, b) => {
-                        const actionsA = a.Actions || [];
-                        const neededA = actionsA.reduce((s, ac) => s + (ac.peopleNeeded || 0), 0);
-                        const signedA = weightedSigned(a.Actions);
+                        const neededA = a.needed || 0;
+                        const signedA = a.weighted || 0;
                         const pctA = neededA > 0 ? Math.min(100, (signedA / neededA) * 100) : 0;
 
-                        const actionsB = b.Actions || [];
-                        const neededB = actionsB.reduce((s, ac) => s + (ac.peopleNeeded || 0), 0);
-                        const signedB = weightedSigned(b.Actions);
+                        const neededB = b.needed || 0;
+                        const signedB = b.weighted || 0;
                         const pctB = neededB > 0 ? Math.min(100, (signedB / neededB) * 100) : 0;
 
                         return projectSortDir * (Math.abs(100 - pctA) - Math.abs(100 - pctB));
@@ -5361,11 +5359,10 @@ hi: hi_TRANSLATIONS,
                 }
 
                 var header = document.getElementById('projects-header'); if(header) header.innerHTML = renderLabelFilterBar() + '<div id="project-counter" style="text-align:center;color:var(--gray);font-size:0.85rem;margin-bottom:0.5rem">' + t('projects.count', { count: projects.length }) + '</div><input type="text" id="project-search" placeholder="' + t('home.search') + '" style="display:block;width:100%;max-width:560px;margin:0 auto 1rem auto;padding:0.95rem 1.2rem 0.95rem 3rem;border:1px solid #dfe1e5;border-radius:28px;font-size:1.05rem;outline:none;background:white;color:var(--dark);box-shadow:0 1px 6px rgba(32,33,36,0.08);transition:all 0.2s;" onfocus="this.style.boxShadow=\'0 1px 8px rgba(32,33,36,0.18);border-color:rgba(223,225,229,0)\'" onblur="this.style.boxShadow=\'0 1px 6px rgba(32,33,36,0.08);border-color:#dfe1e5\'" oninput="filterProjects()">'; container.innerHTML = '<div class="project-list" id="project-list">' + projects.map(p => {
-                    const actions = p.Actions || [];
-                    const totalNeeded = actions.reduce((sum, a) => sum + (a.peopleNeeded || 0), 0);
-                    const totalSigned = rawSignerCount(actions);
+                    const totalNeeded = p.needed || 0;
+                    const totalSigned = p.signers || 0;
                     const pct = totalNeeded > 0 ? Math.min(100, Math.round((totalSigned / totalNeeded) * 100)) : 0;
-                    const actionNames = (p.Actions || []).map(function(a) { return (a.title || '').toLowerCase(); }).join(' ');
+                    const actionNames = '';
                     return `
                     <div class="project-card" data-launched="${p.isLaunched ? 'true' : 'false'}" data-labels="${(p.labels || []).join(',')}" data-actions="${escapeHtml(actionNames)}" data-ttitle="${escapeHtml(getTranslatedTitle(p).toLowerCase())}" style="display:flex;gap:0;align-items:stretch">
                         <div class="vote-col" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:42px;padding:0.3rem 0;gap:0.1rem;border-right:1px solid #eee;user-select:none">
@@ -5380,7 +5377,7 @@ hi: hi_TRANSLATIONS,
                         </div>
                         <div class="project-meta">
                             <span class="card-scope-label">${scopeLabel(p.scope, p.location)}</span>${p.ParentProject ? '<span style="display:inline-flex;align-items:center;gap:0.2rem;padding:2px 8px;border-radius:10px;font-size:0.68rem;font-weight:600;background:#e3f2fd;color:#1565c0;border:1px solid #bbdefb;margin-top:0.2rem">' + t('projects.subproject-of') + escapeHtml(p.ParentProject.title) + '</span>' : ''}
-                            <div style="display:flex;flex-wrap:wrap;gap:0.2rem;margin-top:0.2rem">${getLabelBadges(p.labels)}</div>${((p.Actions || []).some(a => a.isPaid) || (p.SubProjects || []).some(sp => (sp.Actions || []).some(a => a.isPaid))) ? '<span style="display:inline-flex;align-items:center;gap:0.2rem;padding:2px 8px;border-radius:10px;font-size:0.72rem;font-weight:700;background:#d4edda;color:#155724;border:1px solid #c3e6cb;margin-top:0.2rem">💰 Rémunéré</span>' : ''}
+                            <div style="display:flex;flex-wrap:wrap;gap:0.2rem;margin-top:0.2rem">${getLabelBadges(p.labels)}</div>${((p.hasPaid) || (p.SubProjects || []).some(sp => (sp.Actions || []).some(a => a.isPaid))) ? '<span style="display:inline-flex;align-items:center;gap:0.2rem;padding:2px 8px;border-radius:10px;font-size:0.72rem;font-weight:700;background:#d4edda;color:#155724;border:1px solid #c3e6cb;margin-top:0.2rem">💰 Rémunéré</span>' : ''}
                             <div class="card-bubble-wrap">
                                 <div class="card-bubble" style="background:${colorForBubble(pct/100).fill}">${pct}%${p.isLaunched ? ' 🚀' : ''}</div>
                                 <span class="card-bubble-sub">(${Math.round(totalSigned)}/${totalNeeded})</span>
