@@ -8766,8 +8766,9 @@ async function cpDeleteProject() {
                                     badge = '<span style="font-size:0.7rem;background:#e8f5e9;color:#2e7d32;padding:1px 6px;border-radius:8px;margin-left:4px">✅ Validé</span>';
                                 } else if (realized) {
                                     badge = '<span style="font-size:0.7rem;background:#fff3e0;color:#e65100;padding:1px 6px;border-radius:8px;margin-left:4px">🟠 Déclaré</span>';
-                                    // Show validate button if current user is co-participant or creator
-                                    if (actId && authToken) {
+                                    // Show validate button only if action is triggered (immediate or threshold reached)
+                                    const isTriggered = typeof act === 'object' ? act.isTriggered : false;
+                                    if (actId && authToken && isTriggered) {
                                         badge += ' <button onclick="validateEngagement(\'' + actId + '\', ' + s.id + ')" style="font-size:0.65rem;background:var(--gold-light,#fdf0d5);color:var(--gold-dark,#8a6d2e);border:1px solid var(--gold);border-radius:4px;padding:1px 6px;cursor:pointer;margin-left:2px">✓ Valider</button>';
                                     }
                                 } else {
