@@ -1278,7 +1278,10 @@ body.dark-theme .btn-launch-project:disabled { background: #333A52; color: #7E83
             background: rgba(255,255,255,0.96);
             border-radius: 10px;
             padding: 6px 14px;
-            white-space: nowrap;
+            /* le titre peut etre long : on le laisse passer a la ligne et on borne
+               la largeur, sinon le bloc depasse de l'ecran (nowrap + aucune limite) */
+            white-space: normal;
+            max-width: min(340px, 46vw);
             box-shadow: 0 2px 12px rgba(0,0,0,0.10);
             border: 1px solid #ddd;
             pointer-events: none;
@@ -8935,6 +8938,16 @@ async function cpDeleteProject() {
                                     lbl.classList.add('label-left');
                                 }
                                 lbl.style.display = 'block';
+                                // Le cote theorique ne suffit pas : un libelle large peut
+                                // quand meme sortir de l'ecran. On mesure et on corrige.
+                                var _lr = lbl.getBoundingClientRect();
+                                if (_lr.left < 8) {
+                                    lbl.classList.remove('label-left');
+                                    lbl.classList.add('label-right');
+                                } else if (_lr.right > window.innerWidth - 8) {
+                                    lbl.classList.remove('label-right');
+                                    lbl.classList.add('label-left');
+                                }
                             };
                             el.onmouseleave = function() {
                                 if ('ontouchstart' in window) return;
