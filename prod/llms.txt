@@ -29,7 +29,7 @@ Wikiaction is a collective action platform where users create and manage communi
 - `GET /action/readAllActions` - List all actions across published projects
 
 ### Users
-- `GET /user/public-profile/:id` - Get public user profile information
+- `GET /user/public-profile?userId=<id>` - Get public user profile information
 
 ## Project Structure
 - **Projects** have a scope (local, regional, national, international) and location
