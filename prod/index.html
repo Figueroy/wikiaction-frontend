@@ -2427,6 +2427,7 @@ body.dark-theme .metro-tag-pill { background:#5a4a20; }
                 <button onclick="loadProjects('engaged')" id="sort-engaged" data-i18n="projects.sort-engaged" class="sort-btn">📈 Engagés</button>
                 <button onclick="loadProjects('seuil')" id="sort-seuil" data-i18n="projects.sort-seuil" class="sort-btn">🎯 Seuil</button>
                 <button onclick="toggleLaunchedFilter(this)" id="sort-launched" data-i18n="projects.sort-launched" class="sort-btn">🚀 Lancés</button>
+                <button onclick="toggleSubProjectsFilter(this)" id="filter-subprojects" data-i18n="projects.include-subprojects" class="sort-btn">📋 Inclure les sous-projets</button>
                 <button onclick="loadProjects('votes')" id="sort-votes" class="sort-btn" data-i18n="projects.sort-votes">🔥 Prioritaires</button>
             </div>
             <div id="projects-list">
@@ -2652,6 +2653,7 @@ body.dark-theme .metro-tag-pill { background:#5a4a20; }
             <button type="button" onclick="history.back()" data-i18n="common.back" style="display:inline-flex;align-items:center;gap:0.4rem;background:none;border:1px solid var(--gray-light,#ccc);color:var(--gray);padding:0.4rem 1rem;border-radius:8px;font-size:0.9rem;cursor:pointer;margin-bottom:1rem">← Retour</button>
             <h2 style="text-align:center;color:var(--gold-dark)" data-i18n="engage.title">Contrat d'engagement</h2>
             <p style="text-align:center;color:var(--gray);margin-bottom:1.5rem" id="engage-action-title"></p>
+            <div id="engage-hier-banner" style="display:none;text-align:center;background:#e3f2fd;border:1px solid #bbdefb;border-radius:10px;padding:0.6rem 1rem;margin-bottom:1rem;font-size:0.85rem;color:#1565c0"></div>
             <div id="engage-action-detail" style="background:var(--warm-2);border-radius:10px;padding:1rem;margin-bottom:1.5rem;border:1px solid #eee;font-size:0.9rem;display:none">
                 <div id="engage-action-content" style="white-space:pre-line;line-height:1.5;color:var(--dark)"></div>
                 <div style="margin-top:0.8rem;display:flex;gap:1rem;font-size:0.8rem;color:var(--gray)">
@@ -3144,7 +3146,7 @@ document.addEventListener('click', function(e) {
                 'search-actions.title': 'कार्रवाई द्वारा खोजें',
                 'search-actions.subtitle': 'कौशल, स्थान या प्रकार के अनुसार कार्रवाइयाँ खोजें',
                 'sa.scope.all': '\u0938\u092d\u0940 \u0938\u094d\u0925\u093e\u0928', 'sa.scope.local': '\u0938\u094d\u0925\u093e\u0928\u093f\u0915', 'sa.scope.regional': '\u0915\u094d\u0937\u0947\u0924\u094d\u0930\u0940\u092f', 'sa.scope.national': '\u0930\u093e\u0937\u094d\u091f\u094d\u0930\u0940\u092f', 'sa.scope.international': '\u0905\u0902\u0924\u0930\u094d\u0930\u093e\u0937\u094d\u091f\u094d\u0930\u0940\u092f', 'sa.scope.worldwide': '\u0935\u0948\u0936\u094d\u0935\u093f\u0915', 'sa.type.all': '\u0938\u092d\u0940 \u092a\u094d\u0930\u0915\u093e\u0930', 'sa.type.onetime': '\u090f\u0915\u0915\u093e\u0932\u093f\u0915', 'sa.type.repeated': '\u092a\u0941\u0928\u0930\u093e\u0935\u0943\u0924\u094d\u0924', 'sa.type.ongoing': '\u0938\u094d\u0925\u093e\u092f\u0940', 'sa.paid.all': '\u0938\u092d\u0940', 'sa.paid.yes': '\u0938\u0935\u0947\u0924\u0928', 'sa.paid.no': '\u0938\u094d\u0935\u0948\u091a\u094d\u091b\u093f\u0915', 'sa.found': '{count} \u0915\u093e\u0930\u094d\u0930\u0935\u093e\u0907\u092f\u093e\u0901 \u092e\u093f\u0932\u0940\u0902',
-                'projects.search-actions': '🔍 कार्य से खोजें', 'projects.map-title': 'दुनिया भर के प्रोजेक्ट', 'projects.count': '{count} परियोजनाएँ', 'projects.count-of': '{shown} / {total} परियोजनाएँ', 'projects.subproject-of': '📋 उप-परियोजना: ',
+                'projects.search-actions': '🔍 कार्य से खोजें', 'projects.map-title': 'दुनिया भर के प्रोजेक्ट', 'projects.count': '{count} परियोजनाएँ', 'projects.count-of': '{shown} / {total} परियोजनाएँ', 'projects.include-subprojects': '\ud83d\udccb उप-परियोजनाएं शामिल करें', 'projects.subprojects-count': '{n} उप-परियोजनाएं', 'projects.subprojects-extra': '(+{n} उप-परियोजनाएं)', 'project.engage-hierarchy': 'यह कार्य इसका हिस्सा है', 'projects.subproject-of': '📋 उप-परियोजना: ',
                 'projects.sort-date': '📅 हाल के', 'projects.sort-size': '📏 आकार', 'projects.sort-engaged': '📈 प्रतिबद्ध', 'projects.sort-seuil': '🎯 सीमा', 'projects.sort-launched': '🚀 शुरू किए गए', 'sa.search-placeholder': 'कोई कार्य खोजें...', 'sa.empty': 'आपके मानदंड से कोई कार्य मेल नहीं खाता', 'common.back': '← वापस', 'common.loading': 'लोड हो रहा है...', 'project.no-other-actions': 'आपके अन्य परियोजनाओं में कोई कार्य उपलब्ध नहीं है।',
             'projects.map-btn': '🗺️ नक्शा',
             'projects.sort-votes': '🔥 प्राथमिक',
@@ -3504,7 +3506,7 @@ document.addEventListener('click', function(e) {
                 'search-actions.title': 'Recherche par action',
                 'search-actions.subtitle': 'Trouvez des actions par compétence, lieu ou type',
                 'sa.scope.all': 'Tous lieux', 'sa.scope.local': 'Local', 'sa.scope.regional': 'R\u00e9gional', 'sa.scope.national': 'National', 'sa.scope.international': 'International', 'sa.scope.worldwide': 'Mondial', 'sa.type.all': 'Tous types', 'sa.type.onetime': 'Ponctuel', 'sa.type.repeated': 'R\u00e9p\u00e9t\u00e9', 'sa.type.ongoing': 'Permanent', 'sa.paid.all': 'Toutes', 'sa.paid.yes': 'R\u00e9mun\u00e9r\u00e9es', 'sa.paid.no': 'B\u00e9n\u00e9voles', 'sa.found': '{count} actions trouv\u00e9es',
-                'projects.search-actions': '\ud83d\udd0d Recherche par action', 'projects.map-title': 'Projets dans le monde', 'projects.count': '{count} projets', 'projects.count-of': '{shown} / {total} projets', 'projects.subproject-of': '\ud83d\udccb Sous-projet de : ',
+                'projects.search-actions': '\ud83d\udd0d Recherche par action', 'projects.map-title': 'Projets dans le monde', 'projects.count': '{count} projets', 'projects.count-of': '{shown} / {total} projets', 'projects.include-subprojects': '\ud83d\udccb Inclure les sous-projets', 'projects.subprojects-count': '{n} sous-projets', 'projects.subprojects-extra': '(+{n} sous-projets)', 'project.engage-hierarchy': 'Cette action fait partie de', 'projects.subproject-of': '\ud83d\udccb Sous-projet de : ',
                 'projects.sort-date': '\ud83d\udcc5 R\u00e9cents', 'projects.sort-size': '\ud83d\udccf Taille', 'projects.sort-engaged': '\ud83d\udcc8 Engag\u00e9s', 'projects.sort-seuil': '\ud83c\udfaf Seuil', 'projects.sort-launched': '\ud83d\ude80 Lanc\u00e9s', 'sa.search-placeholder': 'Rechercher une action...', 'sa.empty': 'Aucune action ne correspond \u00e0 vos crit\u00e8res', 'common.back': '\u2190 Retour', 'common.loading': 'Chargement...', 'project.no-other-actions': 'Aucune action disponible dans vos autres projets.',
                 'projects.title': 'Projets collectifs',
                 'projects.map-btn': '🗺️ Carte',
@@ -3853,7 +3855,7 @@ en: {
                 'search-actions.title': 'Search by action',
                 'search-actions.subtitle': 'Find actions by skill, location or type',
                 'sa.scope.all': 'All locations', 'sa.scope.local': 'Local', 'sa.scope.regional': 'Regional', 'sa.scope.national': 'National', 'sa.scope.international': 'International', 'sa.scope.worldwide': 'Worldwide', 'sa.type.all': 'All types', 'sa.type.onetime': 'One-time', 'sa.type.repeated': 'Repeated', 'sa.type.ongoing': 'Ongoing', 'sa.paid.all': 'All', 'sa.paid.yes': 'Paid', 'sa.paid.no': 'Volunteer', 'sa.found': '{count} actions found',
-                'projects.search-actions': '\ud83d\udd0d Search by action', 'projects.map-title': 'Projects around the world', 'projects.count': '{count} projects', 'projects.count-of': '{shown} / {total} projects', 'projects.subproject-of': '\ud83d\udccb Sub-project of: ',
+                'projects.search-actions': '\ud83d\udd0d Search by action', 'projects.map-title': 'Projects around the world', 'projects.count': '{count} projects', 'projects.count-of': '{shown} / {total} projects', 'projects.include-subprojects': '\ud83d\udccb Include sub-projects', 'projects.subprojects-count': '{n} sub-projects', 'projects.subprojects-extra': '(+{n} sub-projects)', 'project.engage-hierarchy': 'This action is part of', 'projects.subproject-of': '\ud83d\udccb Sub-project of: ',
                 'projects.sort-date': '\ud83d\udcc5 Recent', 'projects.sort-size': '\ud83d\udccf Size', 'projects.sort-engaged': '\ud83d\udcc8 Engaged', 'projects.sort-seuil': '\ud83c\udfaf Threshold', 'projects.sort-launched': '\ud83d\ude80 Launched', 'sa.search-placeholder': 'Search for an action...', 'sa.empty': 'No action matches your criteria', 'common.back': '\u2190 Back', 'common.loading': 'Loading...', 'project.no-other-actions': 'No action available in your other projects.',
                 'projects.title': 'Collective projects',
                 'projects.map-btn': '🗺️ Map',
@@ -4179,7 +4181,7 @@ es: {
                 'search-actions.title': 'Búsqueda por acción',
                 'search-actions.subtitle': 'Encuentra acciones por competencia, lugar o tipo',
                 'sa.scope.all': 'Todos los lugares', 'sa.scope.local': 'Local', 'sa.scope.regional': 'Regional', 'sa.scope.national': 'Nacional', 'sa.scope.international': 'Internacional', 'sa.scope.worldwide': 'Mundial', 'sa.type.all': 'Todos los tipos', 'sa.type.onetime': 'Puntual', 'sa.type.repeated': 'Repetido', 'sa.type.ongoing': 'Permanente', 'sa.paid.all': 'Todas', 'sa.paid.yes': 'Remuneradas', 'sa.paid.no': 'Voluntarias', 'sa.found': '{count} acciones encontradas',
-                'projects.search-actions': '\ud83d\udd0d Buscar por acci\u00f3n', 'projects.map-title': 'Proyectos en el mundo', 'projects.count': '{count} proyectos', 'projects.count-of': '{shown} / {total} proyectos', 'projects.subproject-of': '\ud83d\udccb Subproyecto de: ',
+                'projects.search-actions': '\ud83d\udd0d Buscar por acci\u00f3n', 'projects.map-title': 'Proyectos en el mundo', 'projects.count': '{count} proyectos', 'projects.count-of': '{shown} / {total} proyectos', 'projects.include-subprojects': '\ud83d\udccb Incluir subproyectos', 'projects.subprojects-count': '{n} subproyectos', 'projects.subprojects-extra': '(+{n} subproyectos)', 'project.engage-hierarchy': 'Esta acci\u00f3n forma parte de', 'projects.subproject-of': '\ud83d\udccb Subproyecto de: ',
                 'projects.sort-date': '\ud83d\udcc5 Recientes', 'projects.sort-size': '\ud83d\udccf Tama\u00f1o', 'projects.sort-engaged': '\ud83d\udcc8 Comprometidos', 'projects.sort-seuil': '\ud83c\udfaf Umbral', 'projects.sort-launched': '\ud83d\ude80 Lanzados', 'sa.search-placeholder': 'Buscar una acci\u00f3n...', 'sa.empty': 'Ninguna acci\u00f3n coincide con tus criterios', 'common.back': '\u2190 Volver', 'common.loading': 'Cargando...', 'project.no-other-actions': 'No hay acciones disponibles en tus otros proyectos.',
                 'projects.title': 'Proyectos colectivos',
                 'projects.map-btn': '🗺️ Mapa',
@@ -4505,7 +4507,7 @@ it: {
                 'search-actions.title': 'Ricerca per azione',
                 'search-actions.subtitle': 'Trova azioni per competenza, luogo o tipo',
                 'sa.scope.all': 'Tutti i luoghi', 'sa.scope.local': 'Locale', 'sa.scope.regional': 'Regionale', 'sa.scope.national': 'Nazionale', 'sa.scope.international': 'Internazionale', 'sa.scope.worldwide': 'Mondiale', 'sa.type.all': 'Tutti i tipi', 'sa.type.onetime': 'Una tantum', 'sa.type.repeated': 'Ripetuto', 'sa.type.ongoing': 'Permanente', 'sa.paid.all': 'Tutte', 'sa.paid.yes': 'Retribuite', 'sa.paid.no': 'Volontarie', 'sa.found': '{count} azioni trovate',
-                'projects.search-actions': "\ud83d\udd0d Cerca per azione", 'projects.map-title': 'Progetti nel mondo', 'projects.count': '{count} progetti', 'projects.count-of': '{shown} / {total} progetti', 'projects.subproject-of': '\ud83d\udccb Sottoprogetto di: ',
+                'projects.search-actions': "\ud83d\udd0d Cerca per azione", 'projects.map-title': 'Progetti nel mondo', 'projects.count': '{count} progetti', 'projects.count-of': '{shown} / {total} progetti', 'projects.include-subprojects': '\ud83d\udccb Includi sotto-progetti', 'projects.subprojects-count': '{n} sotto-progetti', 'projects.subprojects-extra': '(+{n} sotto-progetti)', 'project.engage-hierarchy': 'Questa azione fa parte di', 'projects.subproject-of': '\ud83d\udccb Sottoprogetto di: ',
                 'projects.sort-date': '\ud83d\udcc5 Recenti', 'projects.sort-size': '\ud83d\udccf Dimensione', 'projects.sort-engaged': '\ud83d\udcc8 Impegnati', 'projects.sort-seuil': '\ud83c\udfaf Soglia', 'projects.sort-launched': '\ud83d\ude80 Lanciati', 'sa.search-placeholder': "Cerca un'azione...", 'sa.empty': 'Nessuna azione corrisponde ai tuoi criteri', 'common.back': '\u2190 Indietro', 'common.loading': 'Caricamento...', 'project.no-other-actions': 'Nessuna azione disponibile nei tuoi altri progetti.',
                 'projects.title': 'Progetti collettivi',
                 'projects.map-btn': '🗺️ Mappa',
@@ -5122,6 +5124,81 @@ hi: hi_TRANSLATIONS,
             loadProjects(currentSort);
         }
 
+        // -- Hierarchie parent / sous-projets ---------------------------------
+        var showSubProjects = false;
+        var _projIndex = {};
+        var _hierTotal = { roots: 0, subs: 0 };
+
+        function _buildProjectIndex(projects) {
+            _projIndex = {};
+            (projects || []).forEach(function(p) { _projIndex[p.id] = p; });
+            return _projIndex;
+        }
+        // Chaine d'ancetres [racine, ..., parent immediat] (n'inclut pas le projet)
+        function getAncestorChain(project) {
+            var chain = [], cur = project, guard = 0;
+            while (cur && cur.ParentProject && guard++ < 10) {
+                var par = _projIndex[cur.ParentProject.id] || { id: cur.ParentProject.id, title: cur.ParentProject.title };
+                chain.unshift(par);
+                cur = _projIndex[cur.ParentProject.id];
+            }
+            return chain;
+        }
+        // Seuil effectif = seuil propre + somme recursive des sous-projets
+        function getRollupThreshold(project, _seen) {
+            _seen = _seen || {};
+            if (!project || _seen[project.id]) return { needed: 0, signers: 0 };
+            _seen[project.id] = 1;
+            var needed = project.needed || 0, signers = project.signers || 0;
+            (project.SubProjects || []).forEach(function(sp) {
+                var child = _projIndex[sp.id];
+                if (child) { var r = getRollupThreshold(child, _seen); needed += r.needed; signers += r.signers; }
+            });
+            return { needed: needed, signers: signers };
+        }
+        function countDescendants(project, _seen) {
+            _seen = _seen || {};
+            if (!project || _seen[project.id]) return 0;
+            _seen[project.id] = 1;
+            var n = 0;
+            (project.SubProjects || []).forEach(function(sp) {
+                n += 1;
+                var child = _projIndex[sp.id];
+                if (child) n += countDescendants(child, _seen);
+            });
+            return n;
+        }
+        function _hierBadgeStyle(bg, fg, br) {
+            return 'display:inline-flex;align-items:center;gap:0.2rem;padding:2px 8px;border-radius:10px;font-size:0.68rem;font-weight:600;background:' + bg + ';color:' + fg + ';border:1px solid ' + br + ';margin-top:0.2rem';
+        }
+        // Badges de hierarchie d'une carte : chaine d'ancetres + nb de sous-projets
+        function _hierBadgesFor(p) {
+            var chain = getAncestorChain(p);
+            var out = '';
+            if (chain.length) {
+                var names = chain.map(function(a) { return getTranslatedTitle(a); }).join(' > ');
+                out += '<span style="' + _hierBadgeStyle('#e3f2fd', '#1565c0', '#bbdefb') + '" title="' + escapeHtml(names) + '">' + t('projects.subproject-of') + chain.map(function(a) { return escapeHtml(getTranslatedTitle(a)); }).join(' \u203a ') + '</span>';
+            }
+            var n = countDescendants(p);
+            if (n > 0) {
+                out += '<span style="' + _hierBadgeStyle('#f3e5f5', '#6a1b9a', '#e1bee7') + '">\ud83d\udccb ' + t('projects.subprojects-count', { n: n }) + '</span>';
+            }
+            return out;
+        }
+        function toggleSubProjectsFilter(btn) {
+            showSubProjects = !showSubProjects;
+            btn.classList.toggle('active-sort', showSubProjects);
+            loadProjects(currentSort);
+        }
+        function _hierCounterText(shownRoots) {
+            var txt = t('projects.count', { count: shownRoots });
+            if (_hierTotal.subs > 0) txt += ' ' + t('projects.subprojects-extra', { n: _hierTotal.subs });
+            return txt;
+        }
+        function _hideEngageHierarchy() {
+            var el = document.getElementById('engage-hier-banner');
+            if (el) { el.style.display = 'none'; el.innerHTML = ''; }
+        }
         function filterProjects() {
             const q = document.getElementById('project-search').value.toLowerCase();
             var visible = 0;
@@ -5144,7 +5221,7 @@ hi: hi_TRANSLATIONS,
             var counter = document.getElementById('project-counter');
             if (counter) {
                 if (q.length === 0 && !launchedFilterOn) {
-                    counter.textContent = visible + ' projets';
+                    counter.textContent = _hierCounterText(visible);
                 } else {
                     counter.textContent = visible + ' / ' + total + ' projets';
                 }
@@ -5322,18 +5399,30 @@ hi: hi_TRANSLATIONS,
                 const res = await fetch(`${API}/project/listData${uid ? '?userId=' + uid : ''}`);
                 const data = await res.json();
                 let projects = (data.projects || []).filter(function(p) { return p.isPublished !== false; });
+                // Index complet : necessaire pour remonter la chaine et agreger les seuils
+                _buildProjectIndex(projects);
+                _hierTotal = {
+                    roots: projects.filter(function(p) { return !p.ParentProject; }).length,
+                    subs:  projects.filter(function(p) { return !!p.ParentProject; }).length
+                };
+                // Seuils agreges : parent = seuil propre + somme recursive des sous-projets
+                projects.forEach(function(p) {
+                    var _r = getRollupThreshold(p);
+                    p._rollNeeded = _r.needed;
+                    p._rollSigners = _r.signers;
+                });
                 
                 // Sort
                 if (currentSort === 'size') {
                     projects.sort((a, b) => {
-                        const neededA = a.needed || 0;
-                        const neededB = b.needed || 0;
+                        const neededA = a._rollNeeded || 0;
+                        const neededB = b._rollNeeded || 0;
                         return projectSortDir * (neededB - neededA);
                     });
                 } else if (currentSort === 'engaged') {
                     projects.sort((a, b) => {
-                        const signedA = a.weighted || 0;
-                        const signedB = b.weighted || 0;
+                        const signedA = a._rollSigners || 0;
+                        const signedB = b._rollSigners || 0;
                         return projectSortDir * (signedB - signedA);
                     });
                 } else if (currentSort === 'scope') {
@@ -5341,12 +5430,12 @@ hi: hi_TRANSLATIONS,
                     projects.sort((a, b) => projectSortDir * ((scopeOrder[a.scope] || 9) - (scopeOrder[b.scope] || 9)));
                 } else if (currentSort === 'seuil') {
                     projects.sort((a, b) => {
-                        const neededA = a.needed || 0;
-                        const signedA = a.weighted || 0;
+                        const neededA = a._rollNeeded || 0;
+                        const signedA = a._rollSigners || 0;
                         const pctA = neededA > 0 ? Math.min(100, (signedA / neededA) * 100) : 0;
 
-                        const neededB = b.needed || 0;
-                        const signedB = b.weighted || 0;
+                        const neededB = b._rollNeeded || 0;
+                        const signedB = b._rollSigners || 0;
                         const pctB = neededB > 0 ? Math.min(100, (signedB / neededB) * 100) : 0;
 
                         return projectSortDir * (Math.abs(100 - pctA) - Math.abs(100 - pctB));
@@ -5359,6 +5448,10 @@ hi: hi_TRANSLATIONS,
                     projects.reverse();
                 }
                 
+                // Filtre hierarchie : racines seules par defaut (les sous-projets se decouvrent en descendant)
+                if (!showSubProjects) {
+                    projects = projects.filter(function(p) { return !p.ParentProject; });
+                }
                 // Apply scope filter
                 if (!projectScopeFilter.includes('all')) {
                     projects = projects.filter(function(p) { return projectScopeFilter.includes(p.scope); });
@@ -5391,9 +5484,9 @@ hi: hi_TRANSLATIONS,
                     return;
                 }
 
-                var header = document.getElementById('projects-header'); if(header) header.innerHTML = renderLabelFilterBar() + '<div id="project-counter" style="text-align:center;color:var(--gray);font-size:0.85rem;margin-bottom:0.5rem">' + t('projects.count', { count: projects.length }) + '</div><input type="text" id="project-search" placeholder="' + t('home.search') + '" style="display:block;width:100%;max-width:560px;margin:0 auto 1rem auto;padding:0.95rem 1.2rem 0.95rem 3rem;border:1px solid #dfe1e5;border-radius:28px;font-size:1.05rem;outline:none;background:white;color:var(--dark);box-shadow:0 1px 6px rgba(32,33,36,0.08);transition:all 0.2s;" onfocus="this.style.boxShadow=\'0 1px 8px rgba(32,33,36,0.18);border-color:rgba(223,225,229,0)\'" onblur="this.style.boxShadow=\'0 1px 6px rgba(32,33,36,0.08);border-color:#dfe1e5\'" oninput="filterProjects()">'; container.innerHTML = '<div class="project-list" id="project-list">' + projects.map(p => {
-                    const totalNeeded = p.needed || 0;
-                    const totalSigned = p.signers || 0;
+                var header = document.getElementById('projects-header'); if(header) header.innerHTML = renderLabelFilterBar() + '<div id="project-counter" style="text-align:center;color:var(--gray);font-size:0.85rem;margin-bottom:0.5rem">' + _hierCounterText(projects.length) + '</div><input type="text" id="project-search" placeholder="' + t('home.search') + '" style="display:block;width:100%;max-width:560px;margin:0 auto 1rem auto;padding:0.95rem 1.2rem 0.95rem 3rem;border:1px solid #dfe1e5;border-radius:28px;font-size:1.05rem;outline:none;background:white;color:var(--dark);box-shadow:0 1px 6px rgba(32,33,36,0.08);transition:all 0.2s;" onfocus="this.style.boxShadow=\'0 1px 8px rgba(32,33,36,0.18);border-color:rgba(223,225,229,0)\'" onblur="this.style.boxShadow=\'0 1px 6px rgba(32,33,36,0.08);border-color:#dfe1e5\'" oninput="filterProjects()">'; container.innerHTML = '<div class="project-list" id="project-list">' + projects.map(p => {
+                    const totalNeeded = p._rollNeeded || p.needed || 0;
+                    const totalSigned = p._rollSigners || p.signers || 0;
                     const pct = totalNeeded > 0 ? Math.min(100, Math.round((totalSigned / totalNeeded) * 100)) : 0;
                     const actionNames = '';
                     return `
@@ -5409,7 +5502,7 @@ hi: hi_TRANSLATIONS,
                             <p>${escapeHtml((getTranslatedDesc(p) || '').substring(0, 120))}${(getTranslatedDesc(p) || '').length > 120 ? '...' : ''}</p>
                         </div>
                         <div class="project-meta">
-                            <span class="card-scope-label">${scopeLabel(p.scope, p.location)}</span>${p.ParentProject ? '<span style="display:inline-flex;align-items:center;gap:0.2rem;padding:2px 8px;border-radius:10px;font-size:0.68rem;font-weight:600;background:#e3f2fd;color:#1565c0;border:1px solid #bbdefb;margin-top:0.2rem">' + t('projects.subproject-of') + escapeHtml(p.ParentProject.title) + '</span>' : ''}
+                            <span class="card-scope-label">${scopeLabel(p.scope, p.location)}</span>${_hierBadgesFor(p)}
                             <div style="display:flex;flex-wrap:wrap;gap:0.2rem;margin-top:0.2rem">${getLabelBadges(p.labels)}</div>${((p.hasPaid) || (p.SubProjects || []).some(sp => (sp.Actions || []).some(a => a.isPaid))) ? '<span style="display:inline-flex;align-items:center;gap:0.2rem;padding:2px 8px;border-radius:10px;font-size:0.72rem;font-weight:700;background:#d4edda;color:#155724;border:1px solid #c3e6cb;margin-top:0.2rem">💰 Rémunéré</span>' : ''}
                             <div class="card-bubble-wrap">
                                 <div class="card-bubble" style="background:${colorForBubble(pct/100).fill}">${pct}%${p.isLaunched ? ' 🚀' : ''}</div>
@@ -8281,6 +8374,7 @@ async function cpDeleteProject() {
                     sessionStorage.setItem('engage_data', JSON.stringify({ actionId, actionTitle, projectId, actionLocation: null }));
                     document.getElementById('engage-action-title').textContent = formatEngageCommitment(actionTitle, 0);
                     document.getElementById('engage-error').textContent = '';
+                    _hideEngageHierarchy();
                     document.getElementById('engage-submit-btn').disabled = false;
                     document.getElementById('engage-submit-btn').textContent = `Signer`;
                     
@@ -8297,6 +8391,27 @@ async function cpDeleteProject() {
                                 const res = await fetch(`${API}/project/readOneProjectById/${projectId}`, { headers: authToken ? { Authorization: "Bearer " + authToken } : {} });
                                 const data = await res.json();
                                 const project = data.project || data;
+                                // Hierarchie : montrer dans quoi on s'engage (chaine d'ancetres)
+                                (async function() {
+                                    var hierEl = document.getElementById('engage-hier-banner');
+                                    if (!hierEl) return;
+                                    try {
+                                        var chain = [], cur = project, guard = 0;
+                                        while (cur && cur.ParentProject && guard++ < 10) {
+                                            chain.unshift({ id: cur.ParentProject.id, title: cur.ParentProject.title });
+                                            var rp = await fetch(`${API}/project/readOneProjectById/${cur.ParentProject.id}`);
+                                            var dp = await rp.json();
+                                            cur = dp.project || dp;
+                                            if (!cur || !cur.id) break;
+                                        }
+                                        if (chain.length) {
+                                            hierEl.style.display = 'block';
+                                            hierEl.innerHTML = '\ud83d\udccb ' + t('project.engage-hierarchy') + ' <strong>' + chain.map(function(a) { return escapeHtml(a.title); }).join(' \u203a ') + '</strong>';
+                                        } else {
+                                            hierEl.style.display = 'none';
+                                        }
+                                    } catch (e) { hierEl.style.display = 'none'; }
+                                })();
                                 if (project && project.Actions) {
                                     const action = project.Actions.find(a => a.id === actionId);
                                     if (action) {
@@ -9692,7 +9807,7 @@ function openChatWithSigner(userId, username, projectName, actionsList) {
                             <p>${escapeHtml((getTranslatedDesc(p) || '').substring(0, 120))}${(getTranslatedDesc(p) || '').length > 120 ? '...' : ''}</p>
                         </div>
                         <div class="project-meta" style="display:flex;flex-direction:column;align-items:center;gap:0.4rem">
-                            <span class="card-scope-label">${scopeLabel(p.scope, p.location)}</span>${p.ParentProject ? '<span style="display:inline-flex;align-items:center;gap:0.2rem;padding:2px 8px;border-radius:10px;font-size:0.68rem;font-weight:600;background:#e3f2fd;color:#1565c0;border:1px solid #bbdefb;margin-top:0.2rem">' + t('projects.subproject-of') + escapeHtml(p.ParentProject.title) + '</span>' : ''}
+                            <span class="card-scope-label">${scopeLabel(p.scope, p.location)}</span>${_hierBadgesFor(p)}
                             <div style="display:flex;flex-wrap:wrap;gap:0.2rem;margin-top:0.2rem">${getLabelBadges(p.labels)}</div>${((p.Actions || []).some(a => a.isPaid) || (p.SubProjects || []).some(sp => (sp.Actions || []).some(a => a.isPaid))) ? '<span style="display:inline-flex;align-items:center;gap:0.2rem;padding:2px 8px;border-radius:10px;font-size:0.72rem;font-weight:700;background:#d4edda;color:#155724;border:1px solid #c3e6cb;margin-top:0.2rem">💰 Rémunéré</span>' : ''}
                             <div class="card-bubble-wrap">
                                 <div class="card-bubble" style="background:${colorForBubble(p._pct/100).fill}">${p._pct}%${p.isLaunched ? ' 🚀' : ''}</div>
