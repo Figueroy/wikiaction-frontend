@@ -8474,7 +8474,7 @@ async function cpDeleteProject() {
                     if (!container) return;
             
                     try {
-                        const res = await fetch(`${API}/project/readAllProjects`);
+                        const res = await fetch(`${API}/project/bubbleData`);
                         const data = await res.json();
                         const projects = (data.allProjects || data.projects || data || []).filter(function(p) { return p.isPublished !== false; });
                 
@@ -8482,8 +8482,8 @@ async function cpDeleteProject() {
                         const filteredProjects = bubbleScopeFilter.includes('all') ? projects : projects.filter(p => bubbleScopeFilter.includes(p.scope));
                 
                         const stats = filteredProjects.map(p => {
-                            const signers = rawSignerCount(p.Actions);
-                            const needed = (p.Actions || []).reduce((sum, a) => sum + (a.peopleNeeded || 1), 0);
+                            const signers = p.signers || 0;
+                            const needed = p.needed || 0;
                             const ratio = needed > 0 ? Math.min(1, signers / needed) : 0.5;
                             return { id: p.id, title: getTranslatedTitle(p), signers, needed, ratio, createdAt: p.createdAt || p.created_at || '' };
                         });
