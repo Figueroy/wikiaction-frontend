@@ -2239,6 +2239,20 @@ body.dark-theme .metro-tag-pill { background:#5a4a20; }
         .nav-right-header .wiki-lang-btn { color: var(--dark) !important; }
         body.dark-theme .wiki-lang-btn,
         body.dark-theme nav .nav-links .wiki-lang-btn { color: #ffffff !important; }
+
+        /* Langue : texte lisible en thème sombre (bat le color:#333 !important du reset) */
+        body.dark-theme .wiki-lang-dropdown button,
+        body.dark-theme .wiki-lang-dropdown button span { color: #e8e8e8 !important; }
+        body.dark-theme .wiki-lang-dropdown button.active-lang,
+        body.dark-theme .wiki-lang-dropdown button.active-lang span { color: #6db3f2 !important; }
+        /* Langue : ouverture au survol (pointeur fin uniquement ; le tactile garde le clic) */
+        @media (hover: hover) and (pointer: fine) {
+            .wiki-lang-wrap:hover .wiki-lang-dropdown { display: block; }
+        }
+        /* Pont invisible : évite la zone morte des 6px de margin-top entre bouton et menu */
+        .wiki-lang-dropdown::before {
+            content: ''; position: absolute; left: 0; right: 0; top: -8px; height: 8px;
+        }
 </style>
 
 <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
@@ -2264,11 +2278,11 @@ body.dark-theme .metro-tag-pill { background:#5a4a20; }
                     </svg>
                 </button>
                 <div class="wiki-lang-dropdown" id="lang-dropdown-desktop">
-                    <button data-lang="fr" onclick="switchLang('fr');closeLangDropdowns()"><span class="lang-code">FR</span><span>Français</span></button>
-                    <button data-lang="en" onclick="switchLang('en');closeLangDropdowns()"><span class="lang-code">EN</span><span>English</span></button>
-                    <button data-lang="es" onclick="switchLang('es');closeLangDropdowns()"><span class="lang-code">ES</span><span>Español</span></button>
-                    <button data-lang="it" onclick="switchLang('it');closeLangDropdowns()"><span class="lang-code">IT</span><span>Italiano</span></button>
-                    <button data-lang="hi" onclick="switchLang('hi');closeLangDropdowns()"><span class="lang-code">HI</span><span>हिन्दी</span></button>
+                    <button data-lang="fr" onclick="switchLang('fr');closeLangDropdowns()"><span>Français</span></button>
+                    <button data-lang="en" onclick="switchLang('en');closeLangDropdowns()"><span>English</span></button>
+                    <button data-lang="es" onclick="switchLang('es');closeLangDropdowns()"><span>Español</span></button>
+                    <button data-lang="it" onclick="switchLang('it');closeLangDropdowns()"><span>Italiano</span></button>
+                    <button data-lang="hi" onclick="switchLang('hi');closeLangDropdowns()"><span>हिन्दी</span></button>
                 </div>
             </div>
             <select id="lang-select" class="lang-select" onchange="switchLang(this.value)" style="padding:3px 8px;border:1px solid #ddd;border-radius:6px;background:white;font-size:1rem;cursor:pointer;display:none">
@@ -2292,11 +2306,11 @@ body.dark-theme .metro-tag-pill { background:#5a4a20; }
                         </svg>
                     </button>
                     <div class="wiki-lang-dropdown" id="lang-dropdown-mobile" style="left:0;right:auto">
-                        <button data-lang="fr" onclick="switchLang('fr');closeLangDropdowns()"><span class="lang-code">FR</span><span>Français</span></button>
-                        <button data-lang="en" onclick="switchLang('en');closeLangDropdowns()"><span class="lang-code">EN</span><span>English</span></button>
-                        <button data-lang="es" onclick="switchLang('es');closeLangDropdowns()"><span class="lang-code">ES</span><span>Español</span></button>
-                        <button data-lang="it" onclick="switchLang('it');closeLangDropdowns()"><span class="lang-code">IT</span><span>Italiano</span></button>
-                        <button data-lang="hi" onclick="switchLang('hi');closeLangDropdowns()"><span class="lang-code">HI</span><span>हिन्दी</span></button>
+                        <button data-lang="fr" onclick="switchLang('fr');closeLangDropdowns()"><span>Français</span></button>
+                        <button data-lang="en" onclick="switchLang('en');closeLangDropdowns()"><span>English</span></button>
+                        <button data-lang="es" onclick="switchLang('es');closeLangDropdowns()"><span>Español</span></button>
+                        <button data-lang="it" onclick="switchLang('it');closeLangDropdowns()"><span>Italiano</span></button>
+                        <button data-lang="hi" onclick="switchLang('hi');closeLangDropdowns()"><span>हिन्दी</span></button>
                     </div>
                 </div>
                 <select id="lang-select-mobile" class="lang-select" onchange="switchLang(this.value)" style="display:none">
@@ -4769,6 +4783,19 @@ hi: hi_TRANSLATIONS,
             document.querySelectorAll('.wiki-lang-dropdown').forEach(d => d.classList.remove('open'));
             document.querySelectorAll('.wiki-lang-btn').forEach(b => b.setAttribute('aria-expanded', 'false'));
         }
+
+        function markActiveLang() {
+            document.querySelectorAll('.wiki-lang-dropdown button').forEach(b => {
+                b.classList.toggle('active-lang', b.dataset.lang === currentLang);
+            });
+        }
+        if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+            document.querySelectorAll('.wiki-lang-wrap').forEach(w => {
+                w.addEventListener('mouseenter', markActiveLang);
+                w.addEventListener('mouseleave', closeLangDropdowns);
+            });
+        }
+        window.addEventListener('load', markActiveLang);
 
         // Close dropdown when clicking outside
         document.addEventListener('click', function(e) {
