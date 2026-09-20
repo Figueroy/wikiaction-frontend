@@ -2462,7 +2462,7 @@ body.dark-theme .metro-tag-pill { background:#5a4a20; }
                 </div>
                 <div class="form-group">
                     <label data-i18n="form.password-label">Mot de passe</label>
-                    <input type="password" id="signup-password" required data-i18n-placeholder="signup.password-placeholder" placeholder="Min. 8 caractères" minlength="8">
+                    <input type="password" id="signup-password" required data-i18n-placeholder="signup.password-placeholder" placeholder="Min. 6 caractères" minlength="6">
                 </div>
                 <div class="form-group">
                     <label data-i18n="signup.postal-label">Code postal</label>
@@ -3115,6 +3115,7 @@ document.addEventListener('click', function(e) {
         // ========== I18N ==========
         const LANGUAGES = ['fr', 'en', 'es', 'it', 'hi'];
         const hi_TRANSLATIONS = {
+                'project.actions-triggered': 'कार्य सक्रिय',
                 'project.actions-met': '{met}/{total} कार्य सक्रिय',
                 'project.launch-btn': '🚀 परियोजना शुरू करें',
                 'project.stop-btn': '⏸ परियोजना रोकें',
@@ -3245,7 +3246,7 @@ document.addEventListener('click', function(e) {
             'engage.unengage-info': 'आप किसी भी समय अपने डैशबोर्ड से अलग हो सकते हैं।', 'engage.email-notif': 'आपको एक ईमेल प्राप्त होगा:', 'engage.notif-update': 'प्रत्येक परियोजना अपडेट के लिए', 'engage.notif-confirm': 'आपकी प्रतिबद्धता के तुरंत बाद पुष्टि', 'engage.notif-threshold': 'जब 50% और 95% सीमा तक पहुंच जाए', 'engage.unengage-reminder': 'आप किसी भी समय अपने डैशबोर्ड से अलग हो सकते हैं।', 'engage.address-label': 'आपका डाक पता', 'engage.address-placeholder': 'नंबर, सड़क, शहर, डाक कोड', 'engage.address-hint': 'आवश्यक क्योंकि यह कार्रवाई आपके घर पर होती है',
             'login.title': 'लॉगिन', 'login.btn': 'लॉगिन', 'login.link': 'खाता नहीं?',
             'signup.title': 'पंजीकरण', 'signup.btn': 'पंजीकरण', 'signup.link': 'पहले से खाता है?', 'signup.postal-label': 'पोस्टल कोड', 'signup.postal-placeholder': 'उदा: 110001',
-            'signup.password-placeholder': 'न्यूनतम 8 अक्षर',
+            'signup.password-placeholder': 'न्यूनतम 6 अक्षर',
             'form.email-label': 'ईमेल', 'form.email-placeholder': 'आपका ईमेल',
             'form.username-label': 'उपयोगकर्ता नाम', 'form.username-placeholder': 'आपका उपयोगकर्ता नाम',
             'form.password-label': 'पासवर्ड', 'form.password-placeholder': 'आपका पासवर्ड',
@@ -3456,6 +3457,7 @@ document.addEventListener('click', function(e) {
         };
         const TRANSLATIONS = {
             fr: {
+                'project.actions-triggered': 'actions déclenchées',
                 'project.actions-met': '{met}/{total} actions déclenchées',
                 'project.launch-btn': '🚀 Lancer le projet',
                 'project.stop-btn': '⏸ Arrêter le projet',
@@ -3553,7 +3555,7 @@ document.addEventListener('click', function(e) {
                 'form.username-placeholder': 'Votre pseudo',
                 'form.lang-en': 'English',
                 'form.lang-fr': 'Français',
-                'signup.password-placeholder': 'Min. 8 caractères',
+                'signup.password-placeholder': 'Min. 6 caractères',
                 'action.participants': '{signed}/{needed} participants',
                 'action.engaged': 'engagés',
                 'action.flexible': 'Flexible',
@@ -3800,6 +3802,7 @@ document.addEventListener('click', function(e) {
                 'project.create-subproject': 'Créer un sous-projet',
             },
 en: {
+                'project.actions-triggered': 'actions triggered',
                 'project.actions-met': '{met}/{total} actions triggered',
                 'project.launch-btn': '🚀 Launch project',
                 'project.stop-btn': '⏸ Stop project',
@@ -3904,7 +3907,7 @@ en: {
                 'form.username-placeholder': 'Your username',
                 'form.lang-en': 'English',
                 'form.lang-fr': 'French',
-                'signup.password-placeholder': 'Min. 8 characters',
+                'signup.password-placeholder': 'Min. 6 characters',
                 'action.participants': '{signed}/{needed} participants',
                 'action.engaged': 'engaged',
                 'action.flexible': 'Flexible',
@@ -4169,6 +4172,7 @@ en: {
                 'project.create-subproject': 'Create sub-project',
             },
 es: {
+                'project.actions-triggered': 'acciones activadas',
                 'project.actions-met': '{met}/{total} acciones activadas',
                 'project.launch-btn': '🚀 Lanzar el proyecto',
                 'project.stop-btn': '⏸ Detener el proyecto',
@@ -4280,7 +4284,7 @@ es: {
                 'form.username-placeholder': 'Tu usuario',
                 'form.lang-en': 'Inglés',
                 'form.lang-fr': 'Francés',
-                'signup.password-placeholder': 'Min. 8 caracteres',
+                'signup.password-placeholder': 'Min. 6 caracteres',
                 'action.participants': '{signed}/{needed} participantes',
                 'action.engaged': 'comprometidos',
                 'action.flexible': 'Flexible',
@@ -4524,6 +4528,7 @@ es: {
                 'project.create-subproject': 'Crear subproyecto',
             },
 it: {
+                'project.actions-triggered': 'azioni attivate',
                 'project.actions-met': '{met}/{total} azioni attivate',
                 'project.launch-btn': '🚀 Avvia il progetto',
                 'project.stop-btn': '⏸ Ferma il progetto',
@@ -4654,7 +4659,7 @@ it: {
                 'form.username-placeholder': 'Il tuo nome utente',
                 'form.lang-en': 'Inglese',
                 'form.lang-fr': 'Francese',
-                'signup.password-placeholder': 'Min. 8 caratteri',
+                'signup.password-placeholder': 'Min. 6 caratteri',
                 'action.participants': '{signed}/{needed} partecipanti',
                 'action.engaged': 'impegnati',
                 'action.flexible': 'Flessibile',
@@ -7111,8 +7116,13 @@ hi: hi_TRANSLATIONS,
                 let totalSigned = rawSignerCount(actions);
                 let totalNeeded = actions.reduce(function(s, a) { return s + (a.peopleNeeded || 0); }, 0);
 
-                // Update efficiency gauge (use isLaunched to force green if project was launched)
-                updateEfficiencyGauge(id, totalSigned, totalNeeded, project.isLaunched);
+                // La jauge suit les ACTIONS DECLENCHEES, pas la somme des engagements :
+                // 60 engages / 36 de seuil cumule affichait 100 % alors que 3 actions sur 7
+                // etaient vides. Un projet ne progresse qu'action par action.
+                const _progActions = actions.filter(function(a) { return (a.peopleNeeded || 0) > 0; });
+                const _progMet = _progActions.filter(function(a) { return getActionSignedCount(a) >= a.peopleNeeded; }).length;
+
+                updateEfficiencyGauge(id, totalSigned, totalNeeded, project.isLaunched, _progMet, _progActions.length);
                 // Load project map
                 loadProjectMap(id, project.scope, project.location, actions);
 
@@ -8723,8 +8733,8 @@ async function cpDeleteProject() {
                                 submitBtn.textContent = `Signer`;
                                 return;
                             }
-                            if (!password || password.length < 8) {
-                                errEl.textContent = 'Veuillez choisir un mot de passe (au moins 8 caractères)';
+                            if (!password || password.length < 4) {
+                                errEl.textContent = 'Veuillez choisir un mot de passe (au moins 4 caractères)';
                                 submitBtn.disabled = false;
                                 submitBtn.textContent = `Signer`;
                                 return;
@@ -9237,12 +9247,15 @@ function openChatWithSigner(userId, username, projectName, actionsList) {
         }
 
         // ========== EFFICIENCY GAUGE ==========
-        function updateEfficiencyGauge(projectId, totalSigned, totalNeeded, forceGreen) {
+        function updateEfficiencyGauge(projectId, totalSigned, totalNeeded, forceGreen, actionsMet, actionsTotal) {
             const inner = document.getElementById(`eff-inner-${projectId}`);
             const text = document.getElementById(`eff-text-${projectId}`);
             if (!inner || !text) return;
 
-            const ratio = totalNeeded > 0 ? Math.min(1, totalSigned / totalNeeded) : 0;
+            // Priorite a la progression par action ; repli sur la somme si non fournie
+            const ratio = (typeof actionsTotal === 'number' && actionsTotal > 0)
+                ? Math.min(1, actionsMet / actionsTotal)
+                : (totalNeeded > 0 ? Math.min(1, totalSigned / totalNeeded) : 0);
             const pct = Math.round(ratio * 100);
             const outer = inner.parentElement;
             let outerSize = outer ? outer.offsetWidth : 0;
@@ -9262,7 +9275,12 @@ function openChatWithSigner(userId, username, projectName, actionsList) {
             inner.style.border = '2px solid rgba(0,0,0,0.15)';
 
             const displaySigned = Math.round(totalSigned);
-            text.innerHTML = `<strong>${displaySigned}</strong> / ${totalNeeded} ${t('home.bubble-engaged')}<br><span style="font-size:0.75rem;color:var(--gray)">${t('project.threshold')} : ${pct}%</span>`;
+            if (typeof actionsTotal === 'number' && actionsTotal > 0) {
+                text.innerHTML = `<strong>${actionsMet}</strong> / ${actionsTotal} ${t('project.actions-triggered')}<br>`
+                    + `<span style="font-size:0.75rem;color:var(--gray)">${displaySigned} ${t('home.bubble-engaged')} \u00b7 ${pct}%</span>`;
+            } else {
+                text.innerHTML = `<strong>${displaySigned}</strong> / ${totalNeeded} ${t('home.bubble-engaged')}<br><span style="font-size:0.75rem;color:var(--gray)">${t('project.threshold')} : ${pct}%</span>`;
+            }
         }
 
         // Share on Facebook: native app on mobile, web fallback on desktop
