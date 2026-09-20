@@ -1251,6 +1251,8 @@
             border-radius: 50%;
             display: flex; align-items: center; justify-content: center;
             cursor: pointer;
+            text-decoration: none;
+            color: inherit;
             transition: transform 0.15s ease;
             border: 2px solid rgba(0,0,0,0.15);
             -webkit-tap-highlight-color: transparent;
@@ -8562,11 +8564,12 @@ async function cpDeleteProject() {
                     
                             const colors = colorForBubble(p.ratio);
                             const d = p.r * 2;
-                            const el = document.createElement('div');
+                            const el = document.createElement('a');
                             el.className = 'bubble';
                             el.id = `bubble-${i}`;
-                            el.style.cssText = `left:${x - p.r}px;top:${y - p.r}px;width:${d}px;height:${d}px;background:${colors.fill};`;
-                            el.onclick = () => { if (p.id) viewProject(p.id); };
+                            if (p.id) el.href = basePath + '/projets/' + p.id;
+                            el.style.cssText = `left:${x - p.r}px;top:${y - p.r}px;width:${d}px;height:${d}px;background:${colors.fill};text-decoration:none;color:inherit;`;
+                            el.onclick = (e) => { e.preventDefault(); if (p.id) viewProject(p.id); };
                             el.onmouseenter = function() {
                                 if ('ontouchstart' in window) return;
                                 var lbl = this.querySelector('.bubble-label');
