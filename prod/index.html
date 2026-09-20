@@ -1714,6 +1714,9 @@ body.dark-theme .cp-trans-field-wrap label { color: #888; }
     .about-law-ref { font-style: italic; font-size: 0.9rem; color: var(--gold-dark); margin-bottom: 1.5rem; }
     .about-contact-block { background: var(--warm-2); padding: 1rem 1.2rem; border-radius: 8px; border-left: 3px solid var(--gold); margin: 0.8rem 0; }
     .about-last-updated { font-size: 0.85rem; color: var(--gray); font-style: italic; margin-top: 1rem; }
+    /* Liens (courriels) de la page À propos : couleur par défaut du navigateur illisible en thème sombre */
+    .about-section a { color: var(--gold-dark); text-decoration: underline; }
+    body.dark-theme .about-section a { color: var(--gold); }
     /* Dark theme */
     body.dark-theme .about-hero { border-bottom-color: #333; }
     body.dark-theme .about-hero h1 { color: var(--dark); }
@@ -2406,7 +2409,7 @@ body.dark-theme .metro-tag-pill { background:#5a4a20; }
     <!-- PROJECTS LIST PAGE -->
     <div class="page" id="page-projects">
         <div class="section">
-            <div style="display:flex;align-items:center;justify-content:center;gap:0.6rem;flex-wrap:wrap;margin-bottom:0.3rem"><h2 class="section-title" data-i18n="projects.title" style="margin-bottom:0">Projets collectifs</h2><button onclick="showWorldMap()" id="btn-world-map" class="sort-btn" style="border-color:var(--gold);color:var(--gold-dark);margin:0;padding:0.3rem 0.7rem;font-size:0.85rem" data-i18n="projects.map-btn">ðºï¸ Carte</button><button onclick="navigate('search-actions')" class="sort-btn" style="border-color:#28a745;color:#155724;margin:0;padding:0.3rem 0.7rem;font-size:0.85rem;background:#d4edda">🔍 Recherche par action</button></div>
+            <div style="display:flex;align-items:center;justify-content:center;gap:0.6rem;flex-wrap:wrap;margin-bottom:0.3rem"><h2 class="section-title" data-i18n="projects.title" style="margin-bottom:0">Projets collectifs</h2><button onclick="showWorldMap()" id="btn-world-map" class="sort-btn" style="border-color:var(--gold);color:var(--gold-dark);margin:0;padding:0.3rem 0.7rem;font-size:0.85rem" data-i18n="projects.map-btn">ðºï¸ Carte</button><button onclick="navigate('search-actions')" data-i18n="projects.search-actions" class="sort-btn" style="border-color:#28a745;color:#155724;margin:0;padding:0.3rem 0.7rem;font-size:0.85rem;background:#d4edda">🔍 Recherche par action</button></div>
             <p class="section-subtitle" data-i18n="projects.subtitle">Explorez les projets en cours et engagez-vous</p>
 
             <div id="projects-header"></div>
@@ -2419,11 +2422,11 @@ body.dark-theme .metro-tag-pill { background:#5a4a20; }
                 <button onclick="setProjectScopeFilter('mondiale')" id="proj-scope-mondiale" class="scope-btn" data-i18n="home.scope-mondiale">Mondiaux</button>
             </div>
             <div style="display:flex;justify-content:center;gap:0.4rem;margin-bottom:1rem;flex-wrap:wrap">
-                <button onclick="loadProjects('date')" id="sort-date" class="sort-btn active-sort">📅 Récents</button>
-                <button onclick="loadProjects('size')" id="sort-size" class="sort-btn">📏 Taille</button>
-                <button onclick="loadProjects('engaged')" id="sort-engaged" class="sort-btn">📈 Engagés</button>
-                <button onclick="loadProjects('seuil')" id="sort-seuil" class="sort-btn">🎯 Seuil</button>
-                <button onclick="toggleLaunchedFilter(this)" id="sort-launched" class="sort-btn">🚀 Lancés</button>
+                <button onclick="loadProjects('date')" id="sort-date" data-i18n="projects.sort-date" class="sort-btn active-sort">📅 Récents</button>
+                <button onclick="loadProjects('size')" id="sort-size" data-i18n="projects.sort-size" class="sort-btn">📏 Taille</button>
+                <button onclick="loadProjects('engaged')" id="sort-engaged" data-i18n="projects.sort-engaged" class="sort-btn">📈 Engagés</button>
+                <button onclick="loadProjects('seuil')" id="sort-seuil" data-i18n="projects.sort-seuil" class="sort-btn">🎯 Seuil</button>
+                <button onclick="toggleLaunchedFilter(this)" id="sort-launched" data-i18n="projects.sort-launched" class="sort-btn">🚀 Lancés</button>
                 <button onclick="loadProjects('votes')" id="sort-votes" class="sort-btn" data-i18n="projects.sort-votes">🔥 Prioritaires</button>
             </div>
             <div id="projects-list">
@@ -2646,7 +2649,7 @@ body.dark-theme .metro-tag-pill { background:#5a4a20; }
     <!-- ENGAGE/SIGN PAGE -->
     <div class="page" id="page-engage">
         <div class="form-container" style="max-width:500px;margin:2rem auto;padding:2rem">
-            <button type="button" onclick="history.back()" style="display:inline-flex;align-items:center;gap:0.4rem;background:none;border:1px solid var(--gray-light,#ccc);color:var(--gray);padding:0.4rem 1rem;border-radius:8px;font-size:0.9rem;cursor:pointer;margin-bottom:1rem">← Retour</button>
+            <button type="button" onclick="history.back()" data-i18n="common.back" style="display:inline-flex;align-items:center;gap:0.4rem;background:none;border:1px solid var(--gray-light,#ccc);color:var(--gray);padding:0.4rem 1rem;border-radius:8px;font-size:0.9rem;cursor:pointer;margin-bottom:1rem">← Retour</button>
             <h2 style="text-align:center;color:var(--gold-dark)" data-i18n="engage.title">Contrat d'engagement</h2>
             <p style="text-align:center;color:var(--gray);margin-bottom:1.5rem" id="engage-action-title"></p>
             <div id="engage-action-detail" style="background:var(--warm-2);border-radius:10px;padding:1rem;margin-bottom:1.5rem;border:1px solid #eee;font-size:0.9rem;display:none">
@@ -2730,11 +2733,11 @@ body.dark-theme .metro-tag-pill { background:#5a4a20; }
             <div id="dash-content-projects" style="display:none">
                 <h3 style="margin-bottom:0.8rem;color:var(--dark);border-bottom:2px solid var(--gold-light);padding-bottom:0.4rem" data-i18n="dashboard.my-projects">Mes projets créés</h3>
                     <div style="display:flex;gap:0.3rem;margin-bottom:0.5rem;flex-wrap:wrap">
-                        <button onclick="loadMyProjects('date')" id="dash-sort-date" class="sort-btn active-sort">📅 Récents</button>
-                        <button onclick="loadMyProjects('size')" id="dash-sort-size" class="sort-btn">📏 Taille</button>
-                        <button onclick="loadMyProjects('engaged')" id="dash-sort-engaged" class="sort-btn">📈 Engagés</button>
-                        <button onclick="loadMyProjects('seuil')" id="dash-sort-seuil" class="sort-btn">🎯 Seuil</button>
-                        <button onclick="toggleDashLaunchedFilter(this)" id="dash-sort-launched" class="sort-btn">🚀 Lancés</button>
+                        <button onclick="loadMyProjects('date')" id="dash-sort-date" data-i18n="projects.sort-date" class="sort-btn active-sort">📅 Récents</button>
+                        <button onclick="loadMyProjects('size')" id="dash-sort-size" data-i18n="projects.sort-size" class="sort-btn">📏 Taille</button>
+                        <button onclick="loadMyProjects('engaged')" id="dash-sort-engaged" data-i18n="projects.sort-engaged" class="sort-btn">📈 Engagés</button>
+                        <button onclick="loadMyProjects('seuil')" id="dash-sort-seuil" data-i18n="projects.sort-seuil" class="sort-btn">🎯 Seuil</button>
+                        <button onclick="toggleDashLaunchedFilter(this)" id="dash-sort-launched" data-i18n="projects.sort-launched" class="sort-btn">🚀 Lancés</button>
                     </div>
                     <div style="display:flex;gap:0.3rem;margin-bottom:0.8rem;flex-wrap:wrap">
                         <button onclick="setDashProjectScopeFilter('all')" id="dash-scope-all" class="scope-btn active-scope" data-i18n="home.scope-all">Tous</button>
@@ -2844,20 +2847,20 @@ body.dark-theme .metro-tag-pill { background:#5a4a20; }
     <div class="page" id="page-search-actions">
         <div style="max-width:1000px;margin:0 auto;padding:1rem">
             <div style="margin-bottom:1.5rem">
-                <button onclick="navigate('projects')" style="background:none;border:none;cursor:pointer;font-size:0.95rem;color:var(--gold-dark);padding:0;margin-bottom:0.5rem">&larr; Retour</button>
+                <button onclick="navigate('projects')" data-i18n="common.back" style="background:none;border:none;cursor:pointer;font-size:0.95rem;color:var(--gold-dark);padding:0;margin-bottom:0.5rem">&larr; Retour</button>
                 <h2 style="margin:0.3rem 0 0;text-align:center" data-i18n="search-actions.title">Recherche par action</h2>
                 <p style="color:var(--gray);font-size:0.9rem;margin:0;text-align:center" data-i18n="search-actions.subtitle">Trouvez des actions par comp&eacute;tence, lieu ou type</p>
             </div>
             <div style="margin-bottom:1.2rem">
-                <input type="text" id="sa-search-input" placeholder="Rechercher une action..." style="display:block;width:100%;max-width:560px;margin:0 auto;padding:0.95rem 1.2rem;border:1px solid #dfe1e5;border-radius:28px;font-size:1.05rem;outline:none;background:white;color:var(--dark);box-shadow:0 1px 6px rgba(32,33,36,0.08);transition:all 0.2s;" onfocus="this.style.boxShadow='0 1px 8px rgba(32,33,36,0.18)';this.style.borderColor='rgba(223,225,229,0)'" onblur="this.style.boxShadow='0 1px 6px rgba(32,33,36,0.08)';this.style.borderColor='#dfe1e5'" oninput="filterActions()">
+                <input type="text" id="sa-search-input" data-i18n-placeholder="sa.search-placeholder" placeholder="Rechercher une action..." style="display:block;width:100%;max-width:560px;margin:0 auto;padding:0.95rem 1.2rem;border:1px solid #dfe1e5;border-radius:28px;font-size:1.05rem;outline:none;background:white;color:var(--dark);box-shadow:0 1px 6px rgba(32,33,36,0.08);transition:all 0.2s;" onfocus="this.style.boxShadow='0 1px 8px rgba(32,33,36,0.18)';this.style.borderColor='rgba(223,225,229,0)'" onblur="this.style.boxShadow='0 1px 6px rgba(32,33,36,0.08)';this.style.borderColor='#dfe1e5'" oninput="filterActions()">
             </div>
             <div id="sa-filters-container"></div>
             <div id="sa-count" style="text-align:center;color:var(--gray);font-size:0.85rem;margin-bottom:0.8rem"></div>
             <div id="sa-results" class="project-list"></div>
-            <div id="sa-loading" style="text-align:center;padding:3rem;color:var(--gray)">Chargement des actions...</div>
+            <div id="sa-loading" style="text-align:center;padding:3rem;color:var(--gray)" data-i18n="common.loading">Chargement...</div>
             <div id="sa-empty" style="text-align:center;padding:3rem;color:var(--gray);display:none">
                 <div style="font-size:2rem;margin-bottom:0.5rem">&#128269;</div>
-                Aucune action ne correspond &agrave; vos crit&egrave;res
+                <span data-i18n="sa.empty">Aucune action ne correspond &agrave; vos crit&egrave;res</span>
             </div>
         </div>
     </div>
@@ -3141,6 +3144,8 @@ document.addEventListener('click', function(e) {
                 'search-actions.title': 'कार्रवाई द्वारा खोजें',
                 'search-actions.subtitle': 'कौशल, स्थान या प्रकार के अनुसार कार्रवाइयाँ खोजें',
                 'sa.scope.all': '\u0938\u092d\u0940 \u0938\u094d\u0925\u093e\u0928', 'sa.scope.local': '\u0938\u094d\u0925\u093e\u0928\u093f\u0915', 'sa.scope.regional': '\u0915\u094d\u0937\u0947\u0924\u094d\u0930\u0940\u092f', 'sa.scope.national': '\u0930\u093e\u0937\u094d\u091f\u094d\u0930\u0940\u092f', 'sa.scope.international': '\u0905\u0902\u0924\u0930\u094d\u0930\u093e\u0937\u094d\u091f\u094d\u0930\u0940\u092f', 'sa.scope.worldwide': '\u0935\u0948\u0936\u094d\u0935\u093f\u0915', 'sa.type.all': '\u0938\u092d\u0940 \u092a\u094d\u0930\u0915\u093e\u0930', 'sa.type.onetime': '\u090f\u0915\u0915\u093e\u0932\u093f\u0915', 'sa.type.repeated': '\u092a\u0941\u0928\u0930\u093e\u0935\u0943\u0924\u094d\u0924', 'sa.type.ongoing': '\u0938\u094d\u0925\u093e\u092f\u0940', 'sa.paid.all': '\u0938\u092d\u0940', 'sa.paid.yes': '\u0938\u0935\u0947\u0924\u0928', 'sa.paid.no': '\u0938\u094d\u0935\u0948\u091a\u094d\u091b\u093f\u0915', 'sa.found': '{count} \u0915\u093e\u0930\u094d\u0930\u0935\u093e\u0907\u092f\u093e\u0901 \u092e\u093f\u0932\u0940\u0902',
+                'projects.search-actions': '🔍 कार्य से खोजें', 'projects.count': '{count} परियोजनाएँ', 'projects.count-of': '{shown} / {total} परियोजनाएँ', 'projects.subproject-of': '📋 उप-परियोजना: ',
+                'projects.sort-date': '📅 हाल के', 'projects.sort-size': '📏 आकार', 'projects.sort-engaged': '📈 प्रतिबद्ध', 'projects.sort-seuil': '🎯 सीमा', 'projects.sort-launched': '🚀 शुरू किए गए', 'sa.search-placeholder': 'कोई कार्य खोजें...', 'sa.empty': 'आपके मानदंड से कोई कार्य मेल नहीं खाता', 'common.back': '← वापस', 'common.loading': 'लोड हो रहा है...', 'project.no-other-actions': 'आपके अन्य परियोजनाओं में कोई कार्य उपलब्ध नहीं है।',
             'projects.map-btn': '🗺️ नक्शा',
             'projects.sort-votes': '🔥 प्राथमिक',
             'projects.upvote': 'सकारात्मक वोट',
@@ -3154,7 +3159,7 @@ document.addEventListener('click', function(e) {
             'project.created-by': '{date} को {user} द्वारा बनाया गया',
             'project.delegated-to': '{date} को {user} को सौंपा गया',
             'project.same-collection': 'इस संग्रह की अन्य परियोजनाएं',
-            'forum.button': 'सामूहिक अंशांकन', 'forum.title': 'चर्चा', 'forum.back': 'परियोजना पर वापस जाएं',
+            'forum.button': 'समर्पित फ़ोरम', 'forum.title': 'चर्चा', 'forum.back': 'परियोजना पर वापस जाएं',
             'forum.publish': 'प्रकाशित करें', 'forum.input-placeholder': 'आपका तर्क (न्यूनतम 10 अक्षर)',
             'forum.top': 'सर्वश्रेष्ठ', 'forum.recent': 'नवीनतम',
             'forum.empty': 'अभी तक कोई तर्क नहीं।',
@@ -3499,6 +3504,8 @@ document.addEventListener('click', function(e) {
                 'search-actions.title': 'Recherche par action',
                 'search-actions.subtitle': 'Trouvez des actions par compétence, lieu ou type',
                 'sa.scope.all': 'Tous lieux', 'sa.scope.local': 'Local', 'sa.scope.regional': 'R\u00e9gional', 'sa.scope.national': 'National', 'sa.scope.international': 'International', 'sa.scope.worldwide': 'Mondial', 'sa.type.all': 'Tous types', 'sa.type.onetime': 'Ponctuel', 'sa.type.repeated': 'R\u00e9p\u00e9t\u00e9', 'sa.type.ongoing': 'Permanent', 'sa.paid.all': 'Toutes', 'sa.paid.yes': 'R\u00e9mun\u00e9r\u00e9es', 'sa.paid.no': 'B\u00e9n\u00e9voles', 'sa.found': '{count} actions trouv\u00e9es',
+                'projects.search-actions': '\ud83d\udd0d Recherche par action', 'projects.count': '{count} projets', 'projects.count-of': '{shown} / {total} projets', 'projects.subproject-of': '\ud83d\udccb Sous-projet de : ',
+                'projects.sort-date': '\ud83d\udcc5 R\u00e9cents', 'projects.sort-size': '\ud83d\udccf Taille', 'projects.sort-engaged': '\ud83d\udcc8 Engag\u00e9s', 'projects.sort-seuil': '\ud83c\udfaf Seuil', 'projects.sort-launched': '\ud83d\ude80 Lanc\u00e9s', 'sa.search-placeholder': 'Rechercher une action...', 'sa.empty': 'Aucune action ne correspond \u00e0 vos crit\u00e8res', 'common.back': '\u2190 Retour', 'common.loading': 'Chargement...', 'project.no-other-actions': 'Aucune action disponible dans vos autres projets.',
                 'projects.title': 'Projets collectifs',
                 'projects.map-btn': '🗺️ Carte',
                 'projects.sort-votes': '🔥 Prioritaires',
@@ -3517,7 +3524,7 @@ document.addEventListener('click', function(e) {
                 'home.scope-all': 'Tous', 'home.scope-local': 'Locaux', 'home.scope-regional': 'Régionaux', 'home.scope-national': 'Nationaux', 'home.scope-international': 'Internationaux', 'home.scope-mondiale': 'Mondiaux',
                 'home.bubble-legend': 'Seuil',
                 'home.intro': 'Wikiaction est une plateforme expérimentale d\'engagement collectif. Au lieu de vous demander d\'agir tout de suite, nous vous proposons de conditionner votre engagement à l\'efficacité d\'un projet collectif. Les engagements prennent effet lorsque suffisamment de personnes sont mobilisées.',
-                'forum.button': 'Calibrage collectif', 'forum.publish': 'Publier',
+                'forum.button': 'Forum dédié', 'forum.publish': 'Publier',
                 'forum.input-placeholder': 'Votre argument (min 10 car.)',
                 'forum.back': 'Retour au projet', 'forum.top': 'Les mieux notes',
                 'forum.delete': 'Supprimer', 'forum.confirm-delete': 'Supprimer cet argument ?',
@@ -3846,6 +3853,8 @@ en: {
                 'search-actions.title': 'Search by action',
                 'search-actions.subtitle': 'Find actions by skill, location or type',
                 'sa.scope.all': 'All locations', 'sa.scope.local': 'Local', 'sa.scope.regional': 'Regional', 'sa.scope.national': 'National', 'sa.scope.international': 'International', 'sa.scope.worldwide': 'Worldwide', 'sa.type.all': 'All types', 'sa.type.onetime': 'One-time', 'sa.type.repeated': 'Repeated', 'sa.type.ongoing': 'Ongoing', 'sa.paid.all': 'All', 'sa.paid.yes': 'Paid', 'sa.paid.no': 'Volunteer', 'sa.found': '{count} actions found',
+                'projects.search-actions': '\ud83d\udd0d Search by action', 'projects.count': '{count} projects', 'projects.count-of': '{shown} / {total} projects', 'projects.subproject-of': '\ud83d\udccb Sub-project of: ',
+                'projects.sort-date': '\ud83d\udcc5 Recent', 'projects.sort-size': '\ud83d\udccf Size', 'projects.sort-engaged': '\ud83d\udcc8 Engaged', 'projects.sort-seuil': '\ud83c\udfaf Threshold', 'projects.sort-launched': '\ud83d\ude80 Launched', 'sa.search-placeholder': 'Search for an action...', 'sa.empty': 'No action matches your criteria', 'common.back': '\u2190 Back', 'common.loading': 'Loading...', 'project.no-other-actions': 'No action available in your other projects.',
                 'projects.title': 'Collective projects',
                 'projects.map-btn': '🗺️ Map',
                 'projects.sort-votes': '🔥 Top rated',
@@ -3864,7 +3873,7 @@ en: {
                 'home.scope-all': 'All', 'home.scope-local': 'Local', 'home.scope-regional': 'Regional', 'home.scope-national': 'National', 'home.scope-international': 'International', 'home.scope-mondiale': 'Global',
                 'home.bubble-legend': 'Threshold',
                 'home.intro': 'Wikiaction is an experimental collective engagement platform. Instead of asking you to act right away, we let you condition your commitment on the effectiveness of a collective project. Commitments take effect when enough people are mobilized.',
-                'forum.button': 'Collective calibration', 'forum.publish': 'Publish',
+                'forum.button': 'Dedicated forum', 'forum.publish': 'Publish',
                 'forum.input-placeholder': 'Your argument (min 10 chars)',
                 'forum.back': 'Back to project', 'forum.top': 'Best rated',
                 'forum.delete': 'Delete', 'forum.confirm-delete': 'Delete this comment?',
@@ -4170,6 +4179,8 @@ es: {
                 'search-actions.title': 'Búsqueda por acción',
                 'search-actions.subtitle': 'Encuentra acciones por competencia, lugar o tipo',
                 'sa.scope.all': 'Todos los lugares', 'sa.scope.local': 'Local', 'sa.scope.regional': 'Regional', 'sa.scope.national': 'Nacional', 'sa.scope.international': 'Internacional', 'sa.scope.worldwide': 'Mundial', 'sa.type.all': 'Todos los tipos', 'sa.type.onetime': 'Puntual', 'sa.type.repeated': 'Repetido', 'sa.type.ongoing': 'Permanente', 'sa.paid.all': 'Todas', 'sa.paid.yes': 'Remuneradas', 'sa.paid.no': 'Voluntarias', 'sa.found': '{count} acciones encontradas',
+                'projects.search-actions': '\ud83d\udd0d Buscar por acci\u00f3n', 'projects.count': '{count} proyectos', 'projects.count-of': '{shown} / {total} proyectos', 'projects.subproject-of': '\ud83d\udccb Subproyecto de: ',
+                'projects.sort-date': '\ud83d\udcc5 Recientes', 'projects.sort-size': '\ud83d\udccf Tama\u00f1o', 'projects.sort-engaged': '\ud83d\udcc8 Comprometidos', 'projects.sort-seuil': '\ud83c\udfaf Umbral', 'projects.sort-launched': '\ud83d\ude80 Lanzados', 'sa.search-placeholder': 'Buscar una acci\u00f3n...', 'sa.empty': 'Ninguna acci\u00f3n coincide con tus criterios', 'common.back': '\u2190 Volver', 'common.loading': 'Cargando...', 'project.no-other-actions': 'No hay acciones disponibles en tus otros proyectos.',
                 'projects.title': 'Proyectos colectivos',
                 'projects.map-btn': '🗺️ Mapa',
                 'projects.sort-votes': '🔥 Prioritarios',
@@ -4188,7 +4199,7 @@ es: {
                 'home.scope-all': 'Todos', 'home.scope-local': 'Locales', 'home.scope-regional': 'Regionales', 'home.scope-national': 'Nacionales', 'home.scope-international': 'Internacionales', 'home.scope-mondiale': 'Mundiales',
                 'home.bubble-legend': 'Umbral',
                 'home.intro': 'Wikiaction es una plataforma experimental de compromiso colectivo. En lugar de pedirle que actúe de inmediato, le proponemos condicionar su compromiso a la eficacia de un proyecto colectivo. Los compromisos entran en vigor cuando se movilizan suficientes personas.',
-                'forum.button': 'Calibración colectiva', 'forum.publish': 'Publicar',
+                'forum.button': 'Foro dedicado', 'forum.publish': 'Publicar',
                 'forum.input-placeholder': 'Tu argumento (min 10 car.)',
                 'forum.back': 'Volver al proyecto', 'forum.top': 'Mejor valorados',
                 'forum.delete': 'Eliminar', 'forum.confirm-delete': '¿Eliminar este comentario?',
@@ -4494,6 +4505,8 @@ it: {
                 'search-actions.title': 'Ricerca per azione',
                 'search-actions.subtitle': 'Trova azioni per competenza, luogo o tipo',
                 'sa.scope.all': 'Tutti i luoghi', 'sa.scope.local': 'Locale', 'sa.scope.regional': 'Regionale', 'sa.scope.national': 'Nazionale', 'sa.scope.international': 'Internazionale', 'sa.scope.worldwide': 'Mondiale', 'sa.type.all': 'Tutti i tipi', 'sa.type.onetime': 'Una tantum', 'sa.type.repeated': 'Ripetuto', 'sa.type.ongoing': 'Permanente', 'sa.paid.all': 'Tutte', 'sa.paid.yes': 'Retribuite', 'sa.paid.no': 'Volontarie', 'sa.found': '{count} azioni trovate',
+                'projects.search-actions': "\ud83d\udd0d Cerca per azione", 'projects.count': '{count} progetti', 'projects.count-of': '{shown} / {total} progetti', 'projects.subproject-of': '\ud83d\udccb Sottoprogetto di: ',
+                'projects.sort-date': '\ud83d\udcc5 Recenti', 'projects.sort-size': '\ud83d\udccf Dimensione', 'projects.sort-engaged': '\ud83d\udcc8 Impegnati', 'projects.sort-seuil': '\ud83c\udfaf Soglia', 'projects.sort-launched': '\ud83d\ude80 Lanciati', 'sa.search-placeholder': "Cerca un'azione...", 'sa.empty': 'Nessuna azione corrisponde ai tuoi criteri', 'common.back': '\u2190 Indietro', 'common.loading': 'Caricamento...', 'project.no-other-actions': 'Nessuna azione disponibile nei tuoi altri progetti.',
                 'projects.title': 'Progetti collettivi',
                 'projects.map-btn': '🗺️ Mappa',
                 'projects.sort-votes': '🔥 Prioritari',
@@ -4512,7 +4525,7 @@ it: {
                 'home.scope-all': 'Tutti', 'home.scope-local': 'Locali', 'home.scope-regional': 'Regionali', 'home.scope-national': 'Nazionali', 'home.scope-international': 'Internazionali', 'home.scope-mondiale': 'Globali',
                 'home.bubble-legend': 'Soglia',
                 'home.intro': 'Wikiaction è una piattaforma sperimentale di impegno collettivo. Invece di chiederti di agire subito, ti proponiamo di condizionare il tuo impegno all\'efficacia di un progetto collettivo. Gli impegni entrano in vigore quando si mobilita un numero sufficiente di persone.',
-                'forum.button': 'Calibrazione collettiva', 'forum.publish': 'Pubblica',
+                'forum.button': 'Forum dedicato', 'forum.publish': 'Pubblica',
                 'forum.input-placeholder': 'Il tuo argomento (min 10 car.)',
                 'forum.back': 'Torna al progetto', 'forum.top': 'I migliori',
                 'forum.delete': 'Elimina', 'forum.confirm-delete': 'Eliminare questo commento?',
@@ -4917,6 +4930,14 @@ hi: hi_TRANSLATIONS,
             document.getElementById('nav-account').style.display = loggedIn ? '' : 'none';
         }
 
+        function scopeLabel(scope, location) {
+            if (scope === 'mondiale') return (typeof t === 'function' ? t('sa.scope.worldwide') : 'Mondial');
+            if (scope === 'international') return (typeof t === 'function' ? t('sa.scope.international') : 'International');
+            if (location) return location;
+            var key = { local: 'sa.scope.local', regional: 'sa.scope.regional', national: 'sa.scope.national' }[scope];
+            return key ? (typeof t === 'function' ? t(key) : scope) : (scope || '');
+        }
+
         function applyI18n() {
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const key = el.getAttribute('data-i18n');
@@ -4964,7 +4985,7 @@ hi: hi_TRANSLATIONS,
             if (page === 'profile') { var _profileUserId = window._viewProfileUserId; if (_profileUserId) loadPublicProfile(_profileUserId); else viewMyProfile(); }
             // Update unread messages badge on any page load
             if (localStorage.getItem('wikiaction_token')) { msgUpdateUnreadBadge(); }
-            if (page === 'signup' || page === 'login' || page === 'create-project' || page === 'create-action' || page === 'engage' || page === 'conditions' || page === 'about') { applyI18n(); window.scrollTo(0, 0); }
+            if (page === 'signup' || page === 'login' || page === 'create-project' || page === 'create-action' || page === 'engage' || page === 'conditions' || page === 'about' || page === 'projects' || page === 'account') { applyI18n(); window.scrollTo(0, 0); }
             if (page === 'create-project') { buildMetroLines(); cpRenderCurrentView(); 
                 // Show/hide parent banner
                 var banner = document.getElementById('cp-parent-banner');
@@ -5372,7 +5393,7 @@ hi: hi_TRANSLATIONS,
                     return;
                 }
 
-                var header = document.getElementById('projects-header'); if(header) header.innerHTML = renderLabelFilterBar() + '<div id="project-counter" style="text-align:center;color:var(--gray);font-size:0.85rem;margin-bottom:0.5rem">' + projects.length + ' projets</div><input type="text" id="project-search" placeholder="' + t('home.search') + '" style="display:block;width:100%;max-width:560px;margin:0 auto 1rem auto;padding:0.95rem 1.2rem 0.95rem 3rem;border:1px solid #dfe1e5;border-radius:28px;font-size:1.05rem;outline:none;background:white;color:var(--dark);box-shadow:0 1px 6px rgba(32,33,36,0.08);transition:all 0.2s;" onfocus="this.style.boxShadow=\'0 1px 8px rgba(32,33,36,0.18);border-color:rgba(223,225,229,0)\'" onblur="this.style.boxShadow=\'0 1px 6px rgba(32,33,36,0.08);border-color:#dfe1e5\'" oninput="filterProjects()">'; container.innerHTML = '<div class="project-list" id="project-list">' + projects.map(p => {
+                var header = document.getElementById('projects-header'); if(header) header.innerHTML = renderLabelFilterBar() + '<div id="project-counter" style="text-align:center;color:var(--gray);font-size:0.85rem;margin-bottom:0.5rem">' + t('projects.count', { count: projects.length }) + '</div><input type="text" id="project-search" placeholder="' + t('home.search') + '" style="display:block;width:100%;max-width:560px;margin:0 auto 1rem auto;padding:0.95rem 1.2rem 0.95rem 3rem;border:1px solid #dfe1e5;border-radius:28px;font-size:1.05rem;outline:none;background:white;color:var(--dark);box-shadow:0 1px 6px rgba(32,33,36,0.08);transition:all 0.2s;" onfocus="this.style.boxShadow=\'0 1px 8px rgba(32,33,36,0.18);border-color:rgba(223,225,229,0)\'" onblur="this.style.boxShadow=\'0 1px 6px rgba(32,33,36,0.08);border-color:#dfe1e5\'" oninput="filterProjects()">'; container.innerHTML = '<div class="project-list" id="project-list">' + projects.map(p => {
                     const actions = p.Actions || [];
                     const totalNeeded = actions.reduce((sum, a) => sum + (a.peopleNeeded || 0), 0);
                     const totalSigned = rawSignerCount(actions);
@@ -5391,7 +5412,7 @@ hi: hi_TRANSLATIONS,
                             <p>${escapeHtml((getTranslatedDesc(p) || '').substring(0, 120))}${(getTranslatedDesc(p) || '').length > 120 ? '...' : ''}</p>
                         </div>
                         <div class="project-meta">
-                            <span class="card-scope-label">${p.scope === 'mondiale' ? 'Mondial' : (p.scope === 'international' ? 'International' : (p.location || ({local:'Local',regional:'Régional',national:'National'})[p.scope] || ''))}</span>${p.ParentProject ? '<span style="display:inline-flex;align-items:center;gap:0.2rem;padding:2px 8px;border-radius:10px;font-size:0.68rem;font-weight:600;background:#e3f2fd;color:#1565c0;border:1px solid #bbdefb;margin-top:0.2rem">📋 Sous-projet de : ' + escapeHtml(p.ParentProject.title) + '</span>' : ''}
+                            <span class="card-scope-label">${scopeLabel(p.scope, p.location)}</span>${p.ParentProject ? '<span style="display:inline-flex;align-items:center;gap:0.2rem;padding:2px 8px;border-radius:10px;font-size:0.68rem;font-weight:600;background:#e3f2fd;color:#1565c0;border:1px solid #bbdefb;margin-top:0.2rem">' + t('projects.subproject-of') + escapeHtml(p.ParentProject.title) + '</span>' : ''}
                             <div style="display:flex;flex-wrap:wrap;gap:0.2rem;margin-top:0.2rem">${getLabelBadges(p.labels)}</div>${((p.Actions || []).some(a => a.isPaid) || (p.SubProjects || []).some(sp => (sp.Actions || []).some(a => a.isPaid))) ? '<span style="display:inline-flex;align-items:center;gap:0.2rem;padding:2px 8px;border-radius:10px;font-size:0.72rem;font-weight:700;background:#d4edda;color:#155724;border:1px solid #c3e6cb;margin-top:0.2rem">💰 Rémunéré</span>' : ''}
                             <div class="card-bubble-wrap">
                                 <div class="card-bubble" style="background:${colorForBubble(pct/100).fill}">${pct}%${p.isLaunched ? ' 🚀' : ''}</div>
@@ -7179,14 +7200,14 @@ hi: hi_TRANSLATIONS,
             // Panel 1: Link project
             var panel1 = document.createElement('div');
             panel1.id = 'subproject-panel-link-project';
-            panel1.innerHTML = '<p style="color:var(--gray);text-align:center;padding:1rem">Chargement...</p>';
+            panel1.innerHTML = '<p style="color:var(--gray);text-align:center;padding:1rem">' + t('common.loading') + '</p>';
             modal.appendChild(panel1);
 
             // Panel 2: Link action
             var panel2 = document.createElement('div');
             panel2.id = 'subproject-panel-link-action';
             panel2.style.display = 'none';
-            panel2.innerHTML = '<p style="color:var(--gray);text-align:center;padding:1rem">Chargement...</p>';
+            panel2.innerHTML = '<p style="color:var(--gray);text-align:center;padding:1rem">' + t('common.loading') + '</p>';
             modal.appendChild(panel2);
 
             // Close
@@ -7228,7 +7249,7 @@ hi: hi_TRANSLATIONS,
                     panel1.innerHTML = '';
                     var searchInput = document.createElement('input');
                     searchInput.type = 'text';
-                    searchInput.placeholder = 'Rechercher un projet...';
+                    searchInput.placeholder = t('project.search-project') + '...';
                     searchInput.style.cssText = 'width:100%;padding:0.6rem;border:1px solid #ddd;border-radius:8px;margin-bottom:1rem;font-size:0.9rem;box-sizing:border-box';
                     panel1.appendChild(searchInput);
 
@@ -7283,7 +7304,7 @@ hi: hi_TRANSLATIONS,
             // === Load actions for Tab 2 (lazy) ===
             async function loadActionsTab() {
                 panel2.dataset.loaded = 'true';
-                panel2.innerHTML = '<p style="color:var(--gray);text-align:center;padding:1rem">Chargement des actions...</p>';
+                panel2.innerHTML = '<p style="color:var(--gray);text-align:center;padding:1rem">' + t('common.loading') + '</p>';
                 try {
                     var res2 = await fetch(API + '/project/readProjectsByUserId', {
                         headers: authToken ? { Authorization: 'Bearer ' + authToken } : {}
@@ -7307,13 +7328,13 @@ hi: hi_TRANSLATIONS,
 
                     panel2.innerHTML = '';
                     if (allUserActions.length === 0) {
-                        panel2.innerHTML = '<p style="color:var(--gray);font-style:italic;text-align:center;padding:1rem">Aucune action disponible dans vos autres projets.</p>';
+                        panel2.innerHTML = '<p style="color:var(--gray);font-style:italic;text-align:center;padding:1rem">' + t('project.no-other-actions') + '</p>';
                         return;
                     }
 
                     var searchInput2 = document.createElement('input');
                     searchInput2.type = 'text';
-                    searchInput2.placeholder = 'Rechercher une action...';
+                    searchInput2.placeholder = t('sa.search-placeholder');
                     searchInput2.style.cssText = 'width:100%;padding:0.6rem;border:1px solid #ddd;border-radius:8px;margin-bottom:1rem;font-size:0.9rem;box-sizing:border-box';
                     panel2.appendChild(searchInput2);
 
@@ -7816,7 +7837,7 @@ async function cpDeleteProject() {
                         <p style="font-size:0.85rem;color:var(--gray);margin-bottom:1rem" data-i18n="settings.skills-hint">Décrivez ce qu'il faut faire concrètement.</p>
                         <textarea id="aw-contains" placeholder="Ce qu'il faut faire..." style="width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;font-size:1rem;min-height:100px"></textarea>
                         <div style="margin-top:1.2rem;display:flex;gap:0.8rem">
-                            <button type="button" class="btn btn-outline" onclick="awGoTo(1)">Retour</button>
+                            <button type="button" class="btn btn-outline" onclick="awGoTo(1)"><span data-i18n="common.back">Retour</span></button>
                             <button type="button" class="btn btn-primary" onclick="awNext()">Suivant</button>
                         </div>
                     </div>
@@ -7826,7 +7847,7 @@ async function cpDeleteProject() {
                         <p style="font-size:0.85rem;color:var(--gray);margin-bottom:1rem" data-i18n="settings.skills-hint">Combien de personnes doivent s'engager pour que l'action soit viable ?</p>
                         <input type="number" id="aw-peopleNeeded" min="1" value="5" placeholder="5" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;font-size:1rem">
                         <div style="margin-top:1.2rem;display:flex;gap:0.8rem">
-                            <button type="button" class="btn btn-outline" onclick="awGoTo(2)">Retour</button>
+                            <button type="button" class="btn btn-outline" onclick="awGoTo(2)"><span data-i18n="common.back">Retour</span></button>
                             <button type="button" class="btn btn-primary" onclick="awNext()">Suivant</button>
                         </div>
                     </div>
@@ -7836,7 +7857,7 @@ async function cpDeleteProject() {
                         <p style="font-size:0.85rem;color:var(--gray);margin-bottom:1rem" data-i18n="settings.skills-hint">Quel pourcentage ou nombre exact déclenche l'action ?</p>
                         <input type="text" id="aw-peopleThreshold" value="100%" placeholder="Ex: 100% ou 500" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;font-size:1rem">
                         <div style="margin-top:1.2rem;display:flex;gap:0.8rem">
-                            <button type="button" class="btn btn-outline" onclick="awGoTo(3)">Retour</button>
+                            <button type="button" class="btn btn-outline" onclick="awGoTo(3)"><span data-i18n="common.back">Retour</span></button>
                             <button type="button" class="btn btn-primary" onclick="awNext()">Suivant</button>
                         </div>
                     </div>
@@ -7850,7 +7871,7 @@ async function cpDeleteProject() {
                             <button type="button" class="aw-type-opt" onclick="awSetType('ongoing')">🟢 Continue — l'action est permanente, sans date de fin</button>
                         </div>
                         <div style="margin-top:1.2rem">
-                            <button type="button" class="btn btn-outline" onclick="awGoTo(4)">Retour</button>
+                            <button type="button" class="btn btn-outline" onclick="awGoTo(4)"><span data-i18n="common.back">Retour</span></button>
                         </div>
                     </div>
 
@@ -7861,7 +7882,7 @@ async function cpDeleteProject() {
                             <div><label style="font-size:0.9rem;color:var(--gray)">Date de fin</label><input type="date" id="aw-end" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;font-size:1rem"></div>
                         </div>
                         <div style="margin-top:1.2rem;display:flex;gap:0.8rem">
-                            <button type="button" class="btn btn-outline" onclick="awGoTo(5)">Retour</button>
+                            <button type="button" class="btn btn-outline" onclick="awGoTo(5)"><span data-i18n="common.back">Retour</span></button>
                             <button type="button" class="btn btn-primary" onclick="awAfterDates()">Suivant</button>
                         </div>
                     </div>
@@ -7873,7 +7894,7 @@ async function cpDeleteProject() {
                             ${['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'].map((d,i) => '<label style="display:flex;align-items:center;gap:0.3rem;padding:8px 14px;border:2px solid #eee;border-radius:8px;cursor:pointer"><input type="checkbox" value="'+(i+1)+'" class="aw-day-cb" '+(i<5?'checked':'')+'>'+d+'</label>').join('')}
                         </div>
                         <div style="margin-top:1.2rem;display:flex;gap:0.8rem">
-                            <button type="button" class="btn btn-outline" onclick="awGoTo(5)">Retour</button>
+                            <button type="button" class="btn btn-outline" onclick="awGoTo(5)"><span data-i18n="common.back">Retour</span></button>
                             <button type="button" class="btn btn-primary" onclick="awGoTo(7)">Suivant</button>
                         </div>
                     </div>
@@ -7886,7 +7907,7 @@ async function cpDeleteProject() {
                             <button type="button" class="aw-type-opt" id="aw-actb4-1" onclick="awSetActB4('1')" style="flex:1;justify-content:center">Oui — participation immédiate</button>
                         </div>
                         <div style="margin-top:1.2rem">
-                            <button type="button" class="btn btn-outline" onclick="awGoToPrevFrom7()">Retour</button>
+                            <button type="button" class="btn btn-outline" onclick="awGoToPrevFrom7()"><span data-i18n="common.back">Retour</span></button>
                         </div>
                     </div>
 
@@ -7899,7 +7920,7 @@ async function cpDeleteProject() {
                             <button type="button" class="aw-type-opt" id="aw-extra-1" onclick="awSetExtraSigners(true)" style="flex:1;justify-content:center">Oui — toujours ouvert</button>
                         </div>
                         <div style="margin-top:1.2rem">
-                            <button type="button" class="btn btn-outline" onclick="awGoTo(7)">Retour</button>
+                            <button type="button" class="btn btn-outline" onclick="awGoTo(7)"><span data-i18n="common.back">Retour</span></button>
                         </div>
                     </div>
 
@@ -7915,7 +7936,7 @@ async function cpDeleteProject() {
                             <div id="aw-dep-actions-list"><p style="font-size:0.85rem;color:var(--gray)">Chargement...</p></div>
                         </div>
                         <div style="display:flex;gap:0.8rem">
-                            <button type="button" class="btn btn-outline" onclick="awGoTo(9)">Retour</button>
+                            <button type="button" class="btn btn-outline" onclick="awGoTo(9)"><span data-i18n="common.back">Retour</span></button>
                             <button type="submit" class="btn btn-primary" id="aw-submit-btn" onclick="handleCreateActionWizard(event)" style="display:none">Créer l'action</button>
                         </div>
                     </div>
@@ -9625,7 +9646,7 @@ function openChatWithSigner(userId, username, projectName, actionsList) {
                     if (projects.length === totalProjects) {
                         counter.textContent = totalProjects + ' projets';
                     } else {
-                        counter.textContent = projects.length + ' / ' + totalProjects + ' projets';
+                        counter.textContent = t('projects.count-of', { shown: projects.length, total: totalProjects });
                     }
                 }
 
@@ -9672,7 +9693,7 @@ function openChatWithSigner(userId, username, projectName, actionsList) {
                             <p>${escapeHtml((getTranslatedDesc(p) || '').substring(0, 120))}${(getTranslatedDesc(p) || '').length > 120 ? '...' : ''}</p>
                         </div>
                         <div class="project-meta" style="display:flex;flex-direction:column;align-items:center;gap:0.4rem">
-                            <span class="card-scope-label">${p.scope === 'mondiale' ? 'Mondial' : (p.scope === 'international' ? 'International' : (p.location || ({local:'Local',regional:'Régional',national:'National'})[p.scope] || ''))}</span>${p.ParentProject ? '<span style="display:inline-flex;align-items:center;gap:0.2rem;padding:2px 8px;border-radius:10px;font-size:0.68rem;font-weight:600;background:#e3f2fd;color:#1565c0;border:1px solid #bbdefb;margin-top:0.2rem">📋 Sous-projet de : ' + escapeHtml(p.ParentProject.title) + '</span>' : ''}
+                            <span class="card-scope-label">${scopeLabel(p.scope, p.location)}</span>${p.ParentProject ? '<span style="display:inline-flex;align-items:center;gap:0.2rem;padding:2px 8px;border-radius:10px;font-size:0.68rem;font-weight:600;background:#e3f2fd;color:#1565c0;border:1px solid #bbdefb;margin-top:0.2rem">' + t('projects.subproject-of') + escapeHtml(p.ParentProject.title) + '</span>' : ''}
                             <div style="display:flex;flex-wrap:wrap;gap:0.2rem;margin-top:0.2rem">${getLabelBadges(p.labels)}</div>${((p.Actions || []).some(a => a.isPaid) || (p.SubProjects || []).some(sp => (sp.Actions || []).some(a => a.isPaid))) ? '<span style="display:inline-flex;align-items:center;gap:0.2rem;padding:2px 8px;border-radius:10px;font-size:0.72rem;font-weight:700;background:#d4edda;color:#155724;border:1px solid #c3e6cb;margin-top:0.2rem">💰 Rémunéré</span>' : ''}
                             <div class="card-bubble-wrap">
                                 <div class="card-bubble" style="background:${colorForBubble(p._pct/100).fill}">${p._pct}%${p.isLaunched ? ' 🚀' : ''}</div>
@@ -10158,7 +10179,7 @@ function renderPublicProfile(data) {
 
     // Header
     if (!isOwnProfile) {
-        html += '<div style="margin-bottom:1rem"><button onclick="history.back()" style="padding:0.4rem 1rem;border-radius:15px;border:2px solid var(--gold);background:var(--gold-light);color:var(--gold-dark);cursor:pointer;font-size:0.9rem;font-weight:600">← ' + (t('back') || 'Retour') + '</button></div>';
+        html += '<div style="margin-bottom:1rem"><button onclick="history.back()" style="padding:0.4rem 1rem;border-radius:15px;border:2px solid var(--gold);background:var(--gold-light);color:var(--gold-dark);cursor:pointer;font-size:0.9rem;font-weight:600">← ' + (t('common.back') || 'Retour') + '</button></div>';
     }
     html += '<div style="text-align:center;margin-bottom:2rem">';
     html += '<h1 style="font-size:1.8rem;margin-bottom:0.3rem;color:var(--dark)">' + data.username + getBotIcon(data) + '</h1>';
@@ -11241,7 +11262,7 @@ function initAutocompleteOnInputs() {
             });
 
             var countEl = document.getElementById('sa-count');
-            if (countEl) countEl.textContent = filtered.length + ' action' + (filtered.length !== 1 ? 's' : '') + ' trouv\u00e9e' + (filtered.length !== 1 ? 's' : '');
+            if (countEl) countEl.textContent = t('sa.found', { count: filtered.length });
 
             if (filtered.length === 0) {
                 document.getElementById('sa-empty').style.display = 'block';
@@ -11294,7 +11315,7 @@ function initAutocompleteOnInputs() {
                 html += badgesHtml;
                 html += '</div>';
                 html += '<div class="project-meta">';
-                html += '<span class="card-scope-label">' + (projectScope === 'mondiale' ? 'Mondial' : projectScope === 'international' ? 'International' : (projectLocation || projectScope || '')) + '</span>';
+                html += '<span class="card-scope-label">' + scopeLabel(projectScope, projectLocation) + '</span>';
                 if (labelBadges) html += '<div style="display:flex;flex-wrap:wrap;gap:0.2rem">' + labelBadges + '</div>';
                 if (a.isPaid) html += '<span style="display:inline-flex;align-items:center;gap:0.2rem;padding:2px 8px;border-radius:10px;font-size:0.72rem;font-weight:700;background:#d4edda;color:#155724;border:1px solid #c3e6cb">\ud83d\udcb0 R\u00e9mun\u00e9r\u00e9</span>';
                 html += '<div class="card-bubble-wrap">';
