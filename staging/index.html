@@ -3191,6 +3191,8 @@ document.addEventListener('click', function(e) {
         // ========== I18N ==========
         const LANGUAGES = ['fr', 'en', 'es', 'it', 'hi'];
         const hi_TRANSLATIONS = {
+                'network.share': '«{parent}» में हिस्सा: {pct}',
+                'network.legend-text': 'पाठ = मूल परियोजना में हिस्सा',
                 'project.view-network': 'नेटवर्क देखें',
                 'network.title': 'परियोजना नेटवर्क',
                 'network.loading': 'लोड हो रहा है…',
@@ -3205,7 +3207,7 @@ document.addEventListener('click', function(e) {
                 'network.role-me': 'यह परियोजना',
                 'network.role-parent': 'मूल परियोजना',
                 'network.role-child': 'उप-परियोजना',
-                'network.stats': '{threshold} में से {engaged} जुड़े · {pct}%',
+                'network.stats': '{threshold} में से {engaged} जुड़े · दर {pct}%',
                 'project.hierarchy-part-of': 'इसका हिस्सा है',
                 'project.hierarchy-contains': '{n} उप-परियोजना',
                 'project.hierarchy-branch': 'पूरी शाखा: {threshold} आवश्यक में {engaged} जुड़े ({pct}%)',
@@ -3552,6 +3554,8 @@ document.addEventListener('click', function(e) {
         };
         const TRANSLATIONS = {
             fr: {
+                'network.share': 'Part dans « {parent} » : {pct}',
+                'network.legend-text': 'Texte = part dans le projet parent',
                 'project.view-network': 'Voir le réseau',
                 'network.title': 'Réseau du projet',
                 'network.loading': 'Chargement…',
@@ -3566,7 +3570,7 @@ document.addEventListener('click', function(e) {
                 'network.role-me': 'ce projet',
                 'network.role-parent': 'projet parent',
                 'network.role-child': 'sous-projet',
-                'network.stats': '{engaged} / {threshold} engagés · {pct} %',
+                'network.stats': '{engaged} / {threshold} engagés · taux {pct} %',
                 'project.hierarchy-part-of': 'Fait partie de',
                 'project.hierarchy-contains': '{n} sous-projet(s)',
                 'project.hierarchy-branch': 'Branche complète : {engaged} engagés sur {threshold} requis ({pct} %)',
@@ -3916,6 +3920,8 @@ document.addEventListener('click', function(e) {
                 'project.create-subproject': 'Créer un sous-projet',
             },
 en: {
+                'network.share': 'Share in “{parent}”: {pct}',
+                'network.legend-text': 'Text = share in the parent project',
                 'project.view-network': 'View network',
                 'network.title': 'Project network',
                 'network.loading': 'Loading…',
@@ -3930,7 +3936,7 @@ en: {
                 'network.role-me': 'this project',
                 'network.role-parent': 'parent project',
                 'network.role-child': 'sub-project',
-                'network.stats': '{engaged} / {threshold} engaged · {pct}%',
+                'network.stats': '{engaged} / {threshold} engaged · rate {pct}%',
                 'project.hierarchy-part-of': 'Part of',
                 'project.hierarchy-contains': '{n} sub-project(s)',
                 'project.hierarchy-branch': 'Full branch: {engaged} engaged of {threshold} required ({pct}%)',
@@ -4305,6 +4311,8 @@ en: {
                 'project.create-subproject': 'Create sub-project',
             },
 es: {
+                'network.share': 'Parte en «{parent}»: {pct}',
+                'network.legend-text': 'Texto = parte en el proyecto padre',
                 'project.view-network': 'Ver la red',
                 'network.title': 'Red del proyecto',
                 'network.loading': 'Cargando…',
@@ -4319,7 +4327,7 @@ es: {
                 'network.role-me': 'este proyecto',
                 'network.role-parent': 'proyecto padre',
                 'network.role-child': 'subproyecto',
-                'network.stats': '{engaged} / {threshold} comprometidos · {pct}%',
+                'network.stats': '{engaged} / {threshold} comprometidos · tasa {pct}%',
                 'project.hierarchy-part-of': 'Forma parte de',
                 'project.hierarchy-contains': '{n} subproyecto(s)',
                 'project.hierarchy-branch': 'Rama completa: {engaged} comprometidos de {threshold} requeridos ({pct}%)',
@@ -4680,6 +4688,8 @@ es: {
                 'project.create-subproject': 'Crear subproyecto',
             },
 it: {
+                'network.share': 'Quota in «{parent}»: {pct}',
+                'network.legend-text': 'Testo = quota nel progetto genitore',
                 'project.view-network': 'Vedi la rete',
                 'network.title': 'Rete del progetto',
                 'network.loading': 'Caricamento…',
@@ -4694,7 +4704,7 @@ it: {
                 'network.role-me': 'questo progetto',
                 'network.role-parent': 'progetto genitore',
                 'network.role-child': 'sottoprogetto',
-                'network.stats': '{engaged} / {threshold} impegnati · {pct}%',
+                'network.stats': '{engaged} / {threshold} impegnati · tasso {pct}%',
                 'project.hierarchy-part-of': 'Fa parte di',
                 'project.hierarchy-contains': '{n} sottoprogetto/i',
                 'project.hierarchy-branch': 'Ramo completo: {engaged} impegnati su {threshold} richiesti ({pct}%)',
@@ -10437,6 +10447,11 @@ function renderMarkdown(text) {
             if (netProjectId) viewProject(netProjectId); else navigate('home');
         }
         function netRadius(n) { return Math.max(14, Math.min(58, 12 + 3.4 * Math.sqrt(Math.max(0, n.engaged || 0)))); }
+        function netPct(v) {
+            if (v == null) return '';
+            const d = (v >= 10) ? 0 : 1;
+            return v.toFixed(d).replace('.', ',') + ' %';
+        }
         function netCompact(v) {
             v = Math.max(0, v || 0);
             if (v >= 1000000) return (v / 1000000).toFixed(v >= 10000000 ? 0 : 1).replace('.0', '').replace('.', ',') + ' M';
@@ -10458,6 +10473,7 @@ function renderMarkdown(text) {
             document.getElementById('net-hint').textContent = t('network.hint');
             document.getElementById('net-legend').innerHTML =
                 '<span><i class="net-swatch"></i>' + t('network.legend-decomposition') + '</span>' +
+                '<span>' + t('network.legend-text') + '</span>' +
                 '<span><i class="net-swatch dot"></i>' + t('network.legend-federation') + '</span>' +
                 '<span><i class="net-grad"></i>' + t('network.legend-scale') + '</span>' +
                 '<span>' + t('network.legend-size') + '</span>';
@@ -10491,6 +10507,16 @@ function renderMarkdown(text) {
                         cur = r2.ok ? (await r2.json()).project : null;
                     } catch (e) { cur = null; }
                 }
+                // part de chaque projet dans son parent : seuil du projet / seuil du parent
+                const _byId = {};
+                nodes.forEach(function (n) { _byId[n.id] = n; });
+                edges.forEach(function (e) {
+                    const _c = _byId[e.to], _p = _byId[e.from];
+                    if (_c && _p && _p.threshold > 0) {
+                        _c.part = (_c.threshold / _p.threshold) * 100;
+                        _c.parentTitle = _p.title;
+                    }
+                });
                 (function walk(list, parentId, ring) {
                     (list || []).forEach(function (c) {
                         nodes.push({ id: c.id, title: c.title, engaged: c.totalEngaged || 0,
@@ -10516,15 +10542,17 @@ function renderMarkdown(text) {
                 const el = document.createElement('div');
                 el.className = 'net-node' + (n.role === 'me' ? ' me' : '');
                 el.style.background = colorForBubble(Math.max(0, Math.min(100, n.pct)) / 100).fill;
+                // Le texte dit la PART DANS LE PROJET PARENT (la couleur dit deja le taux
+                // d'engagement, la taille le nombre d'engages : pas de redite dans la bulle).
                 const _r = netRadius(n);
-                const _txt = (_r >= 20)
-                    ? ('<span class="pct" style="font-size:' + Math.max(0.62, Math.min(1.05, _r / 48)).toFixed(2) + 'rem;line-height:1.15">' + Math.round(n.pct) + '%' +
-                       (_r >= 34 ? '<br><span style="font-size:0.62rem;font-weight:600;opacity:0.9">' + netCompact(n.engaged) + '</span>' : '') + '</span>')
+                const _txt = (n.part != null && _r >= 20)
+                    ? '<span class="pct" style="font-size:' + Math.max(0.62, Math.min(1.05, _r / 48)).toFixed(2) + 'rem;line-height:1.15">' + netPct(n.part) + '</span>'
                     : '';
                 el.innerHTML = _txt +
                     '<div class="bubble-label">' +
                     '<div class="bl-title">' + escapeHtml(n.title) + '<span class="bl-tag">\\u00b7 ' + role + '</span></div>' +
-                    '<div class="bl-stats">' + t('network.stats', { engaged: n.engaged, threshold: n.threshold, pct: Math.round(n.pct) }) + '</div>' +
+                    '<div class="bl-stats">' + t('network.stats', { engaged: netCompact(n.engaged), threshold: netCompact(n.threshold), pct: Math.round(n.pct) }) + '</div>' +
+                    (n.part != null ? '<div class="bl-stats">' + t('network.share', { parent: n.parentTitle, pct: netPct(n.part) }) + '</div>' : '') +
                     '</div>';
                 el.addEventListener('click', function () { viewProject(n.id); });
                 el.addEventListener('mouseenter', function () {
