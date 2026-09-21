@@ -10481,7 +10481,14 @@ async function loadPublicProfile(userId) {
         var data = await res.json();
         renderPublicProfile(data);
     } catch(e) {
-        document.getElementById('profile-content').innerHTML = '<div style="text-align:center;padding:3rem;color:var(--gray)">Error loading profile</div>';
+        // Message generique = impossible de diagnostiquer. On affiche la cause reelle.
+        console.error('[profile] loadPublicProfile a echoue :', e);
+        var _detail = (e && (e.message || e.toString())) || 'erreur inconnue';
+        var _url = (typeof API !== 'undefined' ? API : '?') + '/user/public-profile?userId=' + userId;
+        document.getElementById('profile-content').innerHTML =
+            '<div style="text-align:center;padding:3rem;color:var(--gray)">'
+            + 'Erreur de chargement du profil<br><span style="font-size:0.85rem;opacity:0.75">'
+            + String(_detail).substring(0, 200) + '<br>' + _url + '</span></div>';
     }
 }
 
