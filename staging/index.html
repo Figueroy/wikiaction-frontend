@@ -1323,7 +1323,9 @@ body.dark-theme .btn-launch-project:disabled { background: #333A52; color: #7E83
         .bubble-label .bl-tag { font-size: 0.65rem; margin-left: 4px; }
         /* ---- Vue reseau (page dediee) ---- */
         #net-canvas { position: relative; height: 70vh; min-height: 420px; background: var(--warm-2);
-            border: 1px solid #e4dfd6; border-radius: var(--radius); overflow: hidden; }
+            border: 1px solid #e4dfd6; border-radius: var(--radius);
+            /* visible : sinon la box de survol est coupee au bord du cadre (meme regle que l'accueil) */
+            overflow: visible; }
         #net-edges { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
         .net-node { position: absolute; border-radius: 50%; border: 2px solid rgba(0,0,0,0.15);
             display: flex; align-items: center; justify-content: center; cursor: pointer;
@@ -2884,9 +2886,9 @@ body.dark-theme .metro-tag-pill { background:#5a4a20; }
                     <span style="font-size:0.85rem;color:var(--gray)" id="net-title"></span>
                 </div>
                 <div id="net-counters" style="font-size:0.85rem;color:var(--gray);margin:0.4rem 0 0.6rem"></div>
+                <div id="net-legend" class="net-legend" style="margin-bottom:0.6rem"></div>
                 <div id="net-canvas"><svg id="net-edges"></svg></div>
                 <div id="net-hint" style="font-size:0.8rem;color:var(--gray);margin-top:0.7rem"></div>
-                <div id="net-legend" class="net-legend"></div>
             </div>
         </div>
 
@@ -3562,7 +3564,7 @@ document.addEventListener('click', function(e) {
                 'network.legend-scale': 'taux d\'engagement (0 % → 100 %)',
                 'network.legend-size': 'Taille = engagements',
                 'network.role-me': 'ce projet',
-                'network.role-parent': 'projet parent',
+                'network.role-parent': 'projet chapeau',
                 'network.role-child': 'sous-projet',
                 'network.stats': '{engaged} / {threshold} engagés · {pct} %',
                 'project.hierarchy-part-of': 'Fait partie de',
@@ -3926,7 +3928,7 @@ en: {
                 'network.legend-scale': 'engagement rate (0% → 100%)',
                 'network.legend-size': 'Size = engagements',
                 'network.role-me': 'this project',
-                'network.role-parent': 'parent project',
+                'network.role-parent': 'umbrella project',
                 'network.role-child': 'sub-project',
                 'network.stats': '{engaged} / {threshold} engaged · {pct}%',
                 'project.hierarchy-part-of': 'Part of',
@@ -4315,7 +4317,7 @@ es: {
                 'network.legend-scale': 'tasa de compromiso (0% → 100%)',
                 'network.legend-size': 'Tamaño = compromisos',
                 'network.role-me': 'este proyecto',
-                'network.role-parent': 'proyecto padre',
+                'network.role-parent': 'proyecto paraguas',
                 'network.role-child': 'subproyecto',
                 'network.stats': '{engaged} / {threshold} comprometidos · {pct}%',
                 'project.hierarchy-part-of': 'Forma parte de',
@@ -4690,7 +4692,7 @@ it: {
                 'network.legend-scale': 'tasso di impegno (0% → 100%)',
                 'network.legend-size': 'Dimensione = impegni',
                 'network.role-me': 'questo progetto',
-                'network.role-parent': 'progetto genitore',
+                'network.role-parent': 'progetto ombrello',
                 'network.role-child': 'sottoprogetto',
                 'network.stats': '{engaged} / {threshold} impegnati · {pct}%',
                 'project.hierarchy-part-of': 'Fa parte di',
@@ -7104,7 +7106,7 @@ hi: hi_TRANSLATIONS,
 
                 container.innerHTML = `
                     <div class="project-header">
-                        <div style="margin-bottom:1rem">${project.ParentProject ? `<button class="btn btn-outline-light btn-small" href="${basePath}/projets/${project.ParentProject.id}" onclick="event.preventDefault();viewProject('${project.ParentProject.id}')" style="font-size:0.8rem;padding:0.4rem 0.8rem">← ${escapeHtml(project.ParentProject.title)}</button>` : `<button class="btn btn-outline-light btn-small" href="/projects" onclick="event.preventDefault();navigate('projects')" style="font-size:0.8rem;padding:0.4rem 0.8rem">← ${t('project.back-list')}</button>`}</div>
+                        <div style="margin-bottom:1rem;display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap">${project.ParentProject ? `<button class="btn btn-outline-light btn-small" href="${basePath}/projets/${project.ParentProject.id}" onclick="event.preventDefault();viewProject('${project.ParentProject.id}')" style="font-size:0.8rem;padding:0.4rem 0.8rem">← ${escapeHtml(project.ParentProject.title)}</button>` : `<button class="btn btn-outline-light btn-small" href="/projects" onclick="event.preventDefault();navigate('projects')" style="font-size:0.8rem;padding:0.4rem 0.8rem">← ${t('project.back-list')}</button>`}<span style="flex:1"></span><button id="net-link-${project.id}" class="btn btn-outline-light btn-small" onclick="navigateNetwork('${project.id}')" style="font-size:0.8rem;padding:0.4rem 0.8rem;display:none">${t('project.view-network')} ▸</button></div>
                         <h1 style="text-align:center">${escapeHtml(_pTitle)}</h1>
                         <div class="dates" style="font-size:0.85rem;color:var(--gray);display:flex;align-items:center;justify-content:center;gap:0.5rem"><span class="qr-icon-inline" data-pid="${id}" data-ptitle="${escapeHtml(_pTitle)}" onclick="showProjectQR(this.dataset.pid, this.dataset.ptitle)" title="QR Code" style="cursor:pointer;display:inline-flex;opacity:0.6;transition:opacity 0.2s" onmouseenter="this.style.opacity='1'" onmouseleave="this.style.opacity='0.6'"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="16" y="16" width="2" height="2"/><rect x="18" y="16" width="2" height="2"/><rect x="20" y="16" width="2" height="2"/><rect x="16" y="18" width="2" height="2"/><rect x="20" y="18" width="2" height="2"/><rect x="16" y="20" width="2" height="2"/><rect x="18" y="20" width="2" height="2"/><rect x="20" y="20" width="2" height="2"/></svg></span>${t('project.created-by', {date: new Date(project.createdAt).toLocaleDateString(getLocale()), user: project.User ? (getBotIcon(project.User) + escapeHtml(project.User.username)) : ''})}</div>
                         <div style="display:flex;flex-wrap:wrap;gap:0.3rem;justify-content:center;margin-top:0.3rem">${getLabelBadges(project.labels)}</div>${project.delegatedTo && project.DelegatedUser ? '<div class="dates" style="font-size:0.85rem;color:var(--gray);display:flex;align-items:center;justify-content:center;gap:0.5rem;margin-top:0.2rem">🤝 ' + t('project.delegated-to', {date: new Date(project.delegatedAt).toLocaleDateString(getLocale()), user: escapeHtml(project.DelegatedUser.username)}) + '</div>' : ''}
@@ -7121,9 +7123,6 @@ hi: hi_TRANSLATIONS,
                                     <div class="eff-label" id="eff-text-${project.id}">
                                         <strong>0</strong> / 0 ${t('home.bubble-engaged')}<br><span style="font-size:0.7rem;color:var(--gray)">${t('project.threshold')} : 0%</span>
                                     </div>
-                                </div>
-                                <div style="text-align:center;margin-top:0.6rem;font-size:0.8rem">
-                                    <a href="#" onclick="event.preventDefault();navigateNetwork('${project.id}')" style="color:var(--gold-dark);text-decoration:none;font-weight:600">${t('project.view-network')}</a>
                                 </div>
                                 <!-- Share buttons -->
                                 <div style="display:flex;justify-content:center;gap:4px;margin-top:1rem;flex-wrap:wrap">
@@ -7216,9 +7215,7 @@ hi: hi_TRANSLATIONS,
                                                 _out += '<button class="btn-launch-project" disabled title="' + escapeHtml(t('project.launch-blocked', { n: _missing })) + '">' + t('project.launch-btn') + '</button>';
                                             }
                                         }
-                                        if (_blocking.length || _after > 0) {
-                                            _out += '<span class="hier-net"><a href="#" onclick="event.preventDefault();navigateNetwork(\'' + project.id + '\')">' + t('project.view-network') + '</a></span>';
-                                        }
+                                        _out += '<span class="hier-net"><a href="#" onclick="event.preventDefault();navigateNetwork(\'' + project.id + '\')">' + t('project.view-network') + ' \u25b8</a></span>';
                                         _out += '</div></div>';
                                         return _out;
                                     })()}
@@ -9493,7 +9490,12 @@ function openChatWithSigner(userId, username, projectName, actionsList) {
                 if (infoEl) infoEl.textContent = c.directEngaged + ' / ' + c.totalThreshold + ' ' + (t('project.threshold') || 'seuil').toLowerCase();
                 if (barEl) barEl.style.width = Math.min(100, c.percentage) + '%';
             });
-            if (!chain.length && !children.length) return;
+            const _linkBtn = document.getElementById('net-link-' + projectId);
+            if (!chain.length && !children.length) {
+                if (_linkBtn) _linkBtn.style.display = 'none';
+                return;
+            }
+            if (_linkBtn) _linkBtn.style.display = '';
             // 4. bandeau
             let html = '<div class="hier-inner">';
             if (chain.length) {
@@ -10435,6 +10437,12 @@ function renderMarkdown(text) {
             if (netProjectId) viewProject(netProjectId); else navigate('home');
         }
         function netRadius(n) { return Math.max(14, Math.min(58, 12 + 3.4 * Math.sqrt(Math.max(0, n.engaged || 0)))); }
+        function netCompact(v) {
+            v = Math.max(0, v || 0);
+            if (v >= 1000000) return (v / 1000000).toFixed(v >= 10000000 ? 0 : 1).replace('.0', '').replace('.', ',') + ' M';
+            if (v >= 1000) return (v / 1000).toFixed(v >= 10000 ? 0 : 1).replace('.0', '').replace('.', ',') + ' k';
+            return String(v);
+        }
 
         async function loadNetworkPage(projectId) {
             netProjectId = projectId;
@@ -10508,7 +10516,12 @@ function renderMarkdown(text) {
                 const el = document.createElement('div');
                 el.className = 'net-node' + (n.role === 'me' ? ' me' : '');
                 el.style.background = colorForBubble(Math.max(0, Math.min(100, n.pct)) / 100).fill;
-                el.innerHTML = '<span class="pct">' + Math.round(n.pct) + '%</span>' +
+                const _r = netRadius(n);
+                const _txt = (_r >= 20)
+                    ? ('<span class="pct" style="font-size:' + Math.max(0.62, Math.min(1.05, _r / 48)).toFixed(2) + 'rem;line-height:1.15">' + Math.round(n.pct) + '%' +
+                       (_r >= 34 ? '<br><span style="font-size:0.62rem;font-weight:600;opacity:0.9">' + netCompact(n.engaged) + '</span>' : '') + '</span>')
+                    : '';
+                el.innerHTML = _txt +
                     '<div class="bubble-label">' +
                     '<div class="bl-title">' + escapeHtml(n.title) + '<span class="bl-tag">\\u00b7 ' + role + '</span></div>' +
                     '<div class="bl-stats">' + t('network.stats', { engaged: n.engaged, threshold: n.threshold, pct: Math.round(n.pct) }) + '</div>' +
@@ -10535,8 +10548,8 @@ function renderMarkdown(text) {
                 if (netById[e.to]) netNb[e.to][e.from] = true;
                 const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
                 line.setAttribute('class', 'net-line');
-                line.setAttribute('stroke', document.body.classList.contains('dark-theme') ? '#3a4370' : '#d9cfc2');
-                line.setAttribute('stroke-width', e.kind === 'federation' ? 2 : 1.5);
+                line.setAttribute('stroke', document.body.classList.contains('dark-theme') ? 'rgba(255,255,255,0.32)' : '#c3b7a6');
+                line.setAttribute('stroke-width', e.kind === 'federation' ? 2.5 : 2);
                 if (e.kind === 'federation') line.setAttribute('stroke-dasharray', '5 4');
                 svg.appendChild(line);
                 e.line = line;
