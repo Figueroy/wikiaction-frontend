@@ -485,11 +485,13 @@
 .actions-status { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
 .actions-met-chip { font-size: 0.85rem; font-weight: 600; padding: 0.35rem 0.85rem; border-radius: 20px; background: #FFF4E5; color: #8A5A00; border: 1px solid #F0D9B5; }
 .actions-met-chip.ok { background: #E8F5E9; color: #2E7D32; border-color: #C8E6C9; }
+.actions-met-chip.after { background: #F1F1F5; color: #6B6B72; border-color: #DDDDE3; }
 .btn-launch-project { background: var(--gold); color: #fff; border: none; padding: 0.45rem 1.1rem; border-radius: 8px; font-weight: 600; font-size: 0.85rem; cursor: pointer; }
 .btn-launch-project.stop { background: #6B7280; }
 .btn-launch-project:disabled { background: #D8D8D8; color: #8A8A8A; cursor: not-allowed; }
 body.dark-theme .actions-met-chip { background: #3B3350; color: #F2C88E; border-color: #4A4066; }
 body.dark-theme .actions-met-chip.ok { background: #1E3A28; color: #A5D6A7; border-color: #2E5A3A; }
+body.dark-theme .actions-met-chip.after { background: #262E52; color: #AEB3C9; border-color: #3A4370; }
 body.dark-theme .btn-launch-project:disabled { background: #333A52; color: #7E8398; }
 
         .action-card {
@@ -1278,12 +1280,7 @@ body.dark-theme .btn-launch-project:disabled { background: #333A52; color: #7E83
             background: rgba(255,255,255,0.96);
             border-radius: 10px;
             padding: 6px 14px;
-            /* Le libelle est en position:absolute dans une bulle etroite : sans width,
-               le navigateur calcule une largeur disponible quasi nulle et le texte se
-               replie en colonne. max-content prend la largeur du texte, max-width la borne. */
-            white-space: normal;
-            width: max-content;
-            max-width: min(320px, 42vw);
+            white-space: nowrap;
             box-shadow: 0 2px 12px rgba(0,0,0,0.10);
             border: 1px solid #ddd;
             pointer-events: none;
@@ -3117,8 +3114,9 @@ document.addEventListener('click', function(e) {
         // ========== I18N ==========
         const LANGUAGES = ['fr', 'en', 'es', 'it', 'hi'];
         const hi_TRANSLATIONS = {
-                'project.actions-triggered': 'कार्य सक्रिय',
-                'project.actions-met': '{met}/{total} कार्य सक्रिय',
+                'project.actions-after': '{n} कार्य शुरू होने के बाद',
+                'project.actions-triggered': 'शुरू करने की शर्तें',
+                'project.actions-met': '{met}/{total} शुरू करने की शर्तें',
                 'project.launch-btn': '🚀 परियोजना शुरू करें',
                 'project.stop-btn': '⏸ परियोजना रोकें',
                 'project.launch-blocked': 'शुरू करना अवरुद्ध: {n} कार्य सीमा से नीचे',
@@ -3459,8 +3457,9 @@ document.addEventListener('click', function(e) {
         };
         const TRANSLATIONS = {
             fr: {
-                'project.actions-triggered': 'actions déclenchées',
-                'project.actions-met': '{met}/{total} actions déclenchées',
+                'project.actions-after': '{n} action(s) après le lancement',
+                'project.actions-triggered': 'conditions de démarrage',
+                'project.actions-met': '{met}/{total} conditions de démarrage',
                 'project.launch-btn': '🚀 Lancer le projet',
                 'project.stop-btn': '⏸ Arrêter le projet',
                 'project.launch-blocked': 'Lancement bloqué : {n} action(s) sous le seuil',
@@ -3804,8 +3803,9 @@ document.addEventListener('click', function(e) {
                 'project.create-subproject': 'Créer un sous-projet',
             },
 en: {
-                'project.actions-triggered': 'actions triggered',
-                'project.actions-met': '{met}/{total} actions triggered',
+                'project.actions-after': '{n} action(s) after launch',
+                'project.actions-triggered': 'start conditions',
+                'project.actions-met': '{met}/{total} start conditions',
                 'project.launch-btn': '🚀 Launch project',
                 'project.stop-btn': '⏸ Stop project',
                 'project.launch-blocked': 'Launch blocked: {n} action(s) below threshold',
@@ -4174,8 +4174,9 @@ en: {
                 'project.create-subproject': 'Create sub-project',
             },
 es: {
-                'project.actions-triggered': 'acciones activadas',
-                'project.actions-met': '{met}/{total} acciones activadas',
+                'project.actions-after': '{n} acción(es) tras el lanzamiento',
+                'project.actions-triggered': 'condiciones de arranque',
+                'project.actions-met': '{met}/{total} condiciones de arranque',
                 'project.launch-btn': '🚀 Lanzar el proyecto',
                 'project.stop-btn': '⏸ Detener el proyecto',
                 'project.launch-blocked': 'Lanzamiento bloqueado: {n} acción(es) bajo el umbral',
@@ -4530,8 +4531,9 @@ es: {
                 'project.create-subproject': 'Crear subproyecto',
             },
 it: {
-                'project.actions-triggered': 'azioni attivate',
-                'project.actions-met': '{met}/{total} azioni attivate',
+                'project.actions-after': '{n} azione/i dopo l’avvio',
+                'project.actions-triggered': 'condizioni di avvio',
+                'project.actions-met': '{met}/{total} condizioni di avvio',
                 'project.launch-btn': '🚀 Avvia il progetto',
                 'project.stop-btn': '⏸ Ferma il progetto',
                 'project.launch-blocked': 'Avvio bloccato: {n} azione/i sotto la soglia',
@@ -7001,7 +7003,10 @@ hi: hi_TRANSLATIONS,
                         ${(() => {
                                         // Le projet ne se lance que si CHAQUE action a atteint son seuil.
                                         // Depassement de capacite => projet bis / antenne, pas un seuil gonfle.
-                                        const _blocking = actions.filter(a => (a.peopleNeeded || 0) > 0);
+                                        const _withThreshold = actions.filter(a => (a.peopleNeeded || 0) > 0);
+                                        const _immediates = _withThreshold.filter(a => a.actB4Threshold === '1' || a.actB4Threshold === 'active');
+                                        const _blocking = _immediates.length > 0 ? _immediates : _withThreshold;
+                                        const _after = _withThreshold.length - _blocking.length;
                                         const _met = _blocking.filter(a => getActionSignedCount(a) >= a.peopleNeeded).length;
                                         const _allMet = _blocking.length > 0 && _met === _blocking.length;
                                         const _missing = _blocking.length - _met;
@@ -7009,6 +7014,9 @@ hi: hi_TRANSLATIONS,
                                         _out += '<div class="actions-status">';
                                         _out += '<span class="actions-met-chip' + (_allMet ? ' ok' : '') + '">' + (_allMet ? '\u2705 ' : '\u23f3 ')
                                               + t('project.actions-met', { met: _met, total: _blocking.length }) + '</span>';
+                                        if (_after > 0) {
+                                            _out += '<span class="actions-met-chip after">' + t('project.actions-after', { n: _after }) + '</span>';
+                                        }
                                         if (isOwner) {
                                             if (project.isLaunched) {
                                                 _out += '<button class="btn-launch-project stop" onclick="toggleLaunch(\'' + project.id + '\', false)">' + t('project.stop-btn') + '</button>';
@@ -7121,7 +7129,9 @@ hi: hi_TRANSLATIONS,
                 // La jauge suit les ACTIONS DECLENCHEES, pas la somme des engagements :
                 // 60 engages / 36 de seuil cumule affichait 100 % alors que 3 actions sur 7
                 // etaient vides. Un projet ne progresse qu'action par action.
-                const _progActions = actions.filter(function(a) { return (a.peopleNeeded || 0) > 0; });
+                const _withThreshold = actions.filter(function(a) { return (a.peopleNeeded || 0) > 0; });
+                const _immediates = _withThreshold.filter(function(a) { return a.actB4Threshold === '1' || a.actB4Threshold === 'active'; });
+                const _progActions = _immediates.length > 0 ? _immediates : _withThreshold;
                 const _progMet = _progActions.filter(function(a) { return getActionSignedCount(a) >= a.peopleNeeded; }).length;
 
                 updateEfficiencyGauge(id, totalSigned, totalNeeded, project.isLaunched, _progMet, _progActions.length);
@@ -8950,16 +8960,6 @@ async function cpDeleteProject() {
                                     lbl.classList.add('label-left');
                                 }
                                 lbl.style.display = 'block';
-                                // Le cote theorique ne suffit pas : un libelle large peut
-                                // quand meme sortir de l'ecran. On mesure et on corrige.
-                                var _lr = lbl.getBoundingClientRect();
-                                if (_lr.left < 8) {
-                                    lbl.classList.remove('label-left');
-                                    lbl.classList.add('label-right');
-                                } else if (_lr.right > window.innerWidth - 8) {
-                                    lbl.classList.remove('label-right');
-                                    lbl.classList.add('label-left');
-                                }
                             };
                             el.onmouseleave = function() {
                                 if ('ontouchstart' in window) return;
@@ -10473,7 +10473,7 @@ function viewMyProfile() {
 
 async function loadPublicProfile(userId) {
     try {
-        var res = await fetch(API + '/user/public-profile?userId=' + userId);
+        var res = await fetch('/user/public-profile?userId=' + userId);
         if (!res.ok) {
             document.getElementById('profile-content').innerHTML = '<div style="text-align:center;padding:3rem;color:var(--gray)">' + t('profile.not-found') + '</div>';
             return;
@@ -10696,7 +10696,7 @@ function renderPublicProfile(data) {
 function toggleProfileActionPrivate(actionId, btn) {
     var token = localStorage.getItem('wikiaction_token');
     if (!token) return;
-    fetch(API + '/userAction/togglePrivate', {
+    fetch('/userAction/togglePrivate', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
         body: JSON.stringify({ actionId: actionId })
@@ -10999,7 +10999,7 @@ async function msgLoadConversations() {
     try {
         const token = localStorage.getItem('wikiaction_token');
         if (!token) return;
-        const res = await fetch(API + '/message/conversations', { headers: { 'Authorization': 'Bearer ' + token } });
+        const res = await fetch('/message/conversations', { headers: { 'Authorization': 'Bearer ' + token } });
         if (!res.ok) return;
         const data = await res.json();
         const convs = data.conversations || [];
@@ -11051,7 +11051,7 @@ function msgSearchUsers() {
         if (q.length < 2) { results.innerHTML = ''; return; }
         try {
             const token = localStorage.getItem('wikiaction_token');
-            const res = await fetch(API + '/message/search?q=' + encodeURIComponent(q), { headers: { 'Authorization': 'Bearer ' + token } });
+            const res = await fetch('/message/search?q=' + encodeURIComponent(q), { headers: { 'Authorization': 'Bearer ' + token } });
             if (!res.ok) { results.innerHTML = ''; return; }
             const data = await res.json();
             const users = data.users || [];
@@ -11107,7 +11107,7 @@ async function msgLoadMessages() {
     if (!msgCurrentPartnerId) return;
     try {
         const token = localStorage.getItem('wikiaction_token');
-        const res = await fetch(API + '/message/conversation/' + msgCurrentPartnerId, { headers: { 'Authorization': 'Bearer ' + token } });
+        const res = await fetch('/message/conversation/' + msgCurrentPartnerId, { headers: { 'Authorization': 'Bearer ' + token } });
         if (!res.ok) return;
         const data = await res.json();
         const msgs = data.messages || [];
@@ -11140,7 +11140,7 @@ async function msgSend() {
     input.value = '';
     try {
         const token = localStorage.getItem('wikiaction_token');
-        const res = await fetch(API + '/message/send', {
+        const res = await fetch('/message/send', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
             body: JSON.stringify({ recipientId: msgCurrentPartnerId, content })
@@ -11162,7 +11162,7 @@ async function msgUpdateUnreadBadge() {
     try {
         const token = localStorage.getItem('wikiaction_token');
         if (!token) return;
-        const res = await fetch(API + '/message/conversations', { headers: { 'Authorization': 'Bearer ' + token } });
+        const res = await fetch('/message/conversations', { headers: { 'Authorization': 'Bearer ' + token } });
         if (!res.ok) return;
         const data = await res.json();
         let total = 0;
