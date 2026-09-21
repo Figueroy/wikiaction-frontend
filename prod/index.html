@@ -486,6 +486,15 @@
 .actions-met-chip { font-size: 0.85rem; font-weight: 600; padding: 0.35rem 0.85rem; border-radius: 20px; background: #FFF4E5; color: #8A5A00; border: 1px solid #F0D9B5; }
 .actions-met-chip.ok { background: #E8F5E9; color: #2E7D32; border-color: #C8E6C9; }
 .actions-met-chip.after { background: #F1F1F5; color: #6B6B72; border-color: #DDDDE3; }
+.hier-block { max-width: 1400px; margin: 0 auto 1rem; padding: 0 1rem; box-sizing: border-box; }
+.hier-inner { background: var(--warm-2, #F5F3EE); border: 1px solid #E4DFD6; border-radius: 12px; padding: 0.9rem 1.1rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; align-items: center; font-size: 0.85rem; color: var(--dark); }
+.hier-crumb a { color: var(--gold-dark); text-decoration: none; font-weight: 600; }
+.hier-crumb a:hover { text-decoration: underline; }
+.hier-agg { color: var(--gray); }
+.hier-sep { opacity: 0.4; }
+body.dark-theme .hier-inner { background: #1B2240; border-color: #2E3760; color: #E8E8E8; }
+body.dark-theme .hier-crumb a { color: #E8B876; }
+body.dark-theme .hier-agg { color: #AEB3C9; }
 .btn-launch-project { background: var(--gold); color: #fff; border: none; padding: 0.45rem 1.1rem; border-radius: 8px; font-weight: 600; font-size: 0.85rem; cursor: pointer; }
 .btn-launch-project.stop { background: #6B7280; }
 .btn-launch-project:disabled { background: #D8D8D8; color: #8A8A8A; cursor: not-allowed; }
@@ -1312,6 +1321,29 @@ body.dark-theme .btn-launch-project:disabled { background: #333A52; color: #7E83
         .bubble-label .bl-title { font-weight: 600; font-size: 0.85rem; color: #2c1f0e; margin-bottom: 2px; }
         .bubble-label .bl-stats { font-size: 0.75rem; color: rgba(44,31,14,0.7); }
         .bubble-label .bl-tag { font-size: 0.65rem; margin-left: 4px; }
+        /* ---- Vue reseau (page dediee) ---- */
+        #net-canvas { position: relative; height: 70vh; min-height: 420px; background: var(--warm-2);
+            border: 1px solid #e4dfd6; border-radius: var(--radius); overflow: hidden; }
+        #net-edges { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+        .net-node { position: absolute; border-radius: 50%; border: 2px solid rgba(0,0,0,0.15);
+            display: flex; align-items: center; justify-content: center; cursor: pointer;
+            color: #fff; font-weight: 800; text-shadow: 0 1px 2px rgba(0,0,0,0.35);
+            transition: opacity 0.25s; user-select: none; }
+        .net-node.me { border: 3px solid #ffffff; box-shadow: 0 0 0 3px var(--gold); z-index: 3; }
+        .net-node.dim, .net-line.dim { opacity: 0.16; }
+        .net-node .pct { font-size: 0.85rem; }
+        .net-node:hover .bubble-label { display: block; }
+        .net-legend { display: flex; gap: 1.2rem; flex-wrap: wrap; font-size: 0.78rem; color: var(--gray); margin-top: 0.7rem; }
+        .net-legend span { display: inline-flex; align-items: center; gap: 0.4rem; }
+        .net-swatch { width: 26px; height: 0; border-top: 2px solid var(--gold-dark); display: inline-block; }
+        .net-swatch.dot { border-top-style: dotted; border-top-width: 3px; }
+        .net-grad { width: 120px; height: 10px; border-radius: 6px;
+            background: linear-gradient(to right, #728E9E 0%, #8F879B 25%, #B07D81 50%, #D19F73 75%, #E8C78B 100%); }
+        .hier-net a { color: var(--gold-dark); font-weight: 600; text-decoration: none; }
+        .hier-net a:hover { text-decoration: underline; }
+        body.dark-theme #net-canvas { background: #16213e; border-color: #2E3760; }
+        body.dark-theme .net-node { border-color: rgba(255,255,255,0.18); }
+        body.dark-theme .hier-net a { color: #E8B876; }
         .hero { padding: 0; position: relative; overflow: hidden; }
             /* bubble-hero height handled in mobile media query above */
 
@@ -2843,7 +2875,22 @@ body.dark-theme .metro-tag-pill { background:#5a4a20; }
             </div>
         </div>
     </div>
-    <!-- STATS PAGE -->
+    <!-- RESEAU PAGE -->
+        <div class="page" id="page-reseau">
+            <div class="section" style="max-width:1200px;margin:1rem auto;padding:0 1rem">
+                <div class="forum-page-header">
+                    <button class="btn btn-outline-light btn-small" onclick="navigateBackFromNetwork()" data-i18n="stats.back">Retour au projet</button>
+                    <h2 data-i18n="network.title">Réseau du projet</h2>
+                    <span style="font-size:0.85rem;color:var(--gray)" id="net-title"></span>
+                </div>
+                <div id="net-counters" style="font-size:0.85rem;color:var(--gray);margin:0.4rem 0 0.6rem"></div>
+                <div id="net-canvas"><svg id="net-edges"></svg></div>
+                <div id="net-hint" style="font-size:0.8rem;color:var(--gray);margin-top:0.7rem"></div>
+                <div id="net-legend" class="net-legend"></div>
+            </div>
+        </div>
+
+        <!-- STATS PAGE -->
     <div class="page" id="page-stats">
         <div class="section" style="max-width:900px;margin:1rem auto;padding:0 1rem">
             <div class="forum-page-header">
@@ -2931,7 +2978,7 @@ body.dark-theme .metro-tag-pill { background:#5a4a20; }
                 <h3 data-i18n="about.responsible">1. Responsable de la protection des renseignements personnels</h3>
                 <p data-i18n="about.responsible-desc">Wikiaction.org est exploité par son créateur, qui est le responsable de la protection des renseignements personnels. Pour toute question :</p>
                 <p class="about-contact-block">
-                    <span data-i18n="about.contact-email">Courriel : <a href="mailto:privacy@wikiaction.org" >privacy@wikiaction.org</a></span>
+                    <span data-i18n="about.contact-email">Courriel : <a href="mailto:privacy@wikiaction.org">privacy@wikiaction.org</a></span>
                 </p>
 
                 <h3 data-i18n="about.data-collected">2. Renseignements personnels collectés</h3>
@@ -3142,6 +3189,24 @@ document.addEventListener('click', function(e) {
         // ========== I18N ==========
         const LANGUAGES = ['fr', 'en', 'es', 'it', 'hi'];
         const hi_TRANSLATIONS = {
+                'project.view-network': 'नेटवर्क देखें',
+                'network.title': 'परियोजना नेटवर्क',
+                'network.loading': 'लोड हो रहा है…',
+                'network.error': 'लोड करने में त्रुटि',
+                'network.none': 'यह परियोजना अभी किसी अन्य परियोजना से जुड़ी नहीं है।',
+                'network.counters': '{projects} परियोजनाएं · {links} लिंक · {parents} पूर्वज · {children} उप-परियोजना',
+                'network.hint': 'लिंक देखने के लिए बुलबुले पर हॉवर करें · खोलने के लिए क्लिक करें।',
+                'network.legend-decomposition': 'पूर्वज → उप-परियोजना लिंक',
+                'network.legend-federation': 'संघ लिंक (आने वाला)',
+                'network.legend-scale': 'भागीदारी दर (0% → 100%)',
+                'network.legend-size': 'आकार = भागीदारी',
+                'network.role-me': 'यह परियोजना',
+                'network.role-parent': 'मूल परियोजना',
+                'network.role-child': 'उप-परियोजना',
+                'network.stats': '{threshold} में से {engaged} जुड़े · {pct}%',
+                'project.hierarchy-part-of': 'इसका हिस्सा है',
+                'project.hierarchy-contains': '{n} उप-परियोजना',
+                'project.hierarchy-branch': 'पूरी शाखा: {threshold} आवश्यक में {engaged} जुड़े ({pct}%)',
                 'project.actions-after': '{n} कार्य शुरू होने के बाद',
                 'project.actions-triggered': 'शुरू करने की शर्तें',
                 'project.actions-met': '{met}/{total} शुरू करने की शर्तें',
@@ -3485,6 +3550,24 @@ document.addEventListener('click', function(e) {
         };
         const TRANSLATIONS = {
             fr: {
+                'project.view-network': 'Voir le réseau',
+                'network.title': 'Réseau du projet',
+                'network.loading': 'Chargement…',
+                'network.error': 'Erreur de chargement',
+                'network.none': 'Ce projet n\'est pas encore relié à un autre projet.',
+                'network.counters': '{projects} projets · {links} liens · {parents} ancêtre(s) · {children} sous-projet(s)',
+                'network.hint': 'Survolez une bulle pour voir le détail de son lien · cliquez pour ouvrir le projet.',
+                'network.legend-decomposition': 'lien parent → sous-projet',
+                'network.legend-federation': 'lien de fédération (à venir)',
+                'network.legend-scale': 'taux d\'engagement (0 % → 100 %)',
+                'network.legend-size': 'Taille = engagements',
+                'network.role-me': 'ce projet',
+                'network.role-parent': 'projet parent',
+                'network.role-child': 'sous-projet',
+                'network.stats': '{engaged} / {threshold} engagés · {pct} %',
+                'project.hierarchy-part-of': 'Fait partie de',
+                'project.hierarchy-contains': '{n} sous-projet(s)',
+                'project.hierarchy-branch': 'Branche complète : {engaged} engagés sur {threshold} requis ({pct} %)',
                 'project.actions-after': '{n} action(s) après le lancement',
                 'project.actions-triggered': 'conditions de démarrage',
                 'project.actions-met': '{met}/{total} conditions de démarrage',
@@ -3831,6 +3914,24 @@ document.addEventListener('click', function(e) {
                 'project.create-subproject': 'Créer un sous-projet',
             },
 en: {
+                'project.view-network': 'View network',
+                'network.title': 'Project network',
+                'network.loading': 'Loading…',
+                'network.error': 'Loading error',
+                'network.none': 'This project is not linked to another project yet.',
+                'network.counters': '{projects} projects · {links} links · {parents} ancestor(s) · {children} sub-project(s)',
+                'network.hint': 'Hover a bubble to see its link · click to open the project.',
+                'network.legend-decomposition': 'parent → sub-project link',
+                'network.legend-federation': 'federation link (coming)',
+                'network.legend-scale': 'engagement rate (0% → 100%)',
+                'network.legend-size': 'Size = engagements',
+                'network.role-me': 'this project',
+                'network.role-parent': 'parent project',
+                'network.role-child': 'sub-project',
+                'network.stats': '{engaged} / {threshold} engaged · {pct}%',
+                'project.hierarchy-part-of': 'Part of',
+                'project.hierarchy-contains': '{n} sub-project(s)',
+                'project.hierarchy-branch': 'Full branch: {engaged} engaged of {threshold} required ({pct}%)',
                 'project.actions-after': '{n} action(s) after launch',
                 'project.actions-triggered': 'start conditions',
                 'project.actions-met': '{met}/{total} start conditions',
@@ -4202,6 +4303,24 @@ en: {
                 'project.create-subproject': 'Create sub-project',
             },
 es: {
+                'project.view-network': 'Ver la red',
+                'network.title': 'Red del proyecto',
+                'network.loading': 'Cargando…',
+                'network.error': 'Error de carga',
+                'network.none': 'Este proyecto aún no está vinculado a otro proyecto.',
+                'network.counters': '{projects} proyectos · {links} enlaces · {parents} ancestro(s) · {children} subproyecto(s)',
+                'network.hint': 'Pase el cursor sobre una burbuja para ver su vínculo · haga clic para abrir el proyecto.',
+                'network.legend-decomposition': 'vínculo padre → subproyecto',
+                'network.legend-federation': 'vínculo de federación (próximamente)',
+                'network.legend-scale': 'tasa de compromiso (0% → 100%)',
+                'network.legend-size': 'Tamaño = compromisos',
+                'network.role-me': 'este proyecto',
+                'network.role-parent': 'proyecto padre',
+                'network.role-child': 'subproyecto',
+                'network.stats': '{engaged} / {threshold} comprometidos · {pct}%',
+                'project.hierarchy-part-of': 'Forma parte de',
+                'project.hierarchy-contains': '{n} subproyecto(s)',
+                'project.hierarchy-branch': 'Rama completa: {engaged} comprometidos de {threshold} requeridos ({pct}%)',
                 'project.actions-after': '{n} acción(es) tras el lanzamiento',
                 'project.actions-triggered': 'condiciones de arranque',
                 'project.actions-met': '{met}/{total} condiciones de arranque',
@@ -4559,6 +4678,24 @@ es: {
                 'project.create-subproject': 'Crear subproyecto',
             },
 it: {
+                'project.view-network': 'Vedi la rete',
+                'network.title': 'Rete del progetto',
+                'network.loading': 'Caricamento…',
+                'network.error': 'Errore di caricamento',
+                'network.none': 'Questo progetto non è ancora collegato a un altro progetto.',
+                'network.counters': '{projects} progetti · {links} collegamenti · {parents} antenato/i · {children} sottoprogetto/i',
+                'network.hint': 'Passa su una bolla per vedere il suo collegamento · clicca per aprire il progetto.',
+                'network.legend-decomposition': 'collegamento genitore → sottoprogetto',
+                'network.legend-federation': 'collegamento di federazione (in arrivo)',
+                'network.legend-scale': 'tasso di impegno (0% → 100%)',
+                'network.legend-size': 'Dimensione = impegni',
+                'network.role-me': 'questo progetto',
+                'network.role-parent': 'progetto genitore',
+                'network.role-child': 'sottoprogetto',
+                'network.stats': '{engaged} / {threshold} impegnati · {pct}%',
+                'project.hierarchy-part-of': 'Fa parte di',
+                'project.hierarchy-contains': '{n} sottoprogetto/i',
+                'project.hierarchy-branch': 'Ramo completo: {engaged} impegnati su {threshold} richiesti ({pct}%)',
                 'project.actions-after': '{n} azione/i dopo l’avvio',
                 'project.actions-triggered': 'condizioni di avvio',
                 'project.actions-met': '{met}/{total} condizioni di avvio',
@@ -4958,6 +5095,10 @@ hi: hi_TRANSLATIONS,
                 if (pid) loadForumPage(pid);
             }
             else if (page === 'about') { window.scrollTo(0, 0); }
+            if (page === 'reseau') {
+                const rpid = path.split('/reseau/')[1];
+                if (rpid) loadNetworkPage(rpid);
+            }
             if (page === 'stats') {
                 const pid = path.split('/stats/')[1];
                 if (pid) loadStatsPage(pid);
@@ -5177,6 +5318,7 @@ hi: hi_TRANSLATIONS,
             'engage': '/engage',
             'profile': '/profile',
             'stats': '/stats',
+            'reseau': '/reseau',
             'conditions': '/conditions',
         };
 
@@ -5225,6 +5367,10 @@ hi: hi_TRANSLATIONS,
             if (page === 'stats' && (e.state?.projectId || cleanPath.startsWith('/stats/'))) {
                 const projectId = e.state?.projectId || cleanPath.split('/stats/')[1];
                 if (projectId) { loadStatsPage(projectId); return; }
+            }
+            if (page === 'reseau' && (e.state?.projectId || cleanPath.startsWith('/reseau/'))) {
+                const projectId = e.state?.projectId || cleanPath.split('/reseau/')[1];
+                if (projectId) { loadNetworkPage(projectId); return; }
             }
             if (page === 'engage' && (e.state?.actionId || cleanPath.startsWith('/engage/'))) {
                 const actionId = e.state?.actionId || cleanPath.split('/engage/')[1];
@@ -5277,6 +5423,8 @@ hi: hi_TRANSLATIONS,
             if (path.startsWith('/profile/')) return 'profile';
             if (path === '/profile') return 'profile';
             if (path === '/stats') return 'stats';
+            if (path.startsWith('/reseau/')) return 'reseau';
+            if (path === '/reseau') return 'reseau';
             return 'home';
         }
 
@@ -6974,6 +7122,9 @@ hi: hi_TRANSLATIONS,
                                         <strong>0</strong> / 0 ${t('home.bubble-engaged')}<br><span style="font-size:0.7rem;color:var(--gray)">${t('project.threshold')} : 0%</span>
                                     </div>
                                 </div>
+                                <div style="text-align:center;margin-top:0.6rem;font-size:0.8rem">
+                                    <a href="#" onclick="event.preventDefault();navigateNetwork('${project.id}')" style="color:var(--gold-dark);text-decoration:none;font-weight:600">${t('project.view-network')}</a>
+                                </div>
                                 <!-- Share buttons -->
                                 <div style="display:flex;justify-content:center;gap:4px;margin-top:1rem;flex-wrap:wrap">
                                     <a href="#" onclick="event.preventDefault();shareOnFacebook('https://wikiaction.org/projets/'+'${project.id}')" title="Facebook" style="background:#1877f2;color:white;padding:4px 12px;border-radius:6px;text-decoration:none;font-size:0.8rem;font-weight:700;line-height:1">f</a>
@@ -7037,6 +7188,7 @@ hi: hi_TRANSLATIONS,
                         return html;
                     })()}
 
+                    <div class="hier-block" id="hier-block" style="display:none"></div>
                     <div class="actions-section">
                         ${(() => {
                                         // Le projet ne se lance que si CHAQUE action a atteint son seuil.
@@ -7063,6 +7215,9 @@ hi: hi_TRANSLATIONS,
                                             } else {
                                                 _out += '<button class="btn-launch-project" disabled title="' + escapeHtml(t('project.launch-blocked', { n: _missing })) + '">' + t('project.launch-btn') + '</button>';
                                             }
+                                        }
+                                        if (_blocking.length || _after > 0) {
+                                            _out += '<span class="hier-net"><a href="#" onclick="event.preventDefault();navigateNetwork(\'' + project.id + '\')">' + t('project.view-network') + '</a></span>';
                                         }
                                         _out += '</div></div>';
                                         return _out;
@@ -7173,6 +7328,8 @@ hi: hi_TRANSLATIONS,
                 const _progMet = _progActions.filter(function(a) { return getActionSignedCount(a) >= a.peopleNeeded; }).length;
 
                 updateEfficiencyGauge(id, totalSigned, totalNeeded, project.isLaunched, _progMet, _progActions.length);
+                // Arborescence : chaine d'ancetres, sous-projets chiffres, agregat de la branche
+                loadProjectHierarchy(id, project);
                 // Load project map
                 loadProjectMap(id, project.scope, project.location, actions);
 
@@ -9304,6 +9461,59 @@ function openChatWithSigner(userId, username, projectName, actionsList) {
         }
 
         // ========== EFFICIENCY GAUGE ==========
+        // ===== Arborescence : ou se situe ce projet, et ce qu'il comprend =====
+        async function loadProjectHierarchy(projectId, project) {
+            const box = document.getElementById('hier-block');
+            if (!box) return;
+            // 1. chaine d'ancetres (remontee, 6 niveaux max, silencieuse si non publie)
+            const chain = [];
+            let cursor = project, guard = 0;
+            while (cursor && cursor.ParentProject && guard++ < 6) {
+                chain.unshift({ id: cursor.ParentProject.id, title: cursor.ParentProject.title });
+                try {
+                    const r = await fetch(`${API}/project/readOneProjectById/${cursor.ParentProject.id}`);
+                    if (!r.ok) break;
+                    const d = await r.json();
+                    cursor = d.project;
+                } catch (e) { break; }
+            }
+            // 2. descendants + chiffres de la branche
+            let tree = null;
+            try {
+                const r = await fetch(`${API}/project/tree/${projectId}`);
+                if (r.ok) tree = await r.json();
+            } catch (e) {}
+            const children = (tree && tree.children) || [];
+            // 3. remplir les cartes de sous-projets (jusqu'ici vides : "—" / "Chargement...")
+            children.forEach(function(c) {
+                const pctEl = document.getElementById('sub-pct-' + c.id);
+                const infoEl = document.getElementById('sub-info-' + c.id);
+                const barEl = document.getElementById('sub-bar-' + c.id);
+                if (pctEl) pctEl.textContent = c.percentage + '%';
+                if (infoEl) infoEl.textContent = c.directEngaged + ' / ' + c.totalThreshold + ' ' + (t('project.threshold') || 'seuil').toLowerCase();
+                if (barEl) barEl.style.width = Math.min(100, c.percentage) + '%';
+            });
+            if (!chain.length && !children.length) return;
+            // 4. bandeau
+            let html = '<div class="hier-inner">';
+            if (chain.length) {
+                html += '<span class="hier-crumb">' + t('project.hierarchy-part-of') + ' : ' +
+                    chain.map(function(a) { return '<a href="' + basePath + '/projets/' + a.id + '">' + escapeHtml(a.title) + '</a>'; }).join(' <span class="hier-sep">›</span> ') +
+                    ' <span class="hier-sep">›</span> <strong>' + escapeHtml(project.title) + '</strong></span>';
+            }
+            if (children.length) {
+                html += '<span class="hier-agg">' + (chain.length ? '<span class="hier-sep">|</span> ' : '') +
+                    t('project.hierarchy-contains', { n: children.length }) + '</span>';
+            }
+            if (tree && tree.totalThreshold) {
+                html += '<span class="hier-agg"><span class="hier-sep">|</span> ' +
+                    t('project.hierarchy-branch', { engaged: tree.totalEngaged, threshold: tree.totalThreshold, pct: tree.percentage }) + '</span>';
+            }
+            html += '</div>';
+            box.innerHTML = html;
+            box.style.display = '';
+        }
+
         function updateEfficiencyGauge(projectId, totalSigned, totalNeeded, forceGreen, actionsMet, actionsTotal) {
             const inner = document.getElementById(`eff-inner-${projectId}`);
             const text = document.getElementById(`eff-text-${projectId}`);
@@ -10211,6 +10421,195 @@ function renderMarkdown(text) {
             setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 3000);
         }
 
+        // ========== RESEAU (graphe parent / sous-projets) ==========
+        let netProjectId = null, netRaf = null, netN = [], netE = [], netById = {}, netNb = {};
+        let netW = 1, netH = 1, netCX = 0, netCY = 0;
+
+        function navigateNetwork(projectId) {
+            netProjectId = projectId;
+            navigate('reseau');
+            history.pushState({ page: 'reseau', projectId }, '', basePath + '/reseau/' + projectId);
+            loadNetworkPage(projectId);
+        }
+        function navigateBackFromNetwork() {
+            if (netProjectId) viewProject(netProjectId); else navigate('home');
+        }
+        function netRadius(n) { return Math.max(14, Math.min(58, 12 + 3.4 * Math.sqrt(Math.max(0, n.engaged || 0)))); }
+
+        async function loadNetworkPage(projectId) {
+            netProjectId = projectId;
+            const canvas = document.getElementById('net-canvas');
+            const svg = document.getElementById('net-edges');
+            const counters = document.getElementById('net-counters');
+            if (!canvas || !svg || !counters) return;
+            if (netRaf) { cancelAnimationFrame(netRaf); netRaf = null; }
+            canvas.querySelectorAll('.net-node').forEach(el => el.remove());
+            svg.innerHTML = '';
+            counters.textContent = t('network.loading');
+            document.getElementById('net-title').textContent = '';
+            document.getElementById('net-hint').textContent = t('network.hint');
+            document.getElementById('net-legend').innerHTML =
+                '<span><i class="net-swatch"></i>' + t('network.legend-decomposition') + '</span>' +
+                '<span><i class="net-swatch dot"></i>' + t('network.legend-federation') + '</span>' +
+                '<span><i class="net-grad"></i>' + t('network.legend-scale') + '</span>' +
+                '<span>' + t('network.legend-size') + '</span>';
+            try {
+                const pRes = await fetch(`${API}/project/readOneProjectById/${projectId}`);
+                if (!pRes.ok) throw new Error('http ' + pRes.status);
+                const project = (await pRes.json()).project;
+                const tRes = await fetch(`${API}/project/tree/${projectId}`);
+                if (!tRes.ok) throw new Error('http ' + tRes.status);
+                const tree = await tRes.json();
+
+                const nodes = [], edges = [];
+                const me = { id: tree.id, title: tree.title, engaged: tree.totalEngaged || 0,
+                             threshold: tree.totalThreshold || 0, pct: tree.percentage || 0, role: 'me', ring: 0 };
+                nodes.push(me);
+                let cur = project, guard = 0, prev = me;
+                while (cur && cur.ParentProject && guard++ < 6) {
+                    let pr = null;
+                    try {
+                        const r = await fetch(`${API}/project/threshold/${cur.ParentProject.id}`);
+                        if (r.ok) pr = await r.json();
+                    } catch (e) {}
+                    const anc = { id: cur.ParentProject.id, title: cur.ParentProject.title,
+                                  engaged: pr ? pr.engaged : 0, threshold: pr ? pr.threshold : 0,
+                                  pct: pr ? pr.percentage : 0, role: 'parent', ring: guard };
+                    nodes.push(anc);
+                    edges.push({ from: anc.id, to: prev.id, kind: 'decomposition' });
+                    prev = anc;
+                    try {
+                        const r2 = await fetch(`${API}/project/readOneProjectById/${cur.ParentProject.id}`);
+                        cur = r2.ok ? (await r2.json()).project : null;
+                    } catch (e) { cur = null; }
+                }
+                (function walk(list, parentId, ring) {
+                    (list || []).forEach(function (c) {
+                        nodes.push({ id: c.id, title: c.title, engaged: c.totalEngaged || 0,
+                                     threshold: c.totalThreshold || 0, pct: c.percentage || 0,
+                                     role: 'child', ring: ring });
+                        edges.push({ from: parentId, to: c.id, kind: 'decomposition' });
+                        walk(c.children, c.id, ring + 1);
+                    });
+                })(tree.children, me.id, 1);
+                renderNetwork(nodes, edges, me);
+            } catch (e) {
+                counters.textContent = t('network.error');
+            }
+        }
+
+        function renderNetwork(nodes, edges, me) {
+            const canvas = document.getElementById('net-canvas');
+            const svg = document.getElementById('net-edges');
+            netN = nodes; netE = edges; netById = {}; netNb = {};
+            nodes.forEach(function (n) {
+                netById[n.id] = n; netNb[n.id] = {};
+                const role = (n.role === 'me') ? t('network.role-me') : (n.role === 'parent' ? t('network.role-parent') : t('network.role-child'));
+                const el = document.createElement('div');
+                el.className = 'net-node' + (n.role === 'me' ? ' me' : '');
+                el.style.background = colorForBubble(Math.max(0, Math.min(100, n.pct)) / 100).fill;
+                el.innerHTML = '<span class="pct">' + Math.round(n.pct) + '%</span>' +
+                    '<div class="bubble-label">' +
+                    '<div class="bl-title">' + escapeHtml(n.title) + '<span class="bl-tag">\\u00b7 ' + role + '</span></div>' +
+                    '<div class="bl-stats">' + t('network.stats', { engaged: n.engaged, threshold: n.threshold, pct: Math.round(n.pct) }) + '</div>' +
+                    '</div>';
+                el.addEventListener('click', function () { viewProject(n.id); });
+                el.addEventListener('mouseenter', function () {
+                    nodes.forEach(function (o) { o.el.classList.toggle('dim', o.id !== n.id && !netNb[n.id][o.id]); });
+                    edges.forEach(function (e) { e.line.classList.toggle('dim', e.from !== n.id && e.to !== n.id); });
+                    const lbl = el.querySelector('.bubble-label');
+                    if (lbl) {
+                        lbl.classList.remove('label-left', 'label-right');
+                        lbl.classList.add(n.x < canvas.getBoundingClientRect().width / 2 ? 'label-right' : 'label-left');
+                    }
+                });
+                el.addEventListener('mouseleave', function () {
+                    nodes.forEach(function (o) { o.el.classList.remove('dim'); });
+                    edges.forEach(function (e) { e.line.classList.remove('dim'); });
+                });
+                canvas.appendChild(el);
+                n.el = el;
+            });
+            edges.forEach(function (e) {
+                if (netById[e.from]) netNb[e.from][e.to] = true;
+                if (netById[e.to]) netNb[e.to][e.from] = true;
+                const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                line.setAttribute('class', 'net-line');
+                line.setAttribute('stroke', document.body.classList.contains('dark-theme') ? '#3a4370' : '#d9cfc2');
+                line.setAttribute('stroke-width', e.kind === 'federation' ? 2 : 1.5);
+                if (e.kind === 'federation') line.setAttribute('stroke-dasharray', '5 4');
+                svg.appendChild(line);
+                e.line = line;
+            });
+            document.getElementById('net-title').textContent = me.title;
+            document.title = me.title + ' \\u2014 ' + t('network.title');
+            const nParents = nodes.filter(n => n.role === 'parent').length;
+            const nKids = nodes.filter(n => n.role === 'child').length;
+            document.getElementById('net-counters').textContent = (nParents + nKids === 0)
+                ? t('network.none')
+                : t('network.counters', { projects: nodes.length, links: edges.length, parents: nParents, children: nKids });
+            netLayout(); netAnimate();
+        }
+
+        function netLayout() {
+            const canvas = document.getElementById('net-canvas');
+            if (!canvas) return;
+            const rect = canvas.getBoundingClientRect();
+            netW = rect.width; netH = rect.height; netCX = netW / 2; netCY = netH / 2;
+            netN.forEach(function (n, i) {
+                const ang = (i / Math.max(1, netN.length)) * Math.PI * 2;
+                const rad = Math.min(netW, netH) * (0.12 + 0.11 * n.ring);
+                n.x = netCX + Math.cos(ang) * rad; n.y = netCY + Math.sin(ang) * rad;
+                n.vx = 0; n.vy = 0; n.r = netRadius(n);
+            });
+        }
+
+        function netPhysics() {
+            const GAP = 14;
+            for (let i = 0; i < netN.length; i++) {
+                for (let j = i + 1; j < netN.length; j++) {
+                    const a = netN[i], b = netN[j];
+                    const dx = b.x - a.x, dy = b.y - a.y;
+                    const d = Math.max(1, Math.sqrt(dx * dx + dy * dy));
+                    const min = a.r + b.r + GAP;
+                    const f = (d < min) ? (min - d) * 0.06 : 900 / (d * d);
+                    const ux = dx / d, uy = dy / d;
+                    a.vx -= ux * f; a.vy -= uy * f; b.vx += ux * f; b.vy += uy * f;
+                }
+            }
+            netE.forEach(function (e) {
+                const a = netById[e.from], b = netById[e.to];
+                if (!a || !b) return;
+                const dx = b.x - a.x, dy = b.y - a.y;
+                const d = Math.max(1, Math.sqrt(dx * dx + dy * dy));
+                const f = (d - (a.r + b.r + 70)) * 0.012;
+                const ux = dx / d, uy = dy / d;
+                a.vx += ux * f; a.vy += uy * f; b.vx -= ux * f; b.vy -= uy * f;
+            });
+            netN.forEach(function (n) {
+                n.vx += (netCX - n.x) * 0.0035; n.vy += (netCY - n.y) * 0.0035;
+                n.vx *= 0.86; n.vy *= 0.86;
+                n.x = Math.max(n.r + 4, Math.min(netW - n.r - 4, n.x + n.vx));
+                n.y = Math.max(n.r + 4, Math.min(netH - n.r - 4, n.y + n.vy));
+                n.el.style.left = n.x + 'px'; n.el.style.top = n.y + 'px';
+                n.el.style.width = n.r * 2 + 'px'; n.el.style.height = n.r * 2 + 'px';
+                n.el.style.transform = 'translate(-50%,-50%)';
+            });
+            netE.forEach(function (e) {
+                const a = netById[e.from], b = netById[e.to];
+                if (!a || !b || !e.line) return;
+                e.line.setAttribute('x1', a.x); e.line.setAttribute('y1', a.y);
+                e.line.setAttribute('x2', b.x); e.line.setAttribute('y2', b.y);
+            });
+        }
+
+        function netAnimate() {
+            const page = document.getElementById('page-reseau');
+            if (!page || !page.classList.contains('active')) { netRaf = null; return; }
+            netPhysics();
+            netRaf = requestAnimationFrame(netAnimate);
+        }
+
         // ========== STATS PAGE ==========
         let statsProjectId = null;
         function navigateStats(projectId) {
@@ -10396,6 +10795,10 @@ function renderMarkdown(text) {
                 else navigate('home', false);
             } else if (cleanPath === '/profile') {
                 viewMyProfile();
+            } else if (page === 'reseau' && cleanPath.includes('/reseau/')) {
+                const netId = cleanPath.split('/reseau/')[1];
+                if (netId) { navigate('reseau', false); loadNetworkPage(netId); }
+                else navigate('home', false);
             } else if (page === 'stats' && cleanPath.includes('/stats/')) {
                 const statsId = cleanPath.split('/stats/')[1];
                 if (statsId) { navigate('stats', false); loadStatsPage(statsId); }

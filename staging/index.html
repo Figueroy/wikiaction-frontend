@@ -1304,7 +1304,12 @@ body.dark-theme .btn-launch-project:disabled { background: #333A52; color: #7E83
             background: rgba(255,255,255,0.96);
             border-radius: 10px;
             padding: 6px 14px;
-            white-space: nowrap;
+            /* Le libelle est en position:absolute dans une bulle etroite : sans width,
+               le navigateur calcule une largeur disponible quasi nulle et le texte se
+               replie en colonne. max-content prend la largeur du texte, max-width la borne. */
+            white-space: normal;
+            width: max-content;
+            max-width: min(320px, 42vw);
             box-shadow: 0 2px 12px rgba(0,0,0,0.10);
             border: 1px solid #ddd;
             pointer-events: none;
@@ -2516,7 +2521,7 @@ body.dark-theme .metro-tag-pill { background:#5a4a20; }
                 </div>
                 <div class="form-group">
                     <label data-i18n="form.password-label">Mot de passe</label>
-                    <input type="password" id="signup-password" required data-i18n-placeholder="signup.password-placeholder" placeholder="Min. 6 caractères" minlength="6">
+                    <input type="password" id="signup-password" required data-i18n-placeholder="signup.password-placeholder" placeholder="Min. 8 caractères" minlength="8">
                 </div>
                 <div class="form-group">
                     <label data-i18n="signup.postal-label">Code postal</label>
@@ -2973,7 +2978,7 @@ body.dark-theme .metro-tag-pill { background:#5a4a20; }
                 <h3 data-i18n="about.responsible">1. Responsable de la protection des renseignements personnels</h3>
                 <p data-i18n="about.responsible-desc">Wikiaction.org est exploité par son créateur, qui est le responsable de la protection des renseignements personnels. Pour toute question :</p>
                 <p class="about-contact-block">
-                    <span data-i18n="about.contact-email">Courriel : <a href="mailto:privacy@wikiaction.org" >privacy@wikiaction.org</a></span>
+                    <span data-i18n="about.contact-email">Courriel : <a href="mailto:privacy@wikiaction.org">privacy@wikiaction.org</a></span>
                 </p>
 
                 <h3 data-i18n="about.data-collected">2. Renseignements personnels collectés</h3>
@@ -3334,7 +3339,7 @@ document.addEventListener('click', function(e) {
             'engage.unengage-info': 'आप किसी भी समय अपने डैशबोर्ड से अलग हो सकते हैं।', 'engage.email-notif': 'आपको एक ईमेल प्राप्त होगा:', 'engage.notif-update': 'प्रत्येक परियोजना अपडेट के लिए', 'engage.notif-confirm': 'आपकी प्रतिबद्धता के तुरंत बाद पुष्टि', 'engage.notif-threshold': 'जब 50% और 95% सीमा तक पहुंच जाए', 'engage.unengage-reminder': 'आप किसी भी समय अपने डैशबोर्ड से अलग हो सकते हैं।', 'engage.address-label': 'आपका डाक पता', 'engage.address-placeholder': 'नंबर, सड़क, शहर, डाक कोड', 'engage.address-hint': 'आवश्यक क्योंकि यह कार्रवाई आपके घर पर होती है',
             'login.title': 'लॉगिन', 'login.btn': 'लॉगिन', 'login.link': 'खाता नहीं?',
             'signup.title': 'पंजीकरण', 'signup.btn': 'पंजीकरण', 'signup.link': 'पहले से खाता है?', 'signup.postal-label': 'पोस्टल कोड', 'signup.postal-placeholder': 'उदा: 110001',
-            'signup.password-placeholder': 'न्यूनतम 6 अक्षर',
+            'signup.password-placeholder': 'न्यूनतम 8 अक्षर',
             'form.email-label': 'ईमेल', 'form.email-placeholder': 'आपका ईमेल',
             'form.username-label': 'उपयोगकर्ता नाम', 'form.username-placeholder': 'आपका उपयोगकर्ता नाम',
             'form.password-label': 'पासवर्ड', 'form.password-placeholder': 'आपका पासवर्ड',
@@ -3662,7 +3667,7 @@ document.addEventListener('click', function(e) {
                 'form.username-placeholder': 'Votre pseudo',
                 'form.lang-en': 'English',
                 'form.lang-fr': 'Français',
-                'signup.password-placeholder': 'Min. 6 caractères',
+                'signup.password-placeholder': 'Min. 8 caractères',
                 'action.participants': '{signed}/{needed} participants',
                 'action.engaged': 'engagés',
                 'action.flexible': 'Flexible',
@@ -4033,7 +4038,7 @@ en: {
                 'form.username-placeholder': 'Your username',
                 'form.lang-en': 'English',
                 'form.lang-fr': 'French',
-                'signup.password-placeholder': 'Min. 6 characters',
+                'signup.password-placeholder': 'Min. 8 characters',
                 'action.participants': '{signed}/{needed} participants',
                 'action.engaged': 'engaged',
                 'action.flexible': 'Flexible',
@@ -4429,7 +4434,7 @@ es: {
                 'form.username-placeholder': 'Tu usuario',
                 'form.lang-en': 'Inglés',
                 'form.lang-fr': 'Francés',
-                'signup.password-placeholder': 'Min. 6 caracteres',
+                'signup.password-placeholder': 'Min. 8 caracteres',
                 'action.participants': '{signed}/{needed} participantes',
                 'action.engaged': 'comprometidos',
                 'action.flexible': 'Flexible',
@@ -4823,7 +4828,7 @@ it: {
                 'form.username-placeholder': 'Il tuo nome utente',
                 'form.lang-en': 'Inglese',
                 'form.lang-fr': 'Francese',
-                'signup.password-placeholder': 'Min. 6 caratteri',
+                'signup.password-placeholder': 'Min. 8 caratteri',
                 'action.participants': '{signed}/{needed} partecipanti',
                 'action.engaged': 'impegnati',
                 'action.flexible': 'Flessibile',
@@ -7117,6 +7122,9 @@ hi: hi_TRANSLATIONS,
                                         <strong>0</strong> / 0 ${t('home.bubble-engaged')}<br><span style="font-size:0.7rem;color:var(--gray)">${t('project.threshold')} : 0%</span>
                                     </div>
                                 </div>
+                                <div style="text-align:center;margin-top:0.6rem;font-size:0.8rem">
+                                    <a href="#" onclick="event.preventDefault();navigateNetwork('${project.id}')" style="color:var(--gold-dark);text-decoration:none;font-weight:600">${t('project.view-network')}</a>
+                                </div>
                                 <!-- Share buttons -->
                                 <div style="display:flex;justify-content:center;gap:4px;margin-top:1rem;flex-wrap:wrap">
                                     <a href="#" onclick="event.preventDefault();shareOnFacebook('https://wikiaction.org/projets/'+'${project.id}')" title="Facebook" style="background:#1877f2;color:white;padding:4px 12px;border-radius:6px;text-decoration:none;font-size:0.8rem;font-weight:700;line-height:1">f</a>
@@ -8347,7 +8355,8 @@ async function cpDeleteProject() {
                     <div class="aw-step" id="aw-step-4" style="display:none">
                         <p style="font-size:1.1rem;color:var(--dark);margin-bottom:0.3rem">Q4. Seuil de participation</p>
                         <p style="font-size:0.85rem;color:var(--gray);margin-bottom:1rem" data-i18n="settings.skills-hint">Quel pourcentage ou nombre exact déclenche l'action ?</p>
-                        <input type="text" id="aw-peopleThreshold" value="100%" placeholder="Ex: 100% ou 500" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;font-size:1rem">
+                        <input type="number" id="aw-peopleThreshold" value="" min="1" step="1" placeholder="Ex: 100 (nombre de personnes)" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;font-size:1rem">
+                        <p style="font-size:0.78rem;color:var(--gray);margin-top:0.5rem">Nombre entier de personnes dont l'engagement déclenche l'action. Un pourcentage (« 100% ») ne peut jamais être atteint : le seuil est comparé à la somme des coefficients de crédibilité des signataires.</p>
                         <div style="margin-top:1.2rem;display:flex;gap:0.8rem">
                             <button type="button" class="btn btn-outline" onclick="awGoTo(3)"><span data-i18n="common.back">Retour</span></button>
                             <button type="button" class="btn btn-primary" onclick="awNext()">Suivant</button>
@@ -8477,6 +8486,12 @@ async function cpDeleteProject() {
             if (step === 4) {
                 const t = document.getElementById('aw-peopleThreshold').value.trim();
                 if (!t) { document.getElementById('aw-error').textContent = 'Veuillez préciser le seuil'; return; }
+                // Le seuil est compare a la somme des coefficients de credibilite : il doit
+                // etre un entier. Un pourcentage ("100%") donne NaN et ne se declenche jamais.
+                if (!/^[0-9]+$/.test(t) || parseInt(t, 10) < 1) {
+                    document.getElementById('aw-error').textContent = 'Le seuil doit être un nombre entier de personnes (ex. 100), pas un pourcentage';
+                    return;
+                }
                 awData.peopleThreshold = t;
             }
             awGoTo(step + 1);
@@ -8932,8 +8947,8 @@ async function cpDeleteProject() {
                                 submitBtn.textContent = `Signer`;
                                 return;
                             }
-                            if (!password || password.length < 4) {
-                                errEl.textContent = 'Veuillez choisir un mot de passe (au moins 4 caractères)';
+                            if (!password || password.length < 8) {
+                                errEl.textContent = 'Veuillez choisir un mot de passe (au moins 8 caractères)';
                                 submitBtn.disabled = false;
                                 submitBtn.textContent = `Signer`;
                                 return;
@@ -9147,6 +9162,16 @@ async function cpDeleteProject() {
                                     lbl.classList.add('label-left');
                                 }
                                 lbl.style.display = 'block';
+                                // Le cote theorique ne suffit pas : un libelle large peut
+                                // quand meme sortir de l'ecran. On mesure et on corrige.
+                                var _lr = lbl.getBoundingClientRect();
+                                if (_lr.left < 8) {
+                                    lbl.classList.remove('label-left');
+                                    lbl.classList.add('label-right');
+                                } else if (_lr.right > window.innerWidth - 8) {
+                                    lbl.classList.remove('label-right');
+                                    lbl.classList.add('label-left');
+                                }
                             };
                             el.onmouseleave = function() {
                                 if ('ontouchstart' in window) return;
@@ -10412,6 +10437,7 @@ function renderMarkdown(text) {
         function netRadius(n) { return Math.max(14, Math.min(58, 12 + 3.4 * Math.sqrt(Math.max(0, n.engaged || 0)))); }
 
         async function loadNetworkPage(projectId) {
+            netProjectId = projectId;
             const canvas = document.getElementById('net-canvas');
             const svg = document.getElementById('net-edges');
             const counters = document.getElementById('net-counters');
@@ -10905,7 +10931,7 @@ function viewMyProfile() {
 
 async function loadPublicProfile(userId) {
     try {
-        var res = await fetch('/user/public-profile?userId=' + userId);
+        var res = await fetch(API + '/user/public-profile?userId=' + userId);
         if (!res.ok) {
             document.getElementById('profile-content').innerHTML = '<div style="text-align:center;padding:3rem;color:var(--gray)">' + t('profile.not-found') + '</div>';
             return;
@@ -10913,7 +10939,14 @@ async function loadPublicProfile(userId) {
         var data = await res.json();
         renderPublicProfile(data);
     } catch(e) {
-        document.getElementById('profile-content').innerHTML = '<div style="text-align:center;padding:3rem;color:var(--gray)">Error loading profile</div>';
+        // Message generique = impossible de diagnostiquer. On affiche la cause reelle.
+        console.error('[profile] loadPublicProfile a echoue :', e);
+        var _detail = (e && (e.message || e.toString())) || 'erreur inconnue';
+        var _url = (typeof API !== 'undefined' ? API : '?') + '/user/public-profile?userId=' + userId;
+        document.getElementById('profile-content').innerHTML =
+            '<div style="text-align:center;padding:3rem;color:var(--gray)">'
+            + 'Erreur de chargement du profil<br><span style="font-size:0.85rem;opacity:0.75">'
+            + String(_detail).substring(0, 200) + '<br>' + _url + '</span></div>';
     }
 }
 
@@ -11128,7 +11161,7 @@ function renderPublicProfile(data) {
 function toggleProfileActionPrivate(actionId, btn) {
     var token = localStorage.getItem('wikiaction_token');
     if (!token) return;
-    fetch('/userAction/togglePrivate', {
+    fetch(API + '/userAction/togglePrivate', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
         body: JSON.stringify({ actionId: actionId })
@@ -11431,7 +11464,7 @@ async function msgLoadConversations() {
     try {
         const token = localStorage.getItem('wikiaction_token');
         if (!token) return;
-        const res = await fetch('/message/conversations', { headers: { 'Authorization': 'Bearer ' + token } });
+        const res = await fetch(API + '/message/conversations', { headers: { 'Authorization': 'Bearer ' + token } });
         if (!res.ok) return;
         const data = await res.json();
         const convs = data.conversations || [];
@@ -11483,7 +11516,7 @@ function msgSearchUsers() {
         if (q.length < 2) { results.innerHTML = ''; return; }
         try {
             const token = localStorage.getItem('wikiaction_token');
-            const res = await fetch('/message/search?q=' + encodeURIComponent(q), { headers: { 'Authorization': 'Bearer ' + token } });
+            const res = await fetch(API + '/message/search?q=' + encodeURIComponent(q), { headers: { 'Authorization': 'Bearer ' + token } });
             if (!res.ok) { results.innerHTML = ''; return; }
             const data = await res.json();
             const users = data.users || [];
@@ -11539,7 +11572,7 @@ async function msgLoadMessages() {
     if (!msgCurrentPartnerId) return;
     try {
         const token = localStorage.getItem('wikiaction_token');
-        const res = await fetch('/message/conversation/' + msgCurrentPartnerId, { headers: { 'Authorization': 'Bearer ' + token } });
+        const res = await fetch(API + '/message/conversation/' + msgCurrentPartnerId, { headers: { 'Authorization': 'Bearer ' + token } });
         if (!res.ok) return;
         const data = await res.json();
         const msgs = data.messages || [];
@@ -11572,7 +11605,7 @@ async function msgSend() {
     input.value = '';
     try {
         const token = localStorage.getItem('wikiaction_token');
-        const res = await fetch('/message/send', {
+        const res = await fetch(API + '/message/send', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
             body: JSON.stringify({ recipientId: msgCurrentPartnerId, content })
@@ -11594,7 +11627,7 @@ async function msgUpdateUnreadBadge() {
     try {
         const token = localStorage.getItem('wikiaction_token');
         if (!token) return;
-        const res = await fetch('/message/conversations', { headers: { 'Authorization': 'Bearer ' + token } });
+        const res = await fetch(API + '/message/conversations', { headers: { 'Authorization': 'Bearer ' + token } });
         if (!res.ok) return;
         const data = await res.json();
         let total = 0;
