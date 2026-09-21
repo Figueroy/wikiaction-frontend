@@ -94,6 +94,13 @@ def main():
         # controle : aucune trace de wikiaction dans l API ni dans le titre
         assert 'wikiaction-backend-production' not in s, 'API wikiaction encore presente !'
         assert 'wikiaction_lang' not in s and 'wikiaction_token' not in s, 'stockage local non converti !'
+
+        # Garde-fou : le miroir ne doit pas publier une version qui a perdu un correctif
+        if '--force' not in sys.argv:
+            from wk_invariants import check_html, report
+            ok, problemes = check_html(s, 'khawa/index.html')
+            if not report(ok, problemes, 'khawa (apres regles de marque)'):
+                return
         print('Controles OK')
 
         if dry:

@@ -47,6 +47,13 @@ def deploy(folder):
     path = os.path.join(ROOT, folder)
     if not os.path.isdir(path):
         sys.exit('Dossier absent : %s' % path)
+    # Garde-fou : ne jamais publier une version qui a perdu un correctif.
+    # (la page de maintenance n'est pas concernee : elle n'a pas d'API)
+    if folder == 'prod' and '--force' not in sys.argv:
+        from wk_invariants import check_folder, report
+        ok, problemes = check_folder(path)
+        if not report(ok, problemes, folder + '/index.html'):
+            return False
     env = dict(os.environ, CLOUDFLARE_API_TOKEN=token(), CLOUDFLARE_ACCOUNT_ID=ACCOUNT)
     cmd = ('export NVM_DIR="%s" && [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh" && '
            'cd %s && wrangler pages deploy . --project-name=%s --commit-dirty=true'
