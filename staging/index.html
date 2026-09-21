@@ -10473,7 +10473,7 @@ function viewMyProfile() {
 
 async function loadPublicProfile(userId) {
     try {
-        var res = await fetch('/user/public-profile?userId=' + userId);
+        var res = await fetch(API + '/user/public-profile?userId=' + userId);
         if (!res.ok) {
             document.getElementById('profile-content').innerHTML = '<div style="text-align:center;padding:3rem;color:var(--gray)">' + t('profile.not-found') + '</div>';
             return;
@@ -10696,7 +10696,7 @@ function renderPublicProfile(data) {
 function toggleProfileActionPrivate(actionId, btn) {
     var token = localStorage.getItem('wikiaction_token');
     if (!token) return;
-    fetch('/userAction/togglePrivate', {
+    fetch(API + '/userAction/togglePrivate', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
         body: JSON.stringify({ actionId: actionId })
@@ -10999,7 +10999,7 @@ async function msgLoadConversations() {
     try {
         const token = localStorage.getItem('wikiaction_token');
         if (!token) return;
-        const res = await fetch('/message/conversations', { headers: { 'Authorization': 'Bearer ' + token } });
+        const res = await fetch(API + '/message/conversations', { headers: { 'Authorization': 'Bearer ' + token } });
         if (!res.ok) return;
         const data = await res.json();
         const convs = data.conversations || [];
@@ -11051,7 +11051,7 @@ function msgSearchUsers() {
         if (q.length < 2) { results.innerHTML = ''; return; }
         try {
             const token = localStorage.getItem('wikiaction_token');
-            const res = await fetch('/message/search?q=' + encodeURIComponent(q), { headers: { 'Authorization': 'Bearer ' + token } });
+            const res = await fetch(API + '/message/search?q=' + encodeURIComponent(q), { headers: { 'Authorization': 'Bearer ' + token } });
             if (!res.ok) { results.innerHTML = ''; return; }
             const data = await res.json();
             const users = data.users || [];
@@ -11107,7 +11107,7 @@ async function msgLoadMessages() {
     if (!msgCurrentPartnerId) return;
     try {
         const token = localStorage.getItem('wikiaction_token');
-        const res = await fetch('/message/conversation/' + msgCurrentPartnerId, { headers: { 'Authorization': 'Bearer ' + token } });
+        const res = await fetch(API + '/message/conversation/' + msgCurrentPartnerId, { headers: { 'Authorization': 'Bearer ' + token } });
         if (!res.ok) return;
         const data = await res.json();
         const msgs = data.messages || [];
@@ -11140,7 +11140,7 @@ async function msgSend() {
     input.value = '';
     try {
         const token = localStorage.getItem('wikiaction_token');
-        const res = await fetch('/message/send', {
+        const res = await fetch(API + '/message/send', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
             body: JSON.stringify({ recipientId: msgCurrentPartnerId, content })
@@ -11162,7 +11162,7 @@ async function msgUpdateUnreadBadge() {
     try {
         const token = localStorage.getItem('wikiaction_token');
         if (!token) return;
-        const res = await fetch('/message/conversations', { headers: { 'Authorization': 'Bearer ' + token } });
+        const res = await fetch(API + '/message/conversations', { headers: { 'Authorization': 'Bearer ' + token } });
         if (!res.ok) return;
         const data = await res.json();
         let total = 0;
