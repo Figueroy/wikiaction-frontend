@@ -8198,7 +8198,8 @@ async function cpDeleteProject() {
                     <div class="aw-step" id="aw-step-4" style="display:none">
                         <p style="font-size:1.1rem;color:var(--dark);margin-bottom:0.3rem">Q4. Seuil de participation</p>
                         <p style="font-size:0.85rem;color:var(--gray);margin-bottom:1rem" data-i18n="settings.skills-hint">Quel pourcentage ou nombre exact déclenche l'action ?</p>
-                        <input type="text" id="aw-peopleThreshold" value="100%" placeholder="Ex: 100% ou 500" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;font-size:1rem">
+                        <input type="number" id="aw-peopleThreshold" value="" min="1" step="1" placeholder="Ex: 100 (nombre de personnes)" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;font-size:1rem">
+                        <p style="font-size:0.78rem;color:var(--gray);margin-top:0.5rem">Nombre entier de personnes dont l'engagement déclenche l'action. Un pourcentage (« 100% ») ne peut jamais être atteint : le seuil est comparé à la somme des coefficients de crédibilité des signataires.</p>
                         <div style="margin-top:1.2rem;display:flex;gap:0.8rem">
                             <button type="button" class="btn btn-outline" onclick="awGoTo(3)"><span data-i18n="common.back">Retour</span></button>
                             <button type="button" class="btn btn-primary" onclick="awNext()">Suivant</button>
@@ -8328,6 +8329,12 @@ async function cpDeleteProject() {
             if (step === 4) {
                 const t = document.getElementById('aw-peopleThreshold').value.trim();
                 if (!t) { document.getElementById('aw-error').textContent = 'Veuillez préciser le seuil'; return; }
+                // Le seuil est compare a la somme des coefficients de credibilite : il doit
+                // etre un entier. Un pourcentage ("100%") donne NaN et ne se declenche jamais.
+                if (!/^[0-9]+$/.test(t) || parseInt(t, 10) < 1) {
+                    document.getElementById('aw-error').textContent = 'Le seuil doit être un nombre entier de personnes (ex. 100), pas un pourcentage';
+                    return;
+                }
                 awData.peopleThreshold = t;
             }
             awGoTo(step + 1);
