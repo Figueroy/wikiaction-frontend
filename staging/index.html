@@ -1280,7 +1280,12 @@ body.dark-theme .btn-launch-project:disabled { background: #333A52; color: #7E83
             background: rgba(255,255,255,0.96);
             border-radius: 10px;
             padding: 6px 14px;
-            white-space: nowrap;
+            /* Le libelle est en position:absolute dans une bulle etroite : sans width,
+               le navigateur calcule une largeur disponible quasi nulle et le texte se
+               replie en colonne. max-content prend la largeur du texte, max-width la borne. */
+            white-space: normal;
+            width: max-content;
+            max-width: min(320px, 42vw);
             box-shadow: 0 2px 12px rgba(0,0,0,0.10);
             border: 1px solid #ddd;
             pointer-events: none;
@@ -2461,7 +2466,7 @@ body.dark-theme .metro-tag-pill { background:#5a4a20; }
                 </div>
                 <div class="form-group">
                     <label data-i18n="form.password-label">Mot de passe</label>
-                    <input type="password" id="signup-password" required data-i18n-placeholder="signup.password-placeholder" placeholder="Min. 6 caractères" minlength="6">
+                    <input type="password" id="signup-password" required data-i18n-placeholder="signup.password-placeholder" placeholder="Min. 8 caractères" minlength="8">
                 </div>
                 <div class="form-group">
                     <label data-i18n="signup.postal-label">Code postal</label>
@@ -3246,7 +3251,7 @@ document.addEventListener('click', function(e) {
             'engage.unengage-info': 'आप किसी भी समय अपने डैशबोर्ड से अलग हो सकते हैं।', 'engage.email-notif': 'आपको एक ईमेल प्राप्त होगा:', 'engage.notif-update': 'प्रत्येक परियोजना अपडेट के लिए', 'engage.notif-confirm': 'आपकी प्रतिबद्धता के तुरंत बाद पुष्टि', 'engage.notif-threshold': 'जब 50% और 95% सीमा तक पहुंच जाए', 'engage.unengage-reminder': 'आप किसी भी समय अपने डैशबोर्ड से अलग हो सकते हैं।', 'engage.address-label': 'आपका डाक पता', 'engage.address-placeholder': 'नंबर, सड़क, शहर, डाक कोड', 'engage.address-hint': 'आवश्यक क्योंकि यह कार्रवाई आपके घर पर होती है',
             'login.title': 'लॉगिन', 'login.btn': 'लॉगिन', 'login.link': 'खाता नहीं?',
             'signup.title': 'पंजीकरण', 'signup.btn': 'पंजीकरण', 'signup.link': 'पहले से खाता है?', 'signup.postal-label': 'पोस्टल कोड', 'signup.postal-placeholder': 'उदा: 110001',
-            'signup.password-placeholder': 'न्यूनतम 6 अक्षर',
+            'signup.password-placeholder': 'न्यूनतम 8 अक्षर',
             'form.email-label': 'ईमेल', 'form.email-placeholder': 'आपका ईमेल',
             'form.username-label': 'उपयोगकर्ता नाम', 'form.username-placeholder': 'आपका उपयोगकर्ता नाम',
             'form.password-label': 'पासवर्ड', 'form.password-placeholder': 'आपका पासवर्ड',
@@ -3556,7 +3561,7 @@ document.addEventListener('click', function(e) {
                 'form.username-placeholder': 'Votre pseudo',
                 'form.lang-en': 'English',
                 'form.lang-fr': 'Français',
-                'signup.password-placeholder': 'Min. 6 caractères',
+                'signup.password-placeholder': 'Min. 8 caractères',
                 'action.participants': '{signed}/{needed} participants',
                 'action.engaged': 'engagés',
                 'action.flexible': 'Flexible',
@@ -3909,7 +3914,7 @@ en: {
                 'form.username-placeholder': 'Your username',
                 'form.lang-en': 'English',
                 'form.lang-fr': 'French',
-                'signup.password-placeholder': 'Min. 6 characters',
+                'signup.password-placeholder': 'Min. 8 characters',
                 'action.participants': '{signed}/{needed} participants',
                 'action.engaged': 'engaged',
                 'action.flexible': 'Flexible',
@@ -4287,7 +4292,7 @@ es: {
                 'form.username-placeholder': 'Tu usuario',
                 'form.lang-en': 'Inglés',
                 'form.lang-fr': 'Francés',
-                'signup.password-placeholder': 'Min. 6 caracteres',
+                'signup.password-placeholder': 'Min. 8 caracteres',
                 'action.participants': '{signed}/{needed} participantes',
                 'action.engaged': 'comprometidos',
                 'action.flexible': 'Flexible',
@@ -4663,7 +4668,7 @@ it: {
                 'form.username-placeholder': 'Il tuo nome utente',
                 'form.lang-en': 'Inglese',
                 'form.lang-fr': 'Francese',
-                'signup.password-placeholder': 'Min. 6 caratteri',
+                'signup.password-placeholder': 'Min. 8 caratteri',
                 'action.participants': '{signed}/{needed} partecipanti',
                 'action.engaged': 'impegnati',
                 'action.flexible': 'Flessibile',
@@ -8745,8 +8750,8 @@ async function cpDeleteProject() {
                                 submitBtn.textContent = `Signer`;
                                 return;
                             }
-                            if (!password || password.length < 4) {
-                                errEl.textContent = 'Veuillez choisir un mot de passe (au moins 4 caractères)';
+                            if (!password || password.length < 8) {
+                                errEl.textContent = 'Veuillez choisir un mot de passe (au moins 8 caractères)';
                                 submitBtn.disabled = false;
                                 submitBtn.textContent = `Signer`;
                                 return;
@@ -8960,6 +8965,16 @@ async function cpDeleteProject() {
                                     lbl.classList.add('label-left');
                                 }
                                 lbl.style.display = 'block';
+                                // Le cote theorique ne suffit pas : un libelle large peut
+                                // quand meme sortir de l'ecran. On mesure et on corrige.
+                                var _lr = lbl.getBoundingClientRect();
+                                if (_lr.left < 8) {
+                                    lbl.classList.remove('label-left');
+                                    lbl.classList.add('label-right');
+                                } else if (_lr.right > window.innerWidth - 8) {
+                                    lbl.classList.remove('label-right');
+                                    lbl.classList.add('label-left');
+                                }
                             };
                             el.onmouseleave = function() {
                                 if ('ontouchstart' in window) return;
@@ -10473,7 +10488,7 @@ function viewMyProfile() {
 
 async function loadPublicProfile(userId) {
     try {
-        var res = await fetch('/user/public-profile?userId=' + userId);
+        var res = await fetch(API + '/user/public-profile?userId=' + userId);
         if (!res.ok) {
             document.getElementById('profile-content').innerHTML = '<div style="text-align:center;padding:3rem;color:var(--gray)">' + t('profile.not-found') + '</div>';
             return;
@@ -10703,7 +10718,7 @@ function renderPublicProfile(data) {
 function toggleProfileActionPrivate(actionId, btn) {
     var token = localStorage.getItem('wikiaction_token');
     if (!token) return;
-    fetch('/userAction/togglePrivate', {
+    fetch(API + '/userAction/togglePrivate', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
         body: JSON.stringify({ actionId: actionId })
@@ -11006,7 +11021,7 @@ async function msgLoadConversations() {
     try {
         const token = localStorage.getItem('wikiaction_token');
         if (!token) return;
-        const res = await fetch('/message/conversations', { headers: { 'Authorization': 'Bearer ' + token } });
+        const res = await fetch(API + '/message/conversations', { headers: { 'Authorization': 'Bearer ' + token } });
         if (!res.ok) return;
         const data = await res.json();
         const convs = data.conversations || [];
@@ -11058,7 +11073,7 @@ function msgSearchUsers() {
         if (q.length < 2) { results.innerHTML = ''; return; }
         try {
             const token = localStorage.getItem('wikiaction_token');
-            const res = await fetch('/message/search?q=' + encodeURIComponent(q), { headers: { 'Authorization': 'Bearer ' + token } });
+            const res = await fetch(API + '/message/search?q=' + encodeURIComponent(q), { headers: { 'Authorization': 'Bearer ' + token } });
             if (!res.ok) { results.innerHTML = ''; return; }
             const data = await res.json();
             const users = data.users || [];
@@ -11114,7 +11129,7 @@ async function msgLoadMessages() {
     if (!msgCurrentPartnerId) return;
     try {
         const token = localStorage.getItem('wikiaction_token');
-        const res = await fetch('/message/conversation/' + msgCurrentPartnerId, { headers: { 'Authorization': 'Bearer ' + token } });
+        const res = await fetch(API + '/message/conversation/' + msgCurrentPartnerId, { headers: { 'Authorization': 'Bearer ' + token } });
         if (!res.ok) return;
         const data = await res.json();
         const msgs = data.messages || [];
@@ -11147,7 +11162,7 @@ async function msgSend() {
     input.value = '';
     try {
         const token = localStorage.getItem('wikiaction_token');
-        const res = await fetch('/message/send', {
+        const res = await fetch(API + '/message/send', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
             body: JSON.stringify({ recipientId: msgCurrentPartnerId, content })
@@ -11169,7 +11184,7 @@ async function msgUpdateUnreadBadge() {
     try {
         const token = localStorage.getItem('wikiaction_token');
         if (!token) return;
-        const res = await fetch('/message/conversations', { headers: { 'Authorization': 'Bearer ' + token } });
+        const res = await fetch(API + '/message/conversations', { headers: { 'Authorization': 'Bearer ' + token } });
         if (!res.ok) return;
         const data = await res.json();
         let total = 0;
