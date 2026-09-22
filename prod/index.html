@@ -3049,6 +3049,50 @@ body.dark-theme .metro-tag-pill { background:#5a4a20; }
     </div>
 
     <!-- PUBLIC PROFILE PAGE -->
+    <div class="page" id="page-admin">
+        <style>
+            #page-admin .adm-wrap { max-width: 1080px; margin: 0 auto; padding: 32px 20px 80px; }
+            #page-admin h1 { font-size: 26px; margin-bottom: 6px; }
+            #page-admin .adm-sub { color: var(--gray); margin-bottom: 24px; font-size: 14px; }
+            #page-admin .adm-gate { max-width: 470px; margin: 40px auto; background: var(--light); border-radius: var(--radius); padding: 26px; box-shadow: var(--shadow); }
+            #page-admin .adm-gate input { width: 100%; padding: 12px 14px; border: 1px solid #e6d9c9; border-radius: 10px; font-size: 14px; margin: 14px 0; font-family: inherit; }
+            #page-admin .adm-btn { background: var(--gold); color: #fff; border: 0; border-radius: 10px; padding: 12px 18px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; }
+            #page-admin .adm-btn:hover { background: var(--gold-dark); }
+            #page-admin .adm-err { color: var(--danger); font-size: 13px; margin-top: 10px; min-height: 18px; }
+            #page-admin .adm-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin-bottom: 26px; }
+            #page-admin .adm-card { background: var(--light); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }
+            #page-admin .adm-card .n { font-size: 25px; font-weight: 700; color: var(--dark); }
+            #page-admin .adm-card .l { font-size: 11px; color: var(--gray); text-transform: uppercase; letter-spacing: .4px; margin-top: 4px; }
+            #page-admin table { width: 100%; border-collapse: collapse; background: var(--light); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+            #page-admin th, #page-admin td { text-align: left; padding: 11px 14px; font-size: 13px; border-bottom: 1px solid #f2e8db; }
+            #page-admin th { background: var(--warm-2); color: var(--dark-2); font-size: 11px; text-transform: uppercase; letter-spacing: .3px; }
+            #page-admin tr:last-child td { border-bottom: 0; }
+            #page-admin .adm-tag { background: var(--gold-light); color: var(--gold-dark); border-radius: 999px; padding: 2px 9px; font-size: 11px; font-weight: 600; }
+            #page-admin h2 { font-size: 17px; margin: 26px 0 12px; }
+            #page-admin .adm-foot { font-size: 12px; color: var(--gray); margin-top: 16px; }
+        </style>
+        <div class="adm-wrap">
+            <h1>Tableau de bord</h1>
+            <div class="adm-sub">Page interne, non référencée et non liée depuis le site. Accès protégé par clé.</div>
+
+            <div class="adm-gate" id="adm-gate">
+                <strong>Clé d'administration</strong>
+                <input type="password" id="adm-key-input" placeholder="wk-xxxxx-xxxxx-xxxxx-xxxxx-xxxxx" autocomplete="off">
+                <button class="adm-btn" id="adm-open-btn">Ouvrir</button>
+                <div class="adm-err" id="adm-gate-err"></div>
+            </div>
+
+            <div id="adm-content" style="display:none">
+                <div class="adm-cards" id="adm-cards"><div class="adm-card"><div class="n">…</div><div class="l">chargement</div></div></div>
+                <h2>Inscriptions réelles</h2>
+                <div id="adm-users"></div>
+                <h2>Projets, actions, engagements</h2>
+                <div id="adm-more"></div>
+                <div class="adm-foot" id="adm-foot"></div>
+                <button class="adm-btn" id="adm-forget-btn" style="margin-top:18px;background:#8c7b6b">Oublier la clé sur cet appareil</button>
+            </div>
+        </div>
+    </div>
     <div class="page" id="page-profile">
         <div class="section" style="max-width:1000px;margin:1.5rem auto;padding:0 1rem">
             <div class="dashboard-tabs" id="profile-tabs-bar">
@@ -5332,7 +5376,112 @@ hi: hi_TRANSLATIONS,
             'stats': '/stats',
             'reseau': '/reseau',
             'conditions': '/conditions',
+            'admin': '/admin',
         };
+
+        // ---------- Tableau de bord interne (/admin) ----------
+        var ADM_STORAGE_KEY = 'wikiaction_admin_key';
+
+        function admKey() { try { return localStorage.getItem(ADM_STORAGE_KEY) || ''; } catch (e) { return ''; } }
+        function admEsc(s) {
+            return String(s === null || s === undefined ? '' : s).replace(/[&<>"']/g, function (c) {
+                return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+            });
+        }
+        function admN(v) { try { return Number(v || 0).toLocaleString('fr-CA'); } catch (e) { return String(v || 0); } }
+        function admDate(v) {
+            if (!v) return '—';
+            try { return new Date(v).toLocaleString('fr-CA', { dateStyle: 'medium', timeStyle: 'short' }); }
+            catch (e) { return String(v).slice(0, 16).replace('T', ' '); }
+        }
+        function admCard(n, l) { return '<div class="adm-card"><div class="n">' + admEsc(n) + '</div><div class="l">' + admEsc(l) + '</div></div>'; }
+
+        function admOuvrir() {
+            var inp = document.getElementById('adm-key-input');
+            var err = document.getElementById('adm-gate-err');
+            var v = inp ? String(inp.value || '').trim() : '';
+            if (!v) { if (err) err.textContent = 'Entre la clé.'; return; }
+            try { localStorage.setItem(ADM_STORAGE_KEY, v); } catch (e) {}
+            if (err) err.textContent = '';
+            initAdminPage();
+        }
+
+        function admOublier() {
+            try { localStorage.removeItem(ADM_STORAGE_KEY); } catch (e) {}
+            var g = document.getElementById('adm-gate'), c = document.getElementById('adm-content');
+            if (g) g.style.display = 'block';
+            if (c) c.style.display = 'none';
+        }
+
+        function initAdminPage() {
+            var gate = document.getElementById('adm-gate');
+            var content = document.getElementById('adm-content');
+            var key = admKey();
+            if (!gate || !content) return;
+            // boutons (une seule fois)
+            var openBtn = document.getElementById('adm-open-btn');
+            if (openBtn && !openBtn._admBound) { openBtn._admBound = true; openBtn.addEventListener('click', admOuvrir); }
+            var inp = document.getElementById('adm-key-input');
+            if (inp && !inp._admBound) {
+                inp._admBound = true;
+                inp.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') admOuvrir(); });
+            }
+            var fg = document.getElementById('adm-forget-btn');
+            if (fg && !fg._admBound) { fg._admBound = true; fg.addEventListener('click', admOublier); }
+
+            if (!key) { gate.style.display = 'block'; content.style.display = 'none'; return; }
+            gate.style.display = 'none';
+            content.style.display = 'block';
+
+            var h = { 'x-admin-key': key };
+            Promise.all([
+                fetch(API + '/admin/overview', { headers: h }).then(function (r) { return r.status === 401 ? { _refus: true } : r.json(); }),
+                fetch(API + '/admin/real-users', { headers: h }).then(function (r) { return r.status === 401 ? { _refus: true, utilisateurs: [] } : r.json(); })
+            ]).then(function (res) {
+                var o = res[0], u = res[1];
+                if (o && o._refus) {
+                    try { localStorage.removeItem(ADM_STORAGE_KEY); } catch (e) {}
+                    gate.style.display = 'block';
+                    content.style.display = 'none';
+                    var err = document.getElementById('adm-gate-err');
+                    if (err) err.textContent = 'Clé refusée par le serveur.';
+                    return;
+                }
+                var c = '';
+                c += admCard(admN(o.comptes.reels), 'comptes réels');
+                c += admCard(admN(o.comptes.total), 'comptes au total');
+                c += admCard(admN(o.projets.publies) + ' / ' + admN(o.projets.total), 'projets publiés');
+                c += admCard(admN(o.projets.lances), 'projets lancés');
+                c += admCard(admN(o.engagements.valides) + ' / ' + admN(o.engagements.total), 'engagements validés');
+                c += admCard(admN(o.actions.seuils_incoherents) + ' / ' + admN(o.actions.total), 'seuils à revoir');
+                document.getElementById('adm-cards').innerHTML = c;
+
+                var rows = (u.utilisateurs || []).map(function (x) {
+                    return '<tr><td>' + admEsc(x.nom) + '</td><td>' + admEsc(x.email) + '</td><td>' + admEsc(admDate(x.inscrit_le)) +
+                        '</td><td>' + admEsc(x.code_postal || '—') + '</td><td>' + admEsc(x.langue || '—') +
+                        '</td><td>' + admEsc(admN(x.projets)) + ' projet(s) · ' + admEsc(admN(x.engagements)) + ' engagement(s)' +
+                        (x.equipe ? ' <span class="adm-tag">équipe</span>' : '') + '</td></tr>';
+                }).join('');
+                document.getElementById('adm-users').innerHTML =
+                    '<table><thead><tr><th>Nom</th><th>Courriel</th><th>Inscrit le</th><th>Code postal</th><th>Langue</th><th>Activité</th></tr></thead><tbody>' +
+                    (rows || '<tr><td colspan="6">Aucun compte réel pour le moment.</td></tr>') + '</tbody></table>';
+
+                document.getElementById('adm-more').innerHTML =
+                    '<table><tbody>' +
+                    '<tr><th>Projets avec parent</th><td>' + admEsc(admN(o.projets.avec_parent)) + '</td></tr>' +
+                    '<tr><th>Actions</th><td>' + admEsc(admN(o.actions.total)) + '</td></tr>' +
+                    '<tr><th>Engagements réalisés</th><td>' + admEsc(admN(o.engagements.realises)) + '</td></tr>' +
+                    '<tr><th>Comptes générés (jeu de données)</th><td>' + admEsc(admN(o.comptes.generes)) + '</td></tr>' +
+                    '<tr><th>Dernier inscrit réel</th><td>' +
+                        (o.dernier_inscrit_reel ? admEsc(o.dernier_inscrit_reel.nom) + ' — ' + admEsc(o.dernier_inscrit_reel.email) + ' (' + admEsc(admDate(o.dernier_inscrit_reel.inscrit_le)) + ')' : '—') +
+                    '</td></tr></tbody></table>';
+
+                document.getElementById('adm-foot').textContent = 'Données lues à ' + admDate(o.genere_le) + '.';
+            }).catch(function (e) {
+                document.getElementById('adm-cards').innerHTML = '<div class="adm-card"><div class="n">!</div><div class="l">lecture impossible</div></div>';
+                document.getElementById('adm-foot').textContent = 'Erreur de lecture : ' + e;
+            });
+        }
 
         function navigate(page, pushState = true) {
             document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
@@ -5349,6 +5498,7 @@ hi: hi_TRANSLATIONS,
             if (page === 'home') { initBubbles(); window.scrollTo(0, 0); }
             if (page === 'projects') window.scrollTo(0, 0);
             if (page === 'account') loadAccount();
+            if (page === 'admin') { initAdminPage(); window.scrollTo(0, 0); }
             if (page === 'profile') { var _profileUserId = window._viewProfileUserId; if (_profileUserId) loadPublicProfile(_profileUserId); else viewMyProfile(); }
             // Update unread messages badge on any page load
             if (localStorage.getItem('wikiaction_token')) { msgUpdateUnreadBadge(); }
@@ -5437,6 +5587,7 @@ hi: hi_TRANSLATIONS,
             if (path === '/stats') return 'stats';
             if (path.startsWith('/reseau/')) return 'reseau';
             if (path === '/reseau') return 'reseau';
+            if (path === '/admin') return 'admin';
             return 'home';
         }
 
