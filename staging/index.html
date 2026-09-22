@@ -486,6 +486,15 @@
 .actions-met-chip { font-size: 0.85rem; font-weight: 600; padding: 0.35rem 0.85rem; border-radius: 20px; background: #FFF4E5; color: #8A5A00; border: 1px solid #F0D9B5; }
 .actions-met-chip.ok { background: #E8F5E9; color: #2E7D32; border-color: #C8E6C9; }
 .actions-met-chip.after { background: #F1F1F5; color: #6B6B72; border-color: #DDDDE3; }
+.hier-block { max-width: 1400px; margin: 0 auto 1rem; padding: 0 1rem; box-sizing: border-box; }
+.hier-inner { background: var(--warm-2, #F5F3EE); border: 1px solid #E4DFD6; border-radius: 12px; padding: 0.9rem 1.1rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; align-items: center; font-size: 0.85rem; color: var(--dark); }
+.hier-crumb a { color: var(--gold-dark); text-decoration: none; font-weight: 600; }
+.hier-crumb a:hover { text-decoration: underline; }
+.hier-agg { color: var(--gray); }
+.hier-sep { opacity: 0.4; }
+body.dark-theme .hier-inner { background: #1B2240; border-color: #2E3760; color: #E8E8E8; }
+body.dark-theme .hier-crumb a { color: #E8B876; }
+body.dark-theme .hier-agg { color: #AEB3C9; }
 .btn-launch-project { background: var(--gold); color: #fff; border: none; padding: 0.45rem 1.1rem; border-radius: 8px; font-weight: 600; font-size: 0.85rem; cursor: pointer; }
 .btn-launch-project.stop { background: #6B7280; }
 .btn-launch-project:disabled { background: #D8D8D8; color: #8A8A8A; cursor: not-allowed; }
@@ -903,17 +912,17 @@ body.dark-theme .btn-launch-project:disabled { background: #333A52; color: #7E83
         /* Desktop language dropdown styles */
         .wiki-lang-btn {
             display: inline-flex; align-items: center; justify-content: center;
-            width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid #ccc;
+            width: 34px; height: 34px; border-radius: 50%; border: none;
             background: transparent; cursor: pointer; font-size: 1rem; color: #555;
             transition: background 0.15s, border-color 0.15s; position: relative; padding: 0;
         }
         nav .nav-links .wiki-lang-btn {
             display: inline-flex !important; align-items: center !important; justify-content: center !important;
-            width: 34px !important; height: 34px !important; border-radius: 50% !important; border: 1.5px solid #ccc !important;
+            width: 34px !important; height: 34px !important; border-radius: 50% !important; border: none !important;
             background: transparent !important; cursor: pointer !important; font-size: 1rem !important; color: #555 !important;
             padding: 0 !important;
         }
-        .wiki-lang-btn:hover, .wiki-lang-btn[aria-expanded="true"] { background: #f0f0f0; border-color: #888; }
+        .wiki-lang-btn:hover, .wiki-lang-btn[aria-expanded="true"] { background: #f0f0f0; }
         .wiki-lang-btn svg { display: block; }
         .wiki-lang-dropdown {
             display: none; position: absolute; top: 100%; left: 0; margin-top: 6px;
@@ -980,11 +989,11 @@ body.dark-theme .btn-launch-project:disabled { background: #333A52; color: #7E83
             /* Wikipedia-style language globe button + dropdown */
             .wiki-lang-btn {
                 display: inline-flex; align-items: center; justify-content: center;
-                width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid #ccc;
+                width: 34px; height: 34px; border-radius: 50%; border: none;
                 background: transparent; cursor: pointer; font-size: 1rem; color: #555;
                 transition: background 0.15s, border-color 0.15s; position: relative; padding: 0;
             }
-            .wiki-lang-btn:hover, .wiki-lang-btn[aria-expanded="true"] { background: #f0f0f0; border-color: #888; }
+            .wiki-lang-btn:hover, .wiki-lang-btn[aria-expanded="true"] { background: #f0f0f0; }
             .wiki-lang-btn svg { display: block; }
             .wiki-lang-dropdown {
                 display: none; position: absolute; top: 100%; left: 0; margin-top: 6px;
@@ -1003,6 +1012,21 @@ body.dark-theme .btn-launch-project:disabled { background: #333A52; color: #7E83
             .wiki-lang-dropdown button.active-lang { font-weight: 700; color: #1a5276; }
             .wiki-lang-dropdown button .lang-code { font-size: 0.8rem; color: #888; min-width: 22px; }
             .wiki-lang-wrap { position: relative; display: inline-flex; align-items: center; }
+            /* Override .nav-right button styles that break wiki-lang-btn */
+            .nav-right-header .wiki-lang-btn {
+                width: 38px !important; height: 38px !important;
+                border-radius: 50% !important; border: none !important;
+                border-bottom: none !important;
+                padding: 0 !important; margin: 0 !important;
+                background: transparent !important;
+            }
+            .nav-right-header .wiki-lang-dropdown button {
+                width: 100% !important; border-bottom: none !important;
+            }
+            /* Allow dropdown to escape overflow - positioning handled by JS */
+            .nav-right-header .wiki-lang-wrap {
+                position: static !important;
+            }
             .nav-right-close { background: none; border: none; font-size: 1.4rem; cursor: pointer; color: var(--gray); padding: 4px 8px; }
             /* Menu items */
             .nav-right a, .nav-right button {
@@ -1297,6 +1321,31 @@ body.dark-theme .btn-launch-project:disabled { background: #333A52; color: #7E83
         .bubble-label .bl-title { font-weight: 600; font-size: 0.85rem; color: #2c1f0e; margin-bottom: 2px; }
         .bubble-label .bl-stats { font-size: 0.75rem; color: rgba(44,31,14,0.7); }
         .bubble-label .bl-tag { font-size: 0.65rem; margin-left: 4px; }
+        /* ---- Vue reseau (page dediee) ---- */
+        #net-canvas { position: relative; height: 70vh; min-height: 420px; background: var(--warm-2);
+            border: 1px solid #e4dfd6; border-radius: var(--radius);
+            /* visible : sinon la box de survol est coupee au bord du cadre (meme regle que l'accueil) */
+            overflow: visible; }
+        #net-edges { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+        .net-node { position: absolute; border-radius: 50%; border: 2px solid rgba(0,0,0,0.15);
+            display: flex; align-items: center; justify-content: center; cursor: pointer;
+            color: #fff; font-weight: 800; text-shadow: 0 1px 2px rgba(0,0,0,0.35);
+            transition: opacity 0.25s; user-select: none; }
+        .net-node.me { border: 3px solid #ffffff; box-shadow: 0 0 0 3px var(--gold); z-index: 3; }
+        .net-node.dim, .net-line.dim { opacity: 0.16; }
+        .net-node .pct { font-size: 0.85rem; }
+        .net-node:hover .bubble-label { display: block; }
+        .net-legend { display: flex; gap: 1.2rem; flex-wrap: wrap; font-size: 0.78rem; color: var(--gray); margin-top: 0.7rem; }
+        .net-legend span { display: inline-flex; align-items: center; gap: 0.4rem; }
+        .net-swatch { width: 26px; height: 0; border-top: 2px solid var(--gold-dark); display: inline-block; }
+        .net-swatch.dot { border-top-style: dotted; border-top-width: 3px; }
+        .net-grad { width: 120px; height: 10px; border-radius: 6px;
+            background: linear-gradient(to right, #728E9E 0%, #8F879B 25%, #B07D81 50%, #D19F73 75%, #E8C78B 100%); }
+        .hier-net a { color: var(--gold-dark); font-weight: 600; text-decoration: none; }
+        .hier-net a:hover { text-decoration: underline; }
+        body.dark-theme #net-canvas { background: #16213e; border-color: #2E3760; }
+        body.dark-theme .net-node { border-color: rgba(255,255,255,0.18); }
+        body.dark-theme .hier-net a { color: #E8B876; }
         .hero { padding: 0; position: relative; overflow: hidden; }
             /* bubble-hero height handled in mobile media query above */
 
@@ -1349,8 +1398,8 @@ body.dark-theme .btn-launch-project:disabled { background: #333A52; color: #7E83
         body.dark-theme .toast { background: #1a1a2e; color: #e8e8e8; }
         body.dark-theme nav { background: #16213e; border-color: #2a2a4a; }
         body.dark-theme .lang-select { background: #1a1a2e !important; color: var(--dark); border-color: #2a2a4a !important; }
-        body.dark-theme .wiki-lang-btn { color: #ccc; border-color: #3a3a5a; }
-        body.dark-theme .wiki-lang-btn:hover, body.dark-theme .wiki-lang-btn[aria-expanded="true"] { background: #2a2a4a; border-color: #5a5a7a; }
+        body.dark-theme .wiki-lang-btn { color: #ccc; }
+        body.dark-theme .wiki-lang-btn:hover, body.dark-theme .wiki-lang-btn[aria-expanded="true"] { background: #2a2a4a; }
         body.dark-theme .wiki-lang-dropdown { background: #1a1a2e; border-color: #2a2a4a; box-shadow: 0 4px 16px rgba(0,0,0,0.4); }
         body.dark-theme .wiki-lang-dropdown button { color: #e8e8e8; }
         body.dark-theme .wiki-lang-dropdown button:hover { background: #2a2a4a; }
@@ -2176,6 +2225,14 @@ body.dark-theme .profile-action-row { background: #16213e !important; border-col
 .settings-actions {
     margin-top: 1rem;
 }
+        .settings-btn { padding: 0.65rem 1.6rem; font-size: 0.95rem; font-weight: 600; border-radius: 8px; border: 2px solid; cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; gap: 0.4rem; }
+        .settings-btn-save { background: var(--gold); color: var(--dark); border-color: var(--gold); }
+        .settings-btn-save:hover { background: var(--gold-dark); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(232,187,110,0.3); }
+        .settings-btn-change { background: #6c757d; color: white; border-color: #6c757d; }
+        .settings-btn-change:hover { background: #5a6268; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(108,117,125,0.3); }
+        .settings-btn-skills { background: #28a745; color: white; border-color: #28a745; }
+        .settings-btn-skills:hover { background: #218838; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(40,167,69,0.3); }
+
 .settings-msg {
     margin-top: 0.8rem;
     padding: 0.6rem 1rem;
@@ -2320,18 +2377,18 @@ body.dark-theme .metro-tag-pill { background:#5a4a20; }
         <div class="nav-right">
             <div class="nav-right-header">
                 <div class="wiki-lang-wrap">
-                    <button class="wiki-lang-btn" aria-label="Language" aria-expanded="false" onclick="toggleLangDropdown('mobile')" style="width:38px;height:38px">
+                    <button class="wiki-lang-btn" aria-label="Language" aria-expanded="false" onclick="event.stopPropagation();toggleLangDropdown('mobile')" style="width:38px;height:38px">
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
                             <text x="2" y="18" font-size="16" font-family="serif" font-weight="bold">文</text>
                             <text x="14" y="16" font-size="10" font-family="serif" font-weight="bold">A</text>
                         </svg>
                     </button>
                     <div class="wiki-lang-dropdown" id="lang-dropdown-mobile" style="left:0;right:auto">
-                        <button data-lang="fr" onclick="switchLang('fr');closeLangDropdowns()"><span>Français</span></button>
-                        <button data-lang="en" onclick="switchLang('en');closeLangDropdowns()"><span>English</span></button>
-                        <button data-lang="es" onclick="switchLang('es');closeLangDropdowns()"><span>Español</span></button>
-                        <button data-lang="it" onclick="switchLang('it');closeLangDropdowns()"><span>Italiano</span></button>
-                        <button data-lang="hi" onclick="switchLang('hi');closeLangDropdowns()"><span>हिन्दी</span></button>
+                        <button data-lang="fr" onclick="event.stopPropagation();switchLang('fr');closeLangDropdowns()"><span>Français</span></button>
+                        <button data-lang="en" onclick="event.stopPropagation();switchLang('en');closeLangDropdowns()"><span>English</span></button>
+                        <button data-lang="es" onclick="event.stopPropagation();switchLang('es');closeLangDropdowns()"><span>Español</span></button>
+                        <button data-lang="it" onclick="event.stopPropagation();switchLang('it');closeLangDropdowns()"><span>Italiano</span></button>
+                        <button data-lang="hi" onclick="event.stopPropagation();switchLang('hi');closeLangDropdowns()"><span>हिन्दी</span></button>
                     </div>
                 </div>
                 <select id="lang-select-mobile" class="lang-select" onchange="switchLang(this.value)" style="display:none">
@@ -2820,7 +2877,22 @@ body.dark-theme .metro-tag-pill { background:#5a4a20; }
             </div>
         </div>
     </div>
-    <!-- STATS PAGE -->
+    <!-- RESEAU PAGE -->
+        <div class="page" id="page-reseau">
+            <div class="section" style="max-width:1200px;margin:1rem auto;padding:0 1rem">
+                <div class="forum-page-header">
+                    <button class="btn btn-outline-light btn-small" onclick="navigateBackFromNetwork()" data-i18n="stats.back">Retour au projet</button>
+                    <h2 data-i18n="network.title">Réseau du projet</h2>
+                    <span style="font-size:0.85rem;color:var(--gray)" id="net-title"></span>
+                </div>
+                <div id="net-counters" style="font-size:0.85rem;color:var(--gray);margin:0.4rem 0 0.6rem"></div>
+                <div id="net-legend" class="net-legend" style="margin-bottom:0.6rem"></div>
+                <div id="net-canvas"><svg id="net-edges"></svg></div>
+                <div id="net-hint" style="font-size:0.8rem;color:var(--gray);margin-top:0.7rem"></div>
+            </div>
+        </div>
+
+        <!-- STATS PAGE -->
     <div class="page" id="page-stats">
         <div class="section" style="max-width:900px;margin:1rem auto;padding:0 1rem">
             <div class="forum-page-header">
@@ -2908,7 +2980,7 @@ body.dark-theme .metro-tag-pill { background:#5a4a20; }
                 <h3 data-i18n="about.responsible">1. Responsable de la protection des renseignements personnels</h3>
                 <p data-i18n="about.responsible-desc">Wikiaction.org est exploité par son créateur, qui est le responsable de la protection des renseignements personnels. Pour toute question :</p>
                 <p class="about-contact-block">
-                    <span data-i18n="about.contact-email">Courriel : privacy@wikiaction.org</span>
+                    <span data-i18n="about.contact-email">Courriel : <a href="mailto:privacy@wikiaction.org">privacy@wikiaction.org</a></span>
                 </p>
 
                 <h3 data-i18n="about.data-collected">2. Renseignements personnels collectés</h3>
@@ -3119,6 +3191,26 @@ document.addEventListener('click', function(e) {
         // ========== I18N ==========
         const LANGUAGES = ['fr', 'en', 'es', 'it', 'hi'];
         const hi_TRANSLATIONS = {
+                'network.share': '«{parent}» में हिस्सा: {pct}',
+                'network.legend-text': 'पाठ = मूल परियोजना में हिस्सा',
+                'project.view-network': 'नेटवर्क देखें',
+                'network.title': 'परियोजना नेटवर्क',
+                'network.loading': 'लोड हो रहा है…',
+                'network.error': 'लोड करने में त्रुटि',
+                'network.none': 'यह परियोजना अभी किसी अन्य परियोजना से जुड़ी नहीं है।',
+                'network.counters': '{projects} परियोजनाएं · {links} लिंक · {parents} पूर्वज · {children} उप-परियोजना',
+                'network.hint': 'लिंक देखने के लिए बुलबुले पर हॉवर करें · खोलने के लिए क्लिक करें।',
+                'network.legend-decomposition': 'पूर्वज → उप-परियोजना लिंक',
+                'network.legend-federation': 'संघ लिंक (आने वाला)',
+                'network.legend-scale': 'भागीदारी दर (0% → 100%)',
+                'network.legend-size': 'आकार = भागीदारी',
+                'network.role-me': 'यह परियोजना',
+                'network.role-parent': 'मूल परियोजना',
+                'network.role-child': 'उप-परियोजना',
+                'network.stats': '{threshold} में से {engaged} जुड़े · दर {pct}%',
+                'project.hierarchy-part-of': 'इसका हिस्सा है',
+                'project.hierarchy-contains': '{n} उप-परियोजना',
+                'project.hierarchy-branch': 'पूरी शाखा: {threshold} आवश्यक में {engaged} जुड़े ({pct}%)',
                 'project.actions-after': '{n} कार्य शुरू होने के बाद',
                 'project.actions-triggered': 'शुरू करने की शर्तें',
                 'project.actions-met': '{met}/{total} शुरू करने की शर्तें',
@@ -3128,6 +3220,30 @@ document.addEventListener('click', function(e) {
                 'project.launch-refused': 'शुरू करना अस्वीकृत: हर कार्य को अपनी सीमा पूरी करनी होगी',
                 'project.launch-done': '🚀 परियोजना शुरू हुई!',
                 'project.stop-done': '⏸ परियोजना रोकी गई',
+                'action.engaged-singular': 'जुड़ा हुआ',
+                'action.first-to-engage': 'पहले जुड़ने वाले बनें',
+                'action.threshold': 'सीमा',
+                'action.view-participants': 'प्रतिभागियों को देखें',
+                'action.threshold-met': 'सीमा पूरी',
+                'action.per': 'प्रति',
+                'action.duration': 'अवधि',
+                'engage.threshold-closed': 'इस कार्य ने सहभागियों की सीमा पूरी कर ली है। भागीदारी बंद है।',
+                'validation.declared': 'घोषित',
+                'validation.engaged': 'जुड़ा हुआ',
+                'validation.validate-btn': 'सत्यापित करें',
+                'validation.validated': 'सत्यापित',
+                'project.sub-projects': 'उप-परियोजनाएं — समाधान का विभाजन',
+                'lang.en': 'English',
+                'lang.es': 'Español',
+                'lang.fr': 'Français',
+                'lang.hi': 'हिन्दी',
+                'lang.it': 'Italiano',
+                'nav.theme-dark': 'गहरी थीम',
+                'nav.theme-light': 'हल्की थीम',
+                'metro.step2-title-intl': 'कौन से देश?',
+                'metro.step2-hint-intl': 'एक या अधिक संबंधित देश चुनें।',
+                'action.public-location': 'स्थान निर्दिष्ट करें',
+                'action.engaged': 'जुड़े हुए',
                 'create-action.btn': 'कार्य बनाएँ',
                 'create-action.title': 'कार्य बनाएँ',
                 'engage.cancel': 'रद्द करें',
@@ -3165,30 +3281,6 @@ document.addEventListener('click', function(e) {
                 'stats.engagement': '{signed} भागीदारी, {needed} आवश्यक · सीमा का {pct}%',
                 'stats.no-engagement': 'इस परियोजना के लिए कोई भागीदारी नहीं',
                 'stats.title': 'प्रगति',
-                'action.engaged-singular': 'जुड़ा हुआ',
-                'action.first-to-engage': 'पहले जुड़ने वाले बनें',
-                'action.threshold': 'सीमा',
-                'action.view-participants': 'प्रतिभागियों को देखें',
-                'action.threshold-met': 'सीमा पूरी',
-                'action.per': 'प्रति',
-                'action.duration': 'अवधि',
-                'engage.threshold-closed': 'इस कार्य ने सहभागियों की सीमा पूरी कर ली है। भागीदारी बंद है।',
-                'validation.declared': 'घोषित',
-                'validation.engaged': 'जुड़ा हुआ',
-                'validation.validate-btn': 'सत्यापित करें',
-                'validation.validated': 'सत्यापित',
-                'project.sub-projects': 'उप-परियोजनाएं — समाधान का विभाजन',
-                'lang.en': 'English',
-                'lang.es': 'Español',
-                'lang.fr': 'Français',
-                'lang.hi': 'हिन्दी',
-                'lang.it': 'Italiano',
-                'nav.theme-dark': 'गहरी थीम',
-                'nav.theme-light': 'हल्की थीम',
-                'metro.step2-title-intl': 'कौन से देश?',
-                'metro.step2-hint-intl': 'एक या अधिक संबंधित देश चुनें।',
-                'action.public-location': 'स्थान निर्दिष्ट करें',
-                'action.engaged': 'जुड़े हुए',
             'nav.home': 'होम', 'nav.projects': 'परियोजनाएं', 'nav.login': 'लॉगिन',
             'nav.signup': 'पंजीकरण', 'nav.dashboard': 'डैशबोर्ड', 'nav.add-project': 'परियोजना बनाएं',
             'nav.logout': 'लॉग आउट',
@@ -3462,6 +3554,26 @@ document.addEventListener('click', function(e) {
         };
         const TRANSLATIONS = {
             fr: {
+                'network.share': 'Part dans « {parent} » : {pct}',
+                'network.legend-text': 'Texte = part dans le projet parent',
+                'project.view-network': 'Voir le réseau',
+                'network.title': 'Réseau du projet',
+                'network.loading': 'Chargement…',
+                'network.error': 'Erreur de chargement',
+                'network.none': 'Ce projet n\'est pas encore relié à un autre projet.',
+                'network.counters': '{projects} projets · {links} liens · {parents} ancêtre(s) · {children} sous-projet(s)',
+                'network.hint': 'Survolez une bulle pour voir le détail de son lien · cliquez pour ouvrir le projet.',
+                'network.legend-decomposition': 'lien parent → sous-projet',
+                'network.legend-federation': 'lien de fédération (à venir)',
+                'network.legend-scale': 'taux d\'engagement (0 % → 100 %)',
+                'network.legend-size': 'Taille = engagements',
+                'network.role-me': 'ce projet',
+                'network.role-parent': 'projet parent',
+                'network.role-child': 'sous-projet',
+                'network.stats': '{engaged} / {threshold} engagés · taux {pct} %',
+                'project.hierarchy-part-of': 'Fait partie de',
+                'project.hierarchy-contains': '{n} sous-projet(s)',
+                'project.hierarchy-branch': 'Branche complète : {engaged} engagés sur {threshold} requis ({pct} %)',
                 'project.actions-after': '{n} action(s) après le lancement',
                 'project.actions-triggered': 'conditions de démarrage',
                 'project.actions-met': '{met}/{total} conditions de démarrage',
@@ -3623,8 +3735,8 @@ document.addEventListener('click', function(e) {
                 'stats.no-engagement': 'Aucun engagement pour ce projet',
                 'stats.error': 'Erreur de chargement',
                 'project.back-list': 'Retour',
-                'project.problem': 'Problème',
-                'project.solution': 'Solution',
+                'project.problem': 'Problème identifié',
+                'project.solution': 'Solution proposée',
                 'project.mobilization': 'Mobilisation',
                 'project.actions': 'Actions', 'project.edit': 'Modifier',
         'project.delete-project': '🗑 Supprimer le projet',
@@ -3808,6 +3920,26 @@ document.addEventListener('click', function(e) {
                 'project.create-subproject': 'Créer un sous-projet',
             },
 en: {
+                'network.share': 'Share in “{parent}”: {pct}',
+                'network.legend-text': 'Text = share in the parent project',
+                'project.view-network': 'View network',
+                'network.title': 'Project network',
+                'network.loading': 'Loading…',
+                'network.error': 'Loading error',
+                'network.none': 'This project is not linked to another project yet.',
+                'network.counters': '{projects} projects · {links} links · {parents} ancestor(s) · {children} sub-project(s)',
+                'network.hint': 'Hover a bubble to see its link · click to open the project.',
+                'network.legend-decomposition': 'parent → sub-project link',
+                'network.legend-federation': 'federation link (coming)',
+                'network.legend-scale': 'engagement rate (0% → 100%)',
+                'network.legend-size': 'Size = engagements',
+                'network.role-me': 'this project',
+                'network.role-parent': 'parent project',
+                'network.role-child': 'sub-project',
+                'network.stats': '{engaged} / {threshold} engaged · rate {pct}%',
+                'project.hierarchy-part-of': 'Part of',
+                'project.hierarchy-contains': '{n} sub-project(s)',
+                'project.hierarchy-branch': 'Full branch: {engaged} engaged of {threshold} required ({pct}%)',
                 'project.actions-after': '{n} action(s) after launch',
                 'project.actions-triggered': 'start conditions',
                 'project.actions-met': '{met}/{total} start conditions',
@@ -3996,8 +4128,8 @@ en: {
                 'stats.no-engagement': 'No engagement for this project',
                 'stats.error': 'Loading error',
                 'project.back-list': 'Back',
-                'project.problem': 'Problem',
-                'project.solution': 'Solution',
+                'project.problem': 'Identified problem',
+                'project.solution': 'Proposed solution',
                 'project.mobilization': 'Mobilization',
                 'project.actions': 'Actions', 'project.edit': 'Edit',
         'project.delete-project': '🗑 Delete project',
@@ -4179,6 +4311,26 @@ en: {
                 'project.create-subproject': 'Create sub-project',
             },
 es: {
+                'network.share': 'Parte en «{parent}»: {pct}',
+                'network.legend-text': 'Texto = parte en el proyecto padre',
+                'project.view-network': 'Ver la red',
+                'network.title': 'Red del proyecto',
+                'network.loading': 'Cargando…',
+                'network.error': 'Error de carga',
+                'network.none': 'Este proyecto aún no está vinculado a otro proyecto.',
+                'network.counters': '{projects} proyectos · {links} enlaces · {parents} ancestro(s) · {children} subproyecto(s)',
+                'network.hint': 'Pase el cursor sobre una burbuja para ver su vínculo · haga clic para abrir el proyecto.',
+                'network.legend-decomposition': 'vínculo padre → subproyecto',
+                'network.legend-federation': 'vínculo de federación (próximamente)',
+                'network.legend-scale': 'tasa de compromiso (0% → 100%)',
+                'network.legend-size': 'Tamaño = compromisos',
+                'network.role-me': 'este proyecto',
+                'network.role-parent': 'proyecto padre',
+                'network.role-child': 'subproyecto',
+                'network.stats': '{engaged} / {threshold} comprometidos · tasa {pct}%',
+                'project.hierarchy-part-of': 'Forma parte de',
+                'project.hierarchy-contains': '{n} subproyecto(s)',
+                'project.hierarchy-branch': 'Rama completa: {engaged} comprometidos de {threshold} requeridos ({pct}%)',
                 'project.actions-after': '{n} acción(es) tras el lanzamiento',
                 'project.actions-triggered': 'condiciones de arranque',
                 'project.actions-met': '{met}/{total} condiciones de arranque',
@@ -4354,8 +4506,8 @@ es: {
                 'stats.no-engagement': 'Ningun compromiso para este proyecto',
                 'stats.error': 'Error de carga',
                 'project.back-list': 'Volver',
-                'project.problem': 'Problema',
-                'project.solution': 'Solución',
+                'project.problem': 'Problema identificado',
+                'project.solution': 'Solución propuesta',
                 'project.mobilization': 'Movilizacion',
                 'project.actions': 'Acciones', 'project.edit': 'Editar',
         'project.delete-project': '🗑 Eliminar proyecto',
@@ -4536,6 +4688,26 @@ es: {
                 'project.create-subproject': 'Crear subproyecto',
             },
 it: {
+                'network.share': 'Quota in «{parent}»: {pct}',
+                'network.legend-text': 'Testo = quota nel progetto genitore',
+                'project.view-network': 'Vedi la rete',
+                'network.title': 'Rete del progetto',
+                'network.loading': 'Caricamento…',
+                'network.error': 'Errore di caricamento',
+                'network.none': 'Questo progetto non è ancora collegato a un altro progetto.',
+                'network.counters': '{projects} progetti · {links} collegamenti · {parents} antenato/i · {children} sottoprogetto/i',
+                'network.hint': 'Passa su una bolla per vedere il suo collegamento · clicca per aprire il progetto.',
+                'network.legend-decomposition': 'collegamento genitore → sottoprogetto',
+                'network.legend-federation': 'collegamento di federazione (in arrivo)',
+                'network.legend-scale': 'tasso di impegno (0% → 100%)',
+                'network.legend-size': 'Dimensione = impegni',
+                'network.role-me': 'questo progetto',
+                'network.role-parent': 'progetto genitore',
+                'network.role-child': 'sottoprogetto',
+                'network.stats': '{engaged} / {threshold} impegnati · tasso {pct}%',
+                'project.hierarchy-part-of': 'Fa parte di',
+                'project.hierarchy-contains': '{n} sottoprogetto/i',
+                'project.hierarchy-branch': 'Ramo completo: {engaged} impegnati su {threshold} richiesti ({pct}%)',
                 'project.actions-after': '{n} azione/i dopo l’avvio',
                 'project.actions-triggered': 'condizioni di avvio',
                 'project.actions-met': '{met}/{total} condizioni di avvio',
@@ -4545,24 +4717,6 @@ it: {
                 'project.launch-refused': 'Avvio rifiutato: ogni azione deve raggiungere la sua soglia',
                 'project.launch-done': '🚀 Progetto avviato!',
                 'project.stop-done': '⏸ Progetto fermato',
-                'create-project.actions-title': 'Azioni',
-                'project.confirm-link': 'Conferma il collegamento',
-                'project.create-from-action': 'Crea da un\'azione',
-                'project.create-subproject': 'Crea un sottoprogetto',
-                'project.link-existing': 'Collega un progetto esistente',
-                'project.link-subproject': 'Collega un sottoprogetto',
-                'project.link-subproject-title': 'Collega un sottoprogetto',
-                'project.no-subprojects-yet': 'Nessun sottoprogetto per ora',
-                'project.search-project': 'Cerca un progetto',
-                'project.select-action': 'Seleziona un\'azione',
-                'project.subproject-created': 'Sottoprogetto creato con successo',
-                'project.subproject-desc': 'Descrizione del sottoprogetto',
-                'project.subproject-linked': 'Sottoprogetto collegato con successo',
-                'project.subproject-location': 'Localizzazione del sottoprogetto',
-                'project.subproject-mobilization': 'Mobilitazione del sottoprogetto',
-                'project.subproject-scope': 'Ambito del sottoprogetto',
-                'project.subproject-solution': 'Soluzione del sottoprogetto',
-                'project.subproject-title': 'Titolo del sottoprogetto',
                 'action.engaged-singular': 'impegnato',
                 'action.first-to-engage': 'sii il primo a impegnarti',
                 'action.threshold': 'Soglia',
@@ -4586,6 +4740,24 @@ it: {
                 'metro.step2-title-intl': 'Quali paesi?',
                 'metro.step2-hint-intl': 'Seleziona uno o più paesi interessati.',
                 'form.password-placeholder': 'Scegli una password',
+                'create-project.actions-title': 'Azioni',
+                'project.confirm-link': 'Conferma il collegamento',
+                'project.create-from-action': 'Crea da un\'azione',
+                'project.create-subproject': 'Crea un sottoprogetto',
+                'project.link-existing': 'Collega un progetto esistente',
+                'project.link-subproject': 'Collega un sottoprogetto',
+                'project.link-subproject-title': 'Collega un sottoprogetto',
+                'project.no-subprojects-yet': 'Nessun sottoprogetto per ora',
+                'project.search-project': 'Cerca un progetto',
+                'project.select-action': 'Seleziona un\'azione',
+                'project.subproject-created': 'Sottoprogetto creato con successo',
+                'project.subproject-desc': 'Descrizione del sottoprogetto',
+                'project.subproject-linked': 'Sottoprogetto collegato con successo',
+                'project.subproject-location': 'Localizzazione del sottoprogetto',
+                'project.subproject-mobilization': 'Mobilitazione del sottoprogetto',
+                'project.subproject-scope': 'Ambito del sottoprogetto',
+                'project.subproject-solution': 'Soluzione del sottoprogetto',
+                'project.subproject-title': 'Titolo del sottoprogetto',
                 'nav.feedback': 'La tua opinione',
                 'nav.about': 'Chi siamo',
                 'about.title': 'Chi siamo - Wikiaction',
@@ -4730,8 +4902,8 @@ it: {
                 'stats.no-engagement': 'Nessun impegno per questo progetto',
                 'stats.error': 'Errore di caricamento',
                 'project.back-list': 'Indietro',
-                'project.problem': 'Problema',
-                'project.solution': 'Soluzione',
+                'project.problem': 'Problema identificado',
+                'project.solution': 'Soluzione proposta',
                 'project.mobilization': 'Mobilitazione',
                 'project.actions': 'Azioni', 'project.edit': 'Modifica',
         'project.delete-project': '🗑 Elimina progetto',
@@ -4935,6 +5107,10 @@ hi: hi_TRANSLATIONS,
                 if (pid) loadForumPage(pid);
             }
             else if (page === 'about') { window.scrollTo(0, 0); }
+            if (page === 'reseau') {
+                const rpid = path.split('/reseau/')[1];
+                if (rpid) loadNetworkPage(rpid);
+            }
             if (page === 'stats') {
                 const pid = path.split('/stats/')[1];
                 if (pid) loadStatsPage(pid);
@@ -4996,6 +5172,16 @@ hi: hi_TRANSLATIONS,
             const isOpen = dropdown.classList.contains('open');
             closeLangDropdowns();
             if (!isOpen) {
+                // Position dropdown dynamically on mobile
+                if (type === 'mobile' && btn) {
+                    const rect = btn.getBoundingClientRect();
+                    dropdown.style.position = 'fixed';
+                    dropdown.style.top = (rect.bottom + 8) + 'px';
+                    dropdown.style.left = '1rem';
+                    dropdown.style.right = '1rem';
+                    dropdown.style.width = 'auto';
+                    dropdown.style.zIndex = '10000';
+                }
                 dropdown.classList.add('open');
                 if (btn) btn.setAttribute('aria-expanded', 'true');
                 // Mark active language
@@ -5144,6 +5330,7 @@ hi: hi_TRANSLATIONS,
             'engage': '/engage',
             'profile': '/profile',
             'stats': '/stats',
+            'reseau': '/reseau',
             'conditions': '/conditions',
         };
 
@@ -5192,6 +5379,10 @@ hi: hi_TRANSLATIONS,
             if (page === 'stats' && (e.state?.projectId || cleanPath.startsWith('/stats/'))) {
                 const projectId = e.state?.projectId || cleanPath.split('/stats/')[1];
                 if (projectId) { loadStatsPage(projectId); return; }
+            }
+            if (page === 'reseau' && (e.state?.projectId || cleanPath.startsWith('/reseau/'))) {
+                const projectId = e.state?.projectId || cleanPath.split('/reseau/')[1];
+                if (projectId) { loadNetworkPage(projectId); return; }
             }
             if (page === 'engage' && (e.state?.actionId || cleanPath.startsWith('/engage/'))) {
                 const actionId = e.state?.actionId || cleanPath.split('/engage/')[1];
@@ -5244,6 +5435,8 @@ hi: hi_TRANSLATIONS,
             if (path.startsWith('/profile/')) return 'profile';
             if (path === '/profile') return 'profile';
             if (path === '/stats') return 'stats';
+            if (path.startsWith('/reseau/')) return 'reseau';
+            if (path === '/reseau') return 'reseau';
             return 'home';
         }
 
@@ -6923,9 +7116,9 @@ hi: hi_TRANSLATIONS,
 
                 container.innerHTML = `
                     <div class="project-header">
-                        <div style="margin-bottom:1rem">${project.ParentProject ? `<button class="btn btn-outline-light btn-small" href="${basePath}/projets/${project.ParentProject.id}" onclick="event.preventDefault();viewProject('${project.ParentProject.id}')" style="font-size:0.8rem;padding:0.4rem 0.8rem">← ${escapeHtml(project.ParentProject.title)}</button>` : `<button class="btn btn-outline-light btn-small" href="/projects" onclick="event.preventDefault();navigate('projects')" style="font-size:0.8rem;padding:0.4rem 0.8rem">← ${t('project.back-list')}</button>`}</div>
+                        <div style="margin-bottom:1rem;display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap">${project.ParentProject ? `<button class="btn btn-outline-light btn-small" href="${basePath}/projets/${project.ParentProject.id}" onclick="event.preventDefault();viewProject('${project.ParentProject.id}')" style="font-size:0.8rem;padding:0.4rem 0.8rem">← ${escapeHtml(project.ParentProject.title)}</button>` : `<button class="btn btn-outline-light btn-small" href="/projects" onclick="event.preventDefault();navigate('projects')" style="font-size:0.8rem;padding:0.4rem 0.8rem">← ${t('project.back-list')}</button>`}<span style="flex:1"></span><button id="net-link-${project.id}" class="btn btn-outline-light btn-small" onclick="navigateNetwork('${project.id}')" style="font-size:0.8rem;padding:0.4rem 0.8rem;display:none">${t('project.view-network')} ▸</button></div>
                         <h1 style="text-align:center">${escapeHtml(_pTitle)}</h1>
-                        <div class="dates" style="font-size:0.85rem;color:var(--gray);display:flex;align-items:center;justify-content:center;gap:0.5rem"><span class="qr-icon-inline" data-pid="${id}" data-ptitle="${escapeHtml(_pTitle)}" onclick="showProjectQR(this.dataset.pid, this.dataset.ptitle)" title="QR Code" style="cursor:pointer;display:inline-flex;opacity:0.6;transition:opacity 0.2s" onmouseenter="this.style.opacity='1'" onmouseleave="this.style.opacity='0.6'"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="16" y="16" width="2" height="2"/><rect x="18" y="16" width="2" height="2"/><rect x="20" y="16" width="2" height="2"/><rect x="16" y="18" width="2" height="2"/><rect x="20" y="18" width="2" height="2"/><rect x="16" y="20" width="2" height="2"/><rect x="18" y="20" width="2" height="2"/><rect x="20" y="20" width="2" height="2"/></svg></span>${t('project.created-by', {date: new Date(project.createdAt).toLocaleDateString(getLocale()), user: project.User ? (escapeHtml(project.User.username) + getBotIcon(project.User)) : ''})}</div>
+                        <div class="dates" style="font-size:0.85rem;color:var(--gray);display:flex;align-items:center;justify-content:center;gap:0.5rem"><span class="qr-icon-inline" data-pid="${id}" data-ptitle="${escapeHtml(_pTitle)}" onclick="showProjectQR(this.dataset.pid, this.dataset.ptitle)" title="QR Code" style="cursor:pointer;display:inline-flex;opacity:0.6;transition:opacity 0.2s" onmouseenter="this.style.opacity='1'" onmouseleave="this.style.opacity='0.6'"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="16" y="16" width="2" height="2"/><rect x="18" y="16" width="2" height="2"/><rect x="20" y="16" width="2" height="2"/><rect x="16" y="18" width="2" height="2"/><rect x="20" y="18" width="2" height="2"/><rect x="16" y="20" width="2" height="2"/><rect x="18" y="20" width="2" height="2"/><rect x="20" y="20" width="2" height="2"/></svg></span>${t('project.created-by', {date: new Date(project.createdAt).toLocaleDateString(getLocale()), user: project.User ? (getBotIcon(project.User) + escapeHtml(project.User.username)) : ''})}</div>
                         <div style="display:flex;flex-wrap:wrap;gap:0.3rem;justify-content:center;margin-top:0.3rem">${getLabelBadges(project.labels)}</div>${project.delegatedTo && project.DelegatedUser ? '<div class="dates" style="font-size:0.85rem;color:var(--gray);display:flex;align-items:center;justify-content:center;gap:0.5rem;margin-top:0.2rem">🤝 ' + t('project.delegated-to', {date: new Date(project.delegatedAt).toLocaleDateString(getLocale()), user: escapeHtml(project.DelegatedUser.username)}) + '</div>' : ''}
                                                 <div class="desc-row">
                             <div class="desc-col">
@@ -7004,6 +7197,7 @@ hi: hi_TRANSLATIONS,
                         return html;
                     })()}
 
+                    <div class="hier-block" id="hier-block" style="display:none"></div>
                     <div class="actions-section">
                         ${(() => {
                                         // Le projet ne se lance que si CHAQUE action a atteint son seuil.
@@ -7031,6 +7225,7 @@ hi: hi_TRANSLATIONS,
                                                 _out += '<button class="btn-launch-project" disabled title="' + escapeHtml(t('project.launch-blocked', { n: _missing })) + '">' + t('project.launch-btn') + '</button>';
                                             }
                                         }
+                                        _out += '<span class="hier-net"><a href="#" onclick="event.preventDefault();navigateNetwork(\'' + project.id + '\')">' + t('project.view-network') + ' \u25b8</a></span>';
                                         _out += '</div></div>';
                                         return _out;
                                     })()}
@@ -7140,6 +7335,8 @@ hi: hi_TRANSLATIONS,
                 const _progMet = _progActions.filter(function(a) { return getActionSignedCount(a) >= a.peopleNeeded; }).length;
 
                 updateEfficiencyGauge(id, totalSigned, totalNeeded, project.isLaunched, _progMet, _progActions.length);
+                // Arborescence : chaine d'ancetres, sous-projets chiffres, agregat de la branche
+                loadProjectHierarchy(id, project);
                 // Load project map
                 loadProjectMap(id, project.scope, project.location, actions);
 
@@ -8137,14 +8334,14 @@ async function cpDeleteProject() {
 
                     <div class="aw-step" id="aw-step-1">
                         <p style="font-size:1.1rem;color:var(--dark);margin-bottom:0.3rem">Q1. Titre de l'action</p>
-                        <p style="font-size:0.85rem;color:var(--gray);margin-bottom:1rem">Donnez un titre clair et descriptif.</p>
+                        <p style="font-size:0.85rem;color:var(--gray);margin-bottom:1rem" data-i18n="settings.skills-hint">Donnez un titre clair et descriptif.</p>
                         <input type="text" id="aw-title" placeholder="Ex: Distribution de repas" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;font-size:1rem">
                         <div style="margin-top:1.2rem"><button type="button" class="btn btn-primary" onclick="awNext()">Suivant</button></div>
                     </div>
 
                     <div class="aw-step" id="aw-step-2" style="display:none">
                         <p style="font-size:1.1rem;color:var(--dark);margin-bottom:0.3rem">Q2. Description détaillée</p>
-                        <p style="font-size:0.85rem;color:var(--gray);margin-bottom:1rem">Décrivez ce qu'il faut faire concrètement.</p>
+                        <p style="font-size:0.85rem;color:var(--gray);margin-bottom:1rem" data-i18n="settings.skills-hint">Décrivez ce qu'il faut faire concrètement.</p>
                         <textarea id="aw-contains" placeholder="Ce qu'il faut faire..." style="width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;font-size:1rem;min-height:100px"></textarea>
                         <div style="margin-top:1.2rem;display:flex;gap:0.8rem">
                             <button type="button" class="btn btn-outline" onclick="awGoTo(1)"><span data-i18n="common.back">Retour</span></button>
@@ -8154,7 +8351,7 @@ async function cpDeleteProject() {
 
                     <div class="aw-step" id="aw-step-3" style="display:none">
                         <p style="font-size:1.1rem;color:var(--dark);margin-bottom:0.3rem">Q3. Participants requis</p>
-                        <p style="font-size:0.85rem;color:var(--gray);margin-bottom:1rem">Combien de personnes doivent s'engager pour que l'action soit viable ?</p>
+                        <p style="font-size:0.85rem;color:var(--gray);margin-bottom:1rem" data-i18n="settings.skills-hint">Combien de personnes doivent s'engager pour que l'action soit viable ?</p>
                         <input type="number" id="aw-peopleNeeded" min="1" value="5" placeholder="5" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;font-size:1rem">
                         <div style="margin-top:1.2rem;display:flex;gap:0.8rem">
                             <button type="button" class="btn btn-outline" onclick="awGoTo(2)"><span data-i18n="common.back">Retour</span></button>
@@ -8164,7 +8361,7 @@ async function cpDeleteProject() {
 
                     <div class="aw-step" id="aw-step-4" style="display:none">
                         <p style="font-size:1.1rem;color:var(--dark);margin-bottom:0.3rem">Q4. Seuil de participation</p>
-                        <p style="font-size:0.85rem;color:var(--gray);margin-bottom:1rem">Quel pourcentage ou nombre exact déclenche l'action ?</p>
+                        <p style="font-size:0.85rem;color:var(--gray);margin-bottom:1rem" data-i18n="settings.skills-hint">Quel pourcentage ou nombre exact déclenche l'action ?</p>
                         <input type="number" id="aw-peopleThreshold" value="" min="1" step="1" placeholder="Ex: 100 (nombre de personnes)" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;font-size:1rem">
                         <p style="font-size:0.78rem;color:var(--gray);margin-top:0.5rem">Nombre entier de personnes dont l'engagement déclenche l'action. Un pourcentage (« 100% ») ne peut jamais être atteint : le seuil est comparé à la somme des coefficients de crédibilité des signataires.</p>
                         <div style="margin-top:1.2rem;display:flex;gap:0.8rem">
@@ -8175,7 +8372,7 @@ async function cpDeleteProject() {
 
                     <div class="aw-step" id="aw-step-5" style="display:none">
                         <p style="font-size:1.1rem;color:var(--dark);margin-bottom:0.3rem">Q5. Type d'action</p>
-                        <p style="font-size:0.85rem;color:var(--gray);margin-bottom:1rem">Quelle est la fréquence de cette action ?</p>
+                        <p style="font-size:0.85rem;color:var(--gray);margin-bottom:1rem" data-i18n="settings.skills-hint">Quelle est la fréquence de cette action ?</p>
                         <div style="display:flex;flex-direction:column;gap:0.6rem">
                             <button type="button" class="aw-type-opt" onclick="awSetType('one-time')">🔵 Une fois — l'action se déroule sur une période définie</button>
                             <button type="button" class="aw-type-opt" onclick="awSetType('repeated')">🟡 Répétée — l'action se répète certains jours</button>
@@ -8200,7 +8397,7 @@ async function cpDeleteProject() {
 
                     <div class="aw-step" id="aw-step-6b" style="display:none">
                         <p style="font-size:1.1rem;color:var(--dark);margin-bottom:0.3rem">Q6b. Jours de l'action</p>
-                        <p style="font-size:0.85rem;color:var(--gray);margin-bottom:1rem">Quels jours l'action se déroule-t-elle ? (1=Lun, 2=Mar, ... 7=Dim)</p>
+                        <p style="font-size:0.85rem;color:var(--gray);margin-bottom:1rem" data-i18n="settings.skills-hint">Quels jours l'action se déroule-t-elle ? (1=Lun, 2=Mar, ... 7=Dim)</p>
                         <div id="aw-days-checkboxes" style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1rem">
                             ${['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'].map((d,i) => '<label style="display:flex;align-items:center;gap:0.3rem;padding:8px 14px;border:2px solid #eee;border-radius:8px;cursor:pointer"><input type="checkbox" value="'+(i+1)+'" class="aw-day-cb" '+(i<5?'checked':'')+'>'+d+'</label>').join('')}
                         </div>
@@ -8212,7 +8409,7 @@ async function cpDeleteProject() {
 
                     <div class="aw-step" id="aw-step-7" style="display:none">
                         <p style="font-size:1.1rem;color:var(--dark);margin-bottom:0.3rem">Q7. Participation avant le seuil</p>
-                        <p style="font-size:0.85rem;color:var(--gray);margin-bottom:1rem">Peut-on s'engager avant que le seuil de participants soit atteint ?</p>
+                        <p style="font-size:0.85rem;color:var(--gray);margin-bottom:1rem" data-i18n="settings.skills-hint">Peut-on s'engager avant que le seuil de participants soit atteint ?</p>
                         <div style="display:flex;gap:0.8rem">
                             <button type="button" class="aw-type-opt" id="aw-actb4-0" onclick="awSetActB4('0')" style="flex:1;justify-content:center">Non — attendre le seuil</button>
                             <button type="button" class="aw-type-opt" id="aw-actb4-1" onclick="awSetActB4('1')" style="flex:1;justify-content:center">Oui — participation immédiate</button>
@@ -8225,7 +8422,7 @@ async function cpDeleteProject() {
                     
                     <div class="aw-step" id="aw-step-9" style="display:none">
                         <p style="font-size:1.1rem;color:var(--dark);margin-bottom:0.3rem">Q9. Après le seuil</p>
-                        <p style="font-size:0.85rem;color:var(--gray);margin-bottom:1rem">Une fois le seuil atteint, acceptez-vous encore des participants ?</p>
+                        <p style="font-size:0.85rem;color:var(--gray);margin-bottom:1rem" data-i18n="settings.skills-hint">Une fois le seuil atteint, acceptez-vous encore des participants ?</p>
                         <div style="display:flex;gap:0.8rem">
                             <button type="button" class="aw-type-opt" id="aw-extra-0" onclick="awSetExtraSigners(false)" style="flex:1;justify-content:center">Non — fermer au seuil</button>
                             <button type="button" class="aw-type-opt" id="aw-extra-1" onclick="awSetExtraSigners(true)" style="flex:1;justify-content:center">Oui — toujours ouvert</button>
@@ -8237,7 +8434,7 @@ async function cpDeleteProject() {
 
 <div class="aw-step" id="aw-step-8" style="display:none">
                         <p style="font-size:1.1rem;color:var(--dark);margin-bottom:0.3rem">Q8. Dépendance</p>
-                        <p style="font-size:0.85rem;color:var(--gray);margin-bottom:1rem">Cette action est-elle conditionnée à d'autres actions du projet ?</p>
+                        <p style="font-size:0.85rem;color:var(--gray);margin-bottom:1rem" data-i18n="settings.skills-hint">Cette action est-elle conditionnée à d'autres actions du projet ?</p>
                         <div style="display:flex;gap:0.8rem;margin-bottom:1.2rem">
                             <button type="button" class="aw-type-opt aw-dep-btn" id="aw-dep-0" onclick="awSetDependence('0')" style="flex:1;justify-content:center">Non — action autonome</button>
                             <button type="button" class="aw-type-opt aw-dep-btn" id="aw-dep-1" onclick="awSetDependence('1')" style="flex:1;justify-content:center">Oui — dépend d'autres actions</button>
@@ -9180,7 +9377,7 @@ async function cpDeleteProject() {
                             actionsHtml += '</div>';
                         }
                         
-                        html += '<div class="signer-row" style="flex-wrap:wrap"><div style="display:flex;align-items:center;gap:6px"><span class="signer-name" style="cursor:pointer;text-decoration:underline;text-decoration-color:var(--gold)" onclick="viewProfile(' + s.id + ')">' + s.username + getBotIcon(s) + '</span><span class="signer-cred" style="font-size:0.75rem;padding:2px 8px;border-radius:10px;background:' + credColor + ';color:white">' + credPct + '%</span><span class="signer-date">' + dateStr + '</span></div>' + actionsHtml + '</div>';
+                        html += '<div class="signer-row" style="flex-wrap:wrap"><div style="display:flex;align-items:center;gap:6px"><span class="signer-name" style="cursor:pointer;text-decoration:underline;text-decoration-color:var(--gold)" onclick="viewProfile(' + s.id + ')">' + getBotIcon(s) + s.username + '</span><span class="signer-cred" style="font-size:0.75rem;padding:2px 8px;border-radius:10px;background:' + credColor + ';color:white">' + credPct + '%</span><span class="signer-date">' + dateStr + '</span></div>' + actionsHtml + '</div>';
                     });
                 }
 
@@ -9243,7 +9440,7 @@ async function cpDeleteProject() {
                             }
                         }
                         
-                        html += '<div class="signer-row"><span class="signer-name" style="cursor:pointer;text-decoration:underline;text-decoration-color:var(--gold)" onclick="viewProfile(' + s.id + ')">' + s.username + getBotIcon(s) + '</span><span class="signer-cred" style="font-size:0.75rem;padding:2px 8px;border-radius:10px;background:' + credColor + ';color:white;margin-left:6px">' + credPct + '%</span>' + statusBadge + '<span class="signer-date">' + dateStr + '</span></div>';
+                        html += '<div class="signer-row"><span class="signer-name" style="cursor:pointer;text-decoration:underline;text-decoration-color:var(--gold)" onclick="viewProfile(' + s.id + ')">' + getBotIcon(s) + s.username + '</span><span class="signer-cred" style="font-size:0.75rem;padding:2px 8px;border-radius:10px;background:' + credColor + ';color:white;margin-left:6px">' + credPct + '%</span>' + statusBadge + '<span class="signer-date">' + dateStr + '</span></div>';
                     });
                 }
 
@@ -9271,6 +9468,64 @@ function openChatWithSigner(userId, username, projectName, actionsList) {
         }
 
         // ========== EFFICIENCY GAUGE ==========
+        // ===== Arborescence : ou se situe ce projet, et ce qu'il comprend =====
+        async function loadProjectHierarchy(projectId, project) {
+            const box = document.getElementById('hier-block');
+            if (!box) return;
+            // 1. chaine d'ancetres (remontee, 6 niveaux max, silencieuse si non publie)
+            const chain = [];
+            let cursor = project, guard = 0;
+            while (cursor && cursor.ParentProject && guard++ < 6) {
+                chain.unshift({ id: cursor.ParentProject.id, title: cursor.ParentProject.title });
+                try {
+                    const r = await fetch(`${API}/project/readOneProjectById/${cursor.ParentProject.id}`);
+                    if (!r.ok) break;
+                    const d = await r.json();
+                    cursor = d.project;
+                } catch (e) { break; }
+            }
+            // 2. descendants + chiffres de la branche
+            let tree = null;
+            try {
+                const r = await fetch(`${API}/project/tree/${projectId}`);
+                if (r.ok) tree = await r.json();
+            } catch (e) {}
+            const children = (tree && tree.children) || [];
+            // 3. remplir les cartes de sous-projets (jusqu'ici vides : "—" / "Chargement...")
+            children.forEach(function(c) {
+                const pctEl = document.getElementById('sub-pct-' + c.id);
+                const infoEl = document.getElementById('sub-info-' + c.id);
+                const barEl = document.getElementById('sub-bar-' + c.id);
+                if (pctEl) pctEl.textContent = c.percentage + '%';
+                if (infoEl) infoEl.textContent = c.directEngaged + ' / ' + c.totalThreshold + ' ' + (t('project.threshold') || 'seuil').toLowerCase();
+                if (barEl) barEl.style.width = Math.min(100, c.percentage) + '%';
+            });
+            const _linkBtn = document.getElementById('net-link-' + projectId);
+            if (!chain.length && !children.length) {
+                if (_linkBtn) _linkBtn.style.display = 'none';
+                return;
+            }
+            if (_linkBtn) _linkBtn.style.display = '';
+            // 4. bandeau
+            let html = '<div class="hier-inner">';
+            if (chain.length) {
+                html += '<span class="hier-crumb">' + t('project.hierarchy-part-of') + ' : ' +
+                    chain.map(function(a) { return '<a href="' + basePath + '/projets/' + a.id + '">' + escapeHtml(a.title) + '</a>'; }).join(' <span class="hier-sep">›</span> ') +
+                    ' <span class="hier-sep">›</span> <strong>' + escapeHtml(project.title) + '</strong></span>';
+            }
+            if (children.length) {
+                html += '<span class="hier-agg">' + (chain.length ? '<span class="hier-sep">|</span> ' : '') +
+                    t('project.hierarchy-contains', { n: children.length }) + '</span>';
+            }
+            if (tree && tree.totalThreshold) {
+                html += '<span class="hier-agg"><span class="hier-sep">|</span> ' +
+                    t('project.hierarchy-branch', { engaged: tree.totalEngaged, threshold: tree.totalThreshold, pct: tree.percentage }) + '</span>';
+            }
+            html += '</div>';
+            box.innerHTML = html;
+            box.style.display = '';
+        }
+
         function updateEfficiencyGauge(projectId, totalSigned, totalNeeded, forceGreen, actionsMet, actionsTotal) {
             const inner = document.getElementById(`eff-inner-${projectId}`);
             const text = document.getElementById(`eff-text-${projectId}`);
@@ -9463,7 +9718,7 @@ function openChatWithSigner(userId, username, projectName, actionsList) {
                         <div class="comment-card">
                             <div style="display:flex;justify-content:space-between;align-items:start;gap:0.5rem">
                                 <div style="flex:1">
-                                    <strong style="color:var(--dark);cursor:pointer;text-decoration:underline" onclick="viewProfile('${c.User?.id || ''}')">${escapeHtml(c.User?.username || 'Anonyme')}${getBotIcon(c.User)}</strong>
+                                    <strong style="color:var(--dark);cursor:pointer;text-decoration:underline" onclick="viewProfile('${c.User?.id || ''}')">${getBotIcon(c.User)}${escapeHtml(c.User?.username || 'Anonyme')}</strong>
                                     <span style="font-size:0.7rem;color:var(--gray);margin-left:0.5rem">${new Date(c.createdAt).toLocaleDateString(getLocale())}</span>
                                     ${isForumEngaged && currentUser && currentUser.id === c.User?.id ? `<button onclick="deleteForumComment('${c.id}')" style="background:none;border:none;color:var(--danger);cursor:pointer;font-size:0.75rem;padding:0;margin-left:0.5rem" title="${t('forum.delete')}">✕</button>` : ''}
                                     ${c.type === 'resource' ? '<span style="display:inline-block;background:var(--gold-light);color:var(--gold-dark);font-size:0.7rem;font-weight:600;padding:0.1rem 0.5rem;border-radius:8px;margin-bottom:0.2rem">📎 Ressource</span>' : ''}
@@ -10104,7 +10359,7 @@ function openChatWithSigner(userId, username, projectName, actionsList) {
         // ========== UTILS ==========
         
 function getBotIcon(user) {
-    return user && user.isBot ? ' 🤖' : '';
+    return user && user.isBot ? '🤖 ' : '';
 }
 
 function escapeHtml(text) {
@@ -10176,6 +10431,224 @@ function renderMarkdown(text) {
             el.textContent = message;
             document.body.appendChild(el);
             setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 3000);
+        }
+
+        // ========== RESEAU (graphe parent / sous-projets) ==========
+        let netProjectId = null, netRaf = null, netN = [], netE = [], netById = {}, netNb = {};
+        let netW = 1, netH = 1, netCX = 0, netCY = 0;
+
+        function navigateNetwork(projectId) {
+            netProjectId = projectId;
+            navigate('reseau');
+            history.pushState({ page: 'reseau', projectId }, '', basePath + '/reseau/' + projectId);
+            loadNetworkPage(projectId);
+        }
+        function navigateBackFromNetwork() {
+            if (netProjectId) viewProject(netProjectId); else navigate('home');
+        }
+        function netRadius(n) { return Math.max(14, Math.min(58, 12 + 3.4 * Math.sqrt(Math.max(0, n.engaged || 0)))); }
+        function netPct(v) {
+            if (v == null) return '';
+            const d = (v >= 10) ? 0 : 1;
+            return v.toFixed(d).replace('.', ',') + ' %';
+        }
+        function netCompact(v) {
+            v = Math.max(0, v || 0);
+            if (v >= 1000000) return (v / 1000000).toFixed(v >= 10000000 ? 0 : 1).replace('.0', '').replace('.', ',') + ' M';
+            if (v >= 1000) return (v / 1000).toFixed(v >= 10000 ? 0 : 1).replace('.0', '').replace('.', ',') + ' k';
+            return String(v);
+        }
+
+        async function loadNetworkPage(projectId) {
+            netProjectId = projectId;
+            const canvas = document.getElementById('net-canvas');
+            const svg = document.getElementById('net-edges');
+            const counters = document.getElementById('net-counters');
+            if (!canvas || !svg || !counters) return;
+            if (netRaf) { cancelAnimationFrame(netRaf); netRaf = null; }
+            canvas.querySelectorAll('.net-node').forEach(el => el.remove());
+            svg.innerHTML = '';
+            counters.textContent = t('network.loading');
+            document.getElementById('net-title').textContent = '';
+            document.getElementById('net-hint').textContent = t('network.hint');
+            document.getElementById('net-legend').innerHTML =
+                '<span><i class="net-swatch"></i>' + t('network.legend-decomposition') + '</span>' +
+                '<span>' + t('network.legend-text') + '</span>' +
+                '<span><i class="net-swatch dot"></i>' + t('network.legend-federation') + '</span>' +
+                '<span><i class="net-grad"></i>' + t('network.legend-scale') + '</span>' +
+                '<span>' + t('network.legend-size') + '</span>';
+            try {
+                const pRes = await fetch(`${API}/project/readOneProjectById/${projectId}`);
+                if (!pRes.ok) throw new Error('http ' + pRes.status);
+                const project = (await pRes.json()).project;
+                const tRes = await fetch(`${API}/project/tree/${projectId}`);
+                if (!tRes.ok) throw new Error('http ' + tRes.status);
+                const tree = await tRes.json();
+
+                const nodes = [], edges = [];
+                const me = { id: tree.id, title: tree.title, engaged: tree.totalEngaged || 0,
+                             threshold: tree.totalThreshold || 0, pct: tree.percentage || 0, role: 'me', ring: 0 };
+                nodes.push(me);
+                let cur = project, guard = 0, prev = me;
+                while (cur && cur.ParentProject && guard++ < 6) {
+                    let pr = null;
+                    try {
+                        const r = await fetch(`${API}/project/threshold/${cur.ParentProject.id}`);
+                        if (r.ok) pr = await r.json();
+                    } catch (e) {}
+                    const anc = { id: cur.ParentProject.id, title: cur.ParentProject.title,
+                                  engaged: pr ? pr.engaged : 0, threshold: pr ? pr.threshold : 0,
+                                  pct: pr ? pr.percentage : 0, role: 'parent', ring: guard };
+                    nodes.push(anc);
+                    edges.push({ from: anc.id, to: prev.id, kind: 'decomposition' });
+                    prev = anc;
+                    try {
+                        const r2 = await fetch(`${API}/project/readOneProjectById/${cur.ParentProject.id}`);
+                        cur = r2.ok ? (await r2.json()).project : null;
+                    } catch (e) { cur = null; }
+                }
+                // part de chaque projet dans son parent : seuil du projet / seuil du parent
+                const _byId = {};
+                nodes.forEach(function (n) { _byId[n.id] = n; });
+                edges.forEach(function (e) {
+                    const _c = _byId[e.to], _p = _byId[e.from];
+                    if (_c && _p && _p.threshold > 0) {
+                        _c.part = (_c.threshold / _p.threshold) * 100;
+                        _c.parentTitle = _p.title;
+                    }
+                });
+                (function walk(list, parentId, ring) {
+                    (list || []).forEach(function (c) {
+                        nodes.push({ id: c.id, title: c.title, engaged: c.totalEngaged || 0,
+                                     threshold: c.totalThreshold || 0, pct: c.percentage || 0,
+                                     role: 'child', ring: ring });
+                        edges.push({ from: parentId, to: c.id, kind: 'decomposition' });
+                        walk(c.children, c.id, ring + 1);
+                    });
+                })(tree.children, me.id, 1);
+                renderNetwork(nodes, edges, me);
+            } catch (e) {
+                counters.textContent = t('network.error');
+            }
+        }
+
+        function renderNetwork(nodes, edges, me) {
+            const canvas = document.getElementById('net-canvas');
+            const svg = document.getElementById('net-edges');
+            netN = nodes; netE = edges; netById = {}; netNb = {};
+            nodes.forEach(function (n) {
+                netById[n.id] = n; netNb[n.id] = {};
+                const role = (n.role === 'me') ? t('network.role-me') : (n.role === 'parent' ? t('network.role-parent') : t('network.role-child'));
+                const el = document.createElement('div');
+                el.className = 'net-node' + (n.role === 'me' ? ' me' : '');
+                el.style.background = colorForBubble(Math.max(0, Math.min(100, n.pct)) / 100).fill;
+                // Le texte dit la PART DANS LE PROJET PARENT (la couleur dit deja le taux
+                // d'engagement, la taille le nombre d'engages : pas de redite dans la bulle).
+                const _r = netRadius(n);
+                const _txt = (n.part != null && _r >= 20)
+                    ? '<span class="pct" style="font-size:' + Math.max(0.62, Math.min(1.05, _r / 48)).toFixed(2) + 'rem;line-height:1.15">' + netPct(n.part) + '</span>'
+                    : '';
+                el.innerHTML = _txt +
+                    '<div class="bubble-label">' +
+                    '<div class="bl-title">' + escapeHtml(n.title) + '<span class="bl-tag">\\u00b7 ' + role + '</span></div>' +
+                    '<div class="bl-stats">' + t('network.stats', { engaged: netCompact(n.engaged), threshold: netCompact(n.threshold), pct: Math.round(n.pct) }) + '</div>' +
+                    (n.part != null ? '<div class="bl-stats">' + t('network.share', { parent: n.parentTitle, pct: netPct(n.part) }) + '</div>' : '') +
+                    '</div>';
+                el.addEventListener('click', function () { viewProject(n.id); });
+                el.addEventListener('mouseenter', function () {
+                    nodes.forEach(function (o) { o.el.classList.toggle('dim', o.id !== n.id && !netNb[n.id][o.id]); });
+                    edges.forEach(function (e) { e.line.classList.toggle('dim', e.from !== n.id && e.to !== n.id); });
+                    const lbl = el.querySelector('.bubble-label');
+                    if (lbl) {
+                        lbl.classList.remove('label-left', 'label-right');
+                        lbl.classList.add(n.x < canvas.getBoundingClientRect().width / 2 ? 'label-right' : 'label-left');
+                    }
+                });
+                el.addEventListener('mouseleave', function () {
+                    nodes.forEach(function (o) { o.el.classList.remove('dim'); });
+                    edges.forEach(function (e) { e.line.classList.remove('dim'); });
+                });
+                canvas.appendChild(el);
+                n.el = el;
+            });
+            edges.forEach(function (e) {
+                if (netById[e.from]) netNb[e.from][e.to] = true;
+                if (netById[e.to]) netNb[e.to][e.from] = true;
+                const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                line.setAttribute('class', 'net-line');
+                line.setAttribute('stroke', document.body.classList.contains('dark-theme') ? 'rgba(255,255,255,0.32)' : '#c3b7a6');
+                line.setAttribute('stroke-width', e.kind === 'federation' ? 2.5 : 2);
+                if (e.kind === 'federation') line.setAttribute('stroke-dasharray', '5 4');
+                svg.appendChild(line);
+                e.line = line;
+            });
+            document.getElementById('net-title').textContent = me.title;
+            document.title = me.title + ' \\u2014 ' + t('network.title');
+            const nParents = nodes.filter(n => n.role === 'parent').length;
+            const nKids = nodes.filter(n => n.role === 'child').length;
+            document.getElementById('net-counters').textContent = (nParents + nKids === 0)
+                ? t('network.none')
+                : t('network.counters', { projects: nodes.length, links: edges.length, parents: nParents, children: nKids });
+            netLayout(); netAnimate();
+        }
+
+        function netLayout() {
+            const canvas = document.getElementById('net-canvas');
+            if (!canvas) return;
+            const rect = canvas.getBoundingClientRect();
+            netW = rect.width; netH = rect.height; netCX = netW / 2; netCY = netH / 2;
+            netN.forEach(function (n, i) {
+                const ang = (i / Math.max(1, netN.length)) * Math.PI * 2;
+                const rad = Math.min(netW, netH) * (0.12 + 0.11 * n.ring);
+                n.x = netCX + Math.cos(ang) * rad; n.y = netCY + Math.sin(ang) * rad;
+                n.vx = 0; n.vy = 0; n.r = netRadius(n);
+            });
+        }
+
+        function netPhysics() {
+            const GAP = 14;
+            for (let i = 0; i < netN.length; i++) {
+                for (let j = i + 1; j < netN.length; j++) {
+                    const a = netN[i], b = netN[j];
+                    const dx = b.x - a.x, dy = b.y - a.y;
+                    const d = Math.max(1, Math.sqrt(dx * dx + dy * dy));
+                    const min = a.r + b.r + GAP;
+                    const f = (d < min) ? (min - d) * 0.06 : 900 / (d * d);
+                    const ux = dx / d, uy = dy / d;
+                    a.vx -= ux * f; a.vy -= uy * f; b.vx += ux * f; b.vy += uy * f;
+                }
+            }
+            netE.forEach(function (e) {
+                const a = netById[e.from], b = netById[e.to];
+                if (!a || !b) return;
+                const dx = b.x - a.x, dy = b.y - a.y;
+                const d = Math.max(1, Math.sqrt(dx * dx + dy * dy));
+                const f = (d - (a.r + b.r + 70)) * 0.012;
+                const ux = dx / d, uy = dy / d;
+                a.vx += ux * f; a.vy += uy * f; b.vx -= ux * f; b.vy -= uy * f;
+            });
+            netN.forEach(function (n) {
+                n.vx += (netCX - n.x) * 0.0035; n.vy += (netCY - n.y) * 0.0035;
+                n.vx *= 0.86; n.vy *= 0.86;
+                n.x = Math.max(n.r + 4, Math.min(netW - n.r - 4, n.x + n.vx));
+                n.y = Math.max(n.r + 4, Math.min(netH - n.r - 4, n.y + n.vy));
+                n.el.style.left = n.x + 'px'; n.el.style.top = n.y + 'px';
+                n.el.style.width = n.r * 2 + 'px'; n.el.style.height = n.r * 2 + 'px';
+                n.el.style.transform = 'translate(-50%,-50%)';
+            });
+            netE.forEach(function (e) {
+                const a = netById[e.from], b = netById[e.to];
+                if (!a || !b || !e.line) return;
+                e.line.setAttribute('x1', a.x); e.line.setAttribute('y1', a.y);
+                e.line.setAttribute('x2', b.x); e.line.setAttribute('y2', b.y);
+            });
+        }
+
+        function netAnimate() {
+            const page = document.getElementById('page-reseau');
+            if (!page || !page.classList.contains('active')) { netRaf = null; return; }
+            netPhysics();
+            netRaf = requestAnimationFrame(netAnimate);
         }
 
         // ========== STATS PAGE ==========
@@ -10363,6 +10836,10 @@ function renderMarkdown(text) {
                 else navigate('home', false);
             } else if (cleanPath === '/profile') {
                 viewMyProfile();
+            } else if (page === 'reseau' && cleanPath.includes('/reseau/')) {
+                const netId = cleanPath.split('/reseau/')[1];
+                if (netId) { navigate('reseau', false); loadNetworkPage(netId); }
+                else navigate('home', false);
             } else if (page === 'stats' && cleanPath.includes('/stats/')) {
                 const statsId = cleanPath.split('/stats/')[1];
                 if (statsId) { navigate('stats', false); loadStatsPage(statsId); }
@@ -10546,7 +11023,7 @@ function renderPublicProfile(data) {
         html += '<div style="margin-bottom:1rem"><button onclick="history.back()" style="padding:0.4rem 1rem;border-radius:15px;border:2px solid var(--gold);background:var(--gold-light);color:var(--gold-dark);cursor:pointer;font-size:0.9rem;font-weight:600">← ' + (t('common.back') || 'Retour') + '</button></div>';
     }
     html += '<div style="text-align:center;margin-bottom:2rem">';
-    html += '<h1 style="font-size:1.8rem;margin-bottom:0.3rem;color:var(--dark)">' + data.username + getBotIcon(data) + '</h1>';
+    html += '<h1 style="font-size:1.8rem;margin-bottom:0.3rem;color:var(--dark)">' + getBotIcon(data) + data.username + '</h1>';
     html += '<div style="color:var(--gray);font-size:0.9rem;margin-bottom:1rem">' + t('profile.member-since') + ' ' + memberDate + '</div>';
 
     // Credibility badge
@@ -10834,7 +11311,7 @@ function loadSettings() {
                 '<div class="settings-field"><label data-i18n="settings.username">Pseudo</label><input type="text" id="set-username" value="' + (u.username || '') + '" maxlength="30"></div>' +
                 '<div class="settings-field"><label data-i18n="settings.email">Email</label><input type="email" id="set-email" value="' + (u.email || '') + '"></div>' +
                 '<div class="settings-field"><label data-i18n="settings.postal-code">Code postal</label><input type="text" id="set-postal" value="' + (u.postalCode || '') + '" maxlength="20" placeholder="Ex: H2X 1Y4"></div>' +
-                '<div class="settings-actions"><button class="btn-primary" onclick="saveProfile()" data-i18n="settings.save-profile">Enregistrer</button></div>' +
+                '<div class="settings-actions"><button class="settings-btn settings-btn-save" onclick="saveProfile()" data-i18n="settings.save-profile">Enregistrer</button></div>' +
                 '<div id="settings-profile-msg" class="settings-msg" style="display:none"></div>' +
                 '</div>' +
                 '<div class="settings-section" style="margin-top:1.5rem">' +
@@ -10842,14 +11319,14 @@ function loadSettings() {
                 '<div class="settings-field"><label data-i18n="settings.current-password">Mot de passe actuel</label><input type="password" id="set-old-pwd"></div>' +
                 '<div class="settings-field"><label data-i18n="settings.new-password">Nouveau mot de passe</label><input type="password" id="set-new-pwd"></div>' +
                 '<div class="settings-field"><label data-i18n="settings.confirm-password">Confirmer</label><input type="password" id="set-confirm-pwd"></div>' +
-                '<div class="settings-actions"><button class="btn-primary" onclick="savePassword()" data-i18n="settings.save-password">Changer</button></div>' +
+                '<div class="settings-actions"><button class="settings-btn settings-btn-change" onclick="savePassword()" data-i18n="settings.save-password">Changer</button></div>' +
                 '<div id="settings-pwd-msg" class="settings-msg" style="display:none"></div>' +
                 '</div>' +
                 '<div class="settings-section" style="margin-top:1.5rem">' +
-                '<h4 style="margin:0 0 1rem;font-size:1.05rem;color:var(--dark)">' + (t('settings.my-skills') || 'Mes compétences') + '</h4>' +
-                '<p style="font-size:0.85rem;color:var(--gray);margin-bottom:1rem">' + (t('settings.skills-hint') || 'Sélectionnez vos compétences. Elles apparaîtront sur votre profil public.') + '</p>' +
+                '<h4 style="margin:0 0 1rem;font-size:1.05rem;color:var(--dark)" data-i18n="settings.my-skills">' + (t('settings.my-skills') || 'Mes compétences') + '</h4>' +
+                '<p style="font-size:0.85rem;color:var(--gray);margin-bottom:1rem" data-i18n="settings.skills-hint">' + (t('settings.skills-hint') || 'Sélectionnez vos compétences. Elles apparaîtront sur votre profil public.') + '</p>' +
                 '<div id="set-skills-grid" style="display:flex;flex-wrap:wrap;gap:0.4rem;max-height:300px;overflow-y:auto;padding:0.5rem;border:1px solid #eee;border-radius:8px;background:#fafafa"></div>' +
-                '<div class="settings-actions" style="margin-top:0.8rem"><button class="btn-primary" onclick="saveSkills()">' + (t('settings.save-skills') || 'Enregistrer') + '</button></div>' +
+                '<div class="settings-actions" style="margin-top:0.8rem"><button class="settings-btn settings-btn-skills" onclick="saveSkills()" data-i18n="settings.save-skills">Enregistrer les compétences</button></div>' +
                 '<div id="settings-skills-msg" class="settings-msg" style="display:none"></div>' +
                 '</div>';
             // Render skills grid
