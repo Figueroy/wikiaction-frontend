@@ -5414,6 +5414,16 @@ hi: hi_TRANSLATIONS,
         }
 
         function initAdminPage() {
+            // page interne : on demande aux moteurs de recherche de l'ignorer
+            try {
+                if (window.location.pathname.indexOf('/admin') === 0 && !document.querySelector('meta[name="robots"][data-admin]')) {
+                    var m = document.createElement('meta');
+                    m.setAttribute('name', 'robots');
+                    m.setAttribute('content', 'noindex, nofollow');
+                    m.setAttribute('data-admin', '1');
+                    document.head.appendChild(m);
+                }
+            } catch (e) {}
             var gate = document.getElementById('adm-gate');
             var content = document.getElementById('adm-content');
             var key = admKey();
