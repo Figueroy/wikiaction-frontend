@@ -3070,6 +3070,10 @@ body.dark-theme .metro-tag-pill { background:#5a4a20; }
             #page-admin .adm-tag { background: var(--gold-light); color: var(--gold-dark); border-radius: 999px; padding: 2px 9px; font-size: 11px; font-weight: 600; }
             #page-admin h2 { font-size: 17px; margin: 26px 0 12px; }
             #page-admin .adm-foot { font-size: 12px; color: var(--gray); margin-top: 16px; }
+            #page-admin .adm-lien { color: var(--gold-dark); text-decoration: none; font-weight: 600; cursor: pointer; }
+            #page-admin .adm-lien:hover { text-decoration: underline; }
+            #page-admin tr.adm-det td { background: var(--warm-2); padding: 0 14px 10px; }
+            #page-admin tr.adm-det table { box-shadow: none; border-radius: 8px; }
         </style>
         <div class="adm-wrap">
             <h1>Tableau de bord</h1>
@@ -5395,6 +5399,15 @@ hi: hi_TRANSLATIONS,
             catch (e) { return String(v).slice(0, 16).replace('T', ' '); }
         }
         function admCard(n, l) { return '<div class="adm-card"><div class="n">' + admEsc(n) + '</div><div class="l">' + admEsc(l) + '</div></div>'; }
+        function admNavigateur(ua) {
+            if (!ua) return '—';
+            var s = String(ua);
+            var nav = /Edg\//.test(s) ? 'Edge' : /OPR\//.test(s) ? 'Opera' : /Firefox\//.test(s) ? 'Firefox'
+                : /Chrome\//.test(s) ? 'Chrome' : /Safari\//.test(s) ? 'Safari' : 'autre';
+            var os = /Windows/.test(s) ? 'Windows' : /Mac OS X/.test(s) ? 'macOS' : /Android/.test(s) ? 'Android'
+                : /iPhone|iPad/.test(s) ? 'iOS' : /Linux/.test(s) ? 'Linux' : '?';
+            return nav + ' / ' + os + (/Mobi|Android|iPhone|iPad/.test(s) ? ' (mobile)' : '');
+        }
 
         function admOuvrir() {
             var inp = document.getElementById('adm-key-input');
@@ -5459,6 +5472,8 @@ hi: hi_TRANSLATIONS,
                 }
                 var c = '';
                 c += admCard(admN(o.comptes.reels), 'comptes réels');
+                c += admCard(admN(o.comptes.marques_bot), 'comptes marqués bot');
+                c += admCard(admN(o.connexions.sept_derniers_jours), 'connexions · 7 jours');
                 c += admCard(admN(o.comptes.total), 'comptes au total');
                 c += admCard(admN(o.projets.publies) + ' / ' + admN(o.projets.total), 'projets publiés');
                 c += admCard(admN(o.projets.lances), 'projets lancés');
@@ -5466,18 +5481,51 @@ hi: hi_TRANSLATIONS,
                 c += admCard(admN(o.actions.seuils_incoherents) + ' / ' + admN(o.actions.total), 'seuils à revoir');
                 document.getElementById('adm-cards').innerHTML = c;
 
-                var rows = (u.utilisateurs || []).map(function (x) {
-                    return '<tr><td>' + admEsc(x.nom) + '</td><td>' + admEsc(x.email) + '</td><td>' + admEsc(admDate(x.inscrit_le)) +
+                var lignes = (u.utilisateurs || []).map(function (x) {
+                    var idDet = 'adm-det-' + x.id;
+                    var liste = x.connexions || [];
+                    var det = liste.map(function (k) {
+                        return '<tr><td>' + admEsc(admDate(k.quand)) + '</td><td>' + admEsc(k.ip || '—') +
+                            '</td><td>' + admEsc(k.methode || '—') + '</td><td>' + admEsc(admNavigateur(k.navigateur)) + '</td></tr>';
+                    }).join('');
+                    var bouton = liste.length
+                        ? '<a href="#" class="adm-lien" data-cible="' + idDet + '">voir les ' + liste.length + '</a>'
+                        : '<span style="color:var(--gray)">aucune pour l\'instant</span>';
+                    return '<tr><td>' + admEsc(x.nom) + (x.marque_bot ? ' <span class="adm-tag">bot</span>' : '') +
+                        '</td><td>' + admEsc(x.email) + '</td><td>' + admEsc(admDate(x.inscrit_le)) +
                         '</td><td>' + admEsc(x.code_postal || '—') + '</td><td>' + admEsc(x.langue || '—') +
+                        '</td><td>' + (x.credibilite === null || x.credibilite === undefined ? '—' : admEsc(Number(x.credibilite).toFixed(2))) +
                         '</td><td>' + admEsc(admN(x.projets)) + ' projet(s) · ' + admEsc(admN(x.engagements)) + ' engagement(s)' +
-                        (x.equipe ? ' <span class="adm-tag">équipe</span>' : '') + '</td></tr>';
+                        (x.equipe ? ' <span class="adm-tag">équipe</span>' : '') +
+                        '</td><td>' + bouton + '</td></tr>' +
+                        '<tr class="adm-det" id="' + idDet + '" style="display:none"><td colspan="8">' +
+                        (det ? '<table style="margin:4px 0"><thead><tr><th>Connexion</th><th>Adresse IP</th><th>Moyen</th><th>Appareil</th></tr></thead><tbody>' + det + '</tbody></table>'
+                             : '<span style="color:var(--gray)">Aucune connexion enregistrée. Le suivi commence à la mise en service de cette page : l\'historique antérieur n\'existe pas.</span>') +
+                        '</td></tr>';
                 }).join('');
                 document.getElementById('adm-users').innerHTML =
-                    '<table><thead><tr><th>Nom</th><th>Courriel</th><th>Inscrit le</th><th>Code postal</th><th>Langue</th><th>Activité</th></tr></thead><tbody>' +
-                    (rows || '<tr><td colspan="6">Aucun compte réel pour le moment.</td></tr>') + '</tbody></table>';
+                    '<table><thead><tr><th>Nom</th><th>Courriel</th><th>Inscrit le</th><th>Code postal</th><th>Langue</th><th>Crédibilité</th><th>Activité</th><th>Connexions</th></tr></thead><tbody>' +
+                    (lignes || '<tr><td colspan="8">Aucun compte réel pour le moment.</td></tr>') + '</tbody></table>';
+
+                Array.prototype.forEach.call(document.querySelectorAll('#adm-users .adm-lien'), function (a) {
+                    a.addEventListener('click', function (ev) {
+                        ev.preventDefault();
+                        var ligne = document.getElementById(a.getAttribute('data-cible'));
+                        if (ligne) ligne.style.display = (ligne.style.display === 'none' ? 'table-row' : 'none');
+                    });
+                });
 
                 document.getElementById('adm-more').innerHTML =
                     '<table><tbody>' +
+                    '<tr><th>Connexions enregistrées</th><td>' + admEsc(admN(o.connexions.total)) + ' au total · ' +
+                        admEsc(admN(o.connexions.sept_derniers_jours)) + ' sur 7 jours · ' +
+                        admEsc(admN(o.connexions.membres_distincts)) + ' membre(s) distinct(s)</td></tr>' +
+                    '<tr><th>Comptes marqués bot</th><td>' + admEsc(admN(o.comptes.marques_bot)) + ' (dont ' +
+                        admEsc(admN(o.comptes.bots_dans_jeu_de_donnees)) + ' dans le jeu de données, ' +
+                        admEsc(admN(o.comptes.bots_hors_jeu_de_donnees)) + ' hors jeu de données)</td></tr>' +
+                    '<tr><th>Comptes réels sans activité</th><td>' + admEsc(admN(o.comptes.reels_sans_activite)) +
+                        ' (ni projet ni engagement — à surveiller, sans conclusion possible)</td></tr>' +
+                    '<tr><th>Comptes réels à crédibilité basse</th><td>' + admEsc(admN(o.comptes.reels_credibilite_basse)) + '</td></tr>' +
                     '<tr><th>Projets avec parent</th><td>' + admEsc(admN(o.projets.avec_parent)) + '</td></tr>' +
                     '<tr><th>Actions</th><td>' + admEsc(admN(o.actions.total)) + '</td></tr>' +
                     '<tr><th>Engagements réalisés</th><td>' + admEsc(admN(o.engagements.realises)) + '</td></tr>' +
