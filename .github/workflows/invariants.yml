@@ -1,0 +1,48 @@
+name: invariants
+
+# Pourquoi : prod/index.html et staging/index.html sont modifies par plusieurs
+# personnes et plusieurs machines, et un commit produit a partir d'une copie non
+# a jour peut annuler silencieusement un correctif (deja arrive 3 fois).
+# Ce workflow refuse tout push qui fait regresser un invariant ou casse la
+# syntaxe JS du mono-fichier.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  invariants:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Invariants du frontend (prod + staging)
+        working-directory: tools
+        run: |
+          python3 - <<'PY'
+          import sys
+          from wk_invariants import check_folder, report
+          ok = True
+          for folder in ('../prod', '../staging'):
+              resultat, problemes = check_folder(folder)
+              ok = report(resultat, problemes, folder) and ok
+          sys.exit(0 if ok else 1)
+          PY
+
+      - name: Syntaxe JS des blocs inline
+        run: python3 tools/wk-check-inline-js.py
+
+      - name: Les fichiers techniques attendus sont presents
+        run: |
+          for f in robots.txt sitemap.xml manifest.json _headers _redirects \
+                   apple-touch-icon.png icon-192.png icon-512.png; do
+            for d in prod staging; do
+              test -s "$d/$f" || { echo "⛔ $d/$f manquant ou vide"; exit 1; }
+            done
+          done
+          echo "Fichiers techniques OK"
