@@ -125,6 +125,15 @@ def main():
     if not target:
         sys.exit('Usage: wk-deploy.py staging|prod [--no-verify]')
     folder = target
+    # Le build ecrit prod/ et staging/ depuis src/ et refuse de continuer si un
+    # invariant ou la syntaxe JS est casse : on ne publie jamais un artefact
+    # edite a la main.
+    if '--no-build' not in sys.argv:
+        r = subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'wk-build.py')],
+                           capture_output=True, text=True)
+        print(r.stdout.rstrip() or r.stderr.rstrip())
+        if r.returncode != 0:
+            sys.exit('⛔ Build refuse : deploiement annule.')
     if not invariants(folder):
         sys.exit('Invariants casses : deploiement refuse.')
     if not syntaxe_js(folder):

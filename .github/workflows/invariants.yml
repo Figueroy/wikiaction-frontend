@@ -21,28 +21,26 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Invariants du frontend (prod + staging)
+      - name: Invariants du frontend (src)
         working-directory: tools
         run: |
           python3 - <<'PY'
           import sys
           from wk_invariants import check_folder, report
-          ok = True
-          for folder in ('../prod', '../staging'):
-              resultat, problemes = check_folder(folder)
-              ok = report(resultat, problemes, folder) and ok
+          ok = report(*check_folder('../src'), 'src')
           sys.exit(0 if ok else 1)
           PY
 
       - name: Syntaxe JS des blocs inline
-        run: python3 tools/wk-check-inline-js.py
+        run: python3 tools/wk-check-inline-js.py src/index.html
+
+      - name: Aucune derive de prod/ ou staging/ par rapport a src/
+        run: python3 tools/wk-build.py --check
 
       - name: Les fichiers techniques attendus sont presents
         run: |
           for f in robots.txt sitemap.xml manifest.json _headers _redirects \
                    apple-touch-icon.png icon-192.png icon-512.png; do
-            for d in prod staging; do
-              test -s "$d/$f" || { echo "⛔ $d/$f manquant ou vide"; exit 1; }
-            done
+            test -s "src/$f" || { echo "⛔ src/$f manquant ou vide"; exit 1; }
           done
           echo "Fichiers techniques OK"

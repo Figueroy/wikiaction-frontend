@@ -1,0 +1,5 @@
+# SPA : toute route inconnue sert la coquille en 200 (fallback SPA).
+# Le noindex des routes inconnues est pose cote client (seoSetNoindex).
+# CF Pages n'applique pas les proxys 200 avec splat -> cf. tools/wk-phase0-assets.py
+
+/*    /index.html    200

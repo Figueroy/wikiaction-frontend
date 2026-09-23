@@ -21,7 +21,8 @@ import os
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FOLDERS = ['prod', 'staging']
+# Source unique : prod/ et staging/ sont des artefacts produits par tools/wk-build.py.
+FOLDERS = ['src']
 
 # --- 1. libelle des bulles -------------------------------------------------
 TITLE_OLD = '<div class="bl-title">${p.title} '

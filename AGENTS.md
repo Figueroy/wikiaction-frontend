@@ -1,8 +1,13 @@
 # Wikiaction Frontend — Rules for AI Agents
 
-## ⛔ RÈGLE ABSOLUE : DÉPLOIEMENT OBLIGATOIRE
+## ⛔ RÈGLE ABSOLUE : on édite `src/`, jamais `prod/` ni `staging/`
 
-Après **TOUTE** modification de `prod/` ou `staging/`, tu DOIS exécuter ces 2 étapes dans l'ordre :
+`prod/` et `staging/` sont des **artefacts générés** par `tools/wk-build.py` depuis
+`src/`. Les éditer à la main crée une dérive que la CI refuse
+(`python3 tools/wk-build.py --check`) — c'est le mécanisme qui faisait annuler
+silencieusement des correctifs.
+
+Après **TOUTE** modification de `src/`, tu DOIS exécuter ces 2 étapes dans l'ordre :
 
 ### Étape 1 : Commit + Push
 ```bash
@@ -32,7 +37,7 @@ car la propagation CDN fait parfois lire l'ancienne version immédiatement aprè
 | **URL prod** | https://wikiaction.org → CNAME wikiaction.pages.dev |
 | **URL staging** | https://staging.wikiaction.pages.dev |
 | **Backend** | Railway (auto-deploy from GitHub) |
-| **Repo** | Figueroy/wikiaction-frontend — dossiers prod/ et staging/ |
+| **Repo** | Figueroy/wikiaction-frontend — `src/` (source unique) + `prod/` et `staging/` (artefacts générés) |
 
 ## ⛔ Pièges à éviter
 
@@ -46,7 +51,7 @@ car la propagation CDN fait parfois lire l'ancienne version immédiatement aprè
 
 5. **Staging = dossier staging/**. URL de vérification = https://staging.wikiaction.pages.dev (PAS wikiaction.org/beta/ qui sert le même contenu que la prod depuis la migration CF Pages).
 
-6. **Workflow staging-first** : patcher staging → déployer staging → vérifier sur staging.wikiaction.pages.dev → **appliquer le MÊME correctif à `prod/`** (⛔ jamais `cp staging/ prod/` : les deux dossiers ont divergé) → déployer prod → vérifier via `wk-deploy.py`.
+6. **Workflow staging-first** : éditer `src/` → `wk-deploy.py staging` (build + contrôles + deploy + vérifications) → si vert, `wk-deploy.py prod`. ⛔ Ne jamais éditer `prod/` ou `staging/` : ce sont des artefacts du build.
 7. **Contrôles avant déploiement** : `python3 tools/wk-check-inline-js.py` (syntaxe des blocs JS inline) et les invariants (`tools/wk_invariants.py`). `wk-deploy.py` les exécute automatiquement et refuse de déployer si l'un casse. La CI les rejoue sur chaque push.
 
 ## Frontend API routing — ⛔ NE PAS TOUCHER
