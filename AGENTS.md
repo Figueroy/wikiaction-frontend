@@ -1,11 +1,14 @@
 # Wikiaction Frontend — Rules for AI Agents
 
-## ⛔ RÈGLE ABSOLUE : on édite `src/`, jamais `prod/` ni `staging/`
+⛔ **RÈGLE ABSOLUE : on édite `src/`, jamais `prod/` ni `staging/`**
 
 `prod/` et `staging/` sont des **artefacts générés** par `tools/wk-build.py` depuis
 `src/`. Les éditer à la main crée une dérive que la CI refuse
-(`python3 tools/wk-build.py --check`) — c'est le mécanisme qui faisait annuler
-silencieusement des correctifs.
+(`python3 tools/wk-build.py --check`) et que **le build lui-même refuse d'écraser** :
+il s'arrête avec un message (un artefact édité à la main n'est ni `src/` ni le dernier
+build enregistré dans `tools/.build-manifest.json`), pour ne pas effacer le travail en
+silence. Si ça t'arrive : porte la modification dans `src/index.html` puis relance le
+build — ne force pas avec `--force` sauf si tu acceptes de perdre le changement.
 
 Après **TOUTE** modification de `src/`, tu DOIS exécuter ces 2 étapes dans l'ordre :
 

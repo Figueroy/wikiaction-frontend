@@ -39,7 +39,16 @@ autres.
 ```bash
 python3 tools/wk-build.py           # écrit prod/ et staging/ depuis src/
 python3 tools/wk-build.py --check   # sort en erreur si une cible a dérivé (utilisé par la CI)
+python3 tools/wk-build.py --force   # écrase un artefact édité à la main (travail perdu)
 ```
+
+**⛔ Le build refuse d'écraser un artefact modifié à la main.** `tools/.build-manifest.json`
+enregistre les empreintes des artefacts tels que le dernier build les a écrits. Si un
+artefact ne correspond **ni** à `src/` **ni** au manifeste, c'est qu'il a été édité
+directement depuis le dernier build : le build s'arrête au lieu d'effacer ce travail en
+silence. (C'est arrivé : une page `/admin/stack` poussée directement dans `prod/` et
+`staging/`.) La marche à suivre est affichée, en résumé : porter le changement dans
+`src/index.html` puis relancer.
 
 Le build vérifie après écriture que chaque fichier est **octet pour octet** identique à
 `src/`, et il détecte aussi les fichiers en trop dans les cibles.

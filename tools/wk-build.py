@@ -22,6 +22,7 @@ Usage :
 """
 import filecmp
 import hashlib
+import json
 import os
 import shutil
 import sys
@@ -35,6 +36,49 @@ TARGETS = ('prod', 'staging')
 
 def sha(p):
     return hashlib.sha256(open(p, 'rb').read()).hexdigest()
+
+
+MANIFESTE = os.path.join(ROOT, 'tools', '.build-manifest.json')
+
+
+def lire_manifeste():
+    """Empreintes des artefacts tels que le DERNIER build les a ecrits.
+
+    Sert a distinguer deux situations qui se ressemblent :
+    - src/ a change, l'artefact est simplement en retard  -> ecraser (normal) ;
+    - l'artefact a ete edite a la main depuis le dernier build -> REFUSER
+      (sinon le build efface ce travail en silence, ce qui est arrive le
+      2026-09-23 avec la page /admin/stack).
+    """
+    if os.path.isfile(MANIFESTE):
+        try:
+            return json.load(open(MANIFESTE, encoding='utf-8'))
+        except Exception:
+            return {}
+    return {}
+
+
+def ecrire_manifeste():
+    data = {rel: sha(os.path.join(SRC, rel)) for rel in fichiers_src()}
+    with open(MANIFESTE, 'w', encoding='utf-8') as f:
+        json.dump(data, f, indent=1, sort_keys=True)
+
+
+def editions_manuelles(manifeste):
+    """Artefacts modifies a la main : ni identiques a src/, ni ceux du dernier build."""
+    suspects = []
+    for t in TARGETS:
+        for rel in fichiers_src():
+            a, b = os.path.join(SRC, rel), os.path.join(ROOT, t, rel)
+            if not os.path.isfile(b):
+                continue
+            h = sha(b)
+            if h == sha(a):
+                continue
+            attendu = manifeste.get(rel)
+            if attendu and h != attendu:
+                suspects.append('%s/%s' % (t, rel))
+    return suspects
 
 
 def fichiers_src():
@@ -110,6 +154,25 @@ def main():
     if not controles():
         sys.exit('⛔ Controles casses : construction refusee.')
 
+    # ⛔ Garde-fou anti-perte : un artefact modifie A LA MAIN depuis le dernier
+    # build serait ecrase ici, en silence. On refuse et on demande de porter le
+    # changement dans src/ (c'est arrive le 2026-09-23 : page /admin/stack).
+    manifeste = lire_manifeste()
+    suspects = editions_manuelles(manifeste)
+    if suspects and '--force' not in sys.argv:
+        print('')
+        print('⛔ prod/ ou staging/ a ete modifie a la main depuis le dernier build :')
+        for s in suspects[:10]:
+            print('   -', s)
+        print('')
+        print('   Le build ECRASERAIT ce travail. Porte la modification dans src/ puis relance :')
+        print('     git show HEAD:%s | diff - src/index.html     # voir ce qui est en jeu' % suspects[0])
+        print('     git diff <commit-avant>..<commit-apres> -- prod/index.html > /tmp/x.diff')
+        print('     python3 -c "d=open(\'/tmp/x.diff\').read().replace(\'prod/\',\'src/\'); open(\'/tmp/src.diff\',\'w\').write(d)"')
+        print('     git apply /tmp/src.diff && python3 tools/wk-build.py')
+        print('   Ecraser deliberement (le travail sera perdu) : ajouter --force')
+        sys.exit('⛔ Construction refusee pour ne rien perdre.')
+
     for t in TARGETS:
         cible = os.path.join(ROOT, t)
         os.makedirs(cible, exist_ok=True)
@@ -129,6 +192,7 @@ def main():
     restant = [d for t in TARGETS for d in derive(t)]
     if restant:
         sys.exit('⛔ Derive apres construction : %s' % restant[:5])
+    ecrire_manifeste()
     print('Build termine : prod/ et staging/ sont identiques a src/, octet pour octet.')
 
 
