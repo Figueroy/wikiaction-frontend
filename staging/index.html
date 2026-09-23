@@ -3084,7 +3084,7 @@ body.dark-theme .metro-tag-pill { background:#5a4a20; }
         </style>
         <div class="adm-wrap">
             <h1>Tableau de bord</h1>
-            <div class="adm-sub">Page interne, non référencée et non liée depuis le site. Accès protégé par clé.</div>
+            <div class="adm-sub">Page interne, non référencée et non liée depuis le site. Accès protégé par clé. <a href="/admin/stack" style="color:var(--gold-dark);font-weight:600">Voir comment le site est construit →</a></div>
 
             <div class="adm-gate" id="adm-gate">
                 <strong>Clé d'administration</strong>
@@ -3108,6 +3108,50 @@ body.dark-theme .metro-tag-pill { background:#5a4a20; }
                 <div class="adm-foot" id="adm-foot"></div>
                 <button class="adm-btn" id="adm-forget-btn" style="margin-top:18px;background:#8c7b6b">Oublier la clé sur cet appareil</button>
             </div>
+        </div>
+    </div>
+    <div class="page" id="page-admin-stack">
+        <style>
+            #page-admin-stack .st-wrap { max-width: 1080px; margin: 0 auto; padding: 32px 20px 80px; }
+            #page-admin-stack h1 { font-size: 26px; margin-bottom: 6px; }
+            #page-admin-stack .st-sub { color: var(--gray); font-size: 14px; margin-bottom: 22px; }
+            #page-admin-stack .st-grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-bottom: 22px; }
+            #page-admin-stack .st-carte { background: var(--light); border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow);
+                                          cursor: pointer; border: 2px solid transparent; text-align: left; font-family: inherit; }
+            #page-admin-stack .st-carte:hover { border-color: var(--gold-light); }
+            #page-admin-stack .st-carte.actif { border-color: var(--gold); }
+            #page-admin-stack .st-carte .st-ico { font-size: 20px; }
+            #page-admin-stack .st-carte .st-nom { font-weight: 700; font-size: 15px; margin: 6px 0 2px; color: var(--dark); }
+            #page-admin-stack .st-carte .st-cat { font-size: 11px; text-transform: uppercase; letter-spacing: .4px; color: var(--gray); }
+            #page-admin-stack .st-badge { display: inline-block; margin-top: 10px; font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 999px; }
+            #page-admin-stack .st-gratuit { background: #e8f6ee; color: #1e7a45; }
+            #page-admin-stack .st-payant { background: #fdecea; color: #b3261e; }
+            #page-admin-stack .st-fiche { background: var(--card-bg, #fff); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); margin-bottom: 26px; display: none; }
+            #page-admin-stack h2 { font-size: 17px; margin: 26px 0 12px; }
+            #page-admin-stack h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .5px; color: var(--gold-dark); margin: 14px 0 6px; }
+            #page-admin-stack p, #page-admin-stack li { font-size: 14px; line-height: 1.6; }
+            #page-admin-stack .st-flux { background: var(--light); border-radius: var(--radius); padding: 6px 0; box-shadow: var(--shadow); }
+            #page-admin-stack .st-ligne { display: flex; gap: 10px; align-items: baseline; padding: 10px 16px; border-bottom: 1px solid #f2e8db; font-size: 13px; }
+            #page-admin-stack .st-ligne:last-child { border-bottom: 0; }
+            #page-admin-stack .st-de { font-weight: 700; color: var(--dark); min-width: 150px; }
+            #page-admin-stack .st-fleche { color: var(--gold-dark); }
+            #page-admin-stack .st-couts { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+            #page-admin-stack .st-bloc { background: var(--light); border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow); }
+            #page-admin-stack .st-panne { background: var(--light); border-radius: var(--radius); padding: 12px 16px; box-shadow: var(--shadow); margin-bottom: 8px; font-size: 13px; }
+            #page-admin-stack .st-retour { display: inline-block; margin-bottom: 14px; color: var(--gold-dark); text-decoration: none; font-weight: 600; font-size: 13px; }
+        </style>
+        <div class="st-wrap">
+            <a class="st-retour" href="/admin" id="st-retour-lien">← Retour au tableau de bord</a>
+            <h1>Comment le site est construit</h1>
+            <div class="st-sub" id="st-resume">Chargement…</div>
+            <div class="st-grille" id="st-cartes"></div>
+            <div class="st-fiche" id="st-fiche"></div>
+            <h2>Le trajet d'une visite</h2>
+            <div class="st-flux" id="st-flux"></div>
+            <h2>Ce que ça coûte</h2>
+            <div class="st-couts" id="st-couts"></div>
+            <h2>Si un service tombe</h2>
+            <div id="st-pannes"></div>
         </div>
     </div>
     <div class="page" id="page-profile">
@@ -5394,6 +5438,7 @@ hi: hi_TRANSLATIONS,
             'reseau': '/reseau',
             'conditions': '/conditions',
             'admin': '/admin',
+            'admin-stack': '/admin/stack',
         };
 
         // ---------- Tableau de bord interne (/admin) ----------
@@ -5591,6 +5636,101 @@ hi: hi_TRANSLATIONS,
             });
         }
 
+        // ---------- Comment le site est construit (/admin/stack) ----------
+        var ST_DONNEES = null;
+
+        function stFiche(s) {
+            return '<h2 style="margin-top:0">' + admEsc(s.icone) + ' ' + admEsc(s.nom) + '</h2>' +
+                '<h3>À quoi ça sert</h3><p>' + admEsc(s.role) + '</p>' +
+                '<h3>Pourquoi tu as un compte ici</h3><p>' + admEsc(s.pourquoi_compte) + '</p>' +
+                '<h3>Ce que ça coûte</h3><p><strong>' + admEsc(s.cout) + '</strong></p>' +
+                (s.detail ? '<h3>Détail</h3><p>' + admEsc(s.detail) + '</p>' : '') +
+                (s.lien ? '<p style="margin-top:14px"><a href="' + admEsc(s.lien) + '" target="_blank" rel="noopener">Ouvrir l\'espace ' + admEsc(s.nom) + ' →</a></p>' : '');
+        }
+
+        function stAfficher(id) {
+            if (!ST_DONNEES) return;
+            var s = null;
+            for (var i = 0; i < ST_DONNEES.services.length; i++) {
+                if (ST_DONNEES.services[i].id === id) { s = ST_DONNEES.services[i]; }
+            }
+            if (!s) return;
+            Array.prototype.forEach.call(document.querySelectorAll('#st-cartes .st-carte'), function (c) {
+                c.classList.toggle('actif', c.getAttribute('data-id') === id);
+            });
+            var f = document.getElementById('st-fiche');
+            f.innerHTML = stFiche(s);
+            f.style.display = 'block';
+        }
+
+        function stRendre(d) {
+            ST_DONNEES = d;
+            document.getElementById('st-resume').textContent = d.resume;
+
+            document.getElementById('st-cartes').innerHTML = d.services.map(function (s) {
+                var payant = /payant/i.test(s.cout);
+                return '<button class="st-carte" data-id="' + admEsc(s.id) + '">' +
+                    '<div class="st-ico">' + admEsc(s.icone) + '</div>' +
+                    '<div class="st-nom">' + admEsc(s.nom) + '</div>' +
+                    '<div class="st-cat">' + admEsc(s.categorie) + '</div>' +
+                    '<span class="st-badge ' + (payant ? 'st-payant' : 'st-gratuit') + '">' + admEsc(s.cout) + '</span>' +
+                    '</button>';
+            }).join('');
+            Array.prototype.forEach.call(document.querySelectorAll('#st-cartes .st-carte'), function (c) {
+                c.addEventListener('click', function () { stAfficher(c.getAttribute('data-id')); });
+            });
+
+            document.getElementById('st-flux').innerHTML = d.flux.map(function (f) {
+                return '<div class="st-ligne"><span class="st-de">' + admEsc(f.de) + '</span>' +
+                    '<span class="st-fleche">→</span><span class="st-de">' + admEsc(f.vers) + '</span>' +
+                    '<span style="flex:1">' + admEsc(f.quoi) + '</span></div>';
+            }).join('');
+
+            document.getElementById('st-couts').innerHTML =
+                '<div class="st-bloc"><h3 style="margin-top:0">Gratuit</h3><ul>' +
+                    d.couts.gratuits.map(function (x) { return '<li>' + admEsc(x) + '</li>'; }).join('') + '</ul></div>' +
+                '<div class="st-bloc"><h3 style="margin-top:0">Payant</h3><ul>' +
+                    d.couts.payants.map(function (x) { return '<li>' + admEsc(x) + '</li>'; }).join('') + '</ul>' +
+                    '<p style="color:var(--gray);font-size:13px;margin-top:10px">' + admEsc(d.couts.note) + '</p></div>';
+
+            document.getElementById('st-pannes').innerHTML = d.si_tombe.map(function (p) {
+                return '<div class="st-panne"><strong>' + admEsc(p.service) + '</strong> — ' + admEsc(p.consequence) + '</div>';
+            }).join('');
+
+            stAfficher(d.services[1] ? d.services[1].id : d.services[0].id);
+        }
+
+        function initAdminStackPage() {
+            try {
+                if (window.location.pathname.indexOf('/admin') === 0 && !document.querySelector('meta[name="robots"][data-admin]')) {
+                    var m = document.createElement('meta');
+                    m.setAttribute('name', 'robots');
+                    m.setAttribute('content', 'noindex, nofollow');
+                    m.setAttribute('data-admin', '1');
+                    document.head.appendChild(m);
+                }
+            } catch (e) {}
+            var cle = admKey();
+            if (!cle) {
+                document.getElementById('st-resume').innerHTML =
+                    'Cette page demande la clé d\'administration. <a href="/admin">Ouvre d\'abord le tableau de bord</a>.';
+                return;
+            }
+            fetch(API + '/admin/stack', { headers: { 'x-admin-key': cle } })
+                .then(function (r) { return r.status === 401 ? { _refus: true } : r.json(); })
+                .then(function (d) {
+                    if (d._refus) {
+                        document.getElementById('st-resume').innerHTML =
+                            'Clé refusée. <a href="/admin">Retourne au tableau de bord</a> pour la saisir à nouveau.';
+                        return;
+                    }
+                    stRendre(d);
+                })
+                .catch(function (e) {
+                    document.getElementById('st-resume').textContent = 'Lecture impossible : ' + e;
+                });
+        }
+
         function navigate(page, pushState = true) {
             document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
             const el = document.getElementById(`page-${page}`);
@@ -5609,6 +5749,7 @@ hi: hi_TRANSLATIONS,
             if (page === 'projects') window.scrollTo(0, 0);
             if (page === 'account') loadAccount();
             if (page === 'admin') { initAdminPage(); window.scrollTo(0, 0); }
+            if (page === 'admin-stack') { initAdminStackPage(); window.scrollTo(0, 0); }
             if (page === 'profile') { var _profileUserId = window._viewProfileUserId; if (_profileUserId) loadPublicProfile(_profileUserId); else viewMyProfile(); }
             // Update unread messages badge on any page load
             if (localStorage.getItem('wikiaction_token')) { msgUpdateUnreadBadge(); }
@@ -5730,6 +5871,7 @@ hi: hi_TRANSLATIONS,
             if (path === '/stats') return 'stats';
             if (path.startsWith('/reseau/')) return 'reseau';
             if (path === '/reseau') return 'reseau';
+            if (path === '/admin/stack') return 'admin-stack';
             if (path === '/admin') return 'admin';
             seoSetNoindex(true);
             return 'home';
