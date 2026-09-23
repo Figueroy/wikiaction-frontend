@@ -9534,7 +9534,7 @@ async function cpDeleteProject() {
                             // Label
                             const label = document.createElement('div');
                             label.className = 'bubble-label';
-                            label.innerHTML = `<div class="bl-title">${p.title} <span class="bl-tag">${p.tag === 'latest' ? '🆕' : p.tag === 'near' ? '🎯' : '🔥'}</span></div><div class="bl-stats">${Math.round(p.signers)} / ${p.needed} ${t('home.bubble-engaged')}`;
+                            label.innerHTML = `<div class="bl-title">${escapeHtml(p.title)} <span class="bl-tag">${p.tag === 'latest' ? '🆕' : p.tag === 'near' ? '🎯' : '🔥'}</span></div><div class="bl-stats">${Math.round(p.signers)} / ${p.needed} ${t('home.bubble-engaged')}`;
                             el.appendChild(label);
                     
                             container.appendChild(el);
@@ -11861,17 +11861,28 @@ function msgSearchUsers() {
                 return;
             }
             results.innerHTML = users.map(u => {
-                const initial = u.username.charAt(0).toUpperCase();
-                return '<div class="msg-search-item" onclick="msgOpenChat(' + u.id + ',\'' + u.username.replace(/'/g, "\\'") + '\',\'\')">' +
+                const initial = escapeHtml(String(u.username || '?').charAt(0).toUpperCase());
+                return '<div class="msg-search-item" data-uid="' + escAttr(u.id) + '" data-uname="' + escAttr(u.username) + '">' +
                     '<div style="display:flex;align-items:center;gap:0.6rem">' +
                         '<div class="msg-conv-avatar" style="width:32px;height:32px;font-size:0.9rem">' + initial + '</div>' +
-                        '<span>' + u.username + '</span>' +
+                        '<span>' + escapeHtml(u.username) + '</span>' +
                     '</div>' +
                     '<span style="color:var(--gold-dark);font-size:0.8rem">' + t('messages.start-chat') + '</span>' +
                 '</div>';
             }).join('');
+            results.querySelectorAll('.msg-search-item').forEach(el => {
+                el.addEventListener('click', function() {
+                    msgOpenChat(this.getAttribute('data-uid'), this.getAttribute('data-uname'), '');
+                });
+            });
         } catch(e) { console.error('msgSearchUsers', e); }
     }, 300);
+}
+
+function escAttr(v) {
+    return String(v == null ? '' : v)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 
 async function msgOpenChat(partnerId, partnerName, context) {
@@ -11951,13 +11962,6 @@ async function msgSend() {
         }
     } catch(e) { console.error('msgSend', e); }
 }
-
-function escapeHtml(text) {
-    const div = document.createElement('div');
-    div.textContent = text;
-    return div.innerHTML;
-}
-
 
 async function msgUpdateUnreadBadge() {
     try {

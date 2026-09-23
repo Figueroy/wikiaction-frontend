@@ -48,6 +48,15 @@ def invariants(folder):
     return report(ok, problemes, folder)
 
 
+def syntaxe_js(folder):
+    """Le mono-fichier contient ~12 000 lignes de JS inline : une erreur de
+    syntaxe casse tout le site et ne se voit pas dans un diff."""
+    sys.path.insert(0, os.path.join(ROOT, 'tools'))
+    from importlib import import_module
+    mod = import_module('wk-check-inline-js')
+    return mod.check(os.path.join(ROOT, folder, 'index.html'))
+
+
 def curl(url, extra=None):
     cmd = ['curl', '-s', '-o', '/dev/null', '-w', '%{http_code}|%{content_type}|%{size_download}']
     cmd += ['--max-time', '30', '-L', url]
@@ -118,6 +127,8 @@ def main():
     folder = target
     if not invariants(folder):
         sys.exit('Invariants casses : deploiement refuse.')
+    if not syntaxe_js(folder):
+        sys.exit('Syntaxe JS invalide : deploiement refuse.')
     env = dict(os.environ, CLOUDFLARE_API_TOKEN=token(), CLOUDFLARE_ACCOUNT_ID=ACCOUNT)
     branch = ' --branch=staging' if target == 'staging' else ''
     cmd = ('export NVM_DIR="%s" && [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh" && '

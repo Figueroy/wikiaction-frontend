@@ -12,15 +12,17 @@ git push origin main
 ```
 
 ### Étape 2 : Déployer sur Cloudflare Pages
-```bash
-# Production
-cd prod && CLOUDFLARE_API_TOKEN=$(cat ~/.hermes/secrets/cf_token.txt) CLOUDFLARE_ACCOUNT_ID=467c2cb1fd6c9debee232698d0f8e434 wrangler pages deploy . --project-name=wikiaction
 
-# Staging
-cd staging && CLOUDFLARE_API_TOKEN=$(cat ~/.hermes/secrets/cf_token.txt) CLOUDFLARE_ACCOUNT_ID=467c2cb1fd6c9debee232698d0f8e434 wrangler pages deploy . --project-name=wikiaction --branch=staging
+```bash
+python3 tools/wk-deploy.py staging   # contrôle invariants + JS, deploy, vérifications live
+python3 tools/wk-deploy.py prod
 ```
 
-**Sans l'étape 2, les changements sont sur GitHub mais PAS en ligne.** C'est la cause #1 des "je vois aucun changement".
+Le script remplace les commandes `wrangler` manuelles : il refuse de déployer si un
+invariant est cassé, et il vérifie le site après coup (en réessayant jusqu'à 2 min,
+car la propagation CDN fait parfois lire l'ancienne version immédiatement après).
+
+**Sans l'étape de déploiement, les changements sont sur GitHub mais PAS en ligne.** C'est la cause #1 des "je vois aucun changement".
 
 ## Architecture
 
@@ -44,7 +46,8 @@ cd staging && CLOUDFLARE_API_TOKEN=$(cat ~/.hermes/secrets/cf_token.txt) CLOUDFL
 
 5. **Staging = dossier staging/**. URL de vérification = https://staging.wikiaction.pages.dev (PAS wikiaction.org/beta/ qui sert le même contenu que la prod depuis la migration CF Pages).
 
-6. **Workflow staging-first** : toujours tester en staging → vérifier sur staging.wikiaction.pages.dev → si OK, copier vers prod → déployer prod.
+6. **Workflow staging-first** : patcher staging → déployer staging → vérifier sur staging.wikiaction.pages.dev → **appliquer le MÊME correctif à `prod/`** (⛔ jamais `cp staging/ prod/` : les deux dossiers ont divergé) → déployer prod → vérifier via `wk-deploy.py`.
+7. **Contrôles avant déploiement** : `python3 tools/wk-check-inline-js.py` (syntaxe des blocs JS inline) et les invariants (`tools/wk_invariants.py`). `wk-deploy.py` les exécute automatiquement et refuse de déployer si l'un casse. La CI les rejoue sur chaque push.
 
 ## Frontend API routing — ⛔ NE PAS TOUCHER
 
