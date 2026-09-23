@@ -3090,6 +3090,12 @@ body.dark-theme .metro-tag-pill { background:#5a4a20; }
                 <div class="adm-cards" id="adm-cards"><div class="adm-card"><div class="n">…</div><div class="l">chargement</div></div></div>
                 <h2>Inscriptions réelles</h2>
                 <div id="adm-users"></div>
+                <h2>Adresses IP des connexions</h2>
+                <div id="adm-ips"></div>
+                <h2 style="display:flex;align-items:center;gap:12px">Comptes marqués bot
+                    <button class="adm-btn" id="adm-bots-toggle" style="padding:6px 12px;font-size:12px">afficher la liste</button>
+                </h2>
+                <div id="adm-bots" style="display:none"></div>
                 <h2>Projets, actions, engagements</h2>
                 <div id="adm-more"></div>
                 <div class="adm-foot" id="adm-foot"></div>
@@ -5404,7 +5410,7 @@ hi: hi_TRANSLATIONS,
             var s = String(ua);
             var nav = /Edg\//.test(s) ? 'Edge' : /OPR\//.test(s) ? 'Opera' : /Firefox\//.test(s) ? 'Firefox'
                 : /Chrome\//.test(s) ? 'Chrome' : /Safari\//.test(s) ? 'Safari' : 'autre';
-            var os = /Windows/.test(s) ? 'Windows' : /Mac OS X/.test(s) ? 'macOS' : /Android/.test(s) ? 'Android'
+            var os = /Windows/.test(s) ? 'Windows' : /Mac OS X|Macintosh/.test(s) ? 'macOS' : /Android/.test(s) ? 'Android'
                 : /iPhone|iPad/.test(s) ? 'iOS' : /Linux/.test(s) ? 'Linux' : '?';
             return nav + ' / ' + os + (/Mobi|Android|iPhone|iPad/.test(s) ? ' (mobile)' : '');
         }
@@ -5459,9 +5465,11 @@ hi: hi_TRANSLATIONS,
             var h = { 'x-admin-key': key };
             Promise.all([
                 fetch(API + '/admin/overview', { headers: h }).then(function (r) { return r.status === 401 ? { _refus: true } : r.json(); }),
-                fetch(API + '/admin/real-users', { headers: h }).then(function (r) { return r.status === 401 ? { _refus: true, utilisateurs: [] } : r.json(); })
+                fetch(API + '/admin/real-users', { headers: h }).then(function (r) { return r.status === 401 ? { _refus: true, utilisateurs: [] } : r.json(); }),
+                fetch(API + '/admin/ips', { headers: h }).then(function (r) { return r.status === 401 ? { _refus: true, adresses: [] } : r.json(); }),
+                fetch(API + '/admin/bots', { headers: h }).then(function (r) { return r.status === 401 ? { _refus: true, bots: [] } : r.json(); })
             ]).then(function (res) {
-                var o = res[0], u = res[1];
+                var o = res[0], u = res[1], ip = res[2], bo = res[3];
                 if (o && o._refus) {
                     try { localStorage.removeItem(ADM_STORAGE_KEY); } catch (e) {}
                     gate.style.display = 'block';
@@ -5515,11 +5523,46 @@ hi: hi_TRANSLATIONS,
                     });
                 });
 
+                var lignesIp = (ip.adresses || []).map(function (a) {
+                    var ou = a.local ? 'Réseau local'
+                        : ([a.ville, a.region, a.pays].filter(Boolean).join(' / ')
+                           || (a.inconnue ? 'non localisée' : '—'));
+                    return '<tr><td>' + admEsc(a.ip) + '</td><td>' + admEsc(ou) + '</td><td>' + admEsc(admN(a.connexions)) +
+                        '</td><td>' + admEsc(a.membres_noms || '—') + '</td><td>' + admEsc(admDate(a.premier)) +
+                        '</td><td>' + admEsc(admDate(a.dernier)) + '</td></tr>';
+                }).join('');
+                document.getElementById('adm-ips').innerHTML =
+                    '<table><thead><tr><th>Adresse IP</th><th>Localisation (approximative)</th><th>Connexions</th><th>Membre(s)</th><th>Première</th><th>Dernière</th></tr></thead><tbody>' +
+                    (lignesIp || '<tr><td colspan="6">Aucune connexion enregistrée pour le moment.</td></tr>') + '</tbody></table>';
+
+                var lignesBot = (bo.bots || []).map(function (b) {
+                    return '<tr><td>' + admEsc(b.nom) + '</td><td>' + admEsc(b.email) + '</td><td>' +
+                        (b.credibilite === null || b.credibilite === undefined ? '—' : admEsc(Number(b.credibilite).toFixed(2))) +
+                        '</td><td>' + admEsc(admDate(b.inscrit_le)) + '</td><td>' + admEsc(admN(b.projets)) +
+                        '</td><td>' + admEsc(admN(b.engagements)) + '</td></tr>';
+                }).join('');
+                document.getElementById('adm-bots').innerHTML =
+                    '<table><thead><tr><th>Nom affiché</th><th>Courriel</th><th>Crédibilité</th><th>Inscrit le</th><th>Projets</th><th>Engagements</th></tr></thead><tbody>' +
+                    (lignesBot || '<tr><td colspan="6">Aucun compte marqué bot.</td></tr>') + '</tbody></table>' +
+                    '<div class="adm-foot">Ces comptes portent le marqueur « bot » en base ; ils servent à peupler la plateforme et restent distincts des vrais inscrits.</div>';
+
+                var bouton = document.getElementById('adm-bots-toggle');
+                if (bouton && !bouton._admBound) {
+                    bouton._admBound = true;
+                    bouton.addEventListener('click', function () {
+                        var zone = document.getElementById('adm-bots');
+                        var ouvert = zone.style.display !== 'none';
+                        zone.style.display = ouvert ? 'none' : 'block';
+                        bouton.textContent = ouvert ? 'afficher la liste' : 'masquer la liste';
+                    });
+                }
+
                 document.getElementById('adm-more').innerHTML =
                     '<table><tbody>' +
                     '<tr><th>Connexions enregistrées</th><td>' + admEsc(admN(o.connexions.total)) + ' au total · ' +
                         admEsc(admN(o.connexions.sept_derniers_jours)) + ' sur 7 jours · ' +
-                        admEsc(admN(o.connexions.membres_distincts)) + ' membre(s) distinct(s)</td></tr>' +
+                        admEsc(admN(o.connexions.membres_distincts)) + ' membre(s) distinct(s) · ' +
+                        admEsc(admN(o.connexions.ips_distinctes)) + ' adresse(s) IP</td></tr>' +
                     '<tr><th>Comptes marqués bot</th><td>' + admEsc(admN(o.comptes.marques_bot)) + ' (dont ' +
                         admEsc(admN(o.comptes.bots_dans_jeu_de_donnees)) + ' dans le jeu de données, ' +
                         admEsc(admN(o.comptes.bots_hors_jeu_de_donnees)) + ' hors jeu de données)</td></tr>' +
