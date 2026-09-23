@@ -62,6 +62,28 @@ def curl_head(url, header):
 
 
 def verify(target, folder):
+    """Verifie le deploiement, en tolerant la propagation (jusqu'a ~2 min).
+
+    Pourquoi : la verification immediate apres `wrangler pages deploy` peut lire
+    encore l'ancienne version (propagation CDN courte mais reelle, constatee sur
+    wikiaction.org). Un echec immediat n'est donc pas un echec.
+    """
+    import time
+    deadline = time.time() + 120
+    attempt = 0
+    while True:
+        attempt += 1
+        ok, checks = run_checks(target, folder)
+        if ok or time.time() > deadline:
+            break
+        print('   (tentative %d : %d controle(s) pas encore a jour, nouvelle tentative...)' % (attempt, len([1 for _, v in checks if not v])))
+        time.sleep(10)
+    for c, v in checks:
+        print('   %s %s' % ('OK  ' if v else 'ECHEC', c))
+    return ok
+
+
+def run_checks(target, folder):
     base = URLS[target]
     html = subprocess.run(['curl', '-s', '--max-time', '30', '-L', base + '/'],
                           capture_output=True, text=True).stdout
@@ -86,9 +108,7 @@ def verify(target, folder):
     checks.append(('detection hostname API intacte', "window.location.hostname === 'wikiaction.org'" in html))
     checks.append(('backend Railway intact', 'wikiaction-backend-production.up.railway.app' in html))
     ko = [c for c, ok in checks if not ok]
-    for c, ok in checks:
-        print('   %s %s' % ('OK  ' if ok else 'ECHEC', c))
-    return not ko
+    return not ko, checks
 
 
 def main():
