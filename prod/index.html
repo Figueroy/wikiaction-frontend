@@ -22,7 +22,8 @@
     <meta name="twitter:title" content="Wikiaction — Plateforme d'actions collectives">
     <meta name="twitter:description" content="Rejoignez des projets d'action collective concrets.">
     <meta name="twitter:image" content="https://wikiaction.org/logo-w.png">
-    <link rel="icon" href="/logo-w.png">
+    <link rel="icon" href="/logo-w.png" sizes="any">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <style>
         :root {
             --gold: #DDA965;
@@ -2333,12 +2334,18 @@ body.dark-theme .metro-tag-pill { background:#5a4a20; }
         }
 </style>
 
-<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" integrity="sha384-pmjIAcz2bAn0xukfxADbZIb3t8oRT9Sv0rvO+BR5Csr6Dhqq+nZs59P0pPKQJkEV" crossorigin="anonymous" />
 <!-- Default cluster styles removed to use custom icons -->
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" integrity="sha384-eXVCORTRlv4FUUgS/xmOyr66XBVraen8ATNLMESp92FKXLAMiKkerixTiBvXriZr" crossorigin="anonymous"></script>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@graph":[
+      {"@type":"WebSite","@id":"https://wikiaction.org/#website","name":"Wikiaction",
+       "url":"https://wikiaction.org/","inLanguage":["fr","en","es","it","hi"]},
+      {"@type":"Organization","@id":"https://wikiaction.org/#organization","name":"Wikiaction",
+       "url":"https://wikiaction.org/","logo":"https://wikiaction.org/logo-w.png"}]}
+    </script>
 </head>
 <body>
     <!-- NAV -->
@@ -5594,6 +5601,7 @@ hi: hi_TRANSLATIONS,
                 const route = base + (pageRoutes[page] || `/${page}`);
                 history.pushState({ page }, '', route);
             }
+            seoUpdateCanonical();
             if (page === 'projects') loadProjects();
             if (page === 'search-actions') initSearchActionsPage();
             if (page === 'home') { initBubbles(); window.scrollTo(0, 0); }
@@ -5663,9 +5671,26 @@ hi: hi_TRANSLATIONS,
             if (isNaN(d.getTime())) return dateStr;
             return d.toLocaleDateString(getLocale(), {month:'short', day:'numeric'});
         }
+        function seoUpdateCanonical() {
+            try {
+                var p = window.location.pathname.replace(/^\/beta\/?/, '/') || '/';
+                var href = window.location.origin + p;
+                var l = document.querySelector('link[rel="canonical"]');
+                if (!l) {
+                    l = document.createElement('link');
+                    l.setAttribute('rel', 'canonical');
+                    document.head.appendChild(l);
+                }
+                l.setAttribute('href', href);
+                var og = document.querySelector('meta[property="og:url"]');
+                if (og) og.setAttribute('content', href);
+            } catch (e) {}
+        }
+
         function routeToPage(path) {
             path = path.replace(/^\/beta\/?/, '/');
             path;
+            seoUpdateCanonical();
             if (path === '/' || path === '') return 'home';
             if (path === '/projects') return 'projects';
             if (path.startsWith('/projets/')) { return 'project-detail'; }

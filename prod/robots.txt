@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /account
+Disallow: /admin
+Disallow: /admin/
+Disallow: /edit/
+Disallow: /profile
+
+Sitemap: https://wikiaction.org/sitemap.xml

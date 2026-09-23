@@ -36,6 +36,21 @@ def nvm_dir():
 
 PROJECT = 'khawa'
 
+# Fichiers texte autres que index.html : le miroir doit porter SON domaine.
+# Sans ca, le sitemap de khawa.org annoncerait des URLs wikiaction.org et le
+# manifeste s'appellerait Wikiaction.
+KHAWA_TEXT_FILES = ['404.html', 'robots.txt', 'sitemap.xml', 'manifest.json']
+KHAWA_TEXT_RULES = [
+    ("https://wikiaction.org", "https://khawa.org"),
+    ("<title>Wikiaction — Plateforme d'actions collectives</title>",
+     "<title>Khawa — Plateforme d'actions collectives</title>"),
+    ("<title>Page introuvable — Wikiaction</title>",
+     "<title>Page introuvable — Khawa</title>"),
+    ('"name": "Wikiaction"', '"name": "Khawa"'),
+    ('"short_name": "Wikiaction"', '"short_name": "Khawa"'),
+    ('"name":"Wikiaction"', '"name":"Khawa"'),
+]
+
 # Regles de marque : reproduisent exactement ce que le khawa.org actuel applique.
 # Les cles de theme (wikiaction-theme) sont volontairement laissees identiques.
 REPLACEMENTS = [
@@ -94,6 +109,34 @@ def main():
         # controle : aucune trace de wikiaction dans l API ni dans le titre
         assert 'wikiaction-backend-production' not in s, 'API wikiaction encore presente !'
         assert 'wikiaction_lang' not in s and 'wikiaction_token' not in s, 'stockage local non converti !'
+
+        # Fichiers techniques : meme domaine que le miroir, sinon khawa.org
+        # publierait le sitemap et le manifeste de wikiaction.
+        # 404.html est une copie de index.html -> il faut les MEMES regles de marque
+        # (stockage local, API, courriel), pas seulement le domaine.
+        for name in KHAWA_TEXT_FILES:
+            fp = os.path.join(work, name)
+            if not os.path.isfile(fp):
+                print('  ⚠ %s absent de prod/ (rien a convertir)' % name)
+                continue
+            t = open(fp, encoding='utf-8').read()
+            rules = REPLACEMENTS if name.endswith('.html') else KHAWA_TEXT_RULES
+            n = 0
+            for old, new in rules:
+                c = t.count(old)
+                if c:
+                    t = t.replace(old, new)
+                    n += c
+            open(fp, 'w', encoding='utf-8').write(t)
+            if name.endswith('.html'):
+                assert 'wikiaction-backend-production' not in t, '%s : API wikiaction encore presente !' % name
+                assert 'wikiaction_lang' not in t and 'wikiaction_token' not in t, '%s : stockage local non converti !' % name
+            # ⛔ Ne PAS convertir les adresses courriel : contact@wikiaction.org est
+            # une boite reelle, contact@khawa.org n'existe pas -> un message envoye
+            # la disparaitrait en silence. On exclut donc les courriels du controle.
+            sans_courriels = re.sub(r'[\w.+-]+@wikiaction\.org', '', t)
+            assert 'wikiaction.org' not in sans_courriels, '%s contient encore wikiaction.org !' % name
+            print('  %-16s %3d remplacement(s)' % (name, n))
 
         # Garde-fou : le miroir ne doit pas publier une version qui a perdu un correctif
         if '--force' not in sys.argv:
