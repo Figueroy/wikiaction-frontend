@@ -39,7 +39,7 @@ PROJECT = 'khawa'
 # Fichiers texte autres que index.html : le miroir doit porter SON domaine.
 # Sans ca, le sitemap de khawa.org annoncerait des URLs wikiaction.org et le
 # manifeste s'appellerait Wikiaction.
-KHAWA_TEXT_FILES = ['404.html', 'robots.txt', 'sitemap.xml', 'manifest.json']
+KHAWA_TEXT_FILES = ['robots.txt', 'sitemap.xml', 'manifest.json']
 KHAWA_TEXT_RULES = [
     ("https://wikiaction.org", "https://khawa.org"),
     ("<title>Wikiaction — Plateforme d'actions collectives</title>",

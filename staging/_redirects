@@ -1,33 +1,5 @@
-# Routes SPA reelles -> index.html en 200 (preserve le statut 200, donc l'indexation).
-# Toute autre URL inconnue tombe sur 404.html (vrai statut 404 + noindex).
+# SPA : toute route inconnue sert la coquille en 200 (fallback SPA).
+# Le noindex des routes inconnues est pose cote client (seoSetNoindex).
+# CF Pages n'applique pas les proxys 200 avec splat -> cf. tools/wk-phase0-assets.py
 
-/projects    /index.html    200
-/projects/*  /index.html    200
-/projets    /index.html    200
-/projets/*  /index.html    200
-/create-project    /index.html    200
-/create-project/*  /index.html    200
-/login    /index.html    200
-/login/*  /index.html    200
-/signup    /index.html    200
-/signup/*  /index.html    200
-/engage    /index.html    200
-/engage/*  /index.html    200
-/account    /index.html    200
-/account/*  /index.html    200
-/forum    /index.html    200
-/forum/*  /index.html    200
-/stats    /index.html    200
-/stats/*  /index.html    200
-/reseau    /index.html    200
-/reseau/*  /index.html    200
-/profile    /index.html    200
-/profile/*  /index.html    200
-/about    /index.html    200
-/about/*  /index.html    200
-/conditions    /index.html    200
-/conditions/*  /index.html    200
-/search-actions    /index.html    200
-/search-actions/*  /index.html    200
-/admin    /index.html    200
-/admin/*  /index.html    200
+/*    /index.html    200

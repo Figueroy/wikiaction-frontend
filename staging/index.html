@@ -5602,6 +5602,7 @@ hi: hi_TRANSLATIONS,
                 history.pushState({ page }, '', route);
             }
             seoUpdateCanonical();
+            seoSetNoindex(false);
             if (page === 'projects') loadProjects();
             if (page === 'search-actions') initSearchActionsPage();
             if (page === 'home') { initBubbles(); window.scrollTo(0, 0); }
@@ -5687,10 +5688,26 @@ hi: hi_TRANSLATIONS,
             } catch (e) {}
         }
 
+        function seoSetNoindex(on) {
+            try {
+                var m = document.querySelector('meta[name="robots"][data-unknown-route]');
+                if (on && !m) {
+                    m = document.createElement('meta');
+                    m.setAttribute('name', 'robots');
+                    m.setAttribute('content', 'noindex, nofollow');
+                    m.setAttribute('data-unknown-route', '1');
+                    document.head.appendChild(m);
+                } else if (!on && m && m.parentNode) {
+                    m.parentNode.removeChild(m);
+                }
+            } catch (e) {}
+        }
+
         function routeToPage(path) {
             path = path.replace(/^\/beta\/?/, '/');
             path;
             seoUpdateCanonical();
+            seoSetNoindex(false);
             if (path === '/' || path === '') return 'home';
             if (path === '/projects') return 'projects';
             if (path.startsWith('/projets/')) { return 'project-detail'; }
@@ -5714,6 +5731,7 @@ hi: hi_TRANSLATIONS,
             if (path.startsWith('/reseau/')) return 'reseau';
             if (path === '/reseau') return 'reseau';
             if (path === '/admin') return 'admin';
+            seoSetNoindex(true);
             return 'home';
         }
 

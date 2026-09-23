@@ -8,11 +8,15 @@ Genere dans prod/ et staging/ :
 Pourquoi c'est necessaire :
 - robots.txt et sitemap.xml n'existaient pas : Cloudflare Pages servait index.html
   (fallback SPA) -> Google recevait du HTML la ou il attend un fichier texte.
-- Aucun 404.html : toute URL inconnue renvoyait 200 (soft-404, indexation infinie).
-  Le 404.html est la coquille SPA + noindex, et _redirects preserve les routes
-  reelles en 200 (sinon les pages projet perdraient leur statut 200 et seraient
-  desindexees).
-- /manifest.json et /apple-touch-icon.png etaient references mais absents.
+- /manifest.json et /apple-touch-icon.png etaient references mais absents (PWA cassee).
+- Aucun en-tete de securite (HSTS, CSP, X-Frame-Options).
+
+⛔ Ce qui a ete ESSAYE puis ABANDONNE : un 404.html + des regles `_redirects`
+par route, pour obtenir un vrai statut 404 sur les URLs inconnues. CF Pages
+n'applique pas les proxys 200 avec splat (verifie en staging) : les deep links
+`/projets/<id>` tombaient en 404, donc les pages projet auraient ete desindexees.
+Retenu a la place : catch-all en 200 + `noindex` cote client sur les routes
+inconnues. Un vrai 404 demanderait un `_worker.js` (Phase 2).
 
 Usage :
     python3 tools/wk-phase0-assets.py
@@ -27,21 +31,18 @@ FOLDERS = ['prod', 'staging']
 API = 'https://wikiaction-backend-production.up.railway.app'
 SITE = 'https://wikiaction.org'
 
-# Routes SPA reelles (extraites de routeToPage() dans index.html).
-# Elles doivent rester en 200 : ce sont des pages indexables.
-SPA_ROUTES = [
-    'projects', 'projets', 'create-project', 'login', 'signup', 'engage',
-    'account', 'forum', 'stats', 'reseau', 'profile', 'about', 'conditions',
-    'search-actions', 'admin',
-]
-
-REDIRECTS = ['# Routes SPA reelles -> index.html en 200 (preserve le statut 200, donc l\'indexation).',
-             '# Toute autre URL inconnue tombe sur 404.html (vrai statut 404 + noindex).',
-             '']
-for r in SPA_ROUTES:
-    REDIRECTS.append('/%s    /index.html    200' % r)
-    REDIRECTS.append('/%s/*  /index.html    200' % r)
-REDIRECTS = '\n'.join(REDIRECTS) + '\n'
+# ⛔ CONSTAT CF PAGES (verifie en staging, 2026-09-23) : les proxys 200 avec
+# splat (`/projets/*  /index.html  200`) ne sont PAS appliques — testé aussi avec
+# `200!` — alors que les regles exactes le sont. Un vrai statut 404 pour les URLs
+# inconnues demanderait un _worker.js (mode avance), chantier Phase 2.
+# En attendant : catch-all -> coquille SPA en 200 (comportement d'origine, pas de
+# regression) + noindex applique COTE CLIENT sur les routes inconnues (seoSetNoindex
+# dans index.html). Les pages projet restent indexables via le sitemap.
+REDIRECTS = ("# SPA : toute route inconnue sert la coquille en 200 (fallback SPA).\n"
+             "# Le noindex des routes inconnues est pose cote client (seoSetNoindex).\n"
+             "# CF Pages n'applique pas les proxys 200 avec splat -> cf. tools/wk-phase0-assets.py\n"
+             "\n"
+             "/*    /index.html    200\n")
 
 HEADERS = """/*
   Strict-Transport-Security: max-age=31536000; includeSubDomains
@@ -117,18 +118,6 @@ def sitemap_xml(ids):
             '%s\n</urlset>\n' % body)
 
 
-def not_found_html(index_html):
-    """Coquille SPA + noindex : les deep links continuent de fonctionner."""
-    h = index_html.replace(
-        '<html lang="fr">',
-        '<html lang="fr" data-404="1">', 1)
-    h = h.replace("<title>Wikiaction — Plateforme d'actions collectives</title>",
-                  '<meta name="robots" content="noindex, nofollow">\n'
-                  "    <title>Page introuvable — Wikiaction</title>", 1)
-    assert 'noindex' in h, 'injection noindex impossible'
-    return h
-
-
 def make_icons(folder):
     from PIL import Image
     src = Image.open(os.path.join(folder, 'wikiaction-w-ambre-1024.png')).convert('RGBA')
@@ -141,14 +130,12 @@ def main():
     sm = sitemap_xml(ids)
     for folder in FOLDERS:
         path = os.path.join(ROOT, folder)
-        index_html = open(os.path.join(path, 'index.html'), encoding='utf-8').read()
         files = {
             'robots.txt': ROBOTS,
             'sitemap.xml': sm,
             'manifest.json': json.dumps(MANIFEST, ensure_ascii=False, indent=2) + '\n',
             '_redirects': REDIRECTS,
             '_headers': HEADERS,
-            '404.html': not_found_html(index_html),
         }
         for name, content in files.items():
             open(os.path.join(path, name), 'w', encoding='utf-8').write(content)

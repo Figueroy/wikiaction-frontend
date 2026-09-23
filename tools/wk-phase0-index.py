@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Phase 0 — patch index.html (prod/ + staging/) : icone, SRI, canonical dynamique, JSON-LD.
+"""Phase 0 — patch index.html (prod/ + staging/) : icone, SRI, canonical, noindex routes inconnues.
 
-Idempotent et refusant : chaque ancre est verifiee, le script relance sans effet
-si le patch est deja applique. Ne touche PAS a la detection de hostname ni aux
-URL d'API (invariants).
+Idempotent et refusant : chaque ancre est verifiee, et le script est
+re-executable sans effet (il detecte ses propres marqueurs). Ne touche PAS a la
+detection de hostname ni aux URL d'API (invariants).
 
 Usage :
     python3 tools/wk-phase0-index.py            # applique
@@ -60,13 +60,47 @@ CANONICAL_FN = """        function seoUpdateCanonical() {
 
 """
 
+NOINDEX_FN = """        function seoSetNoindex(on) {
+            try {
+                var m = document.querySelector('meta[name="robots"][data-unknown-route]');
+                if (on && !m) {
+                    m = document.createElement('meta');
+                    m.setAttribute('name', 'robots');
+                    m.setAttribute('content', 'noindex, nofollow');
+                    m.setAttribute('data-unknown-route', '1');
+                    document.head.appendChild(m);
+                } else if (!on && m && m.parentNode) {
+                    m.parentNode.removeChild(m);
+                }
+            } catch (e) {}
+        }
+
+"""
+
+# Ancre : debut du corps de routeToPage (etat d'origine).
 ANCHOR_ROUTE = ("        function routeToPage(path) {\n"
                 "            path = path.replace(/^\\/beta\\/?/, '/');\n"
                 "            path;\n")
-ANCHOR_ROUTE_NEW = ANCHOR_ROUTE + "            seoUpdateCanonical();\n"
+# Apres patch : l'appel se trouve juste apres `path;`.
+ANCHOR_ROUTE_CALL = "            path;\n            seoUpdateCanonical();\n"
+ANCHOR_ROUTE_CALL_NEW = ANCHOR_ROUTE_CALL + "            seoSetNoindex(false);\n"
 
-ANCHOR_NAV = "                history.pushState({ page }, '', route);\n            }\n"
-ANCHOR_NAV_NEW = ANCHOR_NAV + "            seoUpdateCanonical();\n"
+# Ancre : ecriture d'URL dans navigate().
+ANCHOR_NAV = ("                history.pushState({ page }, '', route);\n"
+              "            }\n")
+ANCHOR_NAV_CALL = ANCHOR_NAV + "            seoUpdateCanonical();\n"
+ANCHOR_NAV_CALL_NEW = ANCHOR_NAV_CALL + "            seoSetNoindex(false);\n"
+
+# Dernier return de routeToPage : SEUL endroit ou une route inconnue aboutit
+# (/ et '' ont leur propre return plus haut). Ancrer ici evite de dupliquer la
+# table des routes, donc de la faire deriver.
+ANCHOR_UNKNOWN = ("            if (path === '/admin') return 'admin';\n"
+                  "            return 'home';\n")
+ANCHOR_UNKNOWN_NEW = ("            if (path === '/admin') return 'admin';\n"
+                      "            seoSetNoindex(true);\n"
+                      "            return 'home';\n")
+
+ANCHOR_FN = "        function routeToPage(path) {\n"
 
 
 def patch(html, label, check_only):
@@ -84,10 +118,9 @@ def patch(html, label, check_only):
     for url, sri in SRI.items():
         for tpl in ('<script src="%s"></script>', '<link rel="stylesheet" href="%s" />'):
             tag = tpl % url
-            if tag in html:
+            if tag in html and 'integrity=' not in tag:
                 assert html.count(tag) == 1, '%s : %s en plusieurs exemplaires' % (label, url)
-                new = tpl % url
-                if new.startswith('<script'):
+                if tag.startswith('<script'):
                     new = '<script src="%s" integrity="%s" crossorigin="anonymous"></script>' % (url, sri)
                 else:
                     new = '<link rel="stylesheet" href="%s" integrity="%s" crossorigin="anonymous" />' % (url, sri)
@@ -102,12 +135,21 @@ def patch(html, label, check_only):
     if 'seoUpdateCanonical' not in html:
         assert html.count(ANCHOR_ROUTE) == 1, '%s : ancre routeToPage %d fois' % (label, html.count(ANCHOR_ROUTE))
         assert html.count(ANCHOR_NAV) == 1, '%s : ancre navigate %d fois' % (label, html.count(ANCHOR_NAV))
-        html = html.replace(ANCHOR_ROUTE, CANONICAL_FN + ANCHOR_ROUTE_NEW)
-        html = html.replace(ANCHOR_NAV, ANCHOR_NAV_NEW)
-        todo.append('canonical dynamique (routeToPage + navigate)')
+        html = html.replace(ANCHOR_ROUTE, CANONICAL_FN + ANCHOR_ROUTE + "            seoUpdateCanonical();\n")
+        html = html.replace(ANCHOR_NAV, ANCHOR_NAV_CALL)
+        todo.append('canonical dynamique')
 
-    if not check_only:
-        return html, todo
+    if 'seoSetNoindex' not in html:
+        assert html.count(ANCHOR_FN) == 1, '%s : ancre fonction routeToPage %d fois' % (label, html.count(ANCHOR_FN))
+        assert html.count(ANCHOR_ROUTE_CALL) == 1, '%s : appel dans routeToPage %d fois' % (label, html.count(ANCHOR_ROUTE_CALL))
+        assert html.count(ANCHOR_NAV_CALL) == 1, '%s : appel dans navigate %d fois' % (label, html.count(ANCHOR_NAV_CALL))
+        assert html.count(ANCHOR_UNKNOWN) == 1, '%s : ancre route inconnue %d fois' % (label, html.count(ANCHOR_UNKNOWN))
+        html = html.replace(ANCHOR_FN, NOINDEX_FN + ANCHOR_FN)
+        html = html.replace(ANCHOR_ROUTE_CALL, ANCHOR_ROUTE_CALL_NEW)
+        html = html.replace(ANCHOR_NAV_CALL, ANCHOR_NAV_CALL_NEW)
+        html = html.replace(ANCHOR_UNKNOWN, ANCHOR_UNKNOWN_NEW)
+        todo.append('noindex des routes inconnues')
+
     return html, todo
 
 

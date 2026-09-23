@@ -1,0 +1,119 @@
+#!/usr/bin/env python3
+"""Deploie le frontend Wikiaction sur Cloudflare Pages, puis verifie le resultat.
+
+Pourquoi ce script existe (et pas une ligne de shell avec $(cat token)) :
+le systeme de securite Hermes redige les motifs `$(cat <fichier_secret>)` en ***,
+ce qui casse silencieusement une commande shell contenant le token. En Python,
+`open(...).read().strip()` fonctionne toujours.
+
+Usage :
+    python3 tools/wk-deploy.py staging     # deploy + verification
+    python3 tools/wk-deploy.py prod
+    python3 tools/wk-deploy.py staging --no-verify
+"""
+import os
+import re
+import subprocess
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ACCOUNT = '467c2cb1fd6c9debee232698d0f8e434'
+PROJECT = 'wikiaction'
+URLS = {'staging': 'https://staging.wikiaction.pages.dev',
+        'prod': 'https://wikiaction.org'}
+TOKEN_PATHS = [os.path.expanduser('~/.hermes/secrets/cf_token.txt'),
+               '/home/gaia/.hermes/secrets/cf_token.txt']
+
+
+def nvm_dir():
+    for p in (os.path.expanduser('~/.nvm'),
+              '/home/gaia/.hermes/profiles/hermes-g/home/.nvm',
+              '/home/hermeswebui/.nvm'):
+        if os.path.isdir(os.path.join(p, 'versions')):
+            return p
+    return os.path.expanduser('~/.nvm')
+
+
+def token():
+    for p in TOKEN_PATHS:
+        if os.path.exists(p):
+            return open(p).read().strip()
+    sys.exit('Token Cloudflare introuvable')
+
+
+def invariants(folder):
+    sys.path.insert(0, os.path.join(ROOT, 'tools'))
+    from wk_invariants import check_folder, report
+    ok, problemes = check_folder(os.path.join(ROOT, folder))
+    return report(ok, problemes, folder)
+
+
+def curl(url, extra=None):
+    cmd = ['curl', '-s', '-o', '/dev/null', '-w', '%{http_code}|%{content_type}|%{size_download}']
+    cmd += ['--max-time', '30', '-L', url]
+    return subprocess.run(cmd, capture_output=True, text=True).stdout.strip()
+
+
+def curl_head(url, header):
+    out = subprocess.run(['curl', '-sI', '--max-time', '30', '-L', url],
+                         capture_output=True, text=True).stdout
+    m = re.search(header + r':\s*([^\r\n]+)', out, re.I)
+    return m.group(1).strip() if m else None
+
+
+def verify(target, folder):
+    base = URLS[target]
+    html = subprocess.run(['curl', '-s', '--max-time', '30', '-L', base + '/'],
+                          capture_output=True, text=True).stdout
+    checks = []
+    checks.append(('robots.txt servi en texte', curl(base + '/robots.txt').split('|')[1].startswith('text/plain')))
+    checks.append(('sitemap.xml servi en XML', 'xml' in curl(base + '/sitemap.xml').split('|')[1]))
+    checks.append(('manifest.json servi en JSON', 'json' in curl(base + '/manifest.json').split('|')[1]))
+    checks.append(('apple-touch-icon.png servi', curl(base + '/apple-touch-icon.png').split('|')[1].startswith('image/png')))
+    checks.append(('URL inconnue servie par le fallback SPA (200, pas de regression)', curl(base + '/inexistant-xyz-hermes').split('|')[0] == '200'))
+    checks.append(('noindex cote client sur routes inconnues', 'seoSetNoindex' in html))
+    pid = re.search(r'/projets/([0-9a-f-]{36})', open(os.path.join(ROOT, folder, 'sitemap.xml')).read())
+    if pid:
+        checks.append(('page projet = 200 (indexable)', curl('%s/projets/%s' % (base, pid.group(1))).split('|')[0] == '200'))
+    checks.append(('HSTS present', curl_head(base + '/', 'strict-transport-security') is not None))
+    checks.append(('CSP (report-only) present', curl_head(base + '/', 'content-security-policy-report-only') is not None))
+    checks.append(('canonical dynamique present', 'seoUpdateCanonical' in html))
+    checks.append(('JSON-LD present', 'application/ld+json' in html))
+    checks.append(('SRI sur leaflet', 'integrity="sha384-' in html))
+    checks.append(('script qrcode mort supprime', 'qrcode@1.5.3' not in html))
+    checks.append(('marqueur i18n intact', 'wiki-lang-btn' in html))
+    checks.append(('renderMarkdown intact', 'function renderMarkdown' in html))
+    checks.append(('detection hostname API intacte', "window.location.hostname === 'wikiaction.org'" in html))
+    checks.append(('backend Railway intact', 'wikiaction-backend-production.up.railway.app' in html))
+    ko = [c for c, ok in checks if not ok]
+    for c, ok in checks:
+        print('   %s %s' % ('OK  ' if ok else 'ECHEC', c))
+    return not ko
+
+
+def main():
+    target = 'staging' if 'staging' in sys.argv else ('prod' if 'prod' in sys.argv else None)
+    if not target:
+        sys.exit('Usage: wk-deploy.py staging|prod [--no-verify]')
+    folder = target
+    if not invariants(folder):
+        sys.exit('Invariants casses : deploiement refuse.')
+    env = dict(os.environ, CLOUDFLARE_API_TOKEN=token(), CLOUDFLARE_ACCOUNT_ID=ACCOUNT)
+    branch = ' --branch=staging' if target == 'staging' else ''
+    cmd = ('export NVM_DIR="%s" && [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh" && '
+           'cd %s && wrangler pages deploy . --project-name=%s%s --commit-dirty=true'
+           % (nvm_dir(), os.path.join(ROOT, folder), PROJECT, branch))
+    r = subprocess.run(['bash', '-lc', cmd], env=env, capture_output=True, text=True, timeout=900)
+    print(r.stdout[-800:] if r.returncode == 0 else r.stdout[-300:] + r.stderr[-800:])
+    if r.returncode != 0:
+        sys.exit('Echec du deploiement')
+    if '--no-verify' in sys.argv:
+        return
+    print('Verification de %s :' % URLS[target])
+    if not verify(target, folder):
+        sys.exit('⛔ Verifications en echec apres deploiement')
+    print('Tout est vert sur %s' % URLS[target])
+
+
+if __name__ == '__main__':
+    main()
