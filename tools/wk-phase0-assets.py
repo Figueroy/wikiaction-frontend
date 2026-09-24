@@ -42,6 +42,13 @@ SITE = 'https://wikiaction.org'
 # ⚠️ _redirects n'est plus une constante : il est construit par redirects(), qui
 # ajoute les redirections 301 de la Phase 4 (racine + anciennes adresses).
 
+# ⛔ /i18n/* : PAS d'`immutable`. La regle s'applique AUSSI au repli SPA (un 200
+# text/html servi pour une URL inconnue), qui resterait alors fige un an a la place du
+# dictionnaire — c'est arrive le 2026-09-24, les 5 langues retombaient en francais.
+# L'empreinte est dans le NOM du fichier : un contenu modifie change d'URL, donc
+# must-revalidate ne sert jamais une version perimee.
+# ⛔ Ne JAMAIS mettre de commentaire DANS le fichier _headers : un bloc de commentaires
+# colle a une regle l'empeche de s'appliquer (verifie en staging).
 HEADERS = """/*
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-Frame-Options: SAMEORIGIN
@@ -50,15 +57,9 @@ HEADERS = """/*
   Permissions-Policy: geolocation=(self), camera=(), microphone=()
   Content-Security-Policy-Report-Only: default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://unpkg.com; img-src 'self' data: blob: https:; connect-src 'self' https://wikiaction-backend-production.up.railway.app; font-src 'self' data:; object-src 'none'; base-uri 'self'
 
-# ⛔ PAS d'immutable sur /i18n/* : la regle s'applique AUSSI au repli SPA (un 200
-# text/html servi pour une URL inconnue), qui resterait fige un an a la place du
-# dictionnaire. L'empreinte est dans le NOM du fichier : un contenu modifie change
-# d'URL, donc must-revalidate ne sert jamais une version perimee (constate 2026-09-24).
 /i18n/*
   Cache-Control: public, max-age=300, must-revalidate
 
-# Pages internes : hors du HTML public, et interdites d'indexation cote serveur
-# (l'en-tete s'applique meme si la page est servie par le repli SPA).
 /pages/*
   X-Robots-Tag: noindex, nofollow
   Cache-Control: public, max-age=600
