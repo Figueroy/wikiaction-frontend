@@ -55,7 +55,7 @@ HEADERS = """/*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: geolocation=(self), camera=(), microphone=()
-  Content-Security-Policy: default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://unpkg.com; img-src 'self' data: blob: https:; font-src 'self' data: https:; media-src 'self' data: blob: https:; connect-src 'self' https://wikiaction-backend-production.up.railway.app https://staging.wikiaction.pages.dev https://nominatim.openstreetmap.org https://ipapi.co; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self' https:
+  Content-Security-Policy: default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://unpkg.com https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://unpkg.com; img-src 'self' data: blob: https:; font-src 'self' data: https:; media-src 'self' data: blob: https:; connect-src 'self' https://wikiaction-backend-production.up.railway.app https://staging.wikiaction.pages.dev https://nominatim.openstreetmap.org https://ipapi.co https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self' https:
 
 /i18n/*
   Cache-Control: public, max-age=300, must-revalidate
