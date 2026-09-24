@@ -30,6 +30,24 @@ qu'une seule langue.
 - Outils : `tools/wk-phase4-langues.py` (routeur, `hreflang`), `tools/wk-phase4-liens.py`
   (normalisation des URL écrites), `tools/wk-test-langues.py` (test du routeur sous Node).
 
+### Meta par projet (prerender)
+
+Chaque fiche a son propre titre, sa description et son aperçu de partage, **dans sa
+langue**, présents dans le HTML servi (donc lisibles par un robot qui n'exécute pas
+le JavaScript). C'est une **fonction Pages**, pas des fichiers statiques : une page
+prerendue = une copie de la coquille (834 Ko), soit ~465 Mo pour 112 projets × 5
+langues — inacceptable dans le dépôt.
+
+- `tools/wk-prerender.py` → `src/functions/meta-projets.js` (index généré depuis
+  l'API, régénéré à chaque déploiement ; API injoignable = index conservé).
+- `src/functions/_middleware.js` réécrit le `<head>` des fiches ; en cas d'erreur il
+  retombe sur le statique (jamais de page cassée).
+- `src/_routes.json` restreint la fonction aux fiches projet : le reste du site reste
+  servi en statique.
+- ⛔ `wrangler pages dev`/`deploy` cherchent `functions/` **relativement au dossier
+  courant** : lancer la commande depuis le dossier de déploiement, sinon la fonction
+  est silencieusement absente.
+
 ⛔ Toute écriture d'URL passe par `history.pushState`/`replaceState`, **interceptés**
 dans `core.js` : c'est le seul point qui garantit qu'une adresse porte toujours sa
 langue. Corriger les ~20 sites un par un reviendrait à en oublier au prochain ajout.
