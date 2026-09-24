@@ -17,6 +17,10 @@ CE QUE FAIT CE SCRIPT
 
 ⛔ Le nom du fichier porte l'empreinte de son contenu : cache pour toujours sans
 jamais servir une version perimee.  ⛔ Idempotent.
+⛔ Changer SEL (voir plus bas) renomme TOUS les dictionnaires : c'est la maniere
+d'invalider les caches des navigateurs qui auraient garde une reponse sous une
+ancienne adresse.  Relancer ce script suffit (il re-empreinte les fichiers sortis,
+meme quand i18n.js ne contient plus les autres langues).
 """
 import hashlib
 import json
@@ -24,6 +28,15 @@ import os
 import re
 import subprocess
 import sys
+
+# ⛔ SEL D'EMPREINTE — a changer UNE FOIS, volontairement.
+# Le nom du fichier = sha256(SEL + contenu). Changer le sel renomme TOUS les
+# dictionnaires d'un coup, ce qui invalide les caches des navigateurs qui auraient
+# garde une reponse sous les anciennes adresses.
+# A change le 2026-09-24 : pendant la panne du repli SPA, la coquille HTML a pu etre
+# servie (et mise en cache, en-tete immutable) A LA PLACE d'un dictionnaire. Les
+# adresses changeant, ces navigateurs ne demanderont plus jamais les anciennes.
+SEL = 'sel-2026-09-24'
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 I18N = os.path.join(ROOT, 'src', 'parts', 'i18n.js')
@@ -105,7 +118,7 @@ def ecrire(lang, bloc, dic):
                "// Ne pas renommer : le nom du fichier porte l'empreinte de son contenu.\n"
                "// Dictionnaire %s, charge a la demande (absent du fichier servi).\n"
                "window.__enregistrerDictionnaire('%s', %s);\n" % (lang, lang, bloc))
-    empreinte = hashlib.sha256(contenu.encode('utf-8')).hexdigest()[:8]
+    empreinte = hashlib.sha256((SEL + contenu).encode('utf-8')).hexdigest()[:8]
     chemin = os.path.join(dic, '%s.%s.js' % (lang, empreinte))
     if not os.path.exists(chemin):
         open(chemin, 'w', encoding='utf-8').write(contenu)
@@ -115,11 +128,47 @@ def ecrire(lang, bloc, dic):
     return '/i18n/%s.%s.js' % (lang, empreinte), chemin
 
 
+def renommer(dic):
+    """Dictionnaires deja sortis : recalcule leur empreinte avec le sel courant.
+
+    Sans ce chemin, changer SEL resterait sans effet — l'extraction ne se rejoue pas
+    (i18n.js ne contient plus les autres langues), donc les adresses ne changeraient
+    jamais et un navigateur garderait l'ancienne.
+    """
+    chemin_urls = os.path.join(dic, '_urls.json')
+    urls = json.load(open(chemin_urls, encoding='utf-8')) if os.path.exists(chemin_urls) else {}
+    if not urls:
+        raise SystemExit('⛔ %s absent ou vide : rien a re-empreinter' % chemin_urls)
+    nouveau = {}
+    for lang in sorted(urls):
+        ancien = os.path.join(dic, os.path.basename(urls[lang]))
+        if not os.path.exists(ancien):
+            raise SystemExit('⛔ dictionnaire introuvable : %s' % ancien)
+        contenu = open(ancien, encoding='utf-8').read()
+        empreinte = hashlib.sha256((SEL + contenu).encode('utf-8')).hexdigest()[:8]
+        cible = os.path.join(dic, '%s.%s.js' % (lang, empreinte))
+        etat = 'inchange'
+        if cible != ancien:
+            os.replace(ancien, cible)
+            etat = 'etait %s' % os.path.basename(ancien)
+        print('  %-3s -> %-26s (%s)' % (lang, '/i18n/' + os.path.basename(cible), etat))
+        nouveau[lang] = '/i18n/%s.%s.js' % (lang, empreinte)
+    if nouveau != urls:
+        json.dump(nouveau, open(chemin_urls, 'w', encoding='utf-8'),
+                  ensure_ascii=False, indent=2, sort_keys=True)
+        print('  _urls.json reecrit (sel = %s)' % SEL)
+    else:
+        print('  empreintes deja a jour (sel = %s)' % SEL)
+    return nouveau
+
+
 def main():
     defaut = langue_defaut()
     texte = open(I18N, encoding='utf-8').read()
     if 'hi_TRANSLATIONS' not in texte:
-        print('  dictionnaires : deja sortis (rien a faire)')
+        # Deja sortis : plus rien a extraire, mais on peut re-empreinter (changement de SEL).
+        print('  dictionnaires : deja sortis — re-empreinte')
+        renommer(DICT)
         return
 
     nouveau, blocs = extraire(texte, defaut)
