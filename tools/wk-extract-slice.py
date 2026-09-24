@@ -45,11 +45,28 @@ SLICES = {
 
 
 def declaration(h, nom):
-    """Offset du debut de ligne de la declaration de premier niveau `nom`."""
-    m = re.search(r'(?m)^\s*(?:async\s+)?function\s+%s\s*\(' % re.escape(nom), h)
+    """Offset du debut d'une declaration de premier niveau `nom`.
+
+    ⚠️ Une declaration peut se trouver sur la MEME ligne qu'un marqueur
+    d'inclusion deja insere — c'est le cas quand un span precedent se terminait
+    au debut de cette ligne :
+
+        @@INCLUDE:parts/js/core.js@@        function cpGoToActionStep(step) {
+
+    L'ancre doit rester trouvable dans ce cas (sinon l'extraction suivante echoue
+    avec « fonction introuvable »), et l'offset renvoye doit se situer APRES le
+    marqueur : le nouveau marqueur sera insere la, sans toucher au precedent.
+    """
+    motif = (r'(?m)^(?:@@INCLUDE:[A-Za-z0-9_./-]+@@)*\s*(?:async\s+)?function\s+%s\s*\('
+             % re.escape(nom))
+    m = re.search(motif, h)
     if not m:
         sys.exit('⛔ fonction introuvable : %s' % nom)
-    return h.rfind('\n', 0, m.start()) + 1
+    # plusieurs marqueurs peuvent etre colles en tete de ligne : on se place apres
+    # le dernier, pour ne modifier aucun des precedents.
+    prefixe = re.match(r'(?:@@INCLUDE:[A-Za-z0-9_./-]+@@)+', m.group(0))
+    base = m.start() + (prefixe.end() if prefixe else 0)
+    return h.rfind('\n', 0, base) + 1 if not prefixe else base
 
 
 def fin_script(h):
