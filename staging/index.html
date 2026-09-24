@@ -8158,16 +8158,36 @@ async function cpDeleteProject() {
                         const res = await fetch(`${API}/project/bubbleData`);
                         const data = await res.json();
                         const projects = (data.allProjects || data.projects || data || []).filter(function(p) { return p.isPublished !== false; });
+
+                        // Hierarchie : le seuil d'un projet PARENT vit dans ses sous-projets,
+                        // pas dans ses propres actions (il n'en a souvent aucune). bubbleData
+                        // est plat, on reconstitue l'arbre depuis parentProjectId puis on
+                        // agrege la branche — meme regle que la liste des projets
+                        // (getRollupThreshold, core.js). Sans ca, un parent sans action
+                        // sortait a `needed: 0` et la bulle affichait « 0 / 0 ».
+                        _buildProjectIndex(projects);
+                        projects.forEach(function(p) { p.SubProjects = []; });
+                        projects.forEach(function(p) {
+                            var parent = p.parentProjectId && _projIndex[p.parentProjectId];
+                            if (parent) parent.SubProjects.push({ id: p.id });
+                        });
                 
                         // Filter by scope (multi-select)
                         const filteredProjects = bubbleScopeFilter.includes('all') ? projects : projects.filter(p => bubbleScopeFilter.includes(p.scope));
                 
                         const stats = filteredProjects.map(p => {
-                            const signers = p.signers || 0;
-                            const needed = p.needed || 0;
+                            // Seuil de la BRANCHE (propre + sous-projets) : un parent ne
+                            // porte pas ses propres actions, son seuil vit en dessous.
+                            const roll = getRollupThreshold(p);
+                            const signers = roll.signers || 0;
+                            const needed = roll.needed || 0;
+                            const hasBranch = p.SubProjects.length > 0;
                             // 'toutes' (marche a deux cotes) : le serveur envoie `progress`
-                            // (min des ratios) et signers/needed = le cote bloquant.
-                            const ratio = typeof p.progress === 'number'
+                            // (min des ratios) et signers/needed = le cote bloquant. Ce
+                            // chiffre ne decrit que les actions PROPRES : sur un projet
+                            // parent on garde le ratio de la branche. Defaut 'somme' :
+                            // aucun projet existant ne change d'affichage.
+                            const ratio = (!hasBranch && typeof p.progress === 'number')
                                 ? p.progress
                                 : (needed > 0 ? Math.min(1, signers / needed) : 0.5);
                             return { id: p.id, title: getTranslatedTitle(p), signers, needed, ratio, createdAt: p.createdAt || p.created_at || '' };
