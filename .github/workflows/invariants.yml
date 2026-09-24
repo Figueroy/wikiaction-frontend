@@ -21,18 +21,23 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Invariants du frontend (src)
+      - name: Invariants du frontend (sur le HTML ASSEMBLE)
         working-directory: tools
         run: |
           python3 - <<'PY'
           import sys
           from wk_invariants import check_folder, report
-          ok = report(*check_folder('../src'), 'src')
+          ok = True
+          # Depuis la Phase 3, src/index.html est un gabarit avec des marqueurs
+          # @@INCLUDE:...@@ : on controle donc ce qui PART EN PRODUCTION.
+          for d in ('../prod', '../staging'):
+              r, p = check_folder(d)
+              ok = report(r, p, d) and ok
           sys.exit(0 if ok else 1)
           PY
 
-      - name: Syntaxe JS des blocs inline
-        run: python3 tools/wk-check-inline-js.py src/index.html
+      - name: Syntaxe JS des blocs inline (fichiers deployes)
+        run: python3 tools/wk-check-inline-js.py prod/index.html staging/index.html
 
       - name: Aucune derive de prod/ ou staging/ par rapport a src/
         run: python3 tools/wk-build.py --check

@@ -8,34 +8,78 @@ fois, et un commit produit depuis une copie non a jour annulait silencieusement
 un correctif deja livre (arrive trois fois). Avec une source unique + ce build,
 la classe de bug disparait : on edite `src/`, le build ecrit les deux cibles.
 
+PHASE 3 — INCLUSIONS
+`src/index.html` peut contenir des marqueurs `@@INCLUDE:parts/fichier.js@@`.
+Le build les remplace par le contenu du fichier (recursivement) et ecrit un HTML
+AUTONOME : la production reste un seul fichier, aucun chargement au runtime, donc
+aucun changement de comportement ni de coupure reseau possible.
+`src/parts/` n'est PAS deploye : c'est du source.
+Un marqueur non resolu est une erreur fatale (il produirait un HTML avec
+`@@INCLUDE...@@` en clair dans le JS, donc une erreur de syntaxe : on echoue ici,
+avant tout deploiement).
+
 GARANTIES
-- Refuse de construire si un invariant ou la syntaxe JS est casse (on ne
-  propage jamais une regression vers les deux cibles).
-- Verifie apres ecriture que chaque fichier est BYTE POUR BYTE identique a src/.
+- Refuse de construire si un invariant ou la syntaxe JS du HTML ASSEMBLE est casse.
+- Verifie apres ecriture que chaque fichier est BYTE POUR BYTE ce que src/ produit.
 - `--check` ne modifie rien et sort en erreur si une cible a derive de src/ :
   c'est le detecteur de derive utilise par la CI (quelqu'un a edite prod/ a la
   main au lieu d'editer src/ ?).
+- Garde anti-perte : refuse d'ecraser un artefact edite a la main depuis le
+  dernier build (`tools/.build-manifest.json`).
 
 Usage :
     python3 tools/wk-build.py            # ecrit prod/ et staging/
     python3 tools/wk-build.py --check    # detecte la derive, n'ecrit rien
+    python3 tools/wk-build.py --force    # ecrase un artefact edite a la main
 """
-import filecmp
 import hashlib
 import json
 import os
-import shutil
+import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'src')
 TARGETS = ('prod', 'staging')
+PARTS = 'parts'          # source seule, jamais deployee
 # maintenance/ n'est pas construit : c'est une page autonome servie par
 # tools/wk-maintenance.py, pas la coquille SPA.
+MARQUEUR = re.compile(r'@@INCLUDE:([A-Za-z0-9_./-]+)@@')
+
+
+def sha_bytes(b):
+    return hashlib.sha256(b).hexdigest()
 
 
 def sha(p):
-    return hashlib.sha256(open(p, 'rb').read()).hexdigest()
+    return sha_bytes(open(p, 'rb').read())
+
+
+def resoudre(contenu, origine, profondeur=0):
+    """Remplace les marqueurs d'inclusion par le contenu des fichiers."""
+    assert profondeur < 10, 'inclusions imbriquees trop profondes (boucle ?) depuis %s' % origine
+
+    def rempl(m):
+        rel = m.group(1)
+        chemin = os.path.join(SRC, rel)
+        if not os.path.isfile(chemin):
+            sys.exit('⛔ %s : inclusion introuvable -> %s' % (origine, rel))
+        texte = open(chemin, encoding='utf-8').read()
+        return resoudre(texte, rel, profondeur + 1)
+
+    return MARQUEUR.sub(rempl, contenu)
+
+
+def contenu_attendu(rel):
+    """Contenu (types str/bytes) que la cible DOIT contenir pour ce fichier source."""
+    p = os.path.join(SRC, rel)
+    if rel.endswith('.html'):
+        brut = open(p, encoding='utf-8').read()
+        assemble = resoudre(brut, rel)
+        if MARQUEUR.search(assemble):
+            sys.exit('⛔ marqueur non resolu dans %s' % rel)
+        return assemble
+    return open(p, 'rb').read()
 
 
 MANIFESTE = os.path.join(ROOT, 'tools', '.build-manifest.json')
@@ -59,59 +103,73 @@ def lire_manifeste():
 
 
 def ecrire_manifeste():
-    data = {rel: sha(os.path.join(SRC, rel)) for rel in fichiers_src()}
+    data = {}
+    for rel in fichiers_src():
+        c = contenu_attendu(rel)
+        data[rel] = sha_bytes(c if isinstance(c, bytes) else c.encode('utf-8'))
     with open(MANIFESTE, 'w', encoding='utf-8') as f:
         json.dump(data, f, indent=1, sort_keys=True)
 
 
+def fichiers_src():
+    """Fichiers de src/ qui partent en production (parts/ exclu)."""
+    out = []
+    for dp, dn, fn in os.walk(SRC):
+        dn[:] = [d for d in dn if not d.startswith('.')]
+        if os.path.relpath(dp, SRC).split(os.sep)[0] == PARTS:
+            continue
+        for f in fn:
+            if f.startswith('.'):
+                continue
+            out.append(os.path.relpath(os.path.join(dp, f), SRC))
+    return sorted(out)
+
+
 def editions_manuelles(manifeste):
-    """Artefacts modifies a la main : ni identiques a src/, ni ceux du dernier build."""
+    """Artefacts modifies a la main : ni le contenu attendu, ni celui du dernier build."""
     suspects = []
     for t in TARGETS:
         for rel in fichiers_src():
-            a, b = os.path.join(SRC, rel), os.path.join(ROOT, t, rel)
+            b = os.path.join(ROOT, t, rel)
             if not os.path.isfile(b):
                 continue
-            h = sha(b)
-            if h == sha(a):
+            attendu_src = contenu_attendu(rel)
+            if not isinstance(attendu_src, bytes):
+                attendu_src = attendu_src.encode('utf-8')
+            if sha(b) == sha_bytes(attendu_src):
                 continue
-            attendu = manifeste.get(rel)
-            if attendu and h != attendu:
+            dernier = manifeste.get(rel)
+            if dernier and sha(b) != dernier:
                 suspects.append('%s/%s' % (t, rel))
     return suspects
 
 
-def fichiers_src():
-    out = []
-    for dp, dn, fn in os.walk(SRC):
-        dn[:] = [d for d in dn if not d.startswith('.')]
-        for f in fn:
-            if f.startswith('.'):
-                continue
-            p = os.path.join(dp, f)
-            out.append(os.path.relpath(p, SRC))
-    return sorted(out)
-
-
 def controles():
-    """Refuse de construire sur des controles casses."""
+    """Refuse de construire sur des controles casses (sur le HTML ASSEMBLE)."""
     sys.path.insert(0, os.path.join(ROOT, 'tools'))
-    from wk_invariants import check_folder, report
-    ok, problemes = check_folder(SRC)
+    from wk_invariants import check_html, report
+    assemble = contenu_attendu('index.html')
+    ok, problemes = check_html(assemble, 'src (assemble)')
     if not report(ok, problemes, 'src'):
         return False
     from importlib import import_module
     mod = import_module('wk-check-inline-js')
-    return mod.check(os.path.join(SRC, 'index.html'))
+    return mod.check_texte(assemble, 'src/index.html (assemble)')
 
 
 def derive(target):
-    """Liste des fichiers ou la cible differe de src/ (ou manque)."""
+    """Fichiers ou la cible differe de ce que src/ produit (ou manque / en trop)."""
     diffs = []
     src_files = fichiers_src()
     for rel in src_files:
-        a, b = os.path.join(SRC, rel), os.path.join(ROOT, target, rel)
-        if not os.path.isfile(b) or not filecmp.cmp(a, b, shallow=False):
+        b = os.path.join(ROOT, target, rel)
+        if not os.path.isfile(b):
+            diffs.append(rel)
+            continue
+        attendu = contenu_attendu(rel)
+        if not isinstance(attendu, bytes):
+            attendu = attendu.encode('utf-8')
+        if open(b, 'rb').read() != attendu:
             diffs.append(rel)
     cible = os.path.join(ROOT, target)
     for dp, dn, fn in os.walk(cible):
@@ -147,10 +205,10 @@ def main():
         if ko:
             sys.exit('⛔ Derive detectee. Editer src/ puis lancer tools/wk-build.py '
                      '— ne jamais modifier prod/ ou staging/ a la main.')
-        print('Aucune derive : prod/ et staging/ correspondent a src/')
+        print('Aucune derive : prod/ et staging/ correspondent a ce que src/ produit')
         return
 
-    print('Controles avant construction :')
+    print('Controles avant construction (sur le HTML assemble) :')
     if not controles():
         sys.exit('⛔ Controles casses : construction refusee.')
 
@@ -168,7 +226,6 @@ def main():
         print('   Le build ECRASERAIT ce travail. Porte la modification dans src/ puis relance :')
         print('     git show HEAD:%s | diff - src/index.html     # voir ce qui est en jeu' % suspects[0])
         print('     git diff <commit-avant>..<commit-apres> -- prod/index.html > /tmp/x.diff')
-        print('     python3 -c "d=open(\'/tmp/x.diff\').read().replace(\'prod/\',\'src/\'); open(\'/tmp/src.diff\',\'w\').write(d)"')
         print('     git apply /tmp/src.diff && python3 tools/wk-build.py')
         print('   Ecraser deliberement (le travail sera perdu) : ajouter --force')
         sys.exit('⛔ Construction refusee pour ne rien perdre.')
@@ -178,22 +235,24 @@ def main():
         os.makedirs(cible, exist_ok=True)
         ecrits, inchanges = 0, 0
         for rel in fichiers:
-            a, b = os.path.join(SRC, rel), os.path.join(cible, rel)
+            b = os.path.join(cible, rel)
             os.makedirs(os.path.dirname(b), exist_ok=True)
-            if os.path.isfile(b) and filecmp.cmp(a, b, shallow=False):
+            attendu = contenu_attendu(rel)
+            if not isinstance(attendu, bytes):
+                attendu = attendu.encode('utf-8')
+            if os.path.isfile(b) and open(b, 'rb').read() == attendu:
                 inchanges += 1
                 continue
-            shutil.copyfile(a, b)
+            with open(b, 'wb') as f:
+                f.write(attendu)
             ecrits += 1
-            assert sha(a) == sha(b), 'copie non conforme pour %s' % rel
         print('  %-8s %2d fichier(s) ecrit(s), %2d inchange(s)' % (t, ecrits, inchanges))
 
-    # Verification finale : aucune derive ne doit subsister apres un build.
     restant = [d for t in TARGETS for d in derive(t)]
     if restant:
         sys.exit('⛔ Derive apres construction : %s' % restant[:5])
     ecrire_manifeste()
-    print('Build termine : prod/ et staging/ sont identiques a src/, octet pour octet.')
+    print('Build termine : prod/ et staging/ correspondent a src/, octet pour octet.')
 
 
 if __name__ == '__main__':

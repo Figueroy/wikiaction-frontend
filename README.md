@@ -11,6 +11,34 @@ Frontend = Cloudflare Pages, source de vérité = ce dépôt GitHub. Le backend 
 - `maintenance/` — page hors ligne autonome (`tools/wk-maintenance.py offline`)
 - `tools/` — scripts de patch, de build, de contrôle et de déploiement
 
+## Structure de `src/` et inclusions (Phase 3)
+
+```
+src/
+  index.html        # gabarit : HTML + CSS + JS restant, avec des marqueurs
+  parts/            # domaines extraits — SOURCE SEULE, jamais déployée
+    i18n.js         # dictionnaires hi_TRANSLATIONS + TRANSLATIONS (~190 Ko)
+  logo-w.png, robots.txt, sitemap.xml, manifest.json, _headers, _redirects, …
+```
+
+`src/index.html` peut contenir des marqueurs `@@INCLUDE:parts/fichier.js@@`. Le
+build les remplace par le contenu du fichier et écrit un **HTML autonome** : la
+production reste un seul fichier, aucun chargement au runtime, donc aucun
+changement de comportement ni de coupure réseau possible.
+
+Règles :
+- **Un marqueur non résolu est une erreur fatale** (il produirait `@@INCLUDE…@@`
+  dans le JS, donc une erreur de syntaxe) : le build échoue avant tout déploiement.
+- `src/parts/` **ne part jamais en production** — `wk-build.py` l'exclut.
+- **Les contrôles portent sur le HTML assemblé** (`prod/index.html`), jamais sur
+  le gabarit : `wk-check-inline-js.py prod/index.html staging/index.html`. Le
+  gabarit contient un marqueur, invalide en JS.
+- Extractions : une par domaine, chacune vérifiée par l'**égalité d'empreinte de
+  la sortie assemblée** avant/après (voir `tools/wk-extract-i18n.py` comme modèle).
+  Une extraction qui change un seul octet de la sortie doit être refusée.
+
+
+
 ## ⛔ Règle d'or : on édite `src/`, jamais `prod/` ou `staging/`
 
 `prod/` et `staging/` sont **produits** par le build. Les modifier à la main crée une

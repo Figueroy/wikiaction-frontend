@@ -36,11 +36,16 @@ def node_bin():
 NODE = None
 
 
-def check(path):
+def check_texte(html, label):
+    """Verifie la syntaxe des blocs JS d'un HTML deja en memoire.
+
+    Necessaire depuis la Phase 3 : le fichier source contient des marqueurs
+    `@@INCLUDE:...@@` (invalides en JS) — c'est donc le HTML ASSEMBLE qu'il faut
+    controler, jamais le gabarit.
+    """
     global NODE
     if NODE is None:
         NODE = node_bin()
-    html = open(path, encoding='utf-8').read()
     blocs = [b for b in BLOCKS.findall(html) if b.strip()]
     erreurs = 0
     for i, b in enumerate(blocs):
@@ -52,9 +57,13 @@ def check(path):
         if r.returncode != 0:
             erreurs += 1
             premiere = (r.stderr.strip().splitlines() or ['?'])[0]
-            print('  ⛔ %s bloc %d : %s' % (path, i, premiere[:160]))
-    print('  %-22s %d bloc(s) JS, %d erreur(s)' % (os.path.relpath(path, ROOT), len(blocs), erreurs))
+            print('  ⛔ %s bloc %d : %s' % (label, i, premiere[:160]))
+    print('  %-34s %d bloc(s) JS, %d erreur(s)' % (label, len(blocs), erreurs))
     return erreurs == 0
+
+
+def check(path):
+    return check_texte(open(path, encoding='utf-8').read(), os.path.relpath(path, ROOT))
 
 
 def main():
