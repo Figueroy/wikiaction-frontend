@@ -11,6 +11,32 @@ Frontend = Cloudflare Pages, source de vérité = ce dépôt GitHub. Le backend 
 - `maintenance/` — page hors ligne autonome (`tools/wk-maintenance.py offline`)
 - `tools/` — scripts de patch, de build, de contrôle et de déploiement
 
+## Langues dans l'URL (Phase 4)
+
+La langue est le **premier segment du chemin** : `/fr/projets/xxx`, `/en/projects`…
+La racine `wikiaction.org/` **redirige en 301 vers `/fr/`** (langue par défaut), et
+les anciennes adresses non préfixées sont redirigées une à une par `_redirects`.
+Pourquoi : sans adresses distinctes, `hreflang` est impossible et Google n'indexe
+qu'une seule langue.
+
+- **`src/languages.json` est LA source des langues** (`langues`, `defaut`). Le build
+  injecte la liste dans le JS (jetons `___LANGUES___`, `___LANGUE_DEFAUT___`) et
+  `tools/wk-phase0-assets.py` s'en sert pour le sitemap et `_redirects`.
+  ⛔ **Ajouter une langue ne demande aucune ligne de code** : une entrée ici + son
+  dictionnaire dans `parts/i18n.js` (+ les traductions des projets en base).
+- `sitemap.xml` : une entrée par langue × page, avec les renvois `xhtml:link` —
+  585 entrées aujourd'hui (117 pages × 5 langues), 6 renvois chacune.
+- `robots.txt` : les zones privées sont interdites **dans chaque langue**.
+- Outils : `tools/wk-phase4-langues.py` (routeur, `hreflang`), `tools/wk-phase4-liens.py`
+  (normalisation des URL écrites), `tools/wk-test-langues.py` (test du routeur sous Node).
+
+⛔ Toute écriture d'URL passe par `history.pushState`/`replaceState`, **interceptés**
+dans `core.js` : c'est le seul point qui garantit qu'une adresse porte toujours sa
+langue. Corriger les ~20 sites un par un reviendrait à en oublier au prochain ajout.
+
+Reste à faire : meta par projet (prerender), mention « cette page existe en X »,
+et les nouvelles langues (contenu ; l'arabe demande un chantier de mise en page RTL).
+
 ## Structure de `src/` et inclusions (Phase 3)
 
 ```
