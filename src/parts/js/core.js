@@ -904,7 +904,7 @@ document.addEventListener('click', function(e) {
                 });
                 const data = await res.json();
                 if (res.ok) {
-                    toast('Compte créé ! Connectez-vous.', 'success');
+                    toast('Compte créé ! Un courriel de confirmation a été envoyé : confirmez votre adresse pour que vos engagements comptent dans les seuils.', 'success');
                     navigate('login');
                 } else {
                     errEl.textContent = data.message || `Erreur lors de l'inscription`;

@@ -1411,6 +1411,13 @@ function saveProfile() {
         if (res.ok) {
             msgEl.className = 'settings-msg settings-success';
             msgEl.textContent = res.data.message || 'Profil mis \u00e0 jour';
+            // Changement d'adresse en attente : le serveur ne l'applique qu'apres
+            // confirmation depuis l'ancienne adresse. Le champ doit donc rappeler
+            // l'adresse REELLE du compte, pas celle que la personne vient de saisir.
+            if (res.data.pendingEmailChange && res.data.user && res.data.user.email) {
+                var champEmail = document.getElementById('set-email');
+                if (champEmail) champEmail.value = res.data.user.email;
+            }
             if (res.data.token) {
                 localStorage.setItem('wikiaction_token', res.data.token);
                 authToken = res.data.token;

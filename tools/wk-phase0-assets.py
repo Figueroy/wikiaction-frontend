@@ -55,7 +55,7 @@ HEADERS = """/*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: geolocation=(self), camera=(), microphone=()
-  Content-Security-Policy-Report-Only: default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://unpkg.com; img-src 'self' data: blob: https:; connect-src 'self' https://wikiaction-backend-production.up.railway.app; font-src 'self' data:; object-src 'none'; base-uri 'self'
+  Content-Security-Policy: default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://unpkg.com; img-src 'self' data: blob: https:; font-src 'self' data: https:; media-src 'self' data: blob: https:; connect-src 'self' https://wikiaction-backend-production.up.railway.app https://staging.wikiaction.pages.dev https://nominatim.openstreetmap.org https://ipapi.co; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self' https:
 
 /i18n/*
   Cache-Control: public, max-age=300, must-revalidate
@@ -157,7 +157,10 @@ def redirects(lgs, defaut):
         lignes.append('/%-16s /%s/%-16s 301' % (route, defaut, route))
     for section in ('projets', 'forum', 'stats', 'reseau', 'engage', 'profile', 'edit'):
         lignes.append('/%-16s /%s/%s/:splat  301' % (section + '/*', defaut, section))
-    lignes += ['', '/*    /index.html    200', '']
+    # Page de confirmation d'adresse : AUTONOME (hors SPA) et servie en statique.
+    # Regle EXACTE (les 200 avec splat ne sont pas appliquees par CF Pages) et
+    # placee AVANT le catch-all, sinon la coquille SPA la remplacerait.
+    lignes += ['', '/verifier-courriel  /verifier-courriel.html  200', '', '/*    /index.html    200', '']
     return '\n'.join(lignes)
 
 

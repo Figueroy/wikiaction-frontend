@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Confirmation de courriel — wikiaction</title>
+<link rel="icon" href="/logo-w.png">
+<style>
+  :root { --ambre:#DDA965; --fond:#f9f9f9; --texte:#333; --bord:#ddd; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fond:#1c1c1c; --texte:#e8e8e8; --bord:#3a3a3a; }
+  }
+  body { font-family: Arial, Helvetica, sans-serif; background: var(--fond); color: var(--texte);
+         margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:1.5rem; }
+  .boite { max-width:520px; width:100%; background:var(--fond); border:1px solid var(--bord);
+           border-radius:12px; padding:2rem; text-align:center; }
+  .logo { font-size:1.4rem; font-weight:bold; color:var(--ambre); margin-bottom:1rem; }
+  h1 { font-size:1.15rem; margin:0 0 1rem; }
+  p { font-size:.95rem; line-height:1.5; margin:.6rem 0; }
+  .etat { font-size:2rem; margin:.5rem 0 1rem; }
+  a.bouton { display:inline-block; margin-top:1.25rem; background:var(--ambre); color:#fff;
+             padding:.7rem 1.4rem; border-radius:8px; text-decoration:none; font-weight:bold; }
+  .muet { color:#888; font-size:.85rem; }
+</style>
+</head>
+<body>
+<div class="boite">
+  <div class="logo">wikiaction</div>
+  <div class="etat" id="etat">⏳</div>
+  <h1 id="titre"></h1>
+  <p id="detail"></p>
+  <a class="bouton" id="retour" href="/" style="display:none"></a>
+  <p class="muet" id="pied"></p>
+</div>
+
+<script>
+// ⛔ Cette page est AUTONOME (pas dans la SPA) : le lien de confirmation doit
+// fonctionner même si le routeur change, et elle ne doit rien charger d'autre.
+// La langue suit celle du navigateur, avec repli sur le francais.
+const TEXTES = {
+  fr: {
+    titre: "Confirmation de votre adresse courriel",
+    ok: "Votre adresse est confirmee. Vos engagements comptent maintenant dans les seuils des projets.",
+    change: "Votre nouvelle adresse est confirmee. Elle remplace desormais l'ancienne.",
+    expire: "Ce lien a expire. Connectez-vous et demandez un nouveau courriel de confirmation.",
+    invalide: "Ce lien est invalide ou a deja servi.",
+    reseau: "Le serveur n'a pas repondu. Reessayez dans quelques minutes.",
+    jeton: "Lien incomplet : le jeton est absent.",
+    retour: "Aller a wikiaction",
+    pied: "Vous pouvez fermer cette fenetre."
+  },
+  en: {
+    titre: "Confirming your email address",
+    ok: "Your address is confirmed. Your commitments now count toward project thresholds.",
+    change: "Your new address is confirmed. It now replaces the previous one.",
+    expire: "This link has expired. Sign in and request a new confirmation email.",
+    invalide: "This link is invalid or has already been used.",
+    reseau: "The server did not respond. Please try again in a few minutes.",
+    jeton: "Incomplete link: the token is missing.",
+    retour: "Go to wikiaction",
+    pied: "You can close this window."
+  },
+  es: {
+    titre: "Confirmacion de tu direccion de correo",
+    ok: "Tu direccion esta confirmada. Tus compromisos ahora cuentan en los umbrales.",
+    change: "Tu nueva direccion esta confirmada. Ahora reemplaza a la anterior.",
+    expire: "Este enlace ha caducado. Inicia sesion y pide un nuevo correo.",
+    invalide: "Este enlace no es valido o ya se ha usado.",
+    reseau: "El servidor no respondio. Intentalo de nuevo en unos minutos.",
+    jeton: "Enlace incompleto: falta el token.",
+    retour: "Ir a wikiaction",
+    pied: "Puedes cerrar esta ventana."
+  },
+  it: {
+    titre: "Conferma del tuo indirizzo email",
+    ok: "Il tuo indirizzo e confermato. I tuoi impegni ora contano nelle soglie.",
+    change: "Il tuo nuovo indirizzo e confermato. Ora sostituisce il precedente.",
+    expire: "Questo link e scaduto. Accedi e richiedi una nuova email.",
+    invalide: "Questo link non e valido o e gia stato usato.",
+    reseau: "Il server non ha risposto. Riprova tra qualche minuto.",
+    jeton: "Link incompleto: manca il token.",
+    retour: "Vai a wikiaction",
+    pied: "Puoi chiudere questa finestra."
+  },
+  hi: {
+    titre: "Aapke email pate ki pushti",
+    ok: "Aapka pata confirm ho gaya. Aapke commitments ab seemaon mein ginte hain.",
+    change: "Aapka naya pata confirm ho gaya. Ab yah pichle pate ki jagah leta hai.",
+    expire: "Yeh link expire ho gaya. Sign in karen aur naya email maangen.",
+    invalide: "Yeh link amanya hai ya pehle hi upyog ho chuka hai.",
+    reseau: "Server ne jawab nahin diya. Kuchh minute baad punah prayas karen.",
+    jeton: "Adhura link: token maujood nahin.",
+    retour: "wikiaction par jayen",
+    pied: "Aap yeh window band kar sakte hain."
+  }
+};
+
+function langue() {
+  const dispo = Object.keys(TEXTES);
+  const nav = (navigator.language || "fr").slice(0, 2).toLowerCase();
+  return dispo.indexOf(nav) !== -1 ? nav : "fr";
+}
+
+const t = TEXTES[langue()];
+document.documentElement.lang = langue();
+document.getElementById("titre").textContent = t.titre;
+document.getElementById("pied").textContent = t.pied;
+const retour = document.getElementById("retour");
+retour.textContent = t.retour;
+
+// Meme detection d'hote que la SPA : sur le domaine public, l'API vit sur Railway.
+const API = (location.hostname === "wikiaction.org" || location.hostname === "www.wikiaction.org"
+             || location.hostname.indexOf("pages.dev") !== -1)
+  ? "https://wikiaction-backend-production.up.railway.app"
+  : location.origin;
+
+function afficher(icone, message, lien) {
+  document.getElementById("etat").textContent = icone;
+  document.getElementById("detail").textContent = message;
+  if (lien) retour.style.display = "inline-block";
+}
+
+(async function () {
+  const params = new URLSearchParams(location.search);
+  const token = params.get("token");
+  if (!token) { afficher("⚠️", t.jeton, true); return; }
+
+  try {
+    const res = await fetch(API + "/user/verify-email", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ token })
+    });
+    const data = await res.json().catch(function () { return {}; });
+
+    if (res.ok) {
+      afficher("✅", data.emailChanged ? t.change : t.ok, true);
+      return;
+    }
+    const msg = String(data.message || "");
+    if (msg.indexOf("expire") !== -1) { afficher("⌛", t.expire, true); return; }
+    afficher("❌", t.invalide, true);
+  } catch (e) {
+    afficher("🔌", t.reseau, true);
+  }
+})();
+</script>
+</body>
+</html>
