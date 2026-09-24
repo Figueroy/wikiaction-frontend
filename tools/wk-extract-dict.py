@@ -102,6 +102,7 @@ def extraire(texte, defaut):
 
 def ecrire(lang, bloc, dic):
     contenu = ("// Genere par tools/wk-extract-dict.py — ne pas editer a la main.\n"
+               "// Ne pas renommer : le nom du fichier porte l'empreinte de son contenu.\n"
                "// Dictionnaire %s, charge a la demande (absent du fichier servi).\n"
                "window.__enregistrerDictionnaire('%s', %s);\n" % (lang, lang, bloc))
     empreinte = hashlib.sha256(contenu.encode('utf-8')).hexdigest()[:8]

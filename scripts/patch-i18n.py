@@ -108,6 +108,7 @@ def ecrire_dict(lang, obj):
     corps = ',\n'.join("                '%s': '%s'" % (js_echappe(k), js_echappe(v))
                        for k, v in obj.items())
     contenu = ("// Genere par tools/wk-extract-dict.py — ne pas editer a la main.\n"
+               "// Ne pas renommer : le nom du fichier porte l'empreinte de son contenu.\n"
                "// Dictionnaire %s, charge a la demande (absent du fichier servi).\n"
                "window.__enregistrerDictionnaire('%s', {\n%s\n});\n" % (lang, lang, corps))
     emp = hashlib.sha256(contenu.encode('utf-8')).hexdigest()[:8]

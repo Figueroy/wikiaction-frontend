@@ -16,6 +16,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ACCOUNT = '467c2cb1fd6c9debee232698d0f8e434'
@@ -133,9 +134,22 @@ def run_checks(target, folder):
         m = _re.search(r'"([a-z]{2})":"(/i18n/[^"]+)"', html)
         urls = {m.group(1): m.group(2)} if m else {}
     for lg, url in sorted(urls.items()):
-        rep = subprocess.run(['curl', '-s', '-o', '/dev/null', '-w', '%{http_code}',
-                              '--max-time', '20', base + url], capture_output=True, text=True).stdout.strip()
-        checks.append(('dictionnaire %s servi (%s)' % (lg, url), rep == '200'))
+        # ⛔ Un 200 ne prouve RIEN sur CF Pages : le repli SPA sert index.html
+        # (text/html) pour TOUTE URL inconnue. Il faut le TYPE DE CONTENU — sinon un
+        # dictionnaire absent passe pour servi. Pire : la regle d'en-tete de /i18n/*
+        # s'applique aussi au repli, qui se retrouve mis en cache a la place du
+        # dictionnaire (constate le 2026-09-24 : les langues retombaient en francais
+        # alors que ce controle etait vert). On reessaie, la propagation etant courte.
+        type_vu, ok = '', False
+        for _ in range(6):
+            type_vu = subprocess.run(['curl', '-s', '-o', '/dev/null', '-w', '%{content_type}',
+                                      '--max-time', '20', base + url],
+                                     capture_output=True, text=True).stdout.strip()
+            if 'javascript' in type_vu:
+                ok = True
+                break
+            time.sleep(10)
+        checks.append(('dictionnaire %s servi en JS (%s -> %s)' % (lg, url, type_vu or 'aucun'), ok))
     import re as _re2
     injectees = _re2.findall(r'/i18n/[a-z]{2}\.[0-9a-f]{8}\.js', html)
     checks.append(('adresses des dictionnaires injectees dans la page (%d)' % len(injectees),

@@ -1,4 +1,5 @@
 // Genere par tools/wk-extract-dict.py — ne pas editer a la main.
+// Ne pas renommer : le nom du fichier porte l'empreinte de son contenu.
 // Dictionnaire es, charge a la demande (absent du fichier servi).
 window.__enregistrerDictionnaire('es', {
                 'about.breach': '9. Incidente de privacidad',
