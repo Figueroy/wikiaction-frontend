@@ -41,7 +41,7 @@ Wikiaction is a collective action platform where users create and manage communi
 Primary language is French, with full support for English, Spanish, Italian, and Hindi (five languages in total).
 
 ## Current Statistics
-- 112 published projects (live count and the authoritative copy of this file:
+- 111 published projects (live count and the authoritative copy of this file:
   https://wikiaction-backend-production.up.railway.app/meta/llms.txt — this static
   copy is only a fallback, served when the API is unreachable)
 

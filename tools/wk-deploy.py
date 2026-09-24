@@ -171,6 +171,16 @@ def main():
         print((r.stdout or r.stderr).rstrip())
         if r.returncode != 0:
             print('   ⚠ prerender en echec : les meta existantes sont conservees, on continue.')
+        # Fichiers techniques (robots, sitemap, _redirects, _headers, manifest, icones) :
+        # le sitemap liste les pages projet EN VIVANT. Sans cette etape, un projet
+        # supprime reste indexable dans le sitemap indefiniment — c'est arrive au
+        # retrait du doublon « Ruelles en scene ». Meme tolerance que le prerender :
+        # API injoignable -> l'existant est conserve, jamais de sitemap vide.
+        r = subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'wk-phase0-assets.py')],
+                           capture_output=True, text=True)
+        print((r.stdout or r.stderr).rstrip())
+        if r.returncode != 0:
+            print('   ⚠ phase0-assets en echec : les fichiers techniques existants sont conserves, on continue.')
         r = subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'wk-build.py')],
                            capture_output=True, text=True)
         print(r.stdout.rstrip() or r.stderr.rstrip())
