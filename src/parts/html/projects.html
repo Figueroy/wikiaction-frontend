@@ -1,0 +1,31 @@
+<div class="page" id="page-projects">
+        <div class="section">
+            <div style="display:flex;align-items:center;justify-content:center;gap:0.6rem;flex-wrap:wrap;margin-bottom:0.3rem"><h2 class="section-title" data-i18n="projects.title" style="margin-bottom:0">Projets collectifs</h2><button onclick="showWorldMap()" id="btn-world-map" class="sort-btn" style="border-color:var(--gold);color:var(--gold-dark);margin:0;padding:0.3rem 0.7rem;font-size:0.85rem" data-i18n="projects.map-btn">ðºï¸ Carte</button><button onclick="navigate('search-actions')" data-i18n="projects.search-actions" class="sort-btn" style="border-color:#28a745;color:#155724;margin:0;padding:0.3rem 0.7rem;font-size:0.85rem;background:#d4edda">🔍 Recherche par action</button></div>
+            <p class="section-subtitle" data-i18n="projects.subtitle">Explorez les projets en cours et engagez-vous</p>
+
+            <div id="projects-header"></div>
+            <div style="display:flex;justify-content:center;gap:0.3rem;margin-bottom:0.5rem;flex-wrap:wrap">
+                <button onclick="setProjectScopeFilter('all')" id="proj-scope-all" class="scope-btn active-scope" data-i18n="home.scope-all">Tous</button>
+                <button onclick="setProjectScopeFilter('local')" id="proj-scope-local" class="scope-btn" data-i18n="home.scope-local">Locaux</button>
+                <button onclick="setProjectScopeFilter('regional')" id="proj-scope-regional" class="scope-btn" data-i18n="home.scope-regional">Régionaux</button>
+                <button onclick="setProjectScopeFilter('national')" id="proj-scope-national" class="scope-btn" data-i18n="home.scope-national">Nationaux</button>
+                <button onclick="setProjectScopeFilter('international')" id="proj-scope-international" class="scope-btn" data-i18n="home.scope-international">Internationaux</button>
+                <button onclick="setProjectScopeFilter('mondiale')" id="proj-scope-mondiale" class="scope-btn" data-i18n="home.scope-mondiale">Mondiaux</button>
+            </div>
+            <div style="display:flex;justify-content:center;gap:0.4rem;margin-bottom:1rem;flex-wrap:wrap">
+                <button onclick="loadProjects('date')" id="sort-date" data-i18n="projects.sort-date" class="sort-btn active-sort">📅 Récents</button>
+                <button onclick="loadProjects('size')" id="sort-size" data-i18n="projects.sort-size" class="sort-btn">📏 Taille</button>
+                <button onclick="loadProjects('engaged')" id="sort-engaged" data-i18n="projects.sort-engaged" class="sort-btn">📈 Engagés</button>
+                <button onclick="loadProjects('seuil')" id="sort-seuil" data-i18n="projects.sort-seuil" class="sort-btn">🎯 Seuil</button>
+                <button onclick="toggleLaunchedFilter(this)" id="sort-launched" data-i18n="projects.sort-launched" class="sort-btn">🚀 Lancés</button>
+                <button onclick="toggleSubProjectsFilter(this)" id="filter-subprojects" data-i18n="projects.include-subprojects" class="sort-btn">📋 Inclure les sous-projets</button>
+                <button onclick="loadProjects('votes')" id="sort-votes" class="sort-btn" data-i18n="projects.sort-votes">🔥 Prioritaires</button>
+            </div>
+            <div id="projects-list">
+                <div class="loading"><div class="spinner"></div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LOGIN PAGE -->
+    

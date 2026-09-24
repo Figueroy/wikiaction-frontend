@@ -1,0 +1,20 @@
+<div class="page" id="page-profile">
+        <div class="section" style="max-width:1000px;margin:1.5rem auto;padding:0 1rem">
+            <div class="dashboard-tabs" id="profile-tabs-bar">
+                <button class="dashboard-tab-btn" href="/account" onclick="event.preventDefault();navigate('account');switchDashTab('calendar')" id="profile-tab-calendar" data-i18n="dashboard.tab-calendar"><span class="tab-icon">📅</span> Calendrier</button>
+                <button class="dashboard-tab-btn" href="/account" onclick="event.preventDefault();navigate('account');switchDashTab('projects')" id="profile-tab-projects" data-i18n="dashboard.tab-projects"><span class="tab-icon">📋</span> Mes projets</button>
+                <button class="dashboard-tab-btn" href="/account" onclick="event.preventDefault();navigate('account');switchDashTab('actions')" id="profile-tab-actions" data-i18n="dashboard.tab-actions"><span class="tab-icon">⚡</span> Mes actions</button>
+                <button class="dashboard-tab-btn active-tab" onclick="return false" id="profile-tab-profile" data-i18n="dashboard.my-profile"><span class="tab-icon">👤</span> Mon profil</button>
+                <button class="dashboard-tab-btn" href="/account" onclick="event.preventDefault();navigate('account');setTimeout(function(){switchDashTab('settings')},100)" id="profile-tab-settings" data-i18n="dashboard.my-account"><span class="tab-icon">⚙️</span> Mon compte</button>
+                <button class="dashboard-tab-btn" href="/account" onclick="event.preventDefault();navigate('account');setTimeout(function(){switchDashTab('messages')},100)" id="profile-tab-messages"><span class="tab-icon">💬</span> <span data-i18n="dashboard.messages">Messages</span></button>
+            </div>
+            <div>
+            <div id="profile-content">
+                <div class="loading"><div class="spinner"></div></div>
+            </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONDITIONS PAGE -->
+    

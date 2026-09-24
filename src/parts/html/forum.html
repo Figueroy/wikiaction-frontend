@@ -1,0 +1,34 @@
+<div class="page" id="page-forum">
+        <div class="section" style="max-width:1100px;margin:1rem auto;padding:0 1rem">
+            <div class="forum-page-header" style="flex-direction:column;align-items:flex-start;gap:0.3rem">
+                <button class="btn btn-outline-light btn-small" onclick="navigateBackFromForum()" data-i18n="forum.back">Retour au projet</button>
+                <h2 id="forum-project-title" style="margin:0;line-height:1.3"></h2>
+                <span style="font-size:0.85rem;color:var(--gold-dark);font-weight:600" data-i18n="forum.title">💬 Débat</span>
+            </div>
+            <div id="forum-tabs" style="display:flex;gap:1rem;margin-bottom:0.8rem;padding-bottom:0">
+                <button class="forum-tab" data-tab="all" onclick="setForumTab('all')" style="background:none;border:none;border-bottom:2px solid var(--gold);color:var(--gold-dark);padding:0.4rem 0.8rem;cursor:pointer;font-weight:600;font-size:0.9rem">💬 Tout</button>
+                <button class="forum-tab" data-tab="discussion" onclick="setForumTab('discussion')" style="background:none;border:none;border-bottom:2px solid transparent;color:var(--gray);padding:0.4rem 0.8rem;cursor:pointer;font-size:0.9rem">🗣️ Discussion</button>
+                <button class="forum-tab" data-tab="resource" onclick="setForumTab('resource')" style="background:none;border:none;border-bottom:2px solid transparent;color:var(--gray);padding:0.4rem 0.8rem;cursor:pointer;font-size:0.9rem">📎 Ressources</button>
+            </div>
+            <div style="display:flex;gap:0.5rem;margin-bottom:1rem;max-width:600px" id="forum-input-row" >
+                <select id="forum-type-select" onchange="document.getElementById('forum-input').placeholder=this.value==='resource'?'Partagez un lien ou une ressource (min 10 car.)':'Votre argument (min 10 car.)'" style="padding:0.5rem;border:1px solid var(--gold-light);border-radius:8px;background:var(--warm);font-size:0.85rem">
+                    <option value="discussion">🗣️ Discussion</option>
+                    <option value="resource">📎 Ressource</option>
+                </select>
+                <input type="text" id="forum-input" placeholder="Votre argument (min 10 car.)" data-i18n-placeholder="forum.input-placeholder" style="flex:1;padding:0.5rem;border:1px solid var(--gold-light);border-radius:8px">
+                <button class="btn btn-primary btn-small" onclick="postForumComment()" data-i18n="forum.publish">Publier</button>
+            </div>
+            <div class="forum-layout">
+                <div class="forum-column forum-column-left">
+                    <h3 data-i18n="forum.top">🏆 Les mieux notés</h3>
+                    <div id="forum-top-list"><div class="loading"><div class="spinner"></div></div></div>
+                </div>
+                <div class="forum-column forum-column-right">
+                    <h3 data-i18n="forum.recent">🕐 Les plus récents</h3>
+                    <div id="forum-recent-list"><div class="loading"><div class="spinner"></div></div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- RESEAU PAGE -->
+        

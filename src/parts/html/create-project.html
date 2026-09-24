@@ -1,0 +1,150 @@
+<div class="page" id="page-create-project">
+        <div class="form-container" style="max-width: 960px;">
+            <div class="metro-title-row">
+            <h2 data-i18n="create-project.title" style="font-size:1.6rem;margin-bottom:0.5rem;text-align:center;flex:1">Créer un projet</h2>
+            <div id="cp-parent-banner" style="display:none;background:var(--gold-light);border:1px solid var(--gold);border-radius:10px;padding:0.5rem 1rem;margin-bottom:0.8rem;font-size:0.85rem;color:var(--gold-dark);text-align:center">📋 Sous-projet de : <strong id="cp-parent-name"></strong></div>
+            <button type="button" class="metro-delete-btn" id="metro-delete-project-btn" onclick="cpDeleteProject()" style="display:none" data-i18n="project.delete-project">🗑 Supprimer</button>
+        </div>
+
+            <!-- PROJECT LINE STEPS (stations 1-7) -->
+            <div id="project-steps">
+                <div class="metro-step active" id="proj-step-1">
+                    <div class="metro-line-tag" style="background:var(--gold)" data-i18n="metro.project-line">Ligne Projet</div>
+                    <div class="metro-step-title" data-i18n="metro.step1-title">Où se déroulera votre projet ?</div>
+                    <div class="metro-step-hint" data-i18n="metro.step1-hint">Choisissez l'échelle géographique de votre action collective.</div>
+                    <div class="metro-scope-grid">
+                        <div class="metro-scope-btn" onclick="cpSetScope('local', this)" data-i18n="scope.local">Quartier / Ville</div>
+                        <div class="metro-scope-btn" onclick="cpSetScope('regional', this)" data-i18n="scope.regional">Région</div>
+                        <div class="metro-scope-btn" onclick="cpSetScope('national', this)" data-i18n="scope.national">Pays</div>
+                        <div class="metro-scope-btn" onclick="cpSetScope('international', this)" data-i18n="scope.international">Multi-pays</div>
+                        <div class="metro-scope-btn" onclick="cpSetScope('mondiale', this)" style="grid-column: 1 / -1;" data-i18n="scope.mondiale">Monde entier</div>
+                    </div>
+                    <div id="cp-labels-section" style="margin-top:1rem">
+                        <div style="font-size:0.85rem;color:var(--gray);margin-bottom:0.5rem;font-weight:600">Labels thématiques (optionnel)</div>
+                        <div id="cp-labels-grid" style="display:flex;flex-wrap:wrap;gap:0.4rem"></div>
+                    </div>
+                </div>
+                <div class="metro-step" id="proj-step-2">
+                    <div class="metro-line-tag" style="background:var(--gold)" data-i18n="metro.project-line">Ligne Projet</div>
+                    <div class="metro-step-title" id="proj-step2-title" data-i18n="metro.step2-title">Où exactement ?</div>
+                    <div class="metro-step-hint" id="proj-step2-hint" data-i18n="metro.step2-hint">Précisez la ville, le quartier ou la région concernée.</div>
+                    <input type="text" id="proj-location" class="metro-input" data-i18n-placeholder="create-project.ph-location" placeholder="Ex: Montréal, Québec">
+                    <div id="cp-countries-panel" style="display:none">
+                        <input type="text" id="cp-country-search" class="metro-input" placeholder="Rechercher un pays..." oninput="cpFilterCountries(this.value)" style="margin-bottom:0.8rem">
+                        <div id="cp-country-counter" style="font-size:0.85rem;color:var(--gold-dark);margin-bottom:0.6rem;font-weight:600">0 pays sélectionnés</div>
+                        <div id="cp-country-grid" style="display:flex;flex-wrap:wrap;gap:0.4rem;max-height:300px;overflow-y:auto;padding:0.3rem"></div>
+                    </div>
+                </div>
+                <div class="metro-step" id="proj-step-3">
+                    <div class="metro-line-tag" style="background:var(--gold)" data-i18n="metro.project-line">Ligne Projet</div>
+                    <div class="metro-step-title" data-i18n="metro.step3-title">Donnez un nom à votre projet</div>
+                    <div class="metro-step-hint" data-i18n="metro.step3-hint">Un titre clair et inspirant qui donne envie de s'engager.</div>
+                    <input type="text" id="proj-title" class="metro-input" data-i18n-placeholder="create-project.ph-title" placeholder="Un titre clair et inspirant">
+                    <div class="cp-trans-inline" id="trans-inline-proj-title">
+                    <h4>Traductions</h4>
+                    <div class="cp-trans-field-wrap"><label>English</label><input type="text" id="trans-en-proj-title" class="metro-input" placeholder="Titre en English"></div>
+                    <div class="cp-trans-field-wrap"><label>Español</label><input type="text" id="trans-es-proj-title" class="metro-input" placeholder="Titre en Español"></div>
+                    <div class="cp-trans-field-wrap"><label>Italiano</label><input type="text" id="trans-it-proj-title" class="metro-input" placeholder="Titre en Italiano"></div>
+                    <div class="cp-trans-field-wrap"><label>हिंदी</label><input type="text" id="trans-hi-proj-title" class="metro-input" placeholder="Titre en हिंदी"></div>
+                    </div>
+                </div>
+                <div class="metro-step" id="proj-step-4">
+                    <div class="metro-line-tag" style="background:var(--gold)" data-i18n="metro.project-line">Ligne Projet</div>
+                    <div class="metro-step-title" data-i18n="metro.step4-title">Quel problème voulez-vous résoudre ?</div>
+                    <div class="metro-step-hint" data-i18n="metro.step4-hint">Décrivez la situation actuelle et pourquoi elle doit changer.</div>
+                    <textarea id="proj-description" class="metro-input" data-i18n-placeholder="create-project.ph-problem" placeholder="Décrivez le problème..."></textarea>
+                    <div class="cp-trans-inline" id="trans-inline-proj-description">
+                    <h4>Traductions</h4>
+                    <div class="cp-trans-field-wrap"><label>English</label><textarea id="trans-en-proj-description" class="metro-input" placeholder="Traduction en English..."></textarea></div>
+                    <div class="cp-trans-field-wrap"><label>Español</label><textarea id="trans-es-proj-description" class="metro-input" placeholder="Traduction en Español..."></textarea></div>
+                    <div class="cp-trans-field-wrap"><label>Italiano</label><textarea id="trans-it-proj-description" class="metro-input" placeholder="Traduction en Italiano..."></textarea></div>
+                    <div class="cp-trans-field-wrap"><label>हिंदी</label><textarea id="trans-hi-proj-description" class="metro-input" placeholder="Traduction en हिंदी..."></textarea></div>
+                    </div>
+                </div>
+                <div class="metro-step" id="proj-step-5">
+                    <div class="metro-line-tag" style="background:var(--gold)" data-i18n="metro.project-line">Ligne Projet</div>
+                    <div class="metro-step-title" data-i18n="metro.step5-title">Quelle solution collective proposez-vous ?</div>
+                    <div class="metro-step-hint" data-i18n="metro.step5-hint">Comment votre projet va transformer la situation.</div>
+                    <textarea id="proj-solution" class="metro-input" data-i18n-placeholder="create-project.ph-solution" placeholder="Décrivez votre solution..."></textarea>
+                    <div class="cp-trans-inline" id="trans-inline-proj-solution">
+                    <h4>Traductions</h4>
+                    <div class="cp-trans-field-wrap"><label>English</label><textarea id="trans-en-proj-solution" class="metro-input" placeholder="Traduction en English..."></textarea></div>
+                    <div class="cp-trans-field-wrap"><label>Español</label><textarea id="trans-es-proj-solution" class="metro-input" placeholder="Traduction en Español..."></textarea></div>
+                    <div class="cp-trans-field-wrap"><label>Italiano</label><textarea id="trans-it-proj-solution" class="metro-input" placeholder="Traduction en Italiano..."></textarea></div>
+                    <div class="cp-trans-field-wrap"><label>हिंदी</label><textarea id="trans-hi-proj-solution" class="metro-input" placeholder="Traduction en हिंदी..."></textarea></div>
+                    </div>
+                </div>
+                <div class="metro-step" id="proj-step-6">
+                    <div class="metro-line-tag" style="background:var(--gold)" data-i18n="metro.project-line">Ligne Projet</div>
+                    <div class="metro-step-title" data-i18n="metro.step6-title">Comment avez-vous défini le seuil ?</div>
+                    <div class="metro-step-hint" data-i18n="metro.step6-hint">Expliquez votre méthode pour déterminer le nombre de participants nécessaire à la réussite de l'action.</div>
+                    <textarea id="proj-mobilization" class="metro-input" data-i18n-placeholder="create-project.ph-mobilization" placeholder="Décrivez votre méthodologie de calcul du seuil..."></textarea>
+                    <div class="cp-trans-inline" id="trans-inline-proj-mobilization">
+                    <h4>Traductions</h4>
+                    <div class="cp-trans-field-wrap"><label>English</label><textarea id="trans-en-proj-mobilization" class="metro-input" placeholder="Traduction en English..."></textarea></div>
+                    <div class="cp-trans-field-wrap"><label>Español</label><textarea id="trans-es-proj-mobilization" class="metro-input" placeholder="Traduction en Español..."></textarea></div>
+                    <div class="cp-trans-field-wrap"><label>Italiano</label><textarea id="trans-it-proj-mobilization" class="metro-input" placeholder="Traduction en Italiano..."></textarea></div>
+                    <div class="cp-trans-field-wrap"><label>हिंदी</label><textarea id="trans-hi-proj-mobilization" class="metro-input" placeholder="Traduction en हिंदी..."></textarea></div>
+                    </div>
+                </div>
+                <div class="metro-step" id="proj-step-7">
+                    <div class="metro-line-tag" style="background:var(--gold)" data-i18n="metro.project-line">Ligne Projet</div>
+                    <div class="metro-step-title" data-i18n="metro.step7-title">Quelle est la durée de vie du projet ?</div>
+                    <div class="metro-step-hint" data-i18n="metro.step7-hint">Définissez les échéances ou choisissez un projet sans limite de temps.</div>
+                    <label style="display:flex;align-items:center;gap:0.5rem;margin-bottom:1rem;cursor:pointer;font-size:0.9rem;color:var(--dark)">
+                        <input type="checkbox" id="proj-timeless" style="width:18px;height:18px;accent-color:var(--gold)" onchange="toggleTimelessDates()">
+                        <span data-i18n="create-project.timeless">Projet intemporel (sans date limite)</span>
+                    </label>
+                    <div id="proj-dates-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+                        <div>
+                            <label style="font-size:0.82rem;color:var(--gray);display:block;margin-bottom:0.3rem" data-i18n="create-project.label-start">Date limite de lancement</label>
+                            <input type="date" id="proj-start" class="metro-input">
+                            <div style="font-size:0.72rem;color:var(--gray);margin-top:0.2rem" data-i18n="create-project.hint-start">Au-delà de cette date, le projet ne peut plus démarrer</div>
+                        </div>
+                        <div>
+                            <label style="font-size:0.82rem;color:var(--gray);display:block;margin-bottom:0.3rem" data-i18n="create-project.label-end">Date butoir</label>
+                            <input type="date" id="proj-end" class="metro-input">
+                            <div style="font-size:0.72rem;color:var(--gray);margin-top:0.2rem" data-i18n="create-project.hint-end">Date au-delà de laquelle le projet est terminé</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ACTION LINE STEPS (dynamic) -->
+            <div id="action-steps-container">
+                <!-- Built dynamically when actions are added -->
+            </div>
+
+            <div id="create-project-error" class="form-error"></div>
+
+            <!-- Charter reminder -->
+            <div id="charter-reminder" style="max-width:620px;margin:1.5rem auto;padding:1rem;background:var(--card-bg, #f9f9f6);border-left:4px solid var(--gold);border-radius:0 8px 8px 0;font-size:0.85rem;line-height:1.5;color:var(--gray)">
+                <p style="margin:0">En publiant ce projet, vous confirmez &ecirc;tre l'auteur de son contenu et qu'il respecte la <a href="/conditions" onclick="event.preventDefault();navigate('conditions')" style="color:var(--gold)">charte de conduite</a> de Wikiaction. Vous en assumez l'enti&egrave;re responsabilit&eacute;.</p>
+            </div>
+
+            <!-- Mobile step indicator (hidden on desktop) -->
+            <div class="mobile-step-indicator" id="mobile-step-indicator" style="display:none">
+                <div class="mobile-step-text" id="mobile-step-text">Étape 1 sur 7</div>
+                <div class="mobile-step-dots" id="mobile-step-dots"></div>
+            </div>
+
+            <!-- Navigation (between form fields and metro lines) -->
+            <div class="metro-nav">
+                <button type="button" class="metro-nav-btn" id="metro-prev-btn" onclick="cpPrev()" disabled data-i18n="metro.prev">← Retour</button>
+                <span class="metro-counter" id="metro-counter">1 / 7</span>
+                <button type="button" class="metro-nav-btn primary" id="metro-next-btn" onclick="cpNext()" data-i18n="metro.next">Suivant →</button>
+                <button type="button" class="metro-nav-btn" id="metro-add-another-btn" onclick="cpAddActionLine()" style="display:none;margin-left:0.5rem;background:transparent;border:2px dashed var(--gold);color:var(--gold);font-weight:600"></button>
+            </div>
+
+            <!-- Metro Lines SVG container -->
+            <div class="metro-wizard" id="metro-wizard-lines">
+                <!-- Built dynamically by JS -->
+            </div>
+
+            
+
+        </div>
+    </div>
+
+    <!-- PROJECT DETAIL PAGE -->
+    

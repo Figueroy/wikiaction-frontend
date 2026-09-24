@@ -1,0 +1,67 @@
+<div class="page" id="page-engage">
+        <div class="form-container" style="max-width:500px;margin:2rem auto;padding:2rem">
+            <button type="button" onclick="history.back()" data-i18n="common.back" style="display:inline-flex;align-items:center;gap:0.4rem;background:none;border:1px solid var(--gray-light,#ccc);color:var(--gray);padding:0.4rem 1rem;border-radius:8px;font-size:0.9rem;cursor:pointer;margin-bottom:1rem">← Retour</button>
+            <h2 style="text-align:center;color:var(--gold-dark)" data-i18n="engage.title">Contrat d'engagement</h2>
+            <p style="text-align:center;color:var(--gray);margin-bottom:1.5rem" id="engage-action-title"></p>
+            <div id="engage-hier-banner" style="display:none;text-align:center;background:#e3f2fd;border:1px solid #bbdefb;border-radius:10px;padding:0.6rem 1rem;margin-bottom:1rem;font-size:0.85rem;color:#1565c0"></div>
+            <div id="engage-action-detail" style="background:var(--warm-2);border-radius:10px;padding:1rem;margin-bottom:1.5rem;border:1px solid #eee;font-size:0.9rem;display:none">
+                <div id="engage-action-content" style="white-space:pre-line;line-height:1.5;color:var(--dark)"></div>
+                <div style="margin-top:0.8rem;display:flex;gap:1rem;font-size:0.8rem;color:var(--gray)">
+                    <span id="engage-action-needed">Seuil : —</span>
+                    <span id="engage-action-signed">Engagés : —</span>
+                    <span id="engage-paid-badge" style="display:none;background:#e8f5e9;color:#2e7d32;padding:2px 10px;border-radius:10px;font-weight:700;font-size:0.78rem">💰 Rémunéré</span>
+                </div>
+                <div id="engage-unit-stepper" style="display:none;margin-top:1rem;padding:0.8rem;background:white;border-radius:10px;border:1px solid #eee;text-align:center">
+                    <div style="font-size:0.85rem;color:var(--gray);margin-bottom:0.5rem">Quantité souhaitée</div>
+                    <div style="display:flex;align-items:center;justify-content:center;gap:1rem">
+                        <button type="button" onclick="engageQtyChange(-1)" style="width:36px;height:36px;border-radius:50%;border:1px solid #ddd;background:white;font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center">−</button>
+                        <span id="engage-qty-display" style="font-size:1.4rem;font-weight:700;min-width:40px;text-align:center">1</span>
+                        <button type="button" onclick="engageQtyChange(1)" style="width:36px;height:36px;border-radius:50%;border:1px solid #ddd;background:white;font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center">+</button>
+                    </div>
+                    <div style="font-size:0.8rem;color:var(--gray);margin-top:0.3rem" id="engage-unit-label"></div>
+                </div>
+            </div>
+            <form id="engage-form" onsubmit="handleEngageSubmit(event)">
+                <div class="form-group">
+                    <label data-i18n="form.email-label">Votre courriel</label>
+                    <input type="email" id="engage-email" required  data-i18n-placeholder="form.email-placeholder" placeholder="exemple@courriel.com">
+                </div>
+                <div id="engage-address-group" class="form-group" style="display:none">
+                    <label data-i18n="engage.address-label">Votre adresse postale</label>
+                    <div style="position:relative">
+                        <input type="text" id="engage-address" autocomplete="off" data-i18n-placeholder="engage.address-placeholder" placeholder="Numéro, rue, ville, code postal">
+                        <div id="engage-address-suggestions" style="display:none;position:absolute;top:100%;left:0;right:0;background:white;border:1px solid #ddd;border-top:none;border-radius:0 0 8px 8px;max-height:200px;overflow-y:auto;z-index:100;box-shadow:0 4px 12px rgba(0,0,0,0.1)"></div>
+                    </div>
+                    <p style="font-size:0.75rem;color:var(--gray);margin-top:0.3rem" data-i18n="engage.address-hint">Requis car cette action se déroule à votre domicile</p>
+                </div>
+                <div id="engage-signup-fields" style="display:none">
+                    <div class="form-group">
+                        <label data-i18n="form.username-label">Pseudo</label>
+                        <input type="text" id="engage-username"  data-i18n-placeholder="form.username-placeholder" placeholder="Votre pseudo">
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="form.password-label">Mot de passe</label>
+                        <input type="password" id="engage-password"  data-i18n-placeholder="form.password-placeholder" placeholder="Choisissez un mot de passe">
+                    </div>
+                    <p style="font-size:0.8rem;color:var(--gray);text-align:center;margin-bottom:1rem" data-i18n="engage.signup-info">En vous engageant, un compte sera créé pour vous permettre de suivre vos projets.</p>
+                    <p style="font-size:0.8rem;color:var(--gray);text-align:center;margin-bottom:0.5rem" data-i18n="engage.unengage-info">Vous pouvez vous désengager à tout moment depuis votre tableau de bord.</p>
+                </div>
+                <div id="engage-info" style="display:none;background:var(--warm-2);padding:0.8rem;border-radius:8px;margin-bottom:1rem;font-size:0.9rem;color:var(--gray)">
+                    <p data-i18n="engage.email-notif">📧 Vous recevrez un courriel :</p>
+                    <ul style="margin:0.5rem 0 0 1.2rem">
+                        <li data-i18n="engage.notif-update">À chaque envoi de mise à jour du projet</li>
+                        <li data-i18n="engage.notif-confirm">De confirmation immédiat après votre engagement</li>
+                        <li data-i18n="engage.notif-threshold">Quand 50% et 95% du seuil seront atteints</li>
+                    </ul>
+                    <p style="margin-top:0.5rem;font-size:0.8rem" data-i18n="engage.unengage-reminder">Vous pourrez vous désengager à tout moment depuis votre tableau de bord.</p>
+                </div>
+                <div class="form-error" id="engage-error"></div>
+                <div style="display:flex;gap:0.5rem;justify-content:center;margin-top:1.5rem">
+                    <button type="submit" class="btn btn-primary" id="engage-submit-btn">Signer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MY ACCOUNT PAGE -->
+    

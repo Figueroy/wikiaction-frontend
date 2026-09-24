@@ -17,9 +17,17 @@ Frontend = Cloudflare Pages, source de vérité = ce dépôt GitHub. Le backend 
 src/
   index.html        # gabarit : HTML + CSS + JS restant, avec des marqueurs
   parts/            # domaines extraits — SOURCE SEULE, jamais déployée
-    i18n.js         # dictionnaires hi_TRANSLATIONS + TRANSLATIONS (~190 Ko)
+    i18n.js         # dictionnaires hi_TRANSLATIONS + TRANSLATIONS (191 Ko)
+    main.css        # contenu du premier bloc <style> (110 Ko)
+    js/
+      project-flow.js  # flux projet : assistant, détail, actions, QR (103 Ko, 31 fonctions)
   logo-w.png, robots.txt, sitemap.xml, manifest.json, _headers, _redirects, …
 ```
+
+État : `src/index.html` est passé de **834 Ko à 450 Ko**. Extractions faites avec preuve
+d'équivalence (empreinte de la sortie assemblée identique avant/après) :
+`i18n.js`, `main.css`, `project-flow.js`. Suite : les autres domaines JS (messagerie,
+admin, carte, bulles, statistiques) via `tools/wk-extract-slice.py`, un domaine à la fois.
 
 `src/index.html` peut contenir des marqueurs `@@INCLUDE:parts/fichier.js@@`. Le
 build les remplace par le contenu du fichier et écrit un **HTML autonome** : la

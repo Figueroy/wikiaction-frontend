@@ -1,0 +1,80 @@
+<div class="page" id="page-account">
+        <div class="section" style="max-width:1000px;margin:1.5rem auto;padding:0 1rem">
+            <div class="dashboard-tabs">
+                <button class="dashboard-tab-btn active-tab" onclick="switchDashTab('calendar')" id="dash-tab-calendar" data-i18n="dashboard.tab-calendar"><span class="tab-icon">📅</span> Calendrier</button>
+                <button class="dashboard-tab-btn" onclick="switchDashTab('projects')" id="dash-tab-projects" data-i18n="dashboard.tab-projects"><span class="tab-icon">📋</span> Mes projets</button>
+                <button class="dashboard-tab-btn" onclick="switchDashTab('actions')" id="dash-tab-actions" data-i18n="dashboard.tab-actions"><span class="tab-icon">⚡</span> Mes actions</button>
+                <button class="dashboard-tab-btn" onclick="viewMyProfile()" id="dash-tab-profile" data-i18n="dashboard.my-profile"><span class="tab-icon">👤</span> Mon profil</button>
+                <button class="dashboard-tab-btn" onclick="switchDashTab('settings')" id="dash-tab-settings" data-i18n="dashboard.my-account"><span class="tab-icon">⚙️</span> Mon compte</button>
+                <button class="dashboard-tab-btn" onclick="switchDashTab('messages')" id="dash-tab-messages"><span class="tab-icon">💬</span> <span data-i18n="dashboard.messages">Messages</span><span class="msg-tab-badge" id="msg-unread-total" style="display:none"></span></button>
+            </div>
+            <!-- TAB: Calendar -->
+            <div id="dash-content-calendar">
+
+                <h3 style="margin-bottom:0.8rem;color:var(--dark);border-bottom:2px solid var(--gold-light);padding-bottom:0.4rem" data-i18n="dashboard.calendar">Calendrier des engagements</h3>
+                <div id="my-calendar-list"><div class="loading"><div class="spinner"></div></div></div>
+            </div><!-- end dash-content-calendar -->
+
+            <!-- TAB: My Projects -->
+            <div id="dash-content-projects" style="display:none">
+                <h3 style="margin-bottom:0.8rem;color:var(--dark);border-bottom:2px solid var(--gold-light);padding-bottom:0.4rem" data-i18n="dashboard.my-projects">Mes projets créés</h3>
+                    <div style="display:flex;gap:0.3rem;margin-bottom:0.5rem;flex-wrap:wrap">
+                        <button onclick="loadMyProjects('date')" id="dash-sort-date" data-i18n="projects.sort-date" class="sort-btn active-sort">📅 Récents</button>
+                        <button onclick="loadMyProjects('size')" id="dash-sort-size" data-i18n="projects.sort-size" class="sort-btn">📏 Taille</button>
+                        <button onclick="loadMyProjects('engaged')" id="dash-sort-engaged" data-i18n="projects.sort-engaged" class="sort-btn">📈 Engagés</button>
+                        <button onclick="loadMyProjects('seuil')" id="dash-sort-seuil" data-i18n="projects.sort-seuil" class="sort-btn">🎯 Seuil</button>
+                        <button onclick="toggleDashLaunchedFilter(this)" id="dash-sort-launched" data-i18n="projects.sort-launched" class="sort-btn">🚀 Lancés</button>
+                    </div>
+                    <div style="display:flex;gap:0.3rem;margin-bottom:0.8rem;flex-wrap:wrap">
+                        <button onclick="setDashProjectScopeFilter('all')" id="dash-scope-all" class="scope-btn active-scope" data-i18n="home.scope-all">Tous</button>
+                        <button onclick="setDashProjectScopeFilter('local')" id="dash-scope-local" class="scope-btn" data-i18n="home.scope-local">Locaux</button>
+                        <button onclick="setDashProjectScopeFilter('regional')" id="dash-scope-regional" class="scope-btn" data-i18n="home.scope-regional">Régionaux</button>
+                        <button onclick="setDashProjectScopeFilter('national')" id="dash-scope-national" class="scope-btn" data-i18n="home.scope-national">Nationaux</button>
+                        <button onclick="setDashProjectScopeFilter('international')" id="dash-scope-international" class="scope-btn" data-i18n="home.scope-international">Internationaux</button>
+                        <button onclick="setDashProjectScopeFilter('mondiale')" id="dash-scope-mondiale" class="scope-btn" data-i18n="home.scope-mondiale">Mondiaux</button>
+                    </div>
+                    <div id="my-project-counter" style="text-align:center;color:var(--gray);font-size:0.85rem;margin-bottom:0.5rem"></div>
+                    <div id="my-projects-list"><div class="loading"><div class="spinner"></div></div></div>
+            </div><!-- end dash-content-projects -->
+
+            <!-- TAB: My Actions (engagements) -->
+            <div id="dash-content-actions" style="display:none">
+                <h3 style="margin-bottom:0.8rem;color:var(--dark);border-bottom:2px solid var(--gold-light);padding-bottom:0.4rem" data-i18n="dashboard.my-engagements">Mes engagements</h3>
+                <div id="my-engagements-list"><div class="loading"><div class="spinner"></div></div></div>
+            </div><!-- end dash-content-actions -->
+
+            <div id="dash-content-messages" style="display:none">
+                <div class="msg-container">
+                    <!-- Search -->
+                    <div class="msg-search-box">
+                        <input type="text" id="msg-search-input" data-i18n-placeholder="messages.search-placeholder" placeholder="Rechercher un utilisateur..." oninput="msgSearchUsers()">
+                    </div>
+                    <div id="msg-search-results" class="msg-search-results"></div>
+                    <!-- Conversations list -->
+                    <div id="msg-conversations-list" class="msg-conversation-list"></div>
+                    <!-- Chat view (hidden by default) -->
+                    <div id="msg-chat-view" style="display:none">
+                        <div class="msg-chat-header">
+                            <button class="msg-chat-back" onclick="msgCloseChat()">&#8592;</button>
+                            <div class="msg-conv-avatar" id="msg-chat-avatar"></div>
+                            <span class="msg-chat-name" id="msg-chat-name"></span>
+                        </div>
+                        <div class="msg-chat-body" id="msg-chat-body"></div>
+                        <div class="msg-chat-input">
+                            <input type="text" id="msg-input" data-i18n-placeholder="messages.input-placeholder" placeholder="Votre message..." onkeydown="if(event.key==='Enter')msgSend()">
+                            <button onclick="msgSend()" data-i18n="messages.send">Envoyer</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="dash-content-settings" style="display:none">
+                <h3 style="margin-bottom:0.8rem;color:var(--dark);border-bottom:2px solid var(--gold-light);padding-bottom:0.4rem" data-i18n="settings.title">Mon compte</h3>
+                <div id="settings-form-container">
+                    <div class="loading"><div class="spinner"></div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- FORUM PAGE -->
+    
