@@ -56,6 +56,22 @@ Reste à faire : les nouvelles langues (chinois, allemand, russe : du contenu à
 pas du développement). L'arabe demande en plus un chantier de mise en page RTL.
 Décision : pas de mention « cette page existe en X » — le sélecteur de langues suffit.
 
+### Poids : les dictionnaires sont chargés à la demande
+
+Le fichier servi n'embarque plus que la langue par défaut : les autres sont
+récupérées au moment où le visiteur les demande. **20 % de poids transféré en
+moins** (173 → 139 Ko compressés, mesuré avant/après) — pas « la moitié » : seul
+le poids *compressé* compte, et du texte répétitif se compresse bien.
+
+- `tools/wk-extract-dict.py` → `src/parts/dict/<lang>.<empreinte>.js` (le nom porte
+  l'empreinte du contenu : cache `immutable`, jamais de version périmée).
+- Le **français reste inline** : c'est le repli quand une clé manque, il ne doit
+  jamais dépendre du réseau.
+- `tools/wk-phase4-dict.py` branche le chargement (`chargerDictionnaire`), le
+  changement de langue et l'attente au démarrage.
+- Les dictionnaires sont désormais dans les fichiers déployés (`i18n/`) et donc
+  dans la détection de dérive.
+
 ## Structure de `src/` et inclusions (Phase 3)
 
 ```
