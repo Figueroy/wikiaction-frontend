@@ -61,6 +61,32 @@ def check_html(html, label='index.html'):
     return (len(problemes) == 0), problemes
 
 
+def check_functions(folder):
+    """Verifie le source des fonctions Pages. Retourne (ok, problemes).
+
+    Refuse la sequence `/*/`. Dans un commentaire, le `*/` FERME le bloc : le reste du
+    commentaire devient du code, avec un identifiant fantome. Le fichier reste
+    syntaxiquement valide — aucun controle de syntaxe ne le voit — mais Cloudflare
+    refuse de publier la fonction (« Uncaught ReferenceError: i18n is not defined »,
+    constate le 2026-09-24 en ecrivant la liste des routes dans un commentaire).
+    """
+    import os
+    problemes = []
+    base = os.path.join(folder, 'functions')
+    for dp, dn, fn in os.walk(base):
+        dn[:] = [d for d in dn if not d.startswith('.')]
+        for f in sorted(fn):
+            if not f.endswith('.js'):
+                continue
+            p = os.path.join(dp, f)
+            with open(p, encoding='utf-8', errors='ignore') as fh:
+                for i, ligne in enumerate(fh, 1):
+                    if '/*/' in ligne:
+                        problemes.append('%s:%d  sequence `/*/` -> %s'
+                                         % (os.path.relpath(p, folder), i, ligne.strip()[:64]))
+    return (len(problemes) == 0), problemes
+
+
 def check_folder(folder):
     """Verifie un dossier de deploiement (prod/, staging/). Retourne (ok, problemes)."""
     import os

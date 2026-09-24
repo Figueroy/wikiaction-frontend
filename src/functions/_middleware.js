@@ -11,13 +11,31 @@
  * <html lang>. L'application n'est PAS modifiee : elle se charge normalement
  * sur la meme adresse.
  *
- * ⛔ Les invocations sont restreintes aux fiches projet par `_routes.json` : le
- * reste du site reste servi en statique (les autres pages ne paient rien).
+ * ⛔ Les invocations sont restreintes par `_routes.json` : les fiches projet et les
+ * chemins de dictionnaire (adresses racines `/i18n/…` et adresses prefixees par la
+ * langue, `/<langue>/i18n/…`) — le reste du site reste servi en statique.
+ * ⛔ NE JAMAIS ecrire la sequence joker des routes dans un commentaire : le `*` suivi
+ * d'un `/` ferme le bloc, le reste du commentaire devient du CODE (un identifiant
+ * fantome), le fichier reste syntaxiquement valide et le deploiement est refuse par
+ * Cloudflare (« Uncaught ReferenceError », constate le 2026-09-24).
  * ⛔ Toute erreur retombe sur l'asset statique (`next()`), jamais sur une page
  * cassee. Les donnees viennent de `meta-projets.js`, genere au build — aucune
  * requete reseau sur le chemin critique.
  */
 import { PROJETS, LANGUES, LANGUE_DEFAUT } from './meta-projets.js';
+
+// ⛔ Regle des dictionnaires, DUPLIQUEE depuis `i18n/[[path]].js` (memes 8 lignes) :
+// un module partage refait echouer la publication de la fonction
+// (« Uncaught ReferenceError: i18n is not defined », constate le 2026-09-24).
+// Toute retouche ici doit etre reportee dans `i18n/[[path]].js`.
+const DICTIONNAIRE_ABSENT = {
+    status: 404,
+    headers: {
+        'content-type': 'text/plain; charset=utf-8',
+        'cache-control': 'no-store',
+        'x-robots-tag': 'noindex',
+    },
+};
 
 const LOCALES = {
     fr: 'fr_CA', en: 'en_US', es: 'es_ES', it: 'it_IT', hi: 'hi_IN',
@@ -53,6 +71,16 @@ export async function onRequest(context) {
     const { request, env, next } = context;
     try {
         const url = new URL(request.url);
+        // Dictionnaire prefixe par la langue (`/fr/i18n/...`) : aucune fonction de route
+        // n'existe pour ce chemin — une fonction Pages est routee par FICHIER, un motif
+        // de `_routes.json` ne peut que RESTREINDRE l'appel, jamais creer la route.
+        // C'est donc ici que le 404 d'un dictionnaire absent se joue pour ces adresses.
+        if (/^\/[a-z]{2}\/i18n\//.test(url.pathname)) {
+            const r = await next();
+            const t = (r.headers.get('content-type') || '').toLowerCase();
+            if (t.indexOf('javascript') !== -1) return r;
+            return new Response('dictionnaire introuvable\n', DICTIONNAIRE_ABSENT);
+        }
         // ⛔ Uniquement les adresses PREFIXEES : les anciennes adresses sans langue
         // doivent continuer a passer par les redirections 301 de `_redirects`.
         const m = url.pathname.match(/^\/([a-z]{2})\/projets\/([0-9a-fA-F-]{36})\/?$/);

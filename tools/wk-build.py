@@ -206,10 +206,14 @@ def editions_manuelles(manifeste):
 def controles():
     """Refuse de construire sur des controles casses (sur le HTML ASSEMBLE)."""
     sys.path.insert(0, os.path.join(ROOT, 'tools'))
-    from wk_invariants import check_html, report
+    from wk_invariants import check_functions, check_html, report
     assemble = contenu_attendu('index.html')
     ok, problemes = check_html(assemble, 'src (assemble)')
     if not report(ok, problemes, 'src'):
+        return False
+    # Le source des fonctions n'est pas dans le HTML assemble : controle a part.
+    ok, problemes = check_functions(os.path.join(ROOT, 'src'))
+    if not report(ok, problemes, 'src/functions'):
         return False
     from importlib import import_module
     mod = import_module('wk-check-inline-js')
