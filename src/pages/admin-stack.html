@@ -1,0 +1,42 @@
+        <style>
+            #page-admin-stack .st-wrap { max-width: 1080px; margin: 0 auto; padding: 32px 20px 80px; }
+            #page-admin-stack h1 { font-size: 26px; margin-bottom: 6px; }
+            #page-admin-stack .st-sub { color: var(--gray); font-size: 14px; margin-bottom: 22px; }
+            #page-admin-stack .st-grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-bottom: 22px; }
+            #page-admin-stack .st-carte { background: var(--light); border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow);
+                                          cursor: pointer; border: 2px solid transparent; text-align: left; font-family: inherit; }
+            #page-admin-stack .st-carte:hover { border-color: var(--gold-light); }
+            #page-admin-stack .st-carte.actif { border-color: var(--gold); }
+            #page-admin-stack .st-carte .st-ico { font-size: 20px; }
+            #page-admin-stack .st-carte .st-nom { font-weight: 700; font-size: 15px; margin: 6px 0 2px; color: var(--dark); }
+            #page-admin-stack .st-carte .st-cat { font-size: 11px; text-transform: uppercase; letter-spacing: .4px; color: var(--gray); }
+            #page-admin-stack .st-badge { display: inline-block; margin-top: 10px; font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 999px; }
+            #page-admin-stack .st-gratuit { background: #e8f6ee; color: #1e7a45; }
+            #page-admin-stack .st-payant { background: #fdecea; color: #b3261e; }
+            #page-admin-stack .st-fiche { background: var(--card-bg, #fff); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); margin-bottom: 26px; display: none; }
+            #page-admin-stack h2 { font-size: 17px; margin: 26px 0 12px; }
+            #page-admin-stack h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .5px; color: var(--gold-dark); margin: 14px 0 6px; }
+            #page-admin-stack p, #page-admin-stack li { font-size: 14px; line-height: 1.6; }
+            #page-admin-stack .st-flux { background: var(--light); border-radius: var(--radius); padding: 6px 0; box-shadow: var(--shadow); }
+            #page-admin-stack .st-ligne { display: flex; gap: 10px; align-items: baseline; padding: 10px 16px; border-bottom: 1px solid #f2e8db; font-size: 13px; }
+            #page-admin-stack .st-ligne:last-child { border-bottom: 0; }
+            #page-admin-stack .st-de { font-weight: 700; color: var(--dark); min-width: 150px; }
+            #page-admin-stack .st-fleche { color: var(--gold-dark); }
+            #page-admin-stack .st-couts { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+            #page-admin-stack .st-bloc { background: var(--light); border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow); }
+            #page-admin-stack .st-panne { background: var(--light); border-radius: var(--radius); padding: 12px 16px; box-shadow: var(--shadow); margin-bottom: 8px; font-size: 13px; }
+            #page-admin-stack .st-retour { display: inline-block; margin-bottom: 14px; color: var(--gold-dark); text-decoration: none; font-weight: 600; font-size: 13px; }
+        </style>
+        <div class="st-wrap">
+            <a class="st-retour" href="/admin" id="st-retour-lien">← Retour au tableau de bord</a>
+            <h1>Comment le site est construit</h1>
+            <div class="st-sub" id="st-resume">Chargement…</div>
+            <div class="st-grille" id="st-cartes"></div>
+            <div class="st-fiche" id="st-fiche"></div>
+            <h2>Le trajet d'une visite</h2>
+            <div class="st-flux" id="st-flux"></div>
+            <h2>Ce que ça coûte</h2>
+            <div class="st-couts" id="st-couts"></div>
+            <h2>Si un service tombe</h2>
+            <div id="st-pannes"></div>
+        </div>

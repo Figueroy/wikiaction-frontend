@@ -475,6 +475,10 @@ document.addEventListener('click', function(e) {
                     document.head.appendChild(m);
                 }
             } catch (e) {}
+            pageInterneCharger('admin-stack', 'page-admin-stack', initAdminStackPageRendre);
+        }
+
+        function initAdminStackPageRendre() {
             var cle = admKey();
             if (!cle) {
                 document.getElementById('st-resume').innerHTML =

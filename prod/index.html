@@ -2468,7 +2468,7 @@ body.dark-theme .metro-tag-pill { background:#5a4a20; }
     <!-- PROJECTS LIST PAGE -->
     <div class="page" id="page-projects">
         <div class="section">
-            <div style="display:flex;align-items:center;justify-content:center;gap:0.6rem;flex-wrap:wrap;margin-bottom:0.3rem"><h2 class="section-title" data-i18n="projects.title" style="margin-bottom:0">Projets collectifs</h2><button onclick="showWorldMap()" id="btn-world-map" class="sort-btn" style="border-color:var(--gold);color:var(--gold-dark);margin:0;padding:0.3rem 0.7rem;font-size:0.85rem" data-i18n="projects.map-btn">ðºï¸ Carte</button><button onclick="navigate('search-actions')" data-i18n="projects.search-actions" class="sort-btn" style="border-color:#28a745;color:#155724;margin:0;padding:0.3rem 0.7rem;font-size:0.85rem;background:#d4edda">🔍 Recherche par action</button></div>
+            <div style="display:flex;align-items:center;justify-content:center;gap:0.6rem;flex-wrap:wrap;margin-bottom:0.3rem"><h2 class="section-title" data-i18n="projects.title" style="margin-bottom:0">Projets collectifs</h2><button onclick="showWorldMap()" id="btn-world-map" class="sort-btn" style="border-color:var(--gold);color:var(--gold-dark);margin:0;padding:0.3rem 0.7rem;font-size:0.85rem" data-i18n="projects.map-btn">🗺️ Carte</button><button onclick="navigate('search-actions')" data-i18n="projects.search-actions" class="sort-btn" style="border-color:#28a745;color:#155724;margin:0;padding:0.3rem 0.7rem;font-size:0.85rem;background:#d4edda">🔍 Recherche par action</button></div>
             <p class="section-subtitle" data-i18n="projects.subtitle">Explorez les projets en cours et engagez-vous</p>
 
             <div id="projects-header"></div>
@@ -2995,8 +2995,9 @@ body.dark-theme .metro-tag-pill { background:#5a4a20; }
                 <ul class="about-list">
                     <li data-i18n="about.data-item1">Nom d'utilisateur et adresse courriel (lors de l'inscription)</li>
                     <li data-i18n="about.data-item2">Projets créés, actions rejointes et engagements pris sur la plateforme</li>
-                    <li data-i18n="about.data-item3">Données de navigation (pages visitées, interactions) via des témoins (cookies) essentiels</li>
+                    <li data-i18n="about.data-item3">Préférences conservées dans votre navigateur (session, langue, thème) — aucun témoin de navigation, voir la section 7</li>
                     <li data-i18n="about.data-item4">Adresse postale — uniquement pour les projets dont l'action se déroule à domicile, conformément aux exigences de l'engagement</li>
+                    <li data-i18n="about.data-item5">Données de connexion : adresse IP, date et heure, moyen d'authentification utilisé (mot de passe ou lien courriel) et type d'appareil — pour la sécurité du compte et la prévention des abus. L'adresse IP ne donne qu'une localisation approximative (ville ou région), jamais une position exacte</li>
                 </ul>
 
                 <h3 data-i18n="about.purposes">3. Finalités de la collecte</h3>
@@ -3019,29 +3020,31 @@ body.dark-theme .metro-tag-pill { background:#5a4a20; }
                     <li data-i18n="about.right3"><strong>Droit au retrait du consentement :</strong> vous pouvez supprimer votre compte et toutes vos données à tout moment</li>
                     <li data-i18n="about.right4"><strong>Droit à la portabilité :</strong> sur demande, nous vous fournirons une copie de vos données dans un format structuré</li>
                     <li data-i18n="about.right5"><strong>Droit de porter plainte :</strong> vous pouvez déposer une plainte auprès de la Commission d'accès à l'information du Québec</li>
+                    <li data-i18n="about.right6"><strong>Droit d'opposition et de limitation (RGPD) :</strong> vous pouvez vous opposer à un traitement ou en demander la limitation en écrivant à privacy@wikiaction.org</li>
+                    <li data-i18n="about.right7"><strong>Droit de saisir une autorité de contrôle (RGPD) :</strong> vous pouvez saisir l'autorité de protection des données de votre pays de résidence dans l'Union européenne</li>
                 </ul>
 
                 <h3 data-i18n="about.security">6. Mesures de sécurité</h3>
                 <p data-i18n="about.security-desc">Nous mettons en œuvre des mesures techniques et organisationnelles appropriées pour protéger vos renseignements personnels contre la perte, le vol, l'accès non autorisé, la divulgation, la copie, l'utilisation ou la modification non autorisée. Ces mesures incluent le chiffrement des données en transit (HTTPS), le hachage des mots de passe, et l'accès restreint aux données aux seuls administrateurs autorisés.</p>
 
-                <h3 data-i18n="about.cookies">7. Témoins de navigation (cookies)</h3>
-                <p data-i18n="about.cookies-desc">Wikiaction.org utilise uniquement des témoins de session essentiels au fonctionnement de la plateforme :</p>
+                <h3 data-i18n="about.cookies">7. Témoins et stockage local</h3>
+                <p data-i18n="about.cookies-desc">Wikiaction.org ne dépose aucun témoin de navigation (cookie) sur votre appareil. La session, la langue et le thème sont conservés dans le stockage local de votre navigateur — des données qui restent sur votre appareil et ne sont transmises à personne :</p>
                 <ul class="about-list">
-                    <li data-i18n="about.cookie1"><strong>Témoin de session :</strong> nécessaire pour maintenir votre connexion (jeton JWT stocké localement)</li>
+                    <li data-i18n="about.cookie1"><strong>Session :</strong> jeton d'authentification conservé dans le stockage local du navigateur, nécessaire pour rester connecté</li>
                     <li data-i18n="about.cookie2"><strong>Préférences linguistiques :</strong> mémorisation de votre langue d'affichage (stockage local)</li>
                     <li data-i18n="about.cookie3"><strong>Préférence de thème :</strong> mémorisation du mode clair/sombre (stockage local)</li>
                 </ul>
                 <p data-i18n="about.cookies-no-tracking">Nous n'utilisons aucun témoin de pistage, témoin publicitaire, ni outil d'analyse tiers. Aucune donnée n'est partagée avec des régies publicitaires ou des courtiers de données.</p>
 
                 <h3 data-i18n="about.retention">8. Conservation des données</h3>
-                <p data-i18n="about.retention-desc">Vos renseignements personnels sont conservés aussi longtemps que votre compte est actif. Si vous supprimez votre compte, toutes vos données personnelles sont supprimées de nos systèmes dans un délai de 30 jours. Les contributions anonymisées aux projets (engagements, commentaires) peuvent être conservées pour l'intégrité des projets collectifs.</p>
+                <p data-i18n="about.retention-desc">Vos renseignements personnels sont conservés aussi longtemps que votre compte est actif. Si vous supprimez votre compte, toutes vos données personnelles sont supprimées de nos systèmes dans un délai de 30 jours. Les contributions anonymisées aux projets (engagements, commentaires) peuvent être conservées pour l'intégrité des projets collectifs. Les journaux de connexion (adresse IP et métadonnées) sont conservés pour une durée limitée, le temps nécessaire à la sécurité du service, puis supprimés.</p>
 
                 <h3 data-i18n="about.breach">9. Incident de confidentialité</h3>
                 <p data-i18n="about.breach-desc">En cas d'incident de confidentialité présentant un risque de préjudice sérieux, nous aviserons les personnes concernées et la Commission d'accès à l'information dans les meilleurs délais, conformément à la Loi 25.</p>
 
                 <h3 data-i18n="about.updates">10. Mise à jour de la politique</h3>
                 <p data-i18n="about.updates-desc">Cette politique de confidentialité peut être mise à jour périodiquement. La date de dernière modification sera indiquée ci-dessous. Nous vous informerons de tout changement important par courriel ou via un avis sur la plateforme.</p>
-                <p class="about-last-updated"><span data-i18n="about.last-updated">Dernière mise à jour :</span> 10 août 2026</p>
+                <p class="about-last-updated"><span data-i18n="about.last-updated">Dernière mise à jour :</span> 24 septembre 2026</p>
             </div>
 
             <div class="about-section">
@@ -3056,105 +3059,7 @@ body.dark-theme .metro-tag-pill { background:#5a4a20; }
     </div>
 
     <!-- PUBLIC PROFILE PAGE -->
-    <div class="page" id="page-admin">
-        <style>
-            #page-admin .adm-wrap { max-width: 1080px; margin: 0 auto; padding: 32px 20px 80px; }
-            #page-admin h1 { font-size: 26px; margin-bottom: 6px; }
-            #page-admin .adm-sub { color: var(--gray); margin-bottom: 24px; font-size: 14px; }
-            #page-admin .adm-gate { max-width: 470px; margin: 40px auto; background: var(--light); border-radius: var(--radius); padding: 26px; box-shadow: var(--shadow); }
-            #page-admin .adm-gate input { width: 100%; padding: 12px 14px; border: 1px solid #e6d9c9; border-radius: 10px; font-size: 14px; margin: 14px 0; font-family: inherit; }
-            #page-admin .adm-btn { background: var(--gold); color: #fff; border: 0; border-radius: 10px; padding: 12px 18px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; }
-            #page-admin .adm-btn:hover { background: var(--gold-dark); }
-            #page-admin .adm-err { color: var(--danger); font-size: 13px; margin-top: 10px; min-height: 18px; }
-            #page-admin .adm-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin-bottom: 26px; }
-            #page-admin .adm-card { background: var(--light); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }
-            #page-admin .adm-card .n { font-size: 25px; font-weight: 700; color: var(--dark); }
-            #page-admin .adm-card .l { font-size: 11px; color: var(--gray); text-transform: uppercase; letter-spacing: .4px; margin-top: 4px; }
-            #page-admin table { width: 100%; border-collapse: collapse; background: var(--light); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
-            #page-admin th, #page-admin td { text-align: left; padding: 11px 14px; font-size: 13px; border-bottom: 1px solid #f2e8db; }
-            #page-admin th { background: var(--warm-2); color: var(--dark-2); font-size: 11px; text-transform: uppercase; letter-spacing: .3px; }
-            #page-admin tr:last-child td { border-bottom: 0; }
-            #page-admin .adm-tag { background: var(--gold-light); color: var(--gold-dark); border-radius: 999px; padding: 2px 9px; font-size: 11px; font-weight: 600; }
-            #page-admin h2 { font-size: 17px; margin: 26px 0 12px; }
-            #page-admin .adm-foot { font-size: 12px; color: var(--gray); margin-top: 16px; }
-            #page-admin .adm-lien { color: var(--gold-dark); text-decoration: none; font-weight: 600; cursor: pointer; }
-            #page-admin .adm-lien:hover { text-decoration: underline; }
-            #page-admin tr.adm-det td { background: var(--warm-2); padding: 0 14px 10px; }
-            #page-admin tr.adm-det table { box-shadow: none; border-radius: 8px; }
-        </style>
-        <div class="adm-wrap">
-            <h1>Tableau de bord</h1>
-            <div class="adm-sub">Page interne, non référencée et non liée depuis le site. Accès protégé par clé. <a href="/admin/stack" style="color:var(--gold-dark);font-weight:600">Voir comment le site est construit →</a></div>
-
-            <div class="adm-gate" id="adm-gate">
-                <strong>Clé d'administration</strong>
-                <input type="password" id="adm-key-input" placeholder="wk-xxxxx-xxxxx-xxxxx-xxxxx-xxxxx" autocomplete="off">
-                <button class="adm-btn" id="adm-open-btn">Ouvrir</button>
-                <div class="adm-err" id="adm-gate-err"></div>
-            </div>
-
-            <div id="adm-content" style="display:none">
-                <div class="adm-cards" id="adm-cards"><div class="adm-card"><div class="n">…</div><div class="l">chargement</div></div></div>
-                <h2>Inscriptions réelles</h2>
-                <div id="adm-users"></div>
-                <h2>Adresses IP des connexions</h2>
-                <div id="adm-ips"></div>
-                <h2 style="display:flex;align-items:center;gap:12px">Comptes marqués bot
-                    <button class="adm-btn" id="adm-bots-toggle" style="padding:6px 12px;font-size:12px">afficher la liste</button>
-                </h2>
-                <div id="adm-bots" style="display:none"></div>
-                <h2>Projets, actions, engagements</h2>
-                <div id="adm-more"></div>
-                <div class="adm-foot" id="adm-foot"></div>
-                <button class="adm-btn" id="adm-forget-btn" style="margin-top:18px;background:#8c7b6b">Oublier la clé sur cet appareil</button>
-            </div>
-        </div>
-    </div>
-    <div class="page" id="page-admin-stack">
-        <style>
-            #page-admin-stack .st-wrap { max-width: 1080px; margin: 0 auto; padding: 32px 20px 80px; }
-            #page-admin-stack h1 { font-size: 26px; margin-bottom: 6px; }
-            #page-admin-stack .st-sub { color: var(--gray); font-size: 14px; margin-bottom: 22px; }
-            #page-admin-stack .st-grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-bottom: 22px; }
-            #page-admin-stack .st-carte { background: var(--light); border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow);
-                                          cursor: pointer; border: 2px solid transparent; text-align: left; font-family: inherit; }
-            #page-admin-stack .st-carte:hover { border-color: var(--gold-light); }
-            #page-admin-stack .st-carte.actif { border-color: var(--gold); }
-            #page-admin-stack .st-carte .st-ico { font-size: 20px; }
-            #page-admin-stack .st-carte .st-nom { font-weight: 700; font-size: 15px; margin: 6px 0 2px; color: var(--dark); }
-            #page-admin-stack .st-carte .st-cat { font-size: 11px; text-transform: uppercase; letter-spacing: .4px; color: var(--gray); }
-            #page-admin-stack .st-badge { display: inline-block; margin-top: 10px; font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 999px; }
-            #page-admin-stack .st-gratuit { background: #e8f6ee; color: #1e7a45; }
-            #page-admin-stack .st-payant { background: #fdecea; color: #b3261e; }
-            #page-admin-stack .st-fiche { background: var(--card-bg, #fff); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); margin-bottom: 26px; display: none; }
-            #page-admin-stack h2 { font-size: 17px; margin: 26px 0 12px; }
-            #page-admin-stack h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .5px; color: var(--gold-dark); margin: 14px 0 6px; }
-            #page-admin-stack p, #page-admin-stack li { font-size: 14px; line-height: 1.6; }
-            #page-admin-stack .st-flux { background: var(--light); border-radius: var(--radius); padding: 6px 0; box-shadow: var(--shadow); }
-            #page-admin-stack .st-ligne { display: flex; gap: 10px; align-items: baseline; padding: 10px 16px; border-bottom: 1px solid #f2e8db; font-size: 13px; }
-            #page-admin-stack .st-ligne:last-child { border-bottom: 0; }
-            #page-admin-stack .st-de { font-weight: 700; color: var(--dark); min-width: 150px; }
-            #page-admin-stack .st-fleche { color: var(--gold-dark); }
-            #page-admin-stack .st-couts { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
-            #page-admin-stack .st-bloc { background: var(--light); border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow); }
-            #page-admin-stack .st-panne { background: var(--light); border-radius: var(--radius); padding: 12px 16px; box-shadow: var(--shadow); margin-bottom: 8px; font-size: 13px; }
-            #page-admin-stack .st-retour { display: inline-block; margin-bottom: 14px; color: var(--gold-dark); text-decoration: none; font-weight: 600; font-size: 13px; }
-        </style>
-        <div class="st-wrap">
-            <a class="st-retour" href="/admin" id="st-retour-lien">← Retour au tableau de bord</a>
-            <h1>Comment le site est construit</h1>
-            <div class="st-sub" id="st-resume">Chargement…</div>
-            <div class="st-grille" id="st-cartes"></div>
-            <div class="st-fiche" id="st-fiche"></div>
-            <h2>Le trajet d'une visite</h2>
-            <div class="st-flux" id="st-flux"></div>
-            <h2>Ce que ça coûte</h2>
-            <div class="st-couts" id="st-couts"></div>
-            <h2>Si un service tombe</h2>
-            <div id="st-pannes"></div>
-        </div>
-    </div>
-    <div class="page" id="page-profile">
+    <div class="page" id="page-admin"></div><div class="page" id="page-admin-stack"></div><div class="page" id="page-profile">
         <div class="section" style="max-width:1000px;margin:1.5rem auto;padding:0 1rem">
             <div class="dashboard-tabs" id="profile-tabs-bar">
                 <button class="dashboard-tab-btn" href="/account" onclick="event.preventDefault();navigate('account');switchDashTab('calendar')" id="profile-tab-calendar" data-i18n="dashboard.tab-calendar"><span class="tab-icon">📅</span> Calendrier</button>
@@ -3325,7 +3230,7 @@ document.addEventListener('click', function(e) {
         // Les langues autres que la langue par defaut ne sont PLUS dans le fichier
         // servi : elles sont chargees au besoin. Mesure : 25% du poids transfere
         // en moins. Le francais reste embarque car c'est le repli de `t()`.
-        const DICT_URLS = {"en": "/i18n/en.4e94a33a.js", "es": "/i18n/es.a13bc935.js", "hi": "/i18n/hi.2ac448e6.js", "it": "/i18n/it.e482b70b.js"};
+        const DICT_URLS = {"en": "/i18n/en.0046abf6.js", "es": "/i18n/es.fc80300f.js", "hi": "/i18n/hi.89ed9d76.js", "it": "/i18n/it.2ff7d3e1.js"};
         const DICTS_EN_ECHEC = {};
         window.__DICT_URLS = DICT_URLS;
 
@@ -3428,7 +3333,7 @@ document.addEventListener('click', function(e) {
                 'about.step3': '<strong>Mobilisez</strong> — les citoyens s\'engagent sur les actions qui les intéressent',
                 'about.step4': '<strong>Lancez-vous</strong> — dès que les seuils sont atteints, le projet est lancé et les actions débutent',
                 'about.privacy-title': 'Politique de confidentialité',
-                'about.law-ref': 'Conformément à la Loi 25 du Québec (Loi modernisant des dispositions législatives en matière de protection des renseignements personnels)',
+                'about.law-ref': 'Conformément à la Loi 25 du Québec (Loi modernisant des dispositions législatives en matière de protection des renseignements personnels) et, pour les personnes situées dans l\'Union européenne, au Règlement général sur la protection des données (RGPD).',
                 'about.responsible': '1. Responsable de la protection des renseignements personnels',
                 'about.responsible-desc': 'Wikiaction.org est exploité par son créateur, qui est le responsable de la protection des renseignements personnels. Pour toute question :',
                 'about.contact-email': 'Courriel : privacy@wikiaction.org',
@@ -3436,8 +3341,9 @@ document.addEventListener('click', function(e) {
                 'about.data-collected-desc': 'Nous collectons uniquement les renseignements nécessaires au fonctionnement de la plateforme :',
                 'about.data-item1': 'Nom d\'utilisateur et adresse courriel (lors de l\'inscription)',
                 'about.data-item2': 'Projets créés, actions rejointes et engagements pris sur la plateforme',
-                'about.data-item3': 'Données de navigation (pages visitées, interactions) via des témoins (cookies) essentiels',
+                'about.data-item3': 'Préférences conservées dans votre navigateur (session, langue, thème) — aucun témoin de navigation, voir la section 7',
                 'about.data-item4': 'Adresse postale — uniquement pour les projets dont l\'action se déroule à domicile',
+                'about.data-item5': 'Données de connexion : adresse IP, date et heure, moyen d\'authentification utilisé (mot de passe ou lien courriel) et type d\'appareil — pour la sécurité du compte et la prévention des abus. L\'adresse IP ne donne qu\'une localisation approximative (ville ou région), jamais une position exacte',
                 'about.purposes': '3. Finalités de la collecte',
                 'about.purposes-desc': 'Vos renseignements personnels sont utilisés exclusivement pour :',
                 'about.purpose1': 'Permettre le fonctionnement de la plateforme (création de projets, engagements, suivi)',
@@ -3446,23 +3352,25 @@ document.addEventListener('click', function(e) {
                 'about.purpose4': 'Vous contacter par courriel pour les communications essentielles liées à vos projets',
                 'about.consent': '4. Consentement',
                 'about.consent-desc': 'En créant un compte sur Wikiaction.org, vous consentez à la collecte et à l\'utilisation de vos renseignements personnels tel que décrit dans cette politique. Vous pouvez retirer votre consentement à tout moment en supprimant votre compte.',
-                'about.rights': '5. Vos droits',
-                'about.rights-desc': 'Conformément à la Loi 25, vous disposez des droits suivants :',
+                'about.rights': '5. Vos droits (Loi 25 et RGPD)',
+                'about.rights-desc': 'Conformément à la Loi 25 (Québec) et, pour les personnes situées dans l\'Union européenne, au RGPD, vous disposez des droits suivants :',
                 'about.right1': '<strong>Droit d\'accès :</strong> vous pouvez consulter tous les renseignements personnels que nous détenons à votre sujet via votre tableau de bord',
                 'about.right2': '<strong>Droit de rectification :</strong> vous pouvez modifier vos informations directement depuis votre compte',
                 'about.right3': '<strong>Droit au retrait du consentement :</strong> vous pouvez supprimer votre compte et toutes vos données à tout moment',
                 'about.right4': '<strong>Droit à la portabilité :</strong> sur demande, nous vous fournirons une copie de vos données dans un format structuré',
                 'about.right5': '<strong>Droit de porter plainte :</strong> vous pouvez déposer une plainte auprès de la Commission d\'accès à l\'information du Québec',
+                'about.right6': '<strong>Droit d\'opposition et de limitation (RGPD) :</strong> vous pouvez vous opposer à un traitement ou en demander la limitation en écrivant à privacy@wikiaction.org',
+                'about.right7': '<strong>Droit de saisir une autorité de contrôle (RGPD) :</strong> vous pouvez saisir l\'autorité de protection des données de votre pays de résidence dans l\'Union européenne',
                 'about.security': '6. Mesures de sécurité',
                 'about.security-desc': 'Nous mettons en œuvre des mesures techniques et organisationnelles appropriées pour protéger vos renseignements personnels contre la perte, le vol, l\'accès non autorisé, la divulgation ou la modification non autorisée.',
-                'about.cookies': '7. Témoins de navigation (cookies)',
-                'about.cookies-desc': 'Wikiaction.org utilise uniquement des témoins de session essentiels au fonctionnement de la plateforme :',
-                'about.cookie1': '<strong>Témoin de session :</strong> nécessaire pour maintenir votre connexion (jeton JWT stocké localement)',
+                'about.cookies': '7. Témoins et stockage local',
+                'about.cookies-desc': 'Wikiaction.org ne dépose aucun témoin de navigation (cookie) sur votre appareil. La session, la langue et le thème sont conservés dans le stockage local de votre navigateur — des données qui restent sur votre appareil et ne sont transmises à personne :',
+                'about.cookie1': '<strong>Session :</strong> jeton d\'authentification conservé dans le stockage local du navigateur, nécessaire pour rester connecté',
                 'about.cookie2': '<strong>Préférences linguistiques :</strong> mémorisation de votre langue d\'affichage (stockage local)',
                 'about.cookie3': '<strong>Préférence de thème :</strong> mémorisation du mode clair/sombre (stockage local)',
                 'about.cookies-no-tracking': 'Nous n\'utilisons aucun témoin de pistage, témoin publicitaire, ni outil d\'analyse tiers. Aucune donnée n\'est partagée avec des régies publicitaires ou des courtiers de données.',
                 'about.retention': '8. Conservation des données',
-                'about.retention-desc': 'Vos renseignements personnels sont conservés aussi longtemps que votre compte est actif. Si vous supprimez votre compte, toutes vos données personnelles sont supprimées de nos systèmes dans un délai de 30 jours.',
+                'about.retention-desc': 'Vos renseignements personnels sont conservés aussi longtemps que votre compte est actif. Si vous supprimez votre compte, toutes vos données personnelles sont supprimées de nos systèmes dans un délai de 30 jours. Les contributions anonymisées aux projets (engagements, commentaires) peuvent être conservées pour l\'intégrité des projets collectifs. Les journaux de connexion (adresse IP et métadonnées) sont conservés pour une durée limitée, le temps nécessaire à la sécurité du service, puis supprimés.',
                 'about.breach': '9. Incident de confidentialité',
                 'about.breach-desc': 'En cas d\'incident de confidentialité présentant un risque de préjudice sérieux, nous aviserons les personnes concernées et la Commission d\'accès à l\'information dans les meilleurs délais.',
                 'about.updates': '10. Mise à jour de la politique',
@@ -4037,6 +3945,47 @@ document.addEventListener('click', function(e) {
         // ---------- Tableau de bord interne (/admin) ----------
         var ADM_STORAGE_KEY = 'wikiaction_admin_key';
 
+        // ---------- Pages internes chargees a la demande ----------
+        // Le tableau de bord (/admin) et « Comment le site est construit »
+        // (/admin/stack) ne sont PLUS dans le HTML public : leur texte n'a
+        // aucune raison d'etre servi a tous les visiteurs ni d'etre indexe.
+        // Il est recupere a l'ouverture de la route, puis garde en memoire.
+        var _pageInterneCache = {};
+        var PAGES_INTERNES = { 'admin': 'pages/admin.html', 'admin-stack': 'pages/admin-stack.html' };
+        var PAGES_INTERNES_TEMOIN = { 'admin': 'adm-wrap', 'admin-stack': 'st-wrap' };
+
+        function pageInterneCharger(cle, conteneurId, rendre) {
+            var el = document.getElementById(conteneurId);
+            if (!el || !PAGES_INTERNES[cle]) return;
+            var etat = el.getAttribute('data-page-interne');
+            if (etat === 'chargee') { rendre(); return; }
+            if (etat === 'chargement') return;
+            el.setAttribute('data-page-interne', 'chargement');
+            var _b = (typeof basePath !== 'undefined' && basePath) || '';
+            var poser = function (texte) {
+                el.innerHTML = texte;
+                el.setAttribute('data-page-interne', 'chargee');
+                rendre();
+            };
+            if (_pageInterneCache[cle]) { poser(_pageInterneCache[cle]); return; }
+            fetch(_b + '/' + PAGES_INTERNES[cle], { credentials: 'omit' })
+                .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+                .then(function (t) {
+                    // Garde-fou : ne jamais injecter autre chose que la page attendue
+                    // (une coquille SPA servie par le fallback ne doit pas passer).
+                    if (t.indexOf(PAGES_INTERNES_TEMOIN[cle]) === -1) throw new Error('contenu inattendu');
+                    _pageInterneCache[cle] = t;
+                    poser(t);
+                })
+                .catch(function (e) {
+                    el.removeAttribute('data-page-interne');
+                    el.innerHTML = '<div style="max-width:760px;margin:2rem auto;padding:0 1.5rem">' +
+                        '<h1 style="font-size:22px">Contenu indisponible</h1>' +
+                        '<p style="color:var(--gray)">Cette page interne n\'a pas pu etre chargee (' +
+                        admEsc(e && e.message ? e.message : e) + ').</p></div>';
+                });
+        }
+
         function admKey() { try { return localStorage.getItem(ADM_STORAGE_KEY) || ''; } catch (e) { return ''; } }
         function admEsc(s) {
             return String(s === null || s === undefined ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -4088,6 +4037,10 @@ document.addEventListener('click', function(e) {
                     document.head.appendChild(m);
                 }
             } catch (e) {}
+            pageInterneCharger('admin', 'page-admin', initAdminPageRendre);
+        }
+
+        function initAdminPageRendre() {
             var gate = document.getElementById('adm-gate');
             var content = document.getElementById('adm-content');
             var key = admKey();
@@ -4303,6 +4256,10 @@ document.addEventListener('click', function(e) {
                     document.head.appendChild(m);
                 }
             } catch (e) {}
+            pageInterneCharger('admin-stack', 'page-admin-stack', initAdminStackPageRendre);
+        }
+
+        function initAdminStackPageRendre() {
             var cle = admKey();
             if (!cle) {
                 document.getElementById('st-resume').innerHTML =

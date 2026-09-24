@@ -1,0 +1,52 @@
+        <style>
+            #page-admin .adm-wrap { max-width: 1080px; margin: 0 auto; padding: 32px 20px 80px; }
+            #page-admin h1 { font-size: 26px; margin-bottom: 6px; }
+            #page-admin .adm-sub { color: var(--gray); margin-bottom: 24px; font-size: 14px; }
+            #page-admin .adm-gate { max-width: 470px; margin: 40px auto; background: var(--light); border-radius: var(--radius); padding: 26px; box-shadow: var(--shadow); }
+            #page-admin .adm-gate input { width: 100%; padding: 12px 14px; border: 1px solid #e6d9c9; border-radius: 10px; font-size: 14px; margin: 14px 0; font-family: inherit; }
+            #page-admin .adm-btn { background: var(--gold); color: #fff; border: 0; border-radius: 10px; padding: 12px 18px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; }
+            #page-admin .adm-btn:hover { background: var(--gold-dark); }
+            #page-admin .adm-err { color: var(--danger); font-size: 13px; margin-top: 10px; min-height: 18px; }
+            #page-admin .adm-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin-bottom: 26px; }
+            #page-admin .adm-card { background: var(--light); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }
+            #page-admin .adm-card .n { font-size: 25px; font-weight: 700; color: var(--dark); }
+            #page-admin .adm-card .l { font-size: 11px; color: var(--gray); text-transform: uppercase; letter-spacing: .4px; margin-top: 4px; }
+            #page-admin table { width: 100%; border-collapse: collapse; background: var(--light); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+            #page-admin th, #page-admin td { text-align: left; padding: 11px 14px; font-size: 13px; border-bottom: 1px solid #f2e8db; }
+            #page-admin th { background: var(--warm-2); color: var(--dark-2); font-size: 11px; text-transform: uppercase; letter-spacing: .3px; }
+            #page-admin tr:last-child td { border-bottom: 0; }
+            #page-admin .adm-tag { background: var(--gold-light); color: var(--gold-dark); border-radius: 999px; padding: 2px 9px; font-size: 11px; font-weight: 600; }
+            #page-admin h2 { font-size: 17px; margin: 26px 0 12px; }
+            #page-admin .adm-foot { font-size: 12px; color: var(--gray); margin-top: 16px; }
+            #page-admin .adm-lien { color: var(--gold-dark); text-decoration: none; font-weight: 600; cursor: pointer; }
+            #page-admin .adm-lien:hover { text-decoration: underline; }
+            #page-admin tr.adm-det td { background: var(--warm-2); padding: 0 14px 10px; }
+            #page-admin tr.adm-det table { box-shadow: none; border-radius: 8px; }
+        </style>
+        <div class="adm-wrap">
+            <h1>Tableau de bord</h1>
+            <div class="adm-sub">Page interne, non référencée et non liée depuis le site. Accès protégé par clé. <a href="/admin/stack" style="color:var(--gold-dark);font-weight:600">Voir comment le site est construit →</a></div>
+
+            <div class="adm-gate" id="adm-gate">
+                <strong>Clé d'administration</strong>
+                <input type="password" id="adm-key-input" placeholder="wk-xxxxx-xxxxx-xxxxx-xxxxx-xxxxx" autocomplete="off">
+                <button class="adm-btn" id="adm-open-btn">Ouvrir</button>
+                <div class="adm-err" id="adm-gate-err"></div>
+            </div>
+
+            <div id="adm-content" style="display:none">
+                <div class="adm-cards" id="adm-cards"><div class="adm-card"><div class="n">…</div><div class="l">chargement</div></div></div>
+                <h2>Inscriptions réelles</h2>
+                <div id="adm-users"></div>
+                <h2>Adresses IP des connexions</h2>
+                <div id="adm-ips"></div>
+                <h2 style="display:flex;align-items:center;gap:12px">Comptes marqués bot
+                    <button class="adm-btn" id="adm-bots-toggle" style="padding:6px 12px;font-size:12px">afficher la liste</button>
+                </h2>
+                <div id="adm-bots" style="display:none"></div>
+                <h2>Projets, actions, engagements</h2>
+                <div id="adm-more"></div>
+                <div class="adm-foot" id="adm-foot"></div>
+                <button class="adm-btn" id="adm-forget-btn" style="margin-top:18px;background:#8c7b6b">Oublier la clé sur cet appareil</button>
+            </div>
+        </div>

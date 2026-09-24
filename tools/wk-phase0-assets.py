@@ -53,6 +53,17 @@ HEADERS = """/*
 /i18n/*
   Cache-Control: public, max-age=31536000, immutable
 
+# Pages internes : hors du HTML public, et interdites d'indexation cote serveur
+# (l'en-tete s'applique meme si la page est servie par le repli SPA).
+/pages/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: public, max-age=600
+
+/admin
+  X-Robots-Tag: noindex, nofollow
+/admin/*
+  X-Robots-Tag: noindex, nofollow
+
 /logo-w.png
   Cache-Control: public, max-age=604800
 /og-banner.png
@@ -76,6 +87,10 @@ def robots(lgs, defaut):
         for lg in lgs:
             lignes.append('Disallow: /%s/%s' % (lg, zone))
         lignes.append('Disallow: /%s' % zone)
+    # Pages internes (tableau de bord admin, /admin/stack) : contenu non public,
+    # charge a la demande — jamais dans le HTML servi, jamais indexe.
+    lignes += ['', '# Pages internes (contenu non public, charge a la demande)',
+               'Disallow: /pages/']
     lignes += ['', 'Sitemap: %s/sitemap.xml' % SITE, '']
     return '\n'.join(lignes)
 

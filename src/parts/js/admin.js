@@ -1,4 +1,45 @@
 
+        // ---------- Pages internes chargees a la demande ----------
+        // Le tableau de bord (/admin) et « Comment le site est construit »
+        // (/admin/stack) ne sont PLUS dans le HTML public : leur texte n'a
+        // aucune raison d'etre servi a tous les visiteurs ni d'etre indexe.
+        // Il est recupere a l'ouverture de la route, puis garde en memoire.
+        var _pageInterneCache = {};
+        var PAGES_INTERNES = { 'admin': 'pages/admin.html', 'admin-stack': 'pages/admin-stack.html' };
+        var PAGES_INTERNES_TEMOIN = { 'admin': 'adm-wrap', 'admin-stack': 'st-wrap' };
+
+        function pageInterneCharger(cle, conteneurId, rendre) {
+            var el = document.getElementById(conteneurId);
+            if (!el || !PAGES_INTERNES[cle]) return;
+            var etat = el.getAttribute('data-page-interne');
+            if (etat === 'chargee') { rendre(); return; }
+            if (etat === 'chargement') return;
+            el.setAttribute('data-page-interne', 'chargement');
+            var _b = (typeof basePath !== 'undefined' && basePath) || '';
+            var poser = function (texte) {
+                el.innerHTML = texte;
+                el.setAttribute('data-page-interne', 'chargee');
+                rendre();
+            };
+            if (_pageInterneCache[cle]) { poser(_pageInterneCache[cle]); return; }
+            fetch(_b + '/' + PAGES_INTERNES[cle], { credentials: 'omit' })
+                .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+                .then(function (t) {
+                    // Garde-fou : ne jamais injecter autre chose que la page attendue
+                    // (une coquille SPA servie par le fallback ne doit pas passer).
+                    if (t.indexOf(PAGES_INTERNES_TEMOIN[cle]) === -1) throw new Error('contenu inattendu');
+                    _pageInterneCache[cle] = t;
+                    poser(t);
+                })
+                .catch(function (e) {
+                    el.removeAttribute('data-page-interne');
+                    el.innerHTML = '<div style="max-width:760px;margin:2rem auto;padding:0 1.5rem">' +
+                        '<h1 style="font-size:22px">Contenu indisponible</h1>' +
+                        '<p style="color:var(--gray)">Cette page interne n\'a pas pu etre chargee (' +
+                        admEsc(e && e.message ? e.message : e) + ').</p></div>';
+                });
+        }
+
         function admKey() { try { return localStorage.getItem(ADM_STORAGE_KEY) || ''; } catch (e) { return ''; } }
         function admEsc(s) {
             return String(s === null || s === undefined ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -50,6 +91,10 @@
                     document.head.appendChild(m);
                 }
             } catch (e) {}
+            pageInterneCharger('admin', 'page-admin', initAdminPageRendre);
+        }
+
+        function initAdminPageRendre() {
             var gate = document.getElementById('adm-gate');
             var content = document.getElementById('adm-content');
             var key = admKey();

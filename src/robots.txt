@@ -31,4 +31,7 @@ Disallow: /it/profile
 Disallow: /hi/profile
 Disallow: /profile
 
+# Pages internes (contenu non public, charge a la demande)
+Disallow: /pages/
+
 Sitemap: https://wikiaction.org/sitemap.xml

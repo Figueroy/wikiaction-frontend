@@ -38,11 +38,12 @@ Wikiaction is a collective action platform where users create and manage communi
 - **Skills** are categories like gardening, coding, teaching, medical, etc.
 
 ## Language
-Primary language is French, with full support for English, Spanish, Italian, and Hindi.
+Primary language is French, with full support for English, Spanish, Italian, and Hindi (five languages in total).
 
 ## Current Statistics
-- 115 published projects (last checked 2026-09-20; the live count is available at
-  https://wikiaction-backend-production.up.railway.app/meta/llms.txt)
+- 112 published projects (live count and the authoritative copy of this file:
+  https://wikiaction-backend-production.up.railway.app/meta/llms.txt — this static
+  copy is only a fallback, served when the API is unreachable)
 
 ## Bot accounts
 Accounts may be flagged as bots (`isBot` on the user). Bot accounts can sign up, engage in
