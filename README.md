@@ -21,16 +21,18 @@ src/
     main.css        # contenu du premier bloc <style> (110 Ko)
     js/
       project-flow.js  # flux projet : assistant, détail, actions, QR (103 Ko, 31 fonctions)
+      admin.js         # page de pilotage interne + helpers (14 Ko, 9 fonctions)
+      messaging.js     # messagerie : conversations, recherche, chat, badge (9 Ko, 10 fonctions)
+      bubbles.js       # accueil : graphique à bulles (17 Ko, 4 fonctions)
     html/
       about.html, create-project.html, account.html, engage.html, …  # 15 blocs de page (63 Ko)
   logo-w.png, robots.txt, sitemap.xml, manifest.json, _headers, _redirects, …
 ```
 
-État : `src/index.html` est passé de **834 Ko à 386 Ko**. Extractions faites avec preuve
-d'équivalence (empreinte de la sortie assemblée identique avant/après) : `i18n.js`,
-`main.css`, `js/project-flow.js`, `html/*.html`. Suite : les autres domaines JS
-(messagerie, admin, carte, bulles, statistiques) via `tools/wk-extract-slice.py`, un
-domaine à la fois.
+État : `src/index.html` est passé de **834 Ko à 345 Ko** (−59 %). Extractions faites avec
+preuve d'équivalence (empreinte de la sortie assemblée identique avant/après) :
+`i18n.js`, `main.css`, `js/{project-flow,admin,messaging,bubbles}.js`, `html/*.html`.
+Reste : carte/Leaflet, statistiques, forum, engagement, profil, et le bloc `conditions`.
 
 `src/index.html` peut contenir des marqueurs `@@INCLUDE:parts/fichier.js@@`. Le
 build les remplace par le contenu du fichier et écrit un **HTML autonome** : la
