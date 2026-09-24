@@ -52,8 +52,9 @@ langues — inacceptable dans le dépôt.
 dans `core.js` : c'est le seul point qui garantit qu'une adresse porte toujours sa
 langue. Corriger les ~20 sites un par un reviendrait à en oublier au prochain ajout.
 
-Reste à faire : meta par projet (prerender), mention « cette page existe en X »,
-et les nouvelles langues (contenu ; l'arabe demande un chantier de mise en page RTL).
+Reste à faire : les nouvelles langues (chinois, allemand, russe : du contenu à produire,
+pas du développement). L'arabe demande en plus un chantier de mise en page RTL.
+Décision : pas de mention « cette page existe en X » — le sélecteur de langues suffit.
 
 ## Structure de `src/` et inclusions (Phase 3)
 
