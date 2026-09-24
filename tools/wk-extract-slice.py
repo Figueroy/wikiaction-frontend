@@ -35,6 +35,12 @@ SLICES = {
     'messaging': dict(debut='msgStartConvPolling', fin='initAddressAutocomplete'),
     # Accueil : graphique a bulles (init, couleurs, chargement, animation).
     'bubbles': dict(debut='initBubbles', fin='showProjectSigners'),
+    # --- Tranches du script final : le reste du JS, decoupe en 3 parties
+    # contiguës, nommees par leur contenu dominant (les domaines s'y entrelacent,
+    # d'ou des noms de plages plutot que de domaines purs).
+    'core': dict(debut='checkMobile', fin='cpGoToActionStep'),
+    'wizard-and-actions': dict(debut='cpGoToActionStep', fin='downloadIcs'),
+    'views-and-search': dict(debut='downloadIcs', fin='__fin_script__'),
 }
 
 
@@ -44,6 +50,16 @@ def declaration(h, nom):
     if not m:
         sys.exit('⛔ fonction introuvable : %s' % nom)
     return h.rfind('\n', 0, m.start()) + 1
+
+
+def fin_script(h):
+    """Offset de la ligne du `</script>` FINAL.
+
+    Borne sure pour la derniere tranche : elle s'arrete avant la fermeture du
+    bloc, donc les balises de fin de document ne partent pas dans le morceau.
+    """
+    i = h.rindex('</script>')
+    return h.rfind('\n', 0, i) + 1
 
 
 def main():
@@ -64,7 +80,7 @@ def main():
         print('Deja extrait (« %s » present) : rien a faire.' % nom)
         return
     debut = declaration(h, conf['debut'])
-    fin = declaration(h, conf['fin'])
+    fin = fin_script(h) if conf['fin'] == '__fin_script__' else declaration(h, conf['fin'])
     assert debut < fin, 'bornes inversees'
     span = h[debut:fin]
     nb = len(re.findall(r'(?m)^\s*(?:async\s+)?function\s+\w+\s*\(', span))
