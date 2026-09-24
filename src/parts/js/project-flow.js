@@ -111,7 +111,7 @@
                             if (bc) {
                                 var html = '<div style="margin-bottom:0.5rem;font-size:0.85rem;display:flex;flex-wrap:wrap;gap:0.3rem;align-items:center">';
                                 ancestors.forEach(function(a, i) {
-                                    html += '<a onclick="event.preventDefault();viewProject(\'' + a.id + '\')" href="' + basePath + '/projets/' + a.id + '" style="color:var(--gold-dark);text-decoration:none;cursor:pointer">' + escapeHtml(a.title) + '</a>';
+                                    html += '<a onclick="event.preventDefault();viewProject(\'' + a.id + '\')" href="' + basePath + avecLangue('/projets/' + a.id) + '" style="color:var(--gold-dark);text-decoration:none;cursor:pointer">' + escapeHtml(a.title) + '</a>';
                                     if (i < ancestors.length - 1) html += ' <span style="color:var(--gray)">›</span> ';
                                 });
                                 html += ' <span style="color:var(--gray)">›</span> <span style="color:var(--dark);font-weight:600">' + escapeHtml(_pTitle) + '</span></div>';
@@ -134,7 +134,7 @@
 
                 container.innerHTML = `
                     <div class="project-header">
-                        <div style="margin-bottom:1rem;display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap">${project.ParentProject ? `<button class="btn btn-outline-light btn-small" href="${basePath}/projets/${project.ParentProject.id}" onclick="event.preventDefault();viewProject('${project.ParentProject.id}')" style="font-size:0.8rem;padding:0.4rem 0.8rem">← ${escapeHtml(project.ParentProject.title)}</button>` : `<button class="btn btn-outline-light btn-small" href="/projects" onclick="event.preventDefault();navigate('projects')" style="font-size:0.8rem;padding:0.4rem 0.8rem">← ${t('project.back-list')}</button>`}<span style="flex:1"></span><button id="net-link-${project.id}" class="btn btn-outline-light btn-small" onclick="navigateNetwork('${project.id}')" style="font-size:0.8rem;padding:0.4rem 0.8rem;display:none">${t('project.view-network')} ▸</button></div>
+                        <div style="margin-bottom:1rem;display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap">${project.ParentProject ? `<button class="btn btn-outline-light btn-small" href="${basePath}${avecLangue('/projets/' + project.ParentProject.id)}" onclick="event.preventDefault();viewProject('${project.ParentProject.id}')" style="font-size:0.8rem;padding:0.4rem 0.8rem">← ${escapeHtml(project.ParentProject.title)}</button>` : `<button class="btn btn-outline-light btn-small" href="/projects" onclick="event.preventDefault();navigate('projects')" style="font-size:0.8rem;padding:0.4rem 0.8rem">← ${t('project.back-list')}</button>`}<span style="flex:1"></span><button id="net-link-${project.id}" class="btn btn-outline-light btn-small" onclick="navigateNetwork('${project.id}')" style="font-size:0.8rem;padding:0.4rem 0.8rem;display:none">${t('project.view-network')} ▸</button></div>
                         <h1 style="text-align:center">${escapeHtml(_pTitle)}</h1>
                         <div class="dates" style="font-size:0.85rem;color:var(--gray);display:flex;align-items:center;justify-content:center;gap:0.5rem"><span class="qr-icon-inline" data-pid="${id}" data-ptitle="${escapeHtml(_pTitle)}" onclick="showProjectQR(this.dataset.pid, this.dataset.ptitle)" title="QR Code" style="cursor:pointer;display:inline-flex;opacity:0.6;transition:opacity 0.2s" onmouseenter="this.style.opacity='1'" onmouseleave="this.style.opacity='0.6'"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="16" y="16" width="2" height="2"/><rect x="18" y="16" width="2" height="2"/><rect x="20" y="16" width="2" height="2"/><rect x="16" y="18" width="2" height="2"/><rect x="20" y="18" width="2" height="2"/><rect x="16" y="20" width="2" height="2"/><rect x="18" y="20" width="2" height="2"/><rect x="20" y="20" width="2" height="2"/></svg></span>${t('project.created-by', {date: new Date(project.createdAt).toLocaleDateString(getLocale()), user: project.User ? (getBotIcon(project.User) + escapeHtml(project.User.username)) : ''})}</div>
                         <div style="display:flex;flex-wrap:wrap;gap:0.3rem;justify-content:center;margin-top:0.3rem">${getLabelBadges(project.labels)}</div>${project.delegatedTo && project.DelegatedUser ? '<div class="dates" style="font-size:0.85rem;color:var(--gray);display:flex;align-items:center;justify-content:center;gap:0.5rem;margin-top:0.2rem">🤝 ' + t('project.delegated-to', {date: new Date(project.delegatedAt).toLocaleDateString(getLocale()), user: escapeHtml(project.DelegatedUser.username)}) + '</div>' : ''}
@@ -198,7 +198,7 @@
                                     var lbl = (typeof LABELS !== 'undefined' && LABELS[l]) ? LABELS[l] : null;
                                     return lbl ? '<span class="label-badge" style="background:' + lbl.color + '15;color:' + lbl.color + ';border:1px solid ' + lbl.color + '40;font-size:0.68rem;padding:0.1rem 0.4rem;border-radius:10px">' + lbl.icon + ' ' + labelName(l) + '</span>' : '';
                                 }).join(' ');
-                                html += '<a class="sub-project-card" onclick="event.preventDefault();viewProject(\'' + sub.id + '\')" href="' + basePath + '/projets/' + sub.id + '">';
+                                html += '<a class="sub-project-card" onclick="event.preventDefault();viewProject(\'' + sub.id + '\')" href="' + basePath + avecLangue('/projets/' + sub.id) + '">';
                                 html += '<h3>' + escapeHtml(sub.title) + '</h3>';
                                 if (sub.location) html += '<div class="sub-location">' + escapeHtml(sub.location) + '</div>';
                                 html += '<div class="sub-percent" id="sub-pct-' + sub.id + '" style="font-size:1.4rem;font-weight:700;color:var(--gold-dark)">—</div>';
@@ -389,7 +389,7 @@
                                 relDiv.className = 'related-projects'; relDiv.style.cssText = 'margin-top:2rem;padding:1.5rem;background:var(--gold-light);border-radius:12px';
                                 relDiv.innerHTML = `<h4 style="margin-bottom:0.8rem;color:var(--dark)">📦 ${t('project.same-collection')} « ${escapeHtml(project.collection)} »</h4>
                                     <div style="display:flex;flex-wrap:wrap;gap:0.5rem">${related.map(r => 
-                                        `<a class="related-project-tag" href="${basePath}/projets/${r.id}" onclick="event.preventDefault();viewProject('${r.id}')" style="cursor:pointer;padding:0.4rem 1rem;background:white;border-radius:20px;font-size:0.85rem;color:var(--dark);box-shadow:0 1px 3px rgba(0,0,0,0.08)">${escapeHtml(r.title)}</span>`
+                                        `<a class="related-project-tag" href="${basePath}${avecLangue('/projets/' + r.id)}" onclick="event.preventDefault();viewProject('${r.id}')" style="cursor:pointer;padding:0.4rem 1rem;background:white;border-radius:20px;font-size:0.85rem;color:var(--dark);box-shadow:0 1px 3px rgba(0,0,0,0.08)">${escapeHtml(r.title)}</span>`
                                     ).join('')}</div>`;
                                 container.appendChild(relDiv);
                             }
@@ -1152,7 +1152,7 @@ async function cpDeleteProject() {
     window._cpEditingProjectId = projectId;
     window._cpEditShowForm = false;
     navigate('create-project');
-    history.replaceState({ page: 'create-project', editProjectId: projectId }, '', basePath + '/edit/' + projectId);
+    history.replaceState({ page: 'create-project', editProjectId: projectId }, '', basePath + avecLangue('/edit/' + projectId));
 
             fetch(`${API}/project/readOneProjectById/${projectId}`, { headers: authToken ? { Authorization: "Bearer " + authToken } : {} })
                 .then(r => r.json())
@@ -1257,7 +1257,7 @@ async function cpDeleteProject() {
                     // Change title to project name (centered + clickable link to project)
                     const titleEl = document.querySelector('#page-create-project h2');
                     if (titleEl) {
-                        titleEl.innerHTML = '<a href="' + basePath + '/projets/' + projectId + '" style="color:inherit;text-decoration:none;cursor:pointer" onclick="event.preventDefault();viewProject(\'' + projectId + '\')">' + escapeHtml(project.title) + '</a>';
+                        titleEl.innerHTML = '<a href="' + basePath + avecLangue('/projets/' + projectId) + '" style="color:inherit;text-decoration:none;cursor:pointer" onclick="event.preventDefault();viewProject(\'' + projectId + '\')">' + escapeHtml(project.title) + '</a>';
                         titleEl.style.textAlign = 'center';
                         titleEl.style.flex = '1';
                         var delBtn = document.getElementById('metro-delete-project-btn');

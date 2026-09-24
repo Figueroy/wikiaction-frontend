@@ -1402,7 +1402,7 @@ function openChatWithSigner(userId, username, projectName, actionsList) {
             let html = '<div class="hier-inner">';
             if (chain.length) {
                 html += '<span class="hier-crumb">' + t('project.hierarchy-part-of') + ' : ' +
-                    chain.map(function(a) { return '<a href="' + basePath + '/projets/' + a.id + '">' + escapeHtml(a.title) + '</a>'; }).join(' <span class="hier-sep">›</span> ') +
+                    chain.map(function(a) { return '<a href="' + basePath + avecLangue('/projets/' + a.id) + '">' + escapeHtml(a.title) + '</a>'; }).join(' <span class="hier-sep">›</span> ') +
                     ' <span class="hier-sep">›</span> <strong>' + escapeHtml(project.title) + '</strong></span>';
             }
             if (children.length) {
@@ -1552,7 +1552,7 @@ function openChatWithSigner(userId, username, projectName, actionsList) {
         function navigateForum(projectId) {
             currentForumProjectId = projectId;
             navigate('forum');
-            const route = basePath + '/forum/' + projectId;
+            const route = basePath + avecLangue('/forum/' + projectId);
             history.pushState({ page: 'forum', projectId }, '', route);
             loadForumPage(projectId);
         }
@@ -1638,7 +1638,7 @@ function openChatWithSigner(userId, username, projectName, actionsList) {
                                 <strong>${forumTotal} arguments</strong> dans ce forum.<br>
                                 Engagez-vous sur au moins une action pour accéder au débat complet, voter et partager des ressources.
                             </p>
-                            <button class="btn btn-primary btn-small" href="${basePath}/projets/${projectId}" onclick="event.preventDefault();viewProject('${projectId}')">Voir les actions du projet →</button>
+                            <button class="btn btn-primary btn-small" href="${basePath}${avecLangue('/projets/' + projectId)}" onclick="event.preventDefault();viewProject('${projectId}')">Voir les actions du projet →</button>
                         </div>`;
                 }
                 

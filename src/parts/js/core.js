@@ -29,9 +29,61 @@ document.addEventListener('click', function(e) {
         // ========== STATE ==========
         var basePath = window.location.pathname.startsWith('/beta/') ? '/beta' : '';
         // ========== I18N ==========
-        const LANGUAGES = ['fr', 'en', 'es', 'it', 'hi'];
+        // ⚠️ Liste pilotee par src/languages.json, injectee au build.
+        // Ajouter une langue = editer ce fichier + son dictionnaire : zero code.
+        const LANGUAGES = ___LANGUES___;
+        const LANGUE_DEFAUT = ___LANGUE_DEFAUT___;
+
+        // ---------- Langues dans l'URL (Phase 4) ----------
+        // La langue est le premier segment du chemin : /fr/projets/xxx. Elle
+        // devient donc indexable, partageable et conservable en favori, ce que
+        // ne permettait pas un reglage localStorage.
+        function langueDuChemin(path) {
+            var seg = String(path || '').replace(/^\/beta/, '').split('/')[1] || '';
+            return LANGUAGES.indexOf(seg) !== -1 ? seg : null;
+        }
+        function cheminSansLangue(path) {
+            var p = String(path || '/').replace(/^\/beta/, '') || '/';
+            var seg = p.split('/')[1] || '';
+            if (LANGUAGES.indexOf(seg) === -1) return p;
+            var reste = '/' + p.split('/').slice(2).join('/');
+            return (reste === '/' || reste === '') ? '/' : reste.replace(/\/$/, '') || '/';
+        }
+        function avecLangue(path, lang) {
+            var l = lang || currentLang || LANGUE_DEFAUT;
+            var p = String(path || '/');
+            if (p.charAt(0) !== '/') p = '/' + p;
+            return p === '/' ? '/' + l + '/' : '/' + l + p;
+        }
+
+        // ---------- Normalisation de toute ecriture d'URL (Phase 4) ----------
+        // ~20 endroits du code construisent une adresse a la main. Plutot que de
+        // les corriger un par un (et d'en oublier au prochain ajout), on
+        // intercepte les deux seules portes de sortie : pushState et
+        // replaceState. Une adresse sans langue y recoit celle en cours.
+        (function normaliserEcrituresUrl() {
+            function corriger(url) {
+                if (typeof url !== 'string' || url.charAt(0) !== '/') return url;
+                if (!langueDuChemin(url)) return avecLangue(cheminSansLangue(url), currentLang);
+                return url;
+            }
+            ['pushState', 'replaceState'].forEach(function (nom) {
+                var origine = history[nom].bind(history);
+                history[nom] = function (etat, titre, url) {
+                    var r = (url === undefined) ? origine(etat, titre) : origine(etat, titre, corriger(url));
+                    // Les metadonnees SEO suivent l'adresse reellement ecrite :
+                    // sans ca, le canonical d'une fiche projet restait celui de la
+                    // liste (Google n'indexait alors pas la fiche).
+                    try { seoUpdateCanonical(); } catch (e) {}
+                    return r;
+                };
+            });
+        })();
 @@INCLUDE:parts/i18n.js@@
-        let currentLang = localStorage.getItem('wikiaction_lang') || 'fr';
+        // Langue : le chemin prime (URL partageable), puis le choix memorise,
+        // puis la langue par defaut.
+        let currentLang = langueDuChemin(window.location.pathname)
+            || localStorage.getItem('wikiaction_lang') || LANGUE_DEFAUT;
         function t(key, vars = {}) {
             let text = TRANSLATIONS[currentLang]?.[key] || TRANSLATIONS['fr']?.[key] || key;
             for (const [k, v] of Object.entries(vars)) {
@@ -43,6 +95,13 @@ document.addEventListener('click', function(e) {
             if (!LANGUAGES.includes(lang)) return;
             currentLang = lang;
             localStorage.setItem('wikiaction_lang', lang);
+            // La langue vit dans l'URL : on la remplace sans recharger la page,
+            // pour que l'adresse reste partageable dans la langue choisie.
+            try {
+                var _base = (typeof basePath !== 'undefined' && basePath) || '';
+                history.replaceState(history.state || {}, '',
+                    _base + avecLangue(cheminSansLangue(window.location.pathname), lang));
+            } catch (e) {}
             // Update dropdown
             document.querySelectorAll('.lang-select').forEach(s => s.value = lang); // sync all selects
             // Update mobile select option labels with translated language names
@@ -401,7 +460,7 @@ document.addEventListener('click', function(e) {
             // Update URL in address bar
             if (pushState) {
                 const base = (typeof basePath !== 'undefined' && basePath) || '';
-                const route = base + (pageRoutes[page] || `/${page}`);
+                const route = base + avecLangue(pageRoutes[page] || ('/' + page));
                 history.pushState({ page }, '', route);
             }
             seoUpdateCanonical();
@@ -430,7 +489,7 @@ document.addEventListener('click', function(e) {
         // Handle browser back/forward buttons
         window.addEventListener('popstate', (e) => {
             const path = window.location.pathname;
-            const cleanPath = path.replace(/^\/beta\/?/, '/');
+            const cleanPath = cheminSansLangue(path.replace(/^\/beta\/?/, '/'));
             const page = e.state?.page || routeToPage(path);
             if (page === 'project-detail' && (e.state?.projectId || cleanPath.startsWith('/projets/'))) {
                 const projectId = e.state?.projectId || cleanPath.split('/projets/')[1];
@@ -489,6 +548,22 @@ document.addEventListener('click', function(e) {
                 l.setAttribute('href', href);
                 var og = document.querySelector('meta[property="og:url"]');
                 if (og) og.setAttribute('content', href);
+                // Langue du document + hreflang : c'est ce qui permet a Google de
+                // servir la bonne version selon la langue de la recherche.
+                document.documentElement.setAttribute('lang', currentLang);
+                var chemin = cheminSansLangue(window.location.pathname);
+                LANGUAGES.concat(['x-default']).forEach(function (lg) {
+                    var code = (lg === 'x-default') ? LANGUE_DEFAUT : lg;
+                    var sel = 'link[rel="alternate"][hreflang="' + lg + '"]';
+                    var a = document.querySelector(sel);
+                    if (!a) {
+                        a = document.createElement('link');
+                        a.setAttribute('rel', 'alternate');
+                        a.setAttribute('hreflang', lg);
+                        document.head.appendChild(a);
+                    }
+                    a.setAttribute('href', window.location.origin + avecLangue(chemin, code));
+                });
             } catch (e) {}
         }
 
@@ -509,6 +584,22 @@ document.addEventListener('click', function(e) {
 
         function routeToPage(path) {
             path = path.replace(/^\/beta\/?/, '/');
+            var _langChemin = langueDuChemin(path);
+            if (_langChemin) {
+                currentLang = _langChemin;
+                path = cheminSansLangue(path);
+            } else {
+                // Ancienne adresse sans langue : on se cale sur la langue par
+                // defaut, exactement comme la redirection 301 du serveur. Meme
+                // adresse => meme contenu pour tout le monde (pas de contenu qui
+                // change selon le visiteur, ce que Google penalise).
+                currentLang = currentLang || LANGUE_DEFAUT;
+                try {
+                    var _base = (typeof basePath !== 'undefined' && basePath) || '';
+                    history.replaceState(history.state || {}, '',
+                        _base + avecLangue(cheminSansLangue(path), LANGUE_DEFAUT));
+                } catch (e) {}
+            }
             path;
             seoUpdateCanonical();
             seoSetNoindex(false);
@@ -967,7 +1058,7 @@ document.addEventListener('click', function(e) {
                             <span style="font-size:0.85rem;font-weight:700;color:${(p.voteScore||0)>0?'#27ae60':(p.voteScore||0)<0?'#e74c3c':'#999'}">${p.voteScore||0}</span>
                             <button onclick="event.stopPropagation();voteOnProject('${p.id}',-1)" class="vote-btn ${p.userVote===-1?'voted-down':''}" title="${t('projects.downvote')}" style="background:none;border:none;cursor:pointer;font-size:1rem;padding:0;line-height:1;color:${p.userVote===-1?'#e74c3c':'#999'}">▼</button>
                         </div>
-                        <a href="${basePath}/projets/${p.id}" style="flex:1;cursor:pointer;padding:1.5rem 2rem 1.5rem 1rem;display:flex;justify-content:space-between;align-items:center;text-decoration:none;color:inherit" onclick="event.preventDefault();viewProject('${p.id}')">
+                        <a href="${basePath}${avecLangue('/projets/' + p.id)}" style="flex:1;cursor:pointer;padding:1.5rem 2rem 1.5rem 1rem;display:flex;justify-content:space-between;align-items:center;text-decoration:none;color:inherit" onclick="event.preventDefault();viewProject('${p.id}')">
                         <div class="project-info">
                             <h3>${p.isLaunched ? '<span style="color:#27ae60;font-size:0.8rem;margin-right:0.3rem">🚀</span>' : ''}${formatProjectTitle(getTranslatedTitle(p))}</h3>
                             <p>${escapeHtml((getTranslatedDesc(p) || '').substring(0, 120))}${(getTranslatedDesc(p) || '').length > 120 ? '...' : ''}</p>

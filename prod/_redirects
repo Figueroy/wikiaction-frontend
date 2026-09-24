@@ -2,4 +2,22 @@
 # Le noindex des routes inconnues est pose cote client (seoSetNoindex).
 # CF Pages n'applique pas les proxys 200 avec splat -> cf. tools/wk-phase0-assets.py
 
+# Phase 4 : la langue vit dans le premier segment du chemin.
+# La racine et les anciennes adresses non prefixees redirigent en 301 vers
+# la langue par defaut, pour qu'une page n'ait qu'une seule adresse.
+/                /fr/               301
+/projects         /fr/projects         301
+/search-actions   /fr/search-actions   301
+/about            /fr/about            301
+/conditions       /fr/conditions       301
+/create-project   /fr/create-project   301
+/login            /fr/login            301
+/projets/*        /fr/projets/:splat  301
+/forum/*          /fr/forum/:splat  301
+/stats/*          /fr/stats/:splat  301
+/reseau/*         /fr/reseau/:splat  301
+/engage/*         /fr/engage/:splat  301
+/profile/*        /fr/profile/:splat  301
+/edit/*           /fr/edit/:splat  301
+
 /*    /index.html    200

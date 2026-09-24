@@ -1,0 +1,10 @@
+{
+  "langues": [
+    "fr",
+    "en",
+    "es",
+    "it",
+    "hi"
+  ],
+  "defaut": "fr"
+}

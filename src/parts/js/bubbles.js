@@ -126,7 +126,7 @@
                             const el = document.createElement('a');
                             el.className = 'bubble';
                             el.id = `bubble-${i}`;
-                            if (p.id) el.href = basePath + '/projets/' + p.id;
+                            if (p.id) el.href = basePath + avecLangue('/projets/' + p.id);
                             el.style.cssText = `left:${x - p.r}px;top:${y - p.r}px;width:${d}px;height:${d}px;background:${colors.fill};text-decoration:none;color:inherit;`;
                             el.onclick = (e) => { e.preventDefault(); if (p.id) viewProject(p.id); };
                             el.onmouseenter = function() {

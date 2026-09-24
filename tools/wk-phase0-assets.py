@@ -39,11 +39,8 @@ SITE = 'https://wikiaction.org'
 # En attendant : catch-all -> coquille SPA en 200 (comportement d'origine, pas de
 # regression) + noindex applique COTE CLIENT sur les routes inconnues (seoSetNoindex
 # dans index.html). Les pages projet restent indexables via le sitemap.
-REDIRECTS = ("# SPA : toute route inconnue sert la coquille en 200 (fallback SPA).\n"
-             "# Le noindex des routes inconnues est pose cote client (seoSetNoindex).\n"
-             "# CF Pages n'applique pas les proxys 200 avec splat -> cf. tools/wk-phase0-assets.py\n"
-             "\n"
-             "/*    /index.html    200\n")
+# ⚠️ _redirects n'est plus une constante : il est construit par redirects(), qui
+# ajoute les redirections 301 de la Phase 4 (racine + anciennes adresses).
 
 HEADERS = """/*
   Strict-Transport-Security: max-age=31536000; includeSubDomains
@@ -65,16 +62,19 @@ HEADERS = """/*
   Cache-Control: public, max-age=604800
 """
 
-ROBOTS = """User-agent: *
-Allow: /
-Disallow: /account
-Disallow: /admin
-Disallow: /admin/
-Disallow: /edit/
-Disallow: /profile
+def robots(lgs, defaut):
+    """robots.txt : les zones privees sont interdites DANS CHAQUE langue.
 
-Sitemap: https://wikiaction.org/sitemap.xml
-"""
+    Sans les prefixes, `Disallow: /account` ne couvrait plus /fr/account une fois
+    la langue passee dans l'URL : les pages privees redevenaient explorables.
+    """
+    lignes = ['User-agent: *', 'Allow: /']
+    for zone in ('account', 'admin', 'admin/', 'edit/', 'profile'):
+        for lg in lgs:
+            lignes.append('Disallow: /%s/%s' % (lg, zone))
+        lignes.append('Disallow: /%s' % zone)
+    lignes += ['', 'Sitemap: %s/sitemap.xml' % SITE, '']
+    return '\n'.join(lignes)
 
 MANIFEST = {
     "name": "Wikiaction",
@@ -109,14 +109,58 @@ def project_urls():
         return []
 
 
-def sitemap_xml(ids):
-    urls = ['%s/' % SITE, '%s/projects' % SITE, '%s/search-actions' % SITE,
-            '%s/about' % SITE, '%s/conditions' % SITE]
-    urls += ['%s/projets/%s' % (SITE, i) for i in ids]
-    body = '\n'.join('  <url><loc>%s</loc></url>' % u for u in urls)
+def langues():
+    """Langues disponibles : LA source est src/languages.json (comme pour le JS)."""
+    conf = json.load(open(os.path.join(ROOT, 'src', 'languages.json'), encoding='utf-8'))
+    return conf['langues'], conf['defaut']
+
+
+def redirects(lgs, defaut):
+    """Redirections : la racine et les anciennes adresses non prefixees.
+
+    Pourquoi en 301 cote serveur : c'est la seule facon propre de faire migrer
+    Google. Les regles 200 avec splat ne sont PAS appliquees par CF Pages sur ce
+    projet (verifie) ; les 301 avec splat le sont (verifie aussi).
+    """
+    lignes = ['# SPA : toute route inconnue sert la coquille en 200 (fallback SPA).',
+              '# Le noindex des routes inconnues est pose cote client (seoSetNoindex).',
+              '# CF Pages n\'applique pas les proxys 200 avec splat -> cf. tools/wk-phase0-assets.py',
+              '',
+              '# Phase 4 : la langue vit dans le premier segment du chemin.',
+              '# La racine et les anciennes adresses non prefixees redirigent en 301 vers',
+              '# la langue par defaut, pour qu\'une page n\'ait qu\'une seule adresse.',
+              '/                /%s/               301' % defaut]
+    for route in ('projects', 'search-actions', 'about', 'conditions', 'create-project', 'login'):
+        lignes.append('/%-16s /%s/%-16s 301' % (route, defaut, route))
+    for section in ('projets', 'forum', 'stats', 'reseau', 'engage', 'profile', 'edit'):
+        lignes.append('/%-16s /%s/%s/:splat  301' % (section + '/*', defaut, section))
+    lignes += ['', '/*    /index.html    200', '']
+    return '\n'.join(lignes)
+
+
+def sitemap_xml(ids, lgs, defaut):
+    """Sitemap multilingue : une entree par langue, avec les renvois hreflang.
+
+    C'est la piece qui rend chaque version trouvable dans sa langue : sans
+    adresses distinctes, hreflang n'a rien a pointer.
+    """
+    chemins = ['/', '/projects', '/search-actions', '/about', '/conditions']
+    chemins += ['/projets/%s' % i for i in ids]
+    blocs = []
+    for chemin in chemins:
+        for lg in lgs:
+            suffixe = '/' if chemin == '/' else chemin
+            loc = '%s/%s%s' % (SITE, lg, suffixe)
+            renvois = []
+            for autre in lgs + ['x-default']:
+                code = defaut if autre == 'x-default' else autre
+                href = '%s/%s%s' % (SITE, code, suffixe)
+                renvois.append('    <xhtml:link rel="alternate" hreflang="%s" href="%s"/>' % (autre, href))
+            blocs.append('  <url>\n    <loc>%s</loc>\n%s\n  </url>' % (loc, '\n'.join(renvois)))
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
-            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-            '%s\n</urlset>\n' % body)
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n'
+            '        xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+            '%s\n</urlset>\n' % '\n'.join(blocs))
 
 
 def make_icons(folder):
@@ -127,15 +171,19 @@ def make_icons(folder):
 
 
 def main():
+    lgs, defaut = langues()
     ids = project_urls()
-    sm = sitemap_xml(ids)
+    sm = sitemap_xml(ids, lgs, defaut)
+    red = redirects(lgs, defaut)
+    print('  sitemap   : %d langue(s) x %d page(s)' % (len(lgs), sm.count('<loc>')))
+    print('  redirects : %d regle(s) de redirection' % red.count('301'))
     for folder in FOLDERS:
         path = os.path.join(ROOT, folder)
         files = {
-            'robots.txt': ROBOTS,
+            'robots.txt': robots(lgs, defaut),
             'sitemap.xml': sm,
             'manifest.json': json.dumps(MANIFEST, ensure_ascii=False, indent=2) + '\n',
-            '_redirects': REDIRECTS,
+            '_redirects': red,
             '_headers': HEADERS,
         }
         for name, content in files.items():

@@ -93,7 +93,7 @@
                                     <input type="checkbox" onchange="toggleRealizedAction('${a.id}', this.checked)" style="width:16px;height:16px;cursor:pointer;accent-color:var(--gold)">
                                 </label>
                                 <span style="font-weight:600;font-size:0.8rem;color:${dateColor};min-width:80px">${dateStr}</span>
-                                <a style="flex:1;cursor:pointer;text-decoration:none;color:inherit" href="${basePath}/projets/${a.projectId || a.ProjectId}" onclick="event.preventDefault();viewProject('${a.projectId || a.ProjectId}')">
+                                <a style="flex:1;cursor:pointer;text-decoration:none;color:inherit" href="${basePath}${avecLangue('/projets/' + a.projectId || a.ProjectId)}" onclick="event.preventDefault();viewProject('${a.projectId || a.ProjectId}')">
                                     <span style="font-size:0.85rem">${escapeHtml(a.title || '')}</span>
                                     ${projName}
                                 </div>
@@ -338,7 +338,7 @@
                         ? '<button class="btn-toggle-pub" onclick="event.stopPropagation();toggleProjectPublished(\'' + p.id + '\',true)">' + (t('dashboard.publish') || 'Publier') + '</button>'
                         : '<button class="btn-toggle-pub" onclick="event.stopPropagation();toggleProjectPublished(\'' + p.id + '\',false)">' + (t('dashboard.unpublish') || 'Dépublier') + '</button>';
                     return `
-                    <a class="project-card" href="${basePath}/projets/${p.id}" onclick="event.preventDefault();viewProject('${p.id}')" style="margin-bottom:0.8em;cursor:pointer;text-decoration:none;color:inherit;display:block">
+                    <a class="project-card" href="${basePath}${avecLangue('/projets/' + p.id)}" onclick="event.preventDefault();viewProject('${p.id}')" style="margin-bottom:0.8em;cursor:pointer;text-decoration:none;color:inherit;display:block">
                         <div class="project-info">
                             ${_draftBadge}
                             <h3>${formatProjectTitle(getTranslatedTitle(p))}</h3>
@@ -480,7 +480,7 @@ function renderMarkdown(text) {
         function navigateNetwork(projectId) {
             netProjectId = projectId;
             navigate('reseau');
-            history.pushState({ page: 'reseau', projectId }, '', basePath + '/reseau/' + projectId);
+            history.pushState({ page: 'reseau', projectId }, '', basePath + avecLangue('/reseau/' + projectId));
             loadNetworkPage(projectId);
         }
         function navigateBackFromNetwork() {
@@ -696,7 +696,7 @@ function renderMarkdown(text) {
         function navigateStats(projectId) {
             statsProjectId = projectId;
             navigate('stats');
-            const route = basePath + '/stats/' + projectId;
+            const route = basePath + avecLangue('/stats/' + projectId);
             history.pushState({ page: 'stats', projectId }, '', route);
             loadStatsPage(projectId);
         }
@@ -856,7 +856,7 @@ function renderMarkdown(text) {
         init().then(() => {
             // Route based on current URL
             const path = window.location.pathname;
-            const cleanPath = path.replace(/^\/beta\/?/, '/');
+            const cleanPath = cheminSansLangue(path.replace(/^\/beta\/?/, '/'));
             const page = routeToPage(path);
             if (page === 'project-detail' && cleanPath.startsWith('/projets/')) {
                 const projectId = cleanPath.split('/projets/')[1];
@@ -995,7 +995,7 @@ function viewProfile(userId, skipPush) {
     var overlay = document.getElementById('signers-overlay');
     if (overlay) overlay.remove();
     navigate('profile', false);
-    if (!skipPush) history.pushState({ page: 'profile', profileUserId: userId }, '', basePath + '/profile/' + userId);
+    if (!skipPush) history.pushState({ page: 'profile', profileUserId: userId }, '', basePath + avecLangue('/profile/' + userId));
 }
 
 function viewMyProfile() {
@@ -1990,7 +1990,7 @@ function initAutocompleteOnInputs() {
                 html += '<div class="vote-col" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:42px;padding:0.3rem 0;gap:0.1rem;border-right:1px solid #eee;user-select:none">';
                 html += '<span style="font-size:1.2rem">' + (a.isPaid ? '\ud83d\udcb0' : '\u26a1') + '</span>';
                 html += '</div>';
-                html += '<a href="' + basePath + '/projets/' + projectId + '" style="flex:1;cursor:pointer;padding:1.5rem 2rem 1.5rem 1rem;display:flex;justify-content:space-between;align-items:center;text-decoration:none;color:inherit" onclick="event.preventDefault();viewProject(\'' + projectId + '\')">';
+                html += '<a href="' + basePath + avecLangue('/projets/' + projectId) + '" style="flex:1;cursor:pointer;padding:1.5rem 2rem 1.5rem 1rem;display:flex;justify-content:space-between;align-items:center;text-decoration:none;color:inherit" onclick="event.preventDefault();viewProject(\'' + projectId + '\')">';
                 html += '<div class="project-info">';
                 html += '<h3>' + escapeHtml(title) + '</h3>';
                 html += '<p>' + escapeHtml(desc.substring(0, 120)) + (desc.length > 120 ? '...' : '') + '</p>';

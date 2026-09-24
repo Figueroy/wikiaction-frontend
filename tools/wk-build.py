@@ -70,6 +70,22 @@ def resoudre(contenu, origine, profondeur=0):
     return MARQUEUR.sub(rempl, contenu)
 
 
+def injecter_langues(texte):
+    """Remplace les jetons de langue par la liste de src/languages.json.
+
+    C'est ce qui rend l'ajout d'une langue « zero code » : le JS recoit la liste
+    au build, il ne la connait pas en dur.
+    """
+    conf = json.load(open(os.path.join(SRC, 'languages.json'), encoding='utf-8'))
+    liste = '[' + ', '.join("'%s'" % lg for lg in conf['langues']) + ']'
+    texte = texte.replace('___LANGUES___', liste)
+    texte = texte.replace('___LANGUE_DEFAUT___', "'%s'" % conf['defaut'])
+    for jeton in ('___LANGUES___', '___LANGUE_DEFAUT___'):
+        if jeton in texte:
+            sys.exit('⛔ jeton de langue non resolu : %s' % jeton)
+    return texte
+
+
 def contenu_attendu(rel):
     """Contenu (types str/bytes) que la cible DOIT contenir pour ce fichier source."""
     p = os.path.join(SRC, rel)
@@ -78,7 +94,7 @@ def contenu_attendu(rel):
         assemble = resoudre(brut, rel)
         if MARQUEUR.search(assemble):
             sys.exit('⛔ marqueur non resolu dans %s' % rel)
-        return assemble
+        return injecter_langues(assemble)
     return open(p, 'rb').read()
 
 

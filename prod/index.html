@@ -3294,7 +3294,56 @@ document.addEventListener('click', function(e) {
         // ========== STATE ==========
         var basePath = window.location.pathname.startsWith('/beta/') ? '/beta' : '';
         // ========== I18N ==========
+        // ⚠️ Liste pilotee par src/languages.json, injectee au build.
+        // Ajouter une langue = editer ce fichier + son dictionnaire : zero code.
         const LANGUAGES = ['fr', 'en', 'es', 'it', 'hi'];
+        const LANGUE_DEFAUT = 'fr';
+
+        // ---------- Langues dans l'URL (Phase 4) ----------
+        // La langue est le premier segment du chemin : /fr/projets/xxx. Elle
+        // devient donc indexable, partageable et conservable en favori, ce que
+        // ne permettait pas un reglage localStorage.
+        function langueDuChemin(path) {
+            var seg = String(path || '').replace(/^\/beta/, '').split('/')[1] || '';
+            return LANGUAGES.indexOf(seg) !== -1 ? seg : null;
+        }
+        function cheminSansLangue(path) {
+            var p = String(path || '/').replace(/^\/beta/, '') || '/';
+            var seg = p.split('/')[1] || '';
+            if (LANGUAGES.indexOf(seg) === -1) return p;
+            var reste = '/' + p.split('/').slice(2).join('/');
+            return (reste === '/' || reste === '') ? '/' : reste.replace(/\/$/, '') || '/';
+        }
+        function avecLangue(path, lang) {
+            var l = lang || currentLang || LANGUE_DEFAUT;
+            var p = String(path || '/');
+            if (p.charAt(0) !== '/') p = '/' + p;
+            return p === '/' ? '/' + l + '/' : '/' + l + p;
+        }
+
+        // ---------- Normalisation de toute ecriture d'URL (Phase 4) ----------
+        // ~20 endroits du code construisent une adresse a la main. Plutot que de
+        // les corriger un par un (et d'en oublier au prochain ajout), on
+        // intercepte les deux seules portes de sortie : pushState et
+        // replaceState. Une adresse sans langue y recoit celle en cours.
+        (function normaliserEcrituresUrl() {
+            function corriger(url) {
+                if (typeof url !== 'string' || url.charAt(0) !== '/') return url;
+                if (!langueDuChemin(url)) return avecLangue(cheminSansLangue(url), currentLang);
+                return url;
+            }
+            ['pushState', 'replaceState'].forEach(function (nom) {
+                var origine = history[nom].bind(history);
+                history[nom] = function (etat, titre, url) {
+                    var r = (url === undefined) ? origine(etat, titre) : origine(etat, titre, corriger(url));
+                    // Les metadonnees SEO suivent l'adresse reellement ecrite :
+                    // sans ca, le canonical d'une fiche projet restait celui de la
+                    // liste (Google n'indexait alors pas la fiche).
+                    try { seoUpdateCanonical(); } catch (e) {}
+                    return r;
+                };
+            });
+        })();
         const hi_TRANSLATIONS = {
                 'network.share': '«{parent}» में हिस्सा: {pct}',
                 'network.legend-text': 'पाठ = मूल परियोजना में हिस्सा',
@@ -5173,7 +5222,10 @@ it: {
             },
 hi: hi_TRANSLATIONS,
         };
-        let currentLang = localStorage.getItem('wikiaction_lang') || 'fr';
+        // Langue : le chemin prime (URL partageable), puis le choix memorise,
+        // puis la langue par defaut.
+        let currentLang = langueDuChemin(window.location.pathname)
+            || localStorage.getItem('wikiaction_lang') || LANGUE_DEFAUT;
         function t(key, vars = {}) {
             let text = TRANSLATIONS[currentLang]?.[key] || TRANSLATIONS['fr']?.[key] || key;
             for (const [k, v] of Object.entries(vars)) {
@@ -5185,6 +5237,13 @@ hi: hi_TRANSLATIONS,
             if (!LANGUAGES.includes(lang)) return;
             currentLang = lang;
             localStorage.setItem('wikiaction_lang', lang);
+            // La langue vit dans l'URL : on la remplace sans recharger la page,
+            // pour que l'adresse reste partageable dans la langue choisie.
+            try {
+                var _base = (typeof basePath !== 'undefined' && basePath) || '';
+                history.replaceState(history.state || {}, '',
+                    _base + avecLangue(cheminSansLangue(window.location.pathname), lang));
+            } catch (e) {}
             // Update dropdown
             document.querySelectorAll('.lang-select').forEach(s => s.value = lang); // sync all selects
             // Update mobile select option labels with translated language names
@@ -5738,7 +5797,7 @@ hi: hi_TRANSLATIONS,
             // Update URL in address bar
             if (pushState) {
                 const base = (typeof basePath !== 'undefined' && basePath) || '';
-                const route = base + (pageRoutes[page] || `/${page}`);
+                const route = base + avecLangue(pageRoutes[page] || ('/' + page));
                 history.pushState({ page }, '', route);
             }
             seoUpdateCanonical();
@@ -5767,7 +5826,7 @@ hi: hi_TRANSLATIONS,
         // Handle browser back/forward buttons
         window.addEventListener('popstate', (e) => {
             const path = window.location.pathname;
-            const cleanPath = path.replace(/^\/beta\/?/, '/');
+            const cleanPath = cheminSansLangue(path.replace(/^\/beta\/?/, '/'));
             const page = e.state?.page || routeToPage(path);
             if (page === 'project-detail' && (e.state?.projectId || cleanPath.startsWith('/projets/'))) {
                 const projectId = e.state?.projectId || cleanPath.split('/projets/')[1];
@@ -5826,6 +5885,22 @@ hi: hi_TRANSLATIONS,
                 l.setAttribute('href', href);
                 var og = document.querySelector('meta[property="og:url"]');
                 if (og) og.setAttribute('content', href);
+                // Langue du document + hreflang : c'est ce qui permet a Google de
+                // servir la bonne version selon la langue de la recherche.
+                document.documentElement.setAttribute('lang', currentLang);
+                var chemin = cheminSansLangue(window.location.pathname);
+                LANGUAGES.concat(['x-default']).forEach(function (lg) {
+                    var code = (lg === 'x-default') ? LANGUE_DEFAUT : lg;
+                    var sel = 'link[rel="alternate"][hreflang="' + lg + '"]';
+                    var a = document.querySelector(sel);
+                    if (!a) {
+                        a = document.createElement('link');
+                        a.setAttribute('rel', 'alternate');
+                        a.setAttribute('hreflang', lg);
+                        document.head.appendChild(a);
+                    }
+                    a.setAttribute('href', window.location.origin + avecLangue(chemin, code));
+                });
             } catch (e) {}
         }
 
@@ -5846,6 +5921,22 @@ hi: hi_TRANSLATIONS,
 
         function routeToPage(path) {
             path = path.replace(/^\/beta\/?/, '/');
+            var _langChemin = langueDuChemin(path);
+            if (_langChemin) {
+                currentLang = _langChemin;
+                path = cheminSansLangue(path);
+            } else {
+                // Ancienne adresse sans langue : on se cale sur la langue par
+                // defaut, exactement comme la redirection 301 du serveur. Meme
+                // adresse => meme contenu pour tout le monde (pas de contenu qui
+                // change selon le visiteur, ce que Google penalise).
+                currentLang = currentLang || LANGUE_DEFAUT;
+                try {
+                    var _base = (typeof basePath !== 'undefined' && basePath) || '';
+                    history.replaceState(history.state || {}, '',
+                        _base + avecLangue(cheminSansLangue(path), LANGUE_DEFAUT));
+                } catch (e) {}
+            }
             path;
             seoUpdateCanonical();
             seoSetNoindex(false);
@@ -6304,7 +6395,7 @@ hi: hi_TRANSLATIONS,
                             <span style="font-size:0.85rem;font-weight:700;color:${(p.voteScore||0)>0?'#27ae60':(p.voteScore||0)<0?'#e74c3c':'#999'}">${p.voteScore||0}</span>
                             <button onclick="event.stopPropagation();voteOnProject('${p.id}',-1)" class="vote-btn ${p.userVote===-1?'voted-down':''}" title="${t('projects.downvote')}" style="background:none;border:none;cursor:pointer;font-size:1rem;padding:0;line-height:1;color:${p.userVote===-1?'#e74c3c':'#999'}">▼</button>
                         </div>
-                        <a href="${basePath}/projets/${p.id}" style="flex:1;cursor:pointer;padding:1.5rem 2rem 1.5rem 1rem;display:flex;justify-content:space-between;align-items:center;text-decoration:none;color:inherit" onclick="event.preventDefault();viewProject('${p.id}')">
+                        <a href="${basePath}${avecLangue('/projets/' + p.id)}" style="flex:1;cursor:pointer;padding:1.5rem 2rem 1.5rem 1rem;display:flex;justify-content:space-between;align-items:center;text-decoration:none;color:inherit" onclick="event.preventDefault();viewProject('${p.id}')">
                         <div class="project-info">
                             <h3>${p.isLaunched ? '<span style="color:#27ae60;font-size:0.8rem;margin-right:0.3rem">🚀</span>' : ''}${formatProjectTitle(getTranslatedTitle(p))}</h3>
                             <p>${escapeHtml((getTranslatedDesc(p) || '').substring(0, 120))}${(getTranslatedDesc(p) || '').length > 120 ? '...' : ''}</p>
@@ -7530,7 +7621,7 @@ hi: hi_TRANSLATIONS,
                             if (bc) {
                                 var html = '<div style="margin-bottom:0.5rem;font-size:0.85rem;display:flex;flex-wrap:wrap;gap:0.3rem;align-items:center">';
                                 ancestors.forEach(function(a, i) {
-                                    html += '<a onclick="event.preventDefault();viewProject(\'' + a.id + '\')" href="' + basePath + '/projets/' + a.id + '" style="color:var(--gold-dark);text-decoration:none;cursor:pointer">' + escapeHtml(a.title) + '</a>';
+                                    html += '<a onclick="event.preventDefault();viewProject(\'' + a.id + '\')" href="' + basePath + avecLangue('/projets/' + a.id) + '" style="color:var(--gold-dark);text-decoration:none;cursor:pointer">' + escapeHtml(a.title) + '</a>';
                                     if (i < ancestors.length - 1) html += ' <span style="color:var(--gray)">›</span> ';
                                 });
                                 html += ' <span style="color:var(--gray)">›</span> <span style="color:var(--dark);font-weight:600">' + escapeHtml(_pTitle) + '</span></div>';
@@ -7553,7 +7644,7 @@ hi: hi_TRANSLATIONS,
 
                 container.innerHTML = `
                     <div class="project-header">
-                        <div style="margin-bottom:1rem;display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap">${project.ParentProject ? `<button class="btn btn-outline-light btn-small" href="${basePath}/projets/${project.ParentProject.id}" onclick="event.preventDefault();viewProject('${project.ParentProject.id}')" style="font-size:0.8rem;padding:0.4rem 0.8rem">← ${escapeHtml(project.ParentProject.title)}</button>` : `<button class="btn btn-outline-light btn-small" href="/projects" onclick="event.preventDefault();navigate('projects')" style="font-size:0.8rem;padding:0.4rem 0.8rem">← ${t('project.back-list')}</button>`}<span style="flex:1"></span><button id="net-link-${project.id}" class="btn btn-outline-light btn-small" onclick="navigateNetwork('${project.id}')" style="font-size:0.8rem;padding:0.4rem 0.8rem;display:none">${t('project.view-network')} ▸</button></div>
+                        <div style="margin-bottom:1rem;display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap">${project.ParentProject ? `<button class="btn btn-outline-light btn-small" href="${basePath}${avecLangue('/projets/' + project.ParentProject.id)}" onclick="event.preventDefault();viewProject('${project.ParentProject.id}')" style="font-size:0.8rem;padding:0.4rem 0.8rem">← ${escapeHtml(project.ParentProject.title)}</button>` : `<button class="btn btn-outline-light btn-small" href="/projects" onclick="event.preventDefault();navigate('projects')" style="font-size:0.8rem;padding:0.4rem 0.8rem">← ${t('project.back-list')}</button>`}<span style="flex:1"></span><button id="net-link-${project.id}" class="btn btn-outline-light btn-small" onclick="navigateNetwork('${project.id}')" style="font-size:0.8rem;padding:0.4rem 0.8rem;display:none">${t('project.view-network')} ▸</button></div>
                         <h1 style="text-align:center">${escapeHtml(_pTitle)}</h1>
                         <div class="dates" style="font-size:0.85rem;color:var(--gray);display:flex;align-items:center;justify-content:center;gap:0.5rem"><span class="qr-icon-inline" data-pid="${id}" data-ptitle="${escapeHtml(_pTitle)}" onclick="showProjectQR(this.dataset.pid, this.dataset.ptitle)" title="QR Code" style="cursor:pointer;display:inline-flex;opacity:0.6;transition:opacity 0.2s" onmouseenter="this.style.opacity='1'" onmouseleave="this.style.opacity='0.6'"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="16" y="16" width="2" height="2"/><rect x="18" y="16" width="2" height="2"/><rect x="20" y="16" width="2" height="2"/><rect x="16" y="18" width="2" height="2"/><rect x="20" y="18" width="2" height="2"/><rect x="16" y="20" width="2" height="2"/><rect x="18" y="20" width="2" height="2"/><rect x="20" y="20" width="2" height="2"/></svg></span>${t('project.created-by', {date: new Date(project.createdAt).toLocaleDateString(getLocale()), user: project.User ? (getBotIcon(project.User) + escapeHtml(project.User.username)) : ''})}</div>
                         <div style="display:flex;flex-wrap:wrap;gap:0.3rem;justify-content:center;margin-top:0.3rem">${getLabelBadges(project.labels)}</div>${project.delegatedTo && project.DelegatedUser ? '<div class="dates" style="font-size:0.85rem;color:var(--gray);display:flex;align-items:center;justify-content:center;gap:0.5rem;margin-top:0.2rem">🤝 ' + t('project.delegated-to', {date: new Date(project.delegatedAt).toLocaleDateString(getLocale()), user: escapeHtml(project.DelegatedUser.username)}) + '</div>' : ''}
@@ -7617,7 +7708,7 @@ hi: hi_TRANSLATIONS,
                                     var lbl = (typeof LABELS !== 'undefined' && LABELS[l]) ? LABELS[l] : null;
                                     return lbl ? '<span class="label-badge" style="background:' + lbl.color + '15;color:' + lbl.color + ';border:1px solid ' + lbl.color + '40;font-size:0.68rem;padding:0.1rem 0.4rem;border-radius:10px">' + lbl.icon + ' ' + labelName(l) + '</span>' : '';
                                 }).join(' ');
-                                html += '<a class="sub-project-card" onclick="event.preventDefault();viewProject(\'' + sub.id + '\')" href="' + basePath + '/projets/' + sub.id + '">';
+                                html += '<a class="sub-project-card" onclick="event.preventDefault();viewProject(\'' + sub.id + '\')" href="' + basePath + avecLangue('/projets/' + sub.id) + '">';
                                 html += '<h3>' + escapeHtml(sub.title) + '</h3>';
                                 if (sub.location) html += '<div class="sub-location">' + escapeHtml(sub.location) + '</div>';
                                 html += '<div class="sub-percent" id="sub-pct-' + sub.id + '" style="font-size:1.4rem;font-weight:700;color:var(--gold-dark)">—</div>';
@@ -7808,7 +7899,7 @@ hi: hi_TRANSLATIONS,
                                 relDiv.className = 'related-projects'; relDiv.style.cssText = 'margin-top:2rem;padding:1.5rem;background:var(--gold-light);border-radius:12px';
                                 relDiv.innerHTML = `<h4 style="margin-bottom:0.8rem;color:var(--dark)">📦 ${t('project.same-collection')} « ${escapeHtml(project.collection)} »</h4>
                                     <div style="display:flex;flex-wrap:wrap;gap:0.5rem">${related.map(r => 
-                                        `<a class="related-project-tag" href="${basePath}/projets/${r.id}" onclick="event.preventDefault();viewProject('${r.id}')" style="cursor:pointer;padding:0.4rem 1rem;background:white;border-radius:20px;font-size:0.85rem;color:var(--dark);box-shadow:0 1px 3px rgba(0,0,0,0.08)">${escapeHtml(r.title)}</span>`
+                                        `<a class="related-project-tag" href="${basePath}${avecLangue('/projets/' + r.id)}" onclick="event.preventDefault();viewProject('${r.id}')" style="cursor:pointer;padding:0.4rem 1rem;background:white;border-radius:20px;font-size:0.85rem;color:var(--dark);box-shadow:0 1px 3px rgba(0,0,0,0.08)">${escapeHtml(r.title)}</span>`
                                     ).join('')}</div>`;
                                 container.appendChild(relDiv);
                             }
@@ -8571,7 +8662,7 @@ async function cpDeleteProject() {
     window._cpEditingProjectId = projectId;
     window._cpEditShowForm = false;
     navigate('create-project');
-    history.replaceState({ page: 'create-project', editProjectId: projectId }, '', basePath + '/edit/' + projectId);
+    history.replaceState({ page: 'create-project', editProjectId: projectId }, '', basePath + avecLangue('/edit/' + projectId));
 
             fetch(`${API}/project/readOneProjectById/${projectId}`, { headers: authToken ? { Authorization: "Bearer " + authToken } : {} })
                 .then(r => r.json())
@@ -8676,7 +8767,7 @@ async function cpDeleteProject() {
                     // Change title to project name (centered + clickable link to project)
                     const titleEl = document.querySelector('#page-create-project h2');
                     if (titleEl) {
-                        titleEl.innerHTML = '<a href="' + basePath + '/projets/' + projectId + '" style="color:inherit;text-decoration:none;cursor:pointer" onclick="event.preventDefault();viewProject(\'' + projectId + '\')">' + escapeHtml(project.title) + '</a>';
+                        titleEl.innerHTML = '<a href="' + basePath + avecLangue('/projets/' + projectId) + '" style="color:inherit;text-decoration:none;cursor:pointer" onclick="event.preventDefault();viewProject(\'' + projectId + '\')">' + escapeHtml(project.title) + '</a>';
                         titleEl.style.textAlign = 'center';
                         titleEl.style.flex = '1';
                         var delBtn = document.getElementById('metro-delete-project-btn');
@@ -9588,7 +9679,7 @@ async function cpDeleteProject() {
                             const el = document.createElement('a');
                             el.className = 'bubble';
                             el.id = `bubble-${i}`;
-                            if (p.id) el.href = basePath + '/projets/' + p.id;
+                            if (p.id) el.href = basePath + avecLangue('/projets/' + p.id);
                             el.style.cssText = `left:${x - p.r}px;top:${y - p.r}px;width:${d}px;height:${d}px;background:${colors.fill};text-decoration:none;color:inherit;`;
                             el.onclick = (e) => { e.preventDefault(); if (p.id) viewProject(p.id); };
                             el.onmouseenter = function() {
@@ -9947,7 +10038,7 @@ function openChatWithSigner(userId, username, projectName, actionsList) {
             let html = '<div class="hier-inner">';
             if (chain.length) {
                 html += '<span class="hier-crumb">' + t('project.hierarchy-part-of') + ' : ' +
-                    chain.map(function(a) { return '<a href="' + basePath + '/projets/' + a.id + '">' + escapeHtml(a.title) + '</a>'; }).join(' <span class="hier-sep">›</span> ') +
+                    chain.map(function(a) { return '<a href="' + basePath + avecLangue('/projets/' + a.id) + '">' + escapeHtml(a.title) + '</a>'; }).join(' <span class="hier-sep">›</span> ') +
                     ' <span class="hier-sep">›</span> <strong>' + escapeHtml(project.title) + '</strong></span>';
             }
             if (children.length) {
@@ -10097,7 +10188,7 @@ function openChatWithSigner(userId, username, projectName, actionsList) {
         function navigateForum(projectId) {
             currentForumProjectId = projectId;
             navigate('forum');
-            const route = basePath + '/forum/' + projectId;
+            const route = basePath + avecLangue('/forum/' + projectId);
             history.pushState({ page: 'forum', projectId }, '', route);
             loadForumPage(projectId);
         }
@@ -10183,7 +10274,7 @@ function openChatWithSigner(userId, username, projectName, actionsList) {
                                 <strong>${forumTotal} arguments</strong> dans ce forum.<br>
                                 Engagez-vous sur au moins une action pour accéder au débat complet, voter et partager des ressources.
                             </p>
-                            <button class="btn btn-primary btn-small" href="${basePath}/projets/${projectId}" onclick="event.preventDefault();viewProject('${projectId}')">Voir les actions du projet →</button>
+                            <button class="btn btn-primary btn-small" href="${basePath}${avecLangue('/projets/' + projectId)}" onclick="event.preventDefault();viewProject('${projectId}')">Voir les actions du projet →</button>
                         </div>`;
                 }
                 
@@ -10490,7 +10581,7 @@ function openChatWithSigner(userId, username, projectName, actionsList) {
                                     <input type="checkbox" onchange="toggleRealizedAction('${a.id}', this.checked)" style="width:16px;height:16px;cursor:pointer;accent-color:var(--gold)">
                                 </label>
                                 <span style="font-weight:600;font-size:0.8rem;color:${dateColor};min-width:80px">${dateStr}</span>
-                                <a style="flex:1;cursor:pointer;text-decoration:none;color:inherit" href="${basePath}/projets/${a.projectId || a.ProjectId}" onclick="event.preventDefault();viewProject('${a.projectId || a.ProjectId}')">
+                                <a style="flex:1;cursor:pointer;text-decoration:none;color:inherit" href="${basePath}${avecLangue('/projets/' + a.projectId || a.ProjectId)}" onclick="event.preventDefault();viewProject('${a.projectId || a.ProjectId}')">
                                     <span style="font-size:0.85rem">${escapeHtml(a.title || '')}</span>
                                     ${projName}
                                 </div>
@@ -10735,7 +10826,7 @@ function openChatWithSigner(userId, username, projectName, actionsList) {
                         ? '<button class="btn-toggle-pub" onclick="event.stopPropagation();toggleProjectPublished(\'' + p.id + '\',true)">' + (t('dashboard.publish') || 'Publier') + '</button>'
                         : '<button class="btn-toggle-pub" onclick="event.stopPropagation();toggleProjectPublished(\'' + p.id + '\',false)">' + (t('dashboard.unpublish') || 'Dépublier') + '</button>';
                     return `
-                    <a class="project-card" href="${basePath}/projets/${p.id}" onclick="event.preventDefault();viewProject('${p.id}')" style="margin-bottom:0.8em;cursor:pointer;text-decoration:none;color:inherit;display:block">
+                    <a class="project-card" href="${basePath}${avecLangue('/projets/' + p.id)}" onclick="event.preventDefault();viewProject('${p.id}')" style="margin-bottom:0.8em;cursor:pointer;text-decoration:none;color:inherit;display:block">
                         <div class="project-info">
                             ${_draftBadge}
                             <h3>${formatProjectTitle(getTranslatedTitle(p))}</h3>
@@ -10877,7 +10968,7 @@ function renderMarkdown(text) {
         function navigateNetwork(projectId) {
             netProjectId = projectId;
             navigate('reseau');
-            history.pushState({ page: 'reseau', projectId }, '', basePath + '/reseau/' + projectId);
+            history.pushState({ page: 'reseau', projectId }, '', basePath + avecLangue('/reseau/' + projectId));
             loadNetworkPage(projectId);
         }
         function navigateBackFromNetwork() {
@@ -11093,7 +11184,7 @@ function renderMarkdown(text) {
         function navigateStats(projectId) {
             statsProjectId = projectId;
             navigate('stats');
-            const route = basePath + '/stats/' + projectId;
+            const route = basePath + avecLangue('/stats/' + projectId);
             history.pushState({ page: 'stats', projectId }, '', route);
             loadStatsPage(projectId);
         }
@@ -11253,7 +11344,7 @@ function renderMarkdown(text) {
         init().then(() => {
             // Route based on current URL
             const path = window.location.pathname;
-            const cleanPath = path.replace(/^\/beta\/?/, '/');
+            const cleanPath = cheminSansLangue(path.replace(/^\/beta\/?/, '/'));
             const page = routeToPage(path);
             if (page === 'project-detail' && cleanPath.startsWith('/projets/')) {
                 const projectId = cleanPath.split('/projets/')[1];
@@ -11392,7 +11483,7 @@ function viewProfile(userId, skipPush) {
     var overlay = document.getElementById('signers-overlay');
     if (overlay) overlay.remove();
     navigate('profile', false);
-    if (!skipPush) history.pushState({ page: 'profile', profileUserId: userId }, '', basePath + '/profile/' + userId);
+    if (!skipPush) history.pushState({ page: 'profile', profileUserId: userId }, '', basePath + avecLangue('/profile/' + userId));
 }
 
 function viewMyProfile() {
@@ -12589,7 +12680,7 @@ function initAutocompleteOnInputs() {
                 html += '<div class="vote-col" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:42px;padding:0.3rem 0;gap:0.1rem;border-right:1px solid #eee;user-select:none">';
                 html += '<span style="font-size:1.2rem">' + (a.isPaid ? '\ud83d\udcb0' : '\u26a1') + '</span>';
                 html += '</div>';
-                html += '<a href="' + basePath + '/projets/' + projectId + '" style="flex:1;cursor:pointer;padding:1.5rem 2rem 1.5rem 1rem;display:flex;justify-content:space-between;align-items:center;text-decoration:none;color:inherit" onclick="event.preventDefault();viewProject(\'' + projectId + '\')">';
+                html += '<a href="' + basePath + avecLangue('/projets/' + projectId) + '" style="flex:1;cursor:pointer;padding:1.5rem 2rem 1.5rem 1rem;display:flex;justify-content:space-between;align-items:center;text-decoration:none;color:inherit" onclick="event.preventDefault();viewProject(\'' + projectId + '\')">';
                 html += '<div class="project-info">';
                 html += '<h3>' + escapeHtml(title) + '</h3>';
                 html += '<p>' + escapeHtml(desc.substring(0, 120)) + (desc.length > 120 ? '...' : '') + '</p>';
