@@ -106,6 +106,23 @@ def run_checks(target, folder):
     pid = re.search(r'/projets/([0-9a-f-]{36})', open(os.path.join(ROOT, folder, 'sitemap.xml')).read())
     if pid:
         checks.append(('page projet = 200 (indexable)', curl('%s/projets/%s' % (base, pid.group(1))).split('|')[0] == '200'))
+        # Phase 4 : les meta de la fiche sont injectees par la fonction Pages.
+        # On lit le HTML SERVI (sans JavaScript) : c'est ce que voit un robot.
+        fiche = subprocess.run(['curl', '-s', '--max-time', '30', '-L',
+                                '%s/fr/projets/%s' % (base, pid.group(1))],
+                               capture_output=True, text=True).stdout
+        titre = re.search(r'<title>([^<]*)</title>', fiche)
+        checks.append(('meta de fiche projet : titre propre au projet',
+                       bool(titre) and 'Plateforme' not in titre.group(1)))
+        checks.append(('meta de fiche projet : canonical de la fiche',
+                       ('/fr/projets/' + pid.group(1)) in fiche and 'rel="canonical"' in fiche))
+        checks.append(('meta de fiche projet : hreflang dans le HTML servi',
+                       fiche.count('hreflang="') >= 6))
+        checks.append(('meta de fiche projet : description du projet',
+                       'og:description' in fiche and 'actions collectives' not in fiche.split('og:description')[1][:200]))
+    checks.append(('racine redirigee en 301 vers /fr/',
+                   subprocess.run(['curl', '-s', '-o', '/dev/null', '-w', '%{http_code}', '--max-time', '20', base + '/'],
+                                  capture_output=True, text=True).stdout.strip() == '301'))
     checks.append(('HSTS present', curl_head(base + '/', 'strict-transport-security') is not None))
     checks.append(('CSP (report-only) present', curl_head(base + '/', 'content-security-policy-report-only') is not None))
     checks.append(('canonical dynamique present', 'seoUpdateCanonical' in html))
@@ -129,6 +146,14 @@ def main():
     # invariant ou la syntaxe JS est casse : on ne publie jamais un artefact
     # edite a la main.
     if '--no-build' not in sys.argv:
+        # Phase 4 : les meta par projet sont regenerees depuis l'API AVANT le build.
+        # Elles vivent dans src/functions/meta-projets.js, donc le build les propage.
+        # ⛔ API injoignable -> le fichier existant est conserve (jamais de meta videes).
+        r = subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'wk-prerender.py')],
+                           capture_output=True, text=True)
+        print((r.stdout or r.stderr).rstrip())
+        if r.returncode != 0:
+            print('   ⚠ prerender en echec : les meta existantes sont conservees, on continue.')
         r = subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'wk-build.py')],
                            capture_output=True, text=True)
         print(r.stdout.rstrip() or r.stderr.rstrip())
