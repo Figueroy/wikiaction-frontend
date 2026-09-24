@@ -384,6 +384,7 @@ window.__enregistrerDictionnaire('es', {
                 'project.actions': 'Acciones',
                 'project.actions-after': '{n} acción(es) tras el lanzamiento',
                 'project.actions-met': '{met}/{total} condiciones de arranque',
+                'project.sides-title': 'Lo que el proyecto espera de cada lado (el más débil decide)',
                 'project.actions-triggered': 'condiciones de arranque',
                 'project.add-action': '+ Agregar accion',
                 'project.back-list': 'Volver',

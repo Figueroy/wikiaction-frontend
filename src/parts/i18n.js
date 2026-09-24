@@ -24,6 +24,7 @@
                 'project.actions-after': '{n} action(s) après le lancement',
                 'project.actions-triggered': 'conditions de démarrage',
                 'project.actions-met': '{met}/{total} conditions de démarrage',
+                'project.sides-title': 'Ce que le projet attend de chaque côté (le plus faible décide)',
                 'project.launch-btn': '🚀 Lancer le projet',
                 'project.stop-btn': '⏸ Arrêter le projet',
                 'project.launch-blocked': 'Lancement bloqué : {n} action(s) sous le seuil',

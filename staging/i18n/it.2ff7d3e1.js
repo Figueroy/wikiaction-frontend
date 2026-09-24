@@ -384,6 +384,7 @@ window.__enregistrerDictionnaire('it', {
                 'project.actions': 'Azioni',
                 'project.actions-after': '{n} azione/i dopo l’avvio',
                 'project.actions-met': '{met}/{total} condizioni di avvio',
+                'project.sides-title': 'Ciò che il progetto attende da ciascun lato (il più debole decide)',
                 'project.actions-triggered': 'condizioni di avvio',
                 'project.add-action': '+ Aggiungi azione',
                 'project.back-list': 'Indietro',

@@ -765,6 +765,50 @@ document.addEventListener('click', function(e) {
             });
             return { needed: needed, signers: signers };
         }
+        // Ratio d'engagement d'un projet, selon son mode d'agregation du seuil.
+        //  'somme' (defaut, historique) : engages / seuil, seuils additionnes.
+        //  'toutes' (marche a deux cotes) : min des ratios des actions qui attendent le
+        //  seuil — un cote vide met le projet a 0 % au lieu de 100 %. Le serveur envoie
+        //  `progress` pour ces projets ; entre un projet et ses sous-projets on retient
+        //  le plus contraignant.
+        function projectRatio(project, _seen) {
+            if (!project) return 0;
+            if (project.thresholdAggregation === 'toutes') {
+                _seen = _seen || {};
+                if (_seen[project.id]) return 1;
+                _seen[project.id] = 1;
+                var own = typeof project.progress === 'number'
+                    ? project.progress
+                    : (function() { var n = project.needed || 0, s = project.signers || 0; return n > 0 ? Math.min(1, s / n) : 0; })();
+                var ratios = [own];
+                (project.SubProjects || []).forEach(function(sp) {
+                    var child = _projIndex[sp.id];
+                    if (child) ratios.push(projectRatio(child, _seen));
+                });
+                return Math.min.apply(null, ratios);
+            }
+            var roll = getRollupThreshold(project);
+            return roll.needed > 0 ? Math.min(1, roll.signers / roll.needed) : 0;
+        }
+        // Meme regle que le backend (utils/projectThreshold.aggregateRows), cote client.
+        //  'somme'  : engages / seuils additionnes.
+        //  'toutes' : min des ratios des actions qui attendent le seuil, chacun plafonne a 1
+        //             (marche a deux cotes : 300 hotes + 0 voyageur = 0 %).
+        // Sert quand le serveur n'envoie pas `progress` (dashboard, profil public).
+        function aggregateActionRatio(actions, mode) {
+            var rows = (actions || []).filter(function(a) { return (a.peopleNeeded || 0) > 0; });
+            if (mode !== 'toutes') {
+                var sumNeeded = rows.reduce(function(s, a) { return s + (a.peopleNeeded || 0); }, 0);
+                return sumNeeded > 0 ? Math.min(1, rawSignerCount(rows) / sumNeeded) : 0;
+            }
+            var sides = rows.filter(function(a) { return !(a.actB4Threshold === '1' || a.actB4Threshold === 'active'); });
+            if (!sides.length) sides = rows;
+            if (!sides.length) return 0;
+            return Math.min.apply(null, sides.map(function(a) {
+                var n = a.peopleNeeded || 0;
+                return n > 0 ? Math.min(1, getActionSignedCount(a) / n) : 1;
+            }));
+        }
         function countDescendants(project, _seen) {
             _seen = _seen || {};
             if (!project || _seen[project.id]) return 0;
@@ -1041,11 +1085,11 @@ document.addEventListener('click', function(e) {
                     projects.sort((a, b) => {
                         const neededA = a._rollNeeded || 0;
                         const signedA = a._rollSigners || 0;
-                        const pctA = neededA > 0 ? Math.min(100, (signedA / neededA) * 100) : 0;
+                        const pctA = projectRatio(a) * 100;
 
                         const neededB = b._rollNeeded || 0;
                         const signedB = b._rollSigners || 0;
-                        const pctB = neededB > 0 ? Math.min(100, (signedB / neededB) * 100) : 0;
+                        const pctB = projectRatio(b) * 100;
 
                         return projectSortDir * (Math.abs(100 - pctA) - Math.abs(100 - pctB));
                     });
@@ -1096,7 +1140,8 @@ document.addEventListener('click', function(e) {
                 var header = document.getElementById('projects-header'); if(header) header.innerHTML = renderLabelFilterBar() + '<div id="project-counter" style="text-align:center;color:var(--gray);font-size:0.85rem;margin-bottom:0.5rem">' + _hierCounterText(projects.length) + '</div><input type="text" id="project-search" placeholder="' + t('home.search') + '" style="display:block;width:100%;max-width:560px;margin:0 auto 1rem auto;padding:0.95rem 1.2rem 0.95rem 3rem;border:1px solid #dfe1e5;border-radius:28px;font-size:1.05rem;outline:none;background:white;color:var(--dark);box-shadow:0 1px 6px rgba(32,33,36,0.08);transition:all 0.2s;" onfocus="this.style.boxShadow=\'0 1px 8px rgba(32,33,36,0.18);border-color:rgba(223,225,229,0)\'" onblur="this.style.boxShadow=\'0 1px 6px rgba(32,33,36,0.08);border-color:#dfe1e5\'" oninput="filterProjects()">'; container.innerHTML = '<div class="project-list" id="project-list">' + projects.map(p => {
                     const totalNeeded = p._rollNeeded || p.needed || 0;
                     const totalSigned = p._rollSigners || p.signers || 0;
-                    const pct = totalNeeded > 0 ? Math.min(100, Math.round((totalSigned / totalNeeded) * 100)) : 0;
+                    // Le % suit le mode d'agregation du projet ('somme' ou 'toutes') — projectRatio().
+                    const pct = Math.round(projectRatio(p) * 100);
                     const actionNames = '';
                     return `
                     <div class="project-card" data-launched="${p.isLaunched ? 'true' : 'false'}" data-labels="${(p.labels || []).join(',')}" data-actions="${escapeHtml(actionNames)}" data-ttitle="${escapeHtml(getTranslatedTitle(p).toLowerCase())}" style="display:flex;gap:0;align-items:stretch">

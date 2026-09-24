@@ -49,7 +49,11 @@
                         const stats = filteredProjects.map(p => {
                             const signers = p.signers || 0;
                             const needed = p.needed || 0;
-                            const ratio = needed > 0 ? Math.min(1, signers / needed) : 0.5;
+                            // 'toutes' (marche a deux cotes) : le serveur envoie `progress`
+                            // (min des ratios) et signers/needed = le cote bloquant.
+                            const ratio = typeof p.progress === 'number'
+                                ? p.progress
+                                : (needed > 0 ? Math.min(1, signers / needed) : 0.5);
                             return { id: p.id, title: getTranslatedTitle(p), signers, needed, ratio, createdAt: p.createdAt || p.created_at || '' };
                         });
                 

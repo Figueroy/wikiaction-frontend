@@ -385,6 +385,7 @@ window.__enregistrerDictionnaire('hi', {
                 'project.actions': 'कार्य',
                 'project.actions-after': '{n} कार्य शुरू होने के बाद',
                 'project.actions-met': '{met}/{total} शुरू करने की शर्तें',
+                'project.sides-title': 'परियोजना प्रत्येक पक्ष से क्या अपेक्षा करती है (सबसे कमज़ोर पक्ष निर्णायक)',
                 'project.actions-triggered': 'शुरू करने की शर्तें',
                 'project.add-action': '+ कार्य जोड़ें',
                 'project.back-list': 'वापस',

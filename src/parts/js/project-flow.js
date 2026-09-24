@@ -229,6 +229,32 @@
                                         const _missing = _blocking.length - _met;
                                         let _out = '<div class="actions-header"><h2>' + t('project.actions') + ' (' + actions.length + ')</h2>';
                                         _out += '<div class="actions-status">';
+                                        // Marche a deux cotes : montrer OU est le goulot (ex. 0 voyageur).
+                                        if (project.thresholdAggregation === 'toutes') {
+                                            const _withTh = actions.filter(function(a) { return (a.peopleNeeded || 0) > 0; });
+                                            const _sidesOnly = _withTh.filter(function(a) { return !(a.actB4Threshold === '1' || a.actB4Threshold === 'active'); });
+                                            const _useRows = _sidesOnly.length ? _sidesOnly : _withTh;
+                                            if (_useRows.length) {
+                                                const _ratios = _useRows.map(function(a) { return Math.min(1, getActionSignedCount(a) / (a.peopleNeeded || 1)); });
+                                                const _minRatio = Math.min.apply(null, _ratios);
+                                                _out += '<div style="flex-basis:100%;width:100%;margin:0.5rem 0 0 0;padding:0.6rem 0.8rem;background:var(--warm-2,#f7f5f0);border-radius:10px">';
+                                                _out += '<div style="font-size:0.8rem;color:var(--gray);margin-bottom:0.35rem">' + (t('project.sides-title') || 'Ce que le projet attend de chaque côté') + '</div>';
+                                                _useRows.forEach(function(a, i) {
+                                                    const _n = a.peopleNeeded || 0;
+                                                    const _e = getActionSignedCount(a);
+                                                    const _p = Math.round(_ratios[i] * 100);
+                                                    const _bottleneck = _ratios[i] === _minRatio;
+                                                    const _at = (a.translations && a.translations[_lang] && a.translations[_lang].title) || a.title || '';
+                                                    _out += '<div style="display:flex;align-items:center;gap:0.5rem;margin:0.2rem 0;font-size:0.84rem">'
+                                                          + '<span style="flex:0 0 44%;' + (_bottleneck ? 'font-weight:700' : '') + '">' + (_bottleneck ? '\u25c9 ' : '') + escapeHtml(_at) + '</span>'
+                                                          + '<span style="flex:0 0 12%;text-align:right;color:var(--gray);font-variant-numeric:tabular-nums">' + _e + '/' + _n + '</span>'
+                                                          + '<span style="flex:1;background:#e6e2da;height:8px;border-radius:4px;overflow:hidden"><span style="display:block;height:100%;width:' + _p + '%;background:' + colorForBubble(_ratios[i]).fill + '"></span></span>'
+                                                          + '<span style="flex:0 0 40px;text-align:right;font-weight:600">' + _p + '%</span>'
+                                                          + '</div>';
+                                                });
+                                                _out += '</div>';
+                                            }
+                                        }
                                         _out += '<span class="actions-met-chip' + (_allMet ? ' ok' : '') + '">' + (_allMet ? '\u2705 ' : '\u23f3 ')
                                               + t('project.actions-met', { met: _met, total: _blocking.length }) + '</span>';
                                         if (_after > 0) {

@@ -387,6 +387,7 @@ window.__enregistrerDictionnaire('en', {
                 'project.actions': 'Actions',
                 'project.actions-after': '{n} action(s) after launch',
                 'project.actions-met': '{met}/{total} start conditions',
+                'project.sides-title': 'What the project expects from each side (the weakest decides)',
                 'project.actions-triggered': 'start conditions',
                 'project.add-action': '+ Add action',
                 'project.back-list': 'Back',

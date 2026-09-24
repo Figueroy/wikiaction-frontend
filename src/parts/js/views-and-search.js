@@ -312,7 +312,10 @@
                     const actions = p.Actions || [];
                     const signed = rawSignerCount(actions);
                     const needed = actions.reduce((sum, a) => sum + (a.peopleNeeded || 1), 0);
-                    const rpct = needed > 0 ? Math.round((signed / needed) * 100) : 0;
+                    // 'toutes' (marche a deux cotes) : le % suit le cote bloquant, pas la somme.
+                    const rpct = p.thresholdAggregation === 'toutes'
+                        ? Math.round(aggregateActionRatio(actions, 'toutes') * 100)
+                        : (needed > 0 ? Math.round((signed / needed) * 100) : 0);
                     return { ...p, _pct: rpct, _signed: signed, _needed: needed };
                 });
                 
@@ -1193,7 +1196,10 @@ function renderPublicProfile(data) {
             var actions = p.Actions || [];
             var totalNeeded = actions.reduce(function(s, a) { return s + (a.peopleNeeded || 0); }, 0);
             var totalSigned = weightedSigned(actions);
-            var pct = totalNeeded > 0 ? Math.min(100, Math.round((totalSigned / totalNeeded) * 100)) : 0;
+            // Mode 'toutes' : le % est le minimum des cotes, pas la somme ponderee.
+            var pct = p.thresholdAggregation === 'toutes'
+                ? Math.round(aggregateActionRatio(actions, 'toutes') * 100)
+                : (totalNeeded > 0 ? Math.min(100, Math.round((totalSigned / totalNeeded) * 100)) : 0);
             var bubbleColor = colorForBubble(pct / 100).fill;
             var scopeLabel = p.location || p.scope || '';
             html += '<div class="project-card" onclick="viewProject(\'' + p.id + '\')" style="cursor:pointer;position:relative">';
