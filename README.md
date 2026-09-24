@@ -15,24 +15,26 @@ Frontend = Cloudflare Pages, source de vérité = ce dépôt GitHub. Le backend 
 
 ```
 src/
-  index.html        # gabarit : HTML + CSS + JS restant, avec des marqueurs
+  index.html        # gabarit de 14 Ko : structure + marqueurs d'inclusion
   parts/            # domaines extraits — SOURCE SEULE, jamais déployée
     i18n.js         # dictionnaires hi_TRANSLATIONS + TRANSLATIONS (191 Ko)
     main.css        # contenu du premier bloc <style> (110 Ko)
     js/
-      project-flow.js  # flux projet : assistant, détail, actions, QR (103 Ko, 31 fonctions)
-      admin.js         # page de pilotage interne + helpers (14 Ko, 9 fonctions)
-      messaging.js     # messagerie : conversations, recherche, chat, badge (9 Ko, 10 fonctions)
-      bubbles.js       # accueil : graphique à bulles (17 Ko, 4 fonctions)
-    html/
-      about.html, create-project.html, account.html, engage.html, …  # 15 blocs de page (63 Ko)
+      project-flow.js      # flux projet : assistant, détail, actions, QR (103 Ko)
+      core.js              # socle : mobile, SEO, auth, projets, filtres (88 Ko, 65 fonctions)
+      wizard-and-actions.js # assistant + actions (118 Ko, 65 fonctions)
+      views-and-search.js  # calendrier, forum, réseau, stats, recherche (118 Ko, 65 fonctions)
+      admin.js             # page de pilotage interne (14 Ko)
+      messaging.js         # messagerie (9 Ko)
+      bubbles.js           # graphique à bulles (18 Ko)
+    html/           # 16 blocs de page (about, create-project, conditions, …) — 70 Ko
   logo-w.png, robots.txt, sitemap.xml, manifest.json, _headers, _redirects, …
 ```
 
-État : `src/index.html` est passé de **834 Ko à 345 Ko** (−59 %). Extractions faites avec
-preuve d'équivalence (empreinte de la sortie assemblée identique avant/après) :
-`i18n.js`, `main.css`, `js/{project-flow,admin,messaging,bubbles}.js`, `html/*.html`.
-Reste : carte/Leaflet, statistiques, forum, engagement, profil, et le bloc `conditions`.
+État : le gabarit est passé de **834 Ko à 14 Ko**. La sortie assemblée est restée
+**identique octet pour octet** à chaque extraction (empreinte `19dd3cb5…`), et les
+artefacts n'ont jamais été réécrits. Reste à découper : les helpers transverses du
+gabarit (markdown, dates, i18n runtime) si le besoin s'en fait sentir.
 
 `src/index.html` peut contenir des marqueurs `@@INCLUDE:parts/fichier.js@@`. Le
 build les remplace par le contenu du fichier et écrit un **HTML autonome** : la
