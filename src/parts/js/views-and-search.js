@@ -312,9 +312,10 @@
                     const actions = p.Actions || [];
                     const signed = rawSignerCount(actions);
                     const needed = actions.reduce((sum, a) => sum + (a.peopleNeeded || 1), 0);
-                    // 'toutes' (marche a deux cotes) : le % suit le cote bloquant, pas la somme.
+                    // 'toutes' (marche a deux cotes) : la progression vient du SERVEUR quand elle
+                    // est fournie (une seule source de calcul) ; repli local seulement si absente.
                     const rpct = p.thresholdAggregation === 'toutes'
-                        ? Math.round(aggregateActionRatio(actions, 'toutes') * 100)
+                        ? Math.round((typeof p.progress === 'number' ? p.progress : aggregateActionRatio(actions, 'toutes')) * 100)
                         : (needed > 0 ? Math.round((signed / needed) * 100) : 0);
                     return { ...p, _pct: rpct, _signed: signed, _needed: needed };
                 });
@@ -1196,9 +1197,9 @@ function renderPublicProfile(data) {
             var actions = p.Actions || [];
             var totalNeeded = actions.reduce(function(s, a) { return s + (a.peopleNeeded || 0); }, 0);
             var totalSigned = weightedSigned(actions);
-            // Mode 'toutes' : le % est le minimum des cotes, pas la somme ponderee.
+            // Mode 'toutes' : progression fournie par le serveur (une seule source de calcul).
             var pct = p.thresholdAggregation === 'toutes'
-                ? Math.round(aggregateActionRatio(actions, 'toutes') * 100)
+                ? Math.round((typeof p.progress === 'number' ? p.progress : aggregateActionRatio(actions, 'toutes')) * 100)
                 : (totalNeeded > 0 ? Math.min(100, Math.round((totalSigned / totalNeeded) * 100)) : 0);
             var bubbleColor = colorForBubble(pct / 100).fill;
             var scopeLabel = p.location || p.scope || '';
