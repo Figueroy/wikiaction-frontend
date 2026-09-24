@@ -155,7 +155,7 @@ def run_checks(target, folder):
     checks.append(('adresses des dictionnaires injectees dans la page (%d)' % len(injectees),
                    len(injectees) >= len(urls)))
     checks.append(('HSTS present', curl_head(base + '/', 'strict-transport-security') is not None))
-    checks.append(('CSP (report-only) present', curl_head(base + '/', 'content-security-policy-report-only') is not None))
+    checks.append(('CSP appliquee (et non report-only)', curl_head(base + '/', 'content-security-policy') is not None and curl_head(base + '/', 'content-security-policy-report-only') is None))
     checks.append(('canonical dynamique present', 'seoUpdateCanonical' in html))
     checks.append(('JSON-LD present', 'application/ld+json' in html))
     checks.append(('SRI sur leaflet', 'integrity="sha384-' in html))

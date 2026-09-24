@@ -157,10 +157,11 @@ def redirects(lgs, defaut):
         lignes.append('/%-16s /%s/%-16s 301' % (route, defaut, route))
     for section in ('projets', 'forum', 'stats', 'reseau', 'engage', 'profile', 'edit'):
         lignes.append('/%-16s /%s/%s/:splat  301' % (section + '/*', defaut, section))
-    # Page de confirmation d'adresse : AUTONOME (hors SPA) et servie en statique.
-    # Regle EXACTE (les 200 avec splat ne sont pas appliquees par CF Pages) et
-    # placee AVANT le catch-all, sinon la coquille SPA la remplacerait.
-    lignes += ['', '/verifier-courriel  /verifier-courriel.html  200', '', '/*    /index.html    200', '']
+    # ⛔ PAS de regle pour /verifier-courriel : CF Pages resout deja
+    # `/verifier-courriel` vers `verifier-courriel.html` (URL propre). Une regle
+    # `200` vers `/verifier-courriel.html` boucle : CF renvoie alors un 308 de
+    # `/verifier-courriel.html` vers `/verifier-courriel`. Verifie en staging.
+    lignes += ['', '/*    /index.html    200', '']
     return '\n'.join(lignes)
 
 

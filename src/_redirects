@@ -20,6 +20,4 @@
 /profile/*        /fr/profile/:splat  301
 /edit/*           /fr/edit/:splat  301
 
-/verifier-courriel  /verifier-courriel.html  200
-
 /*    /index.html    200
