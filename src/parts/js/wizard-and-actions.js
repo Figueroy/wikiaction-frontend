@@ -859,7 +859,21 @@
                             }
                         } catch (e) {}
                     }
-                    navigate('home', false);
+                    // ⛔ Lien partage / visite a froid : le sessionStorage est VIDE —
+                    // il n'est rempli que par la navigation interne. On resout donc
+                    // l'action aupres du serveur (`/action/forEngage/:id`, public,
+                    // prevu exactement pour ca). Sans cet appel, tout lien
+                    // d'engagement partage aboutissait sur la page d'accueil.
+                    fetch(API + '/action/forEngage/' + encodeURIComponent(actionId))
+                        .then(function (r) { return r.ok ? r.json() : null; })
+                        .then(function (d) {
+                            if (d && d.actionId && d.projectId) {
+                                showEngagePage(d.actionId, d.actionTitle, d.projectId);
+                            } else {
+                                navigate('home', false);
+                            }
+                        })
+                        .catch(function () { navigate('home', false); });
                 }
 
         let _engageQty = 1;
