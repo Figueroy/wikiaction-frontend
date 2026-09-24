@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "include": ["/projets/*", "/*/projets/*", "/llms.txt"],
+  "include": ["/projets/*", "/*/projets/*", "/llms.txt", "/i18n/*"],
   "exclude": []
 }

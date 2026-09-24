@@ -154,6 +154,13 @@ def run_checks(target, folder):
     injectees = _re2.findall(r'/i18n/[a-z]{2}\.[0-9a-f]{8}\.js', html)
     checks.append(('adresses des dictionnaires injectees dans la page (%d)' % len(injectees),
                    len(injectees) >= len(urls)))
+    # ⛔ Un dictionnaire ABSENT doit repondre 404. Sans ce controle, CF Pages sert
+    # la coquille SPA en 200 (text/html) : le navigateur declenchait `onload` du
+    # <script> et `t()` retombait sur le francais sans aucun signe visible.
+    _code = subprocess.run(['curl', '-s', '-o', '/dev/null', '-w', '%{http_code}',
+                            '--max-time', '20', base + '/i18n/__absent__.js'],
+                           capture_output=True, text=True).stdout.strip()
+    checks.append(('dictionnaire absent -> 404 (%s)' % _code, _code == '404'))
     checks.append(('HSTS present', curl_head(base + '/', 'strict-transport-security') is not None))
     checks.append(('CSP appliquee (et non report-only)', curl_head(base + '/', 'content-security-policy') is not None and curl_head(base + '/', 'content-security-policy-report-only') is None))
     checks.append(('canonical dynamique present', 'seoUpdateCanonical' in html))

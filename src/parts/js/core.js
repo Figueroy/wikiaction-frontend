@@ -75,14 +75,31 @@ document.addEventListener('click', function(e) {
                 if (lang === LANGUE_DEFAUT || TRANSLATIONS[lang]) return ok();
                 var url = DICT_URLS[lang];
                 if (!url) return ko(new Error('dictionnaire non declare : ' + lang));
-                var s = document.createElement('script');
-                s.src = url;
-                s.onload = function () { ok(); };
-                s.onerror = function () {
-                    DICTS_EN_ECHEC[lang] = true;
-                    ko(new Error('dictionnaire injoignable : ' + lang));
-                };
-                document.head.appendChild(s);
+                // ⛔ On ne pose PAS de <script src> directement. Si l'URL renvoyait
+                // autre chose que du JavaScript (le repli SPA repondait 200 en
+                // text/html), le navigateur declenchait quand meme `onload` et `t()`
+                // retombait sur le francais SANS AUCUN SIGNE VISIBLE. On lit donc la
+                // reponse, on refuse tout ce qui n'est pas du JavaScript, et on
+                // verifie que le dictionnaire s'est bien enregistre.
+                fetch(url, { credentials: 'omit' })
+                    .then(function (rep) {
+                        var type = rep.headers.get('content-type') || '';
+                        if (!rep.ok) throw new Error('HTTP ' + rep.status);
+                        if (type.indexOf('javascript') === -1) throw new Error('type recu : ' + (type || 'inconnu'));
+                        return rep.text();
+                    })
+                    .then(function (code) {
+                        var s = document.createElement('script');
+                        s.textContent = code;
+                        document.head.appendChild(s);
+                        // Un fichier JavaScript valide qui n'enregistre rien est un echec aussi.
+                        if (!TRANSLATIONS[lang]) throw new Error('dictionnaire non enregistre');
+                        ok();
+                    })
+                    .catch(function (e) {
+                        DICTS_EN_ECHEC[lang] = true;
+                        ko(new Error('dictionnaire ' + lang + ' refuse (' + e.message + ')'));
+                    });
             });
         }
 

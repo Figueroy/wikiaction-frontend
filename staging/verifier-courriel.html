@@ -47,6 +47,7 @@ const TEXTES = {
     invalide: "Ce lien est invalide ou a deja servi.",
     reseau: "Le serveur n'a pas repondu. Reessayez dans quelques minutes.",
     jeton: "Lien incomplet : le jeton est absent.",
+    etape2: "Première confirmation acceptée. Un second lien vient d'être envoyé à",
     retour: "Aller a wikiaction",
     pied: "Vous pouvez fermer cette fenetre."
   },
@@ -58,6 +59,7 @@ const TEXTES = {
     invalide: "This link is invalid or has already been used.",
     reseau: "The server did not respond. Please try again in a few minutes.",
     jeton: "Incomplete link: the token is missing.",
+    etape2: "First confirmation accepted. A second link has just been sent to",
     retour: "Go to wikiaction",
     pied: "You can close this window."
   },
@@ -69,6 +71,7 @@ const TEXTES = {
     invalide: "Este enlace no es valido o ya se ha usado.",
     reseau: "El servidor no respondio. Intentalo de nuevo en unos minutos.",
     jeton: "Enlace incompleto: falta el token.",
+    etape2: "Primera confirmacion aceptada. Se acaba de enviar un segundo enlace a",
     retour: "Ir a wikiaction",
     pied: "Puedes cerrar esta ventana."
   },
@@ -80,6 +83,7 @@ const TEXTES = {
     invalide: "Questo link non e valido o e gia stato usato.",
     reseau: "Il server non ha risposto. Riprova tra qualche minuto.",
     jeton: "Link incompleto: manca il token.",
+    etape2: "Prima conferma accettata. Un secondo link e appena stato inviato a",
     retour: "Vai a wikiaction",
     pied: "Puoi chiudere questa finestra."
   },
@@ -91,6 +95,7 @@ const TEXTES = {
     invalide: "Yeh link amanya hai ya pehle hi upyog ho chuka hai.",
     reseau: "Server ne jawab nahin diya. Kuchh minute baad punah prayas karen.",
     jeton: "Adhura link: token maujood nahin.",
+    etape2: "Pehli pushti sweekar. Ek doosra link abhi bheja gaya hai",
     retour: "wikiaction par jayen",
     pied: "Aap yeh window band kar sakte hain."
   }
@@ -135,6 +140,12 @@ function afficher(icone, message, lien) {
     const data = await res.json().catch(function () { return {}; });
 
     if (res.ok) {
+      // Changement d'adresse : la premiere confirmation (ancienne adresse) vient
+      // d'etre acceptee, un second lien part vers la nouvelle adresse.
+      if (data.step === "new-address-pending") {
+        afficher("📨", t.etape2 + " " + (data.pendingNewEmail || ""), false);
+        return;
+      }
       afficher("✅", data.emailChanged ? t.change : t.ok, true);
       return;
     }
