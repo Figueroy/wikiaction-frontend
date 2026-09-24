@@ -29,6 +29,12 @@ SLICES = {
     # Flux projet : assistant de creation (cp*), detail projet, actions,
     # publication, QR, onglet traductions.
     'project-flow': dict(debut='cpAddActionToEdit', fin='awUpdateProgress'),
+    # Admin : helpers + page de pilotage interne.
+    'admin': dict(debut='admKey', fin='stFiche'),
+    # Messagerie : sondage, conversations, recherche, chat, envoi, badge.
+    'messaging': dict(debut='msgStartConvPolling', fin='initAddressAutocomplete'),
+    # Accueil : graphique a bulles (init, couleurs, chargement, animation).
+    'bubbles': dict(debut='initBubbles', fin='showProjectSigners'),
 }
 
 
