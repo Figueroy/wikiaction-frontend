@@ -1,0 +1,85 @@
+#!/usr/bin/env python3
+"""Phase 3 — extraction d'un domaine JS du monolithe vers src/parts/js/<nom>.js.
+
+GENERIQUE et REUTILISABLE : les tranches sont declarees dans SLICES, ancrees sur
+des NOMS DE FONCTIONS (jamais sur des numeros de ligne, qui bougent).
+
+    debut : premiere fonction de la tranche (incluse)
+    fin   : fonction SUIVANTE, exclue — la tranche s'arrete juste avant sa ligne
+
+Le span extrait est CONTIGU : tout ce qui se trouve entre les deux ancres part
+avec lui (variables, commentaires, fonctions intercalees). Comme le marqueur est
+remplace au build exactement a la meme position, la sortie assemblee doit rester
+**identique caractere pour caractere** — c'est la condition de surete, verifiee
+apres chaque extraction par comparaison d'empreinte.
+
+Usage :
+    python3 tools/wk-extract-slice.py project-flow           # applique
+    python3 tools/wk-extract-slice.py project-flow --check   # plan seulement
+    python3 tools/wk-extract-slice.py --liste                # tranches connues
+"""
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+INDEX = os.path.join(ROOT, 'src', 'index.html')
+
+SLICES = {
+    # Flux projet : assistant de creation (cp*), detail projet, actions,
+    # publication, QR, onglet traductions.
+    'project-flow': dict(debut='cpAddActionToEdit', fin='awUpdateProgress'),
+}
+
+
+def declaration(h, nom):
+    """Offset du debut de ligne de la declaration de premier niveau `nom`."""
+    m = re.search(r'(?m)^\s*(?:async\s+)?function\s+%s\s*\(' % re.escape(nom), h)
+    if not m:
+        sys.exit('⛔ fonction introuvable : %s' % nom)
+    return h.rfind('\n', 0, m.start()) + 1
+
+
+def main():
+    if '--liste' in sys.argv or len(sys.argv) < 2:
+        print('tranches connues :')
+        for k, v in SLICES.items():
+            print('  %-16s de %s a %s (exclu)' % (k, v['debut'], v['fin']))
+        return
+    nom = sys.argv[1]
+    if nom not in SLICES:
+        sys.exit('⛔ tranche inconnue : %s (voir --liste)' % nom)
+    conf = SLICES[nom]
+    part = os.path.join(ROOT, 'src', 'parts', 'js', '%s.js' % nom)
+    marker = '@@INCLUDE:parts/js/%s.js@@' % nom
+
+    h = open(INDEX, encoding='utf-8').read()
+    if marker in h:
+        print('Deja extrait (« %s » present) : rien a faire.' % nom)
+        return
+    debut = declaration(h, conf['debut'])
+    fin = declaration(h, conf['fin'])
+    assert debut < fin, 'bornes inversees'
+    span = h[debut:fin]
+    nb = len(re.findall(r'(?m)^\s*(?:async\s+)?function\s+\w+\s*\(', span))
+    print('Tranche « %s » : offsets %d..%d' % (nom, debut, fin))
+    print('  %.0f Ko, %d lignes, %d fonctions de premier niveau' % (
+        len(span.encode('utf-8')) / 1024, span.count('\n') + 1, nb))
+    print('  debut : %r' % span.split('\n')[0][:70])
+    print('  fin   : %r' % span.rstrip().split('\n')[-1][:70])
+    assert span.lstrip().startswith(('function', 'async function')), 'la tranche ne commence pas par une fonction'
+    if '--check' in sys.argv:
+        print('--check : rien ecrit.')
+        return
+    os.makedirs(os.path.dirname(part), exist_ok=True)
+    with open(part, 'w', encoding='utf-8') as f:
+        f.write(span)
+    nouveau = h[:debut] + marker + h[fin:]
+    with open(INDEX, 'w', encoding='utf-8') as f:
+        f.write(nouveau)
+    print('Ecrit : src/parts/js/%s.js (%.0f Ko)' % (nom, os.path.getsize(part) / 1024))
+    print('src/index.html : %d -> %d caracteres' % (len(h), len(nouveau)))
+
+
+if __name__ == '__main__':
+    main()
