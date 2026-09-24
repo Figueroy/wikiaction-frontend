@@ -205,7 +205,11 @@ def main():
     if not syntaxe_js(folder):
         sys.exit('Syntaxe JS invalide : deploiement refuse.')
     env = dict(os.environ, CLOUDFLARE_API_TOKEN=token(), CLOUDFLARE_ACCOUNT_ID=ACCOUNT)
-    branch = ' --branch=staging' if target == 'staging' else ''
+    # ⛔ La branche de production doit etre EXPLICITE. Sans `--branch`, wrangler
+    # prend la branche git courante : depuis un clone en HEAD detache (ou une
+    # branche de travail), le deploiement part en PREVIEW et la production ne
+    # bouge pas — sans la moindre erreur. Constaté le 2026-09-24.
+    branch = ' --branch=staging' if target == 'staging' else ' --branch=main'
     cmd = ('export NVM_DIR="%s" && [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh" && '
            'cd %s && wrangler pages deploy . --project-name=%s%s --commit-dirty=true'
            % (nvm_dir(), os.path.join(ROOT, folder), PROJECT, branch))
