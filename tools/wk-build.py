@@ -80,14 +80,57 @@ def injecter_langues(texte):
     liste = '[' + ', '.join("'%s'" % lg for lg in conf['langues']) + ']'
     texte = texte.replace('___LANGUES___', liste)
     texte = texte.replace('___LANGUE_DEFAUT___', "'%s'" % conf['defaut'])
-    for jeton in ('___LANGUES___', '___LANGUE_DEFAUT___'):
+    texte = texte.replace('___DICT_URLS___',
+                          json.dumps(lire_urls_dict(), ensure_ascii=False, sort_keys=True))
+    for jeton in ('___LANGUES___', '___LANGUE_DEFAUT___', '___DICT_URLS___'):
         if jeton in texte:
-            sys.exit('⛔ jeton de langue non resolu : %s' % jeton)
+            sys.exit('⛔ jeton non resolu : %s' % jeton)
     return texte
+
+
+def lire_urls_dict():
+    """Table langue -> adresse versionnee des dictionnaires charges a la demande.
+
+    ⛔ Garde-fou : chaque langue declaree doit avoir SON dictionnaire. Sans ce
+    controle, une langue s'afficherait en francais sans que rien ne le signale.
+    """
+    chemin = os.path.join(SRC, 'parts', 'dict', '_urls.json')
+    conf = json.load(open(os.path.join(SRC, 'languages.json'), encoding='utf-8'))
+    if not os.path.isfile(chemin):
+        sys.exit('⛔ %s absent : lancer tools/wk-extract-dict.py' % chemin)
+    urls = json.load(open(chemin, encoding='utf-8'))
+    manquantes = [lg for lg in conf['langues'] if lg != conf['defaut'] and lg not in urls]
+    if manquantes:
+        sys.exit('⛔ dictionnaire(s) externe(s) absent(s) : %s' % ', '.join(manquantes))
+    return urls
+
+
+def fichiers_dict():
+    """Dictionnaires externes : (chemin relatif dans la cible, chemin source)."""
+    out = []
+    for lg, url in sorted(lire_urls_dict().items()):
+        nom = url.split('/')[-1]
+        src = os.path.join(SRC, 'parts', 'dict', nom)
+        if not os.path.isfile(src):
+            sys.exit('⛔ dictionnaire de %s introuvable : %s' % (lg, src))
+        out.append((os.path.join('i18n', nom), src))
+    return out
+
+
+def fichiers_deployes():
+    """Tout ce que la cible doit contenir : les fichiers de src/ + les dictionnaires."""
+    return sorted(fichiers_src() + [rel for rel, _ in fichiers_dict()])
 
 
 def contenu_attendu(rel):
     """Contenu (types str/bytes) que la cible DOIT contenir pour ce fichier source."""
+    # Les dictionnaires charges a la demande vivent dans src/parts/dict/ mais se
+    # deploient dans i18n/ : leur source n'est pas a la racine de src/.
+    if rel.startswith('i18n' + os.sep):
+        p = os.path.join(SRC, 'parts', 'dict', os.path.basename(rel))
+        if not os.path.isfile(p):
+            sys.exit('⛔ dictionnaire source introuvable : %s' % p)
+        return open(p, 'rb').read()
     p = os.path.join(SRC, rel)
     if rel.endswith('.html'):
         brut = open(p, encoding='utf-8').read()
@@ -176,7 +219,7 @@ def controles():
 def derive(target):
     """Fichiers ou la cible differe de ce que src/ produit (ou manque / en trop)."""
     diffs = []
-    src_files = fichiers_src()
+    src_files = fichiers_deployes()
     for rel in src_files:
         b = os.path.join(ROOT, target, rel)
         if not os.path.isfile(b):
@@ -203,7 +246,7 @@ def main():
     check_only = '--check' in sys.argv
     if not os.path.isdir(SRC):
         sys.exit('src/ introuvable : rien a construire.')
-    fichiers = fichiers_src()
+    fichiers = fichiers_deployes()
 
     if check_only:
         ko = False

@@ -853,7 +853,9 @@ function renderMarkdown(text) {
             container.innerHTML = svg;
         }
         // ========== START ==========
-        init().then(() => {
+        // Le dictionnaire de la langue de l'URL doit etre charge AVANT le
+        // rendu, sinon la page s'affiche d'abord dans la langue par defaut.
+        chargerDictionnaire(currentLang).catch(() => {}).then(() => init()).then(() => {
             // Route based on current URL
             const path = window.location.pathname;
             const cleanPath = cheminSansLangue(path.replace(/^\/beta\/?/, '/'));

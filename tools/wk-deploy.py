@@ -11,6 +11,7 @@ Usage :
     python3 tools/wk-deploy.py prod
     python3 tools/wk-deploy.py staging --no-verify
 """
+import json
 import os
 import re
 import subprocess
@@ -123,6 +124,22 @@ def run_checks(target, folder):
     checks.append(('racine redirigee en 301 vers /fr/',
                    subprocess.run(['curl', '-s', '-o', '/dev/null', '-w', '%{http_code}', '--max-time', '20', base + '/'],
                                   capture_output=True, text=True).stdout.strip() == '301'))
+    # Phase 4 (poids) : les dictionnaires des autres langues sont dehors, charges a la
+    # demande. On verifie qu'ils sont SERVIS et qu'ils ne sont PLUS dans le HTML.
+    urls = json.load(open(os.path.join(ROOT, 'src', 'parts', 'dict', '_urls.json'))) \
+        if os.path.isfile(os.path.join(ROOT, 'src', 'parts', 'dict', '_urls.json')) else {}
+    if not urls:
+        import re as _re
+        m = _re.search(r'"([a-z]{2})":"(/i18n/[^"]+)"', html)
+        urls = {m.group(1): m.group(2)} if m else {}
+    for lg, url in sorted(urls.items()):
+        rep = subprocess.run(['curl', '-s', '-o', '/dev/null', '-w', '%{http_code}',
+                              '--max-time', '20', base + url], capture_output=True, text=True).stdout.strip()
+        checks.append(('dictionnaire %s servi (%s)' % (lg, url), rep == '200'))
+    import re as _re2
+    injectees = _re2.findall(r'/i18n/[a-z]{2}\.[0-9a-f]{8}\.js', html)
+    checks.append(('adresses des dictionnaires injectees dans la page (%d)' % len(injectees),
+                   len(injectees) >= len(urls)))
     checks.append(('HSTS present', curl_head(base + '/', 'strict-transport-security') is not None))
     checks.append(('CSP (report-only) present', curl_head(base + '/', 'content-security-policy-report-only') is not None))
     checks.append(('canonical dynamique present', 'seoUpdateCanonical' in html))

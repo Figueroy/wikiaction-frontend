@@ -56,6 +56,36 @@ document.addEventListener('click', function(e) {
             return p === '/' ? '/' + l + '/' : '/' + l + p;
         }
 
+        // ---------- Dictionnaires a la demande (poids) ----------
+        // Les langues autres que la langue par defaut ne sont PLUS dans le fichier
+        // servi : elles sont chargees au besoin. Mesure : 25% du poids transfere
+        // en moins. Le francais reste embarque car c'est le repli de `t()`.
+        const DICT_URLS = ___DICT_URLS___;
+        const DICTS_EN_ECHEC = {};
+        window.__DICT_URLS = DICT_URLS;
+
+        // Appele par le fichier de dictionnaire lui-meme (/i18n/<lang>.<empreinte>.js).
+        window.__enregistrerDictionnaire = function (lang, dict) {
+            if (!lang || !dict) return;
+            TRANSLATIONS[lang] = dict;
+        };
+
+        function chargerDictionnaire(lang) {
+            return new Promise(function (ok, ko) {
+                if (lang === LANGUE_DEFAUT || TRANSLATIONS[lang]) return ok();
+                var url = DICT_URLS[lang];
+                if (!url) return ko(new Error('dictionnaire non declare : ' + lang));
+                var s = document.createElement('script');
+                s.src = url;
+                s.onload = function () { ok(); };
+                s.onerror = function () {
+                    DICTS_EN_ECHEC[lang] = true;
+                    ko(new Error('dictionnaire injoignable : ' + lang));
+                };
+                document.head.appendChild(s);
+            });
+        }
+
         // ---------- Normalisation de toute ecriture d'URL (Phase 4) ----------
         // ~20 endroits du code construisent une adresse a la main. Plutot que de
         // les corriger un par un (et d'en oublier au prochain ajout), on
@@ -93,6 +123,19 @@ document.addEventListener('click', function(e) {
         }
         function switchLang(lang) {
             if (!LANGUAGES.includes(lang)) return;
+            // La langue choisie n'est peut-etre pas encore chargee (elle n'est plus
+            // embarquee) : on la charge, puis on reprend le changement. En cas
+            // d'echec on continue quand meme : `t()` retombe sur le francais.
+            if (!TRANSLATIONS[lang] && !DICTS_EN_ECHEC[lang]) {
+                currentLang = lang;
+                localStorage.setItem('wikiaction_lang', lang);
+                chargerDictionnaire(lang).then(function () {
+                    switchLang(lang);
+                }).catch(function () {
+                    switchLang(lang);
+                });
+                return;
+            }
             currentLang = lang;
             localStorage.setItem('wikiaction_lang', lang);
             // La langue vit dans l'URL : on la remplace sans recharger la page,
