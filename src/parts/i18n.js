@@ -147,6 +147,7 @@
                 'home.step2-title': '2. Ajoutez des actions',
                 'home.step1-desc': 'Définissez le problème, la solution collective et le calendrier. Les projets peuvent être solidaires, environnementaux ou communautaires.',
                 'home.step1-title': '1. Créez un projet',
+                'home.hook': 'Chaque bulle est un projet. Il ne démarre que lorsque assez de personnes s\'engagent.',
                 'home.how-subtitle': 'Une plateforme collaborative sans risque pour concretiser des projets collectifs',
                 'home.how-title': 'Comment ça marche ?',
                 'projects.subtitle': 'Explorez les projets en cours et engagez-vous',

@@ -216,6 +216,7 @@ window.__enregistrerDictionnaire('it', {
                 'home.search': 'Esplora i progetti',
                 'home.step1-desc': 'Definisci il problema, la soluzione collettiva e il calendario. I progetti possono essere solidali, ambientali o comunitari.',
                 'home.step1-title': '1. Crea un progetto',
+                'home.hook': 'Ogni bolla è un progetto. Parte solo quando abbastanza persone si impegnano.',
                 'home.step2-desc': 'Ogni azione fissa una soglia di partecipanti, una frequenza e un calendario. Visibili e condivisibili.',
                 'home.step2-title': '2. Aggiungi azioni',
                 'home.step3-desc': 'Sfoglia le azioni e impegnati. Il tuo sforzo avra impatto solo se la soglia e raggiunta — saprai di far parte di un movimento collettivo.',

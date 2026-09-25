@@ -216,6 +216,7 @@ window.__enregistrerDictionnaire('en', {
                 'home.search': 'Explore projects',
                 'home.step1-desc': 'Define the problem, the collective solution, and the timeline. Projects can be solidarity-based, environmental, or community-driven.',
                 'home.step1-title': '1. Create a project',
+                'home.hook': 'Each bubble is a project. It only starts when enough people commit.',
                 'home.step2-desc': 'Each action sets a participant threshold, a frequency, and a schedule. Visible and shareable.',
                 'home.step2-title': '2. Add actions',
                 'home.step3-desc': 'Browse actions and commit. Your effort will only have impact if the threshold is reached — you\'ll know you\'re part of a collective movement.',

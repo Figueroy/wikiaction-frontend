@@ -151,6 +151,12 @@
         .page { display: none; animation: fadeIn 0.3s ease; }
         .page.active { display: block; }
         #page-home.page.active { display: flex; flex-direction: column; height: calc(100vh - 70px); overflow: hidden; }
+        /* Accroche + trois etapes de l'accueil : une ligne de texte au-dessus du
+           graphique. Aucune image, aucune couleur nouvelle. En hauteur, elle se sert
+           dans l'espace libre (le hero est en flex:1) ; en largeur, rien n'est pris
+           aux bulles. */
+        .home-hook { flex: 0 0 auto; margin: 0.4rem auto 0; padding: 0 1rem; max-width: 90rem; text-align: center; font-size: 0.92rem; line-height: 1.4; }
+        .home-hook-steps { color: var(--gray); white-space: nowrap; }
         #page-home #bubble-hero { flex: 1; min-height: 0; display: flex; align-items: stretch; }
         #page-home .section { flex-shrink: 0; padding-top: 0.25rem; padding-bottom: 0.25rem; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
@@ -651,6 +657,10 @@ body.dark-theme .btn-launch-project:disabled { background: #333A52; color: #7E83
             .project-detail { max-width: 100% !important; padding: 0 0.6rem; }
             .section { padding: 0 0.8rem; box-sizing: border-box; }
             .hero h1 { font-size: 2rem; }
+            /* Accroche de l'accueil : plus compacte sur telephone, les trois etapes
+               passent a la ligne (elles restent une seule ligne sur grand ecran). */
+            .home-hook { font-size: 0.85rem; margin-top: 0.25rem; padding: 0 0.7rem; }
+            .home-hook-steps { display: block; margin-top: 0.1rem; white-space: normal; }
             .hero p { font-size: 1rem; }
             nav { padding: 0.8rem 1rem; }
             nav .nav-links { gap: 0.5rem; }

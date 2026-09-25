@@ -216,6 +216,7 @@ window.__enregistrerDictionnaire('es', {
                 'home.search': 'Explora los proyectos',
                 'home.step1-desc': 'Define el problema, la solucion colectiva y el calendario. Los proyectos pueden ser solidarios, ambientales o comunitarios.',
                 'home.step1-title': '1. Crea un proyecto',
+                'home.hook': 'Cada burbuja es un proyecto. Solo arranca cuando suficientes personas se comprometen.',
                 'home.step2-desc': 'Cada accion fija un umbral de participantes, frecuencia y calendario. Visibles y compartibles.',
                 'home.step2-title': '2. Agrega acciones',
                 'home.step3-desc': 'Explora las acciones y comprometete. Tu esfuerzo solo tendra impacto si se alcanza el umbral — sabras que eres parte de un movimiento colectivo.',
