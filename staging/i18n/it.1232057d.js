@@ -155,6 +155,7 @@ window.__enregistrerDictionnaire('it', {
                 'engage.address-placeholder': 'Numero, via, città, codice postale',
                 'engage.cancel': 'Annulla',
                 'engage.confirmed': 'Impegno confermato! Controlla la tua email.',
+                'engage.confirm-email-needed': 'Conferma la tua email perche il tuo impegno conti nella soglia.',
                 'engage.email-label': 'La tua email',
                 'engage.email-notif': 'Riceverai un email:',
                 'engage.login-error': 'Account creato ma errore di accesso - riprova',

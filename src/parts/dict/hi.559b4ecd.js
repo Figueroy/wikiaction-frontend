@@ -156,6 +156,7 @@ window.__enregistrerDictionnaire('hi', {
                 'engage.address-placeholder': 'नंबर, सड़क, शहर, डाक कोड',
                 'engage.cancel': 'रद्द करें',
                 'engage.confirmed': 'प्रतिबद्धता की पुष्टि! अपना ईमेल जांचें।',
+                'engage.confirm-email-needed': 'अपना ईमेल कन्फर्म करें ताकि आपकी प्रतिबद्धता सीमा में गिनी जाए।',
                 'engage.email-label': 'आपका ईमेल',
                 'engage.email-notif': 'आपको एक ईमेल प्राप्त होगा:',
                 'engage.login-error': 'खाता बनाया गया लेकिन लॉगिन त्रुटि - पुनः प्रयास करें',

@@ -216,6 +216,7 @@
                 'engage.notif-threshold': 'Quand 50% et 95% du seuil seront atteints',
                 'engage.unengage-reminder': 'Vous pourrez vous désengager à tout moment depuis votre tableau de bord.', 'engage.address-label': 'Votre adresse postale', 'engage.address-placeholder': 'Numéro, rue, ville, code postal', 'engage.address-hint': 'Requis car cette action se déroule à votre domicile',
                 'engage.confirmed': 'Engagement confirmé ! Vérifiez votre courriel.',
+                'engage.confirm-email-needed': 'Confirme ton courriel pour que ton engagement compte dans le seuil.',
                 'engage.login-error': 'Compte créé mais erreur de connexion - réessayez',
                 'badge.mobilizing': 'En phase de mobilisation', 'badge.launched': 'Lancé',
                 'login.title': 'Connexion', 'login.btn': 'Se connecter',

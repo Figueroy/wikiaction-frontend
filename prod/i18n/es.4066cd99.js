@@ -155,6 +155,7 @@ window.__enregistrerDictionnaire('es', {
                 'engage.address-placeholder': 'Número, calle, ciudad, código postal',
                 'engage.cancel': 'Cancelar',
                 'engage.confirmed': 'Compromiso confirmado! Revisa tu correo.',
+                'engage.confirm-email-needed': 'Confirma tu correo para que tu compromiso cuente para el umbral.',
                 'engage.email-label': 'Tu correo',
                 'engage.email-notif': 'Recibiras un correo:',
                 'engage.login-error': 'Cuenta creada pero error de conexion - vuelve a intentarlo',

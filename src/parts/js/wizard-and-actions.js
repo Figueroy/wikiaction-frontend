@@ -1193,8 +1193,12 @@
                         });
                         const signData = await signRes.json();
                         if (signRes.ok) {
-                            toast('🎉 Engagement confirmé ! Vérifiez votre courriel.', 'success');
-                            setTimeout(() => { var ed = sessionStorage.getItem("engage_data"); if (ed) { try { var d = JSON.parse(ed); if (d.projectId) { viewProject(d.projectId); return; } } catch(e) {} } history.back(); }, 2000);
+                            // Le seuil ne compte que les comptes dont l'adresse est prouvee :
+                            // un nouvel inscrit doit l'apprendre tout de suite, sinon il croit
+                            // son engagement acquis alors qu'il ne compte pas encore.
+                            var _nonVerifie = !!(currentUser && currentUser.emailVerified === false);
+                            toast(_nonVerifie ? '📧 ' + t('engage.confirm-email-needed') : '🎉 ' + t('engage.confirmed'), 'success', _nonVerifie ? 10000 : 3000);
+                            setTimeout(() => { var ed = sessionStorage.getItem("engage_data"); if (ed) { try { var d = JSON.parse(ed); if (d.projectId) { viewProject(d.projectId); return; } } catch(e) {} } history.back(); }, _nonVerifie ? 10000 : 2000);
                         } else {
                             errEl.textContent = signData.message || 'Erreur lors de la signature';
                             submitBtn.disabled = false;

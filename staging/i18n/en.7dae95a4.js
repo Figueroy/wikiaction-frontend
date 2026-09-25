@@ -155,6 +155,7 @@ window.__enregistrerDictionnaire('en', {
                 'engage.address-placeholder': 'Number, street, city, postal code',
                 'engage.cancel': 'Cancel',
                 'engage.confirmed': 'Engagement confirmed! Check your email.',
+                'engage.confirm-email-needed': 'Confirm your email so your commitment counts toward the threshold.',
                 'engage.email-label': 'Your email',
                 'engage.email-notif': 'You will receive an email:',
                 'engage.login-error': 'Account created but login error - please try again',

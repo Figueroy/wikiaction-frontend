@@ -3230,7 +3230,7 @@ document.addEventListener('click', function(e) {
         // Les langues autres que la langue par defaut ne sont PLUS dans le fichier
         // servi : elles sont chargees au besoin. Mesure : 25% du poids transfere
         // en moins. Le francais reste embarque car c'est le repli de `t()`.
-        const DICT_URLS = {"en": "/i18n/en.1574f772.js", "es": "/i18n/es.45aa57fa.js", "hi": "/i18n/hi.9128b3e7.js", "it": "/i18n/it.24bdd98a.js"};
+        const DICT_URLS = {"en": "/i18n/en.7dae95a4.js", "es": "/i18n/es.4066cd99.js", "hi": "/i18n/hi.559b4ecd.js", "it": "/i18n/it.1232057d.js"};
         const DICTS_EN_ECHEC = {};
         window.__DICT_URLS = DICT_URLS;
 
@@ -3514,6 +3514,7 @@ document.addEventListener('click', function(e) {
                 'engage.notif-threshold': 'Quand 50% et 95% du seuil seront atteints',
                 'engage.unengage-reminder': 'Vous pourrez vous désengager à tout moment depuis votre tableau de bord.', 'engage.address-label': 'Votre adresse postale', 'engage.address-placeholder': 'Numéro, rue, ville, code postal', 'engage.address-hint': 'Requis car cette action se déroule à votre domicile',
                 'engage.confirmed': 'Engagement confirmé ! Vérifiez votre courriel.',
+                'engage.confirm-email-needed': 'Confirme ton courriel pour que ton engagement compte dans le seuil.',
                 'engage.login-error': 'Compte créé mais erreur de connexion - réessayez',
                 'badge.mobilizing': 'En phase de mobilisation', 'badge.launched': 'Lancé',
                 'login.title': 'Connexion', 'login.btn': 'Se connecter',
@@ -8145,8 +8146,12 @@ async function cpDeleteProject() {
                         });
                         const signData = await signRes.json();
                         if (signRes.ok) {
-                            toast('🎉 Engagement confirmé ! Vérifiez votre courriel.', 'success');
-                            setTimeout(() => { var ed = sessionStorage.getItem("engage_data"); if (ed) { try { var d = JSON.parse(ed); if (d.projectId) { viewProject(d.projectId); return; } } catch(e) {} } history.back(); }, 2000);
+                            // Le seuil ne compte que les comptes dont l'adresse est prouvee :
+                            // un nouvel inscrit doit l'apprendre tout de suite, sinon il croit
+                            // son engagement acquis alors qu'il ne compte pas encore.
+                            var _nonVerifie = !!(currentUser && currentUser.emailVerified === false);
+                            toast(_nonVerifie ? '📧 ' + t('engage.confirm-email-needed') : '🎉 ' + t('engage.confirmed'), 'success', _nonVerifie ? 10000 : 3000);
+                            setTimeout(() => { var ed = sessionStorage.getItem("engage_data"); if (ed) { try { var d = JSON.parse(ed); if (d.projectId) { viewProject(d.projectId); return; } } catch(e) {} } history.back(); }, _nonVerifie ? 10000 : 2000);
                         } else {
                             errEl.textContent = signData.message || 'Erreur lors de la signature';
                             submitBtn.disabled = false;
@@ -9592,12 +9597,12 @@ function renderMarkdown(text) {
     return safe;
 }
 
-        function toast(message, type = 'success') {
+        function toast(message, type = 'success', duration = 3000) {
             const el = document.createElement('div');
             el.className = `toast ${type}`;
             el.textContent = message;
             document.body.appendChild(el);
-            setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 3000);
+            setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, duration);
         }
 
         // ========== RESEAU (graphe parent / sous-projets) ==========

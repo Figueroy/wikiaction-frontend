@@ -469,12 +469,12 @@ function renderMarkdown(text) {
     return safe;
 }
 
-        function toast(message, type = 'success') {
+        function toast(message, type = 'success', duration = 3000) {
             const el = document.createElement('div');
             el.className = `toast ${type}`;
             el.textContent = message;
             document.body.appendChild(el);
-            setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 3000);
+            setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, duration);
         }
 
         // ========== RESEAU (graphe parent / sous-projets) ==========
