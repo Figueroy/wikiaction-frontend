@@ -2998,6 +2998,7 @@ body.dark-theme .metro-tag-pill { background:#5a4a20; }
                     <li data-i18n="about.data-item3">Préférences conservées dans votre navigateur (session, langue, thème) — aucun témoin de navigation, voir la section 7</li>
                     <li data-i18n="about.data-item4">Adresse postale — uniquement pour les projets dont l'action se déroule à domicile, conformément aux exigences de l'engagement</li>
                     <li data-i18n="about.data-item5">Données de connexion : adresse IP, date et heure, moyen d'authentification utilisé (mot de passe ou lien courriel) et type d'appareil — pour la sécurité du compte et la prévention des abus. L'adresse IP ne donne qu'une localisation approximative (ville ou région), jamais une position exacte</li>
+                    <li data-i18n="about.data-item6"></li>
                 </ul>
 
                 <h3 data-i18n="about.purposes">3. Finalités de la collecte</h3>
@@ -3035,6 +3036,7 @@ body.dark-theme .metro-tag-pill { background:#5a4a20; }
                     <li data-i18n="about.cookie3"><strong>Préférence de thème :</strong> mémorisation du mode clair/sombre (stockage local)</li>
                 </ul>
                 <p data-i18n="about.cookies-no-tracking">Nous n'utilisons aucun témoin de pistage, témoin publicitaire, ni outil d'analyse tiers. Aucune donnée n'est partagée avec des régies publicitaires ou des courtiers de données.</p>
+                <p data-i18n="about.email-tracking"></p>
 
                 <h3 data-i18n="about.retention">8. Conservation des données</h3>
                 <p data-i18n="about.retention-desc">Vos renseignements personnels sont conservés aussi longtemps que votre compte est actif. Si vous supprimez votre compte, toutes vos données personnelles sont supprimées de nos systèmes dans un délai de 30 jours. Les contributions anonymisées aux projets (engagements, commentaires) peuvent être conservées pour l'intégrité des projets collectifs. Les journaux de connexion (adresse IP et métadonnées) sont conservés pour une durée limitée, le temps nécessaire à la sécurité du service, puis supprimés.</p>
@@ -3044,7 +3046,7 @@ body.dark-theme .metro-tag-pill { background:#5a4a20; }
 
                 <h3 data-i18n="about.updates">10. Mise à jour de la politique</h3>
                 <p data-i18n="about.updates-desc">Cette politique de confidentialité peut être mise à jour périodiquement. La date de dernière modification sera indiquée ci-dessous. Nous vous informerons de tout changement important par courriel ou via un avis sur la plateforme.</p>
-                <p class="about-last-updated"><span data-i18n="about.last-updated">Dernière mise à jour :</span> 24 septembre 2026</p>
+                <p class="about-last-updated"><span data-i18n="about.last-updated">Dernière mise à jour :</span> 25 septembre 2026</p>
             </div>
 
             <div class="about-section">
@@ -3230,7 +3232,7 @@ document.addEventListener('click', function(e) {
         // Les langues autres que la langue par defaut ne sont PLUS dans le fichier
         // servi : elles sont chargees au besoin. Mesure : 25% du poids transfere
         // en moins. Le francais reste embarque car c'est le repli de `t()`.
-        const DICT_URLS = {"en": "/i18n/en.7dae95a4.js", "es": "/i18n/es.4066cd99.js", "hi": "/i18n/hi.559b4ecd.js", "it": "/i18n/it.1232057d.js"};
+        const DICT_URLS = {"en": "/i18n/en.651efb22.js", "es": "/i18n/es.dfcff55a.js", "hi": "/i18n/hi.a268940f.js", "it": "/i18n/it.21a469d9.js"};
         const DICTS_EN_ECHEC = {};
         window.__DICT_URLS = DICT_URLS;
 
@@ -3362,6 +3364,7 @@ document.addEventListener('click', function(e) {
                 'about.data-item3': 'Préférences conservées dans votre navigateur (session, langue, thème) — aucun témoin de navigation, voir la section 7',
                 'about.data-item4': 'Adresse postale — uniquement pour les projets dont l\'action se déroule à domicile',
                 'about.data-item5': 'Données de connexion : adresse IP, date et heure, moyen d\'authentification utilisé (mot de passe ou lien courriel) et type d\'appareil — pour la sécurité du compte et la prévention des abus. L\'adresse IP ne donne qu\'une localisation approximative (ville ou région), jamais une position exacte',
+                'about.data-item6': 'Courriels : nos messages sont acheminés par notre prestataire d\'envoi Brevo (société française, serveurs dans l\'Union européenne), qui traite à cette fin l\'adresse courriel du destinataire et l\'historique d\'envoi. Brevo ne peut pas réutiliser ces données pour son propre compte.',
                 'about.purposes': '3. Finalités de la collecte',
                 'about.purposes-desc': 'Vos renseignements personnels sont utilisés exclusivement pour :',
                 'about.purpose1': 'Permettre le fonctionnement de la plateforme (création de projets, engagements, suivi)',
@@ -3387,6 +3390,7 @@ document.addEventListener('click', function(e) {
                 'about.cookie2': '<strong>Préférences linguistiques :</strong> mémorisation de votre langue d\'affichage (stockage local)',
                 'about.cookie3': '<strong>Préférence de thème :</strong> mémorisation du mode clair/sombre (stockage local)',
                 'about.cookies-no-tracking': 'Nous n\'utilisons aucun témoin de pistage, témoin publicitaire, ni outil d\'analyse tiers. Aucune donnée n\'est partagée avec des régies publicitaires ou des courtiers de données.',
+                'about.email-tracking': 'Nos courriels ne contiennent aucune publicité. Notre prestataire d\'envoi enregistre l\'état de remise de chaque message et, lorsque la mesure d\'ouverture et de clic est active, ces statistiques servent uniquement à vérifier qu\'un message est bien arrivé et à corriger un envoi défaillant — jamais à du profilage, et elles ne sont transmises à personne.',
                 'about.retention': '8. Conservation des données',
                 'about.retention-desc': 'Vos renseignements personnels sont conservés aussi longtemps que votre compte est actif. Si vous supprimez votre compte, toutes vos données personnelles sont supprimées de nos systèmes dans un délai de 30 jours. Les contributions anonymisées aux projets (engagements, commentaires) peuvent être conservées pour l\'intégrité des projets collectifs. Les journaux de connexion (adresse IP et métadonnées) sont conservés pour une durée limitée, le temps nécessaire à la sécurité du service, puis supprimés.',
                 'about.breach': '9. Incident de confidentialité',
