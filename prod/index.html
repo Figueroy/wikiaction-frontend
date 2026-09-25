@@ -6491,10 +6491,7 @@ document.addEventListener('click', function(e) {
                                         _out += '</div></div>';
                                         return _out;
                                     })()}
-                        <div style="margin:0 0 1rem;padding:0.9rem 1.1rem;border-radius:10px;background:var(--warm-2,#faf6f0);border:1px solid var(--gold-light,#f0e6d2);font-size:0.92rem;line-height:1.55">
-                            <span>${t('project.reassure')}</span>
-                            <a href="#" onclick="event.preventDefault();navigate('about')" style="color:var(--gold-dark,#8a6d2e);text-decoration:underline">${t('project.reassure-link')} &rarr;</a>
-                        </div>
+                        ${actions.length ? '<div style="margin:0 0 1rem;padding:0.9rem 1.1rem;border-radius:10px;background:var(--warm-2,#faf6f0);border:1px solid var(--gold-light,#f0e6d2);font-size:0.92rem;line-height:1.55"><span>' + t('project.reassure') + '</span> <a href="#" onclick="event.preventDefault();navigate(\'about\')" style="color:var(--gold-dark,#8a6d2e);text-decoration:underline">' + t('project.reassure-link') + ' &rarr;</a></div>' : ''}
                         ${actions.length ? `<div class="actions-grid">${actions.map(a => {
                             const signed = getActionSignedCount(a);
                             const needed = a.peopleNeeded || 0;
