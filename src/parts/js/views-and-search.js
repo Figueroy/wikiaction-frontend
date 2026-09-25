@@ -339,8 +339,16 @@
                 container.innerHTML = projectsWithPct.map(p => {
                     var _draftBadge = (p.isPublished === false) ? '<span class="badge-draft">' + (t('dashboard.draft') || 'Brouillon') + '</span>' : '';
                     var _toggleBtn = (p.isPublished === false)
-                        ? '<button class="btn-toggle-pub" onclick="event.stopPropagation();toggleProjectPublished(\'' + p.id + '\',true)">' + (t('dashboard.publish') || 'Publier') + '</button>'
-                        : '<button class="btn-toggle-pub" onclick="event.stopPropagation();toggleProjectPublished(\'' + p.id + '\',false)">' + (t('dashboard.unpublish') || 'Dépublier') + '</button>';
+                        ? '<button class="btn-toggle-pub" onclick="event.preventDefault();event.stopPropagation();toggleProjectPublished(\'' + p.id + '\',true)">' + (t('dashboard.publish') || 'Publier') + '</button>'
+                        : '<button class="btn-toggle-pub" onclick="event.preventDefault();event.stopPropagation();toggleProjectPublished(\'' + p.id + '\',false)">' + (t('dashboard.unpublish') || 'Dépublier') + '</button>';
+                    // ⛔ event.preventDefault() est indispensable : ces boutons sont
+                    // DANS le lien de la carte (`<a href="...">`). Sans lui, le clic
+                    // laissait le navigateur suivre le lien et l'action ne se faisait
+                    // jamais (« le bouton ne fait rien »).
+                    // ⛔ Les commandes du projet (publier, déléguer) ne s'affichent que
+                    // pour son créateur : un visiteur n'a rien à y faire.
+                    var _estCreateur = !!currentUser && Number(currentUser.id) === Number(p.userId);
+                    var _delegueBtn = '<button onclick="event.preventDefault();event.stopPropagation();delegateProjectPrompt(\'' + p.id + '\')" style="background:var(--gold-light,#fdf0d5);color:var(--gold-dark,#8a6d2e);border:1px solid var(--gold,#dda965);border-radius:4px;cursor:pointer;padding:3px 10px;font-size:0.7rem;font-weight:600">' + (t('dashboard.delegate') || 'Déléguer à') + '</button>';
                     return `
                     <a class="project-card" href="${basePath}${avecLangue('/projets/' + p.id)}" onclick="event.preventDefault();viewProject('${p.id}')" style="margin-bottom:0.8em;cursor:pointer;text-decoration:none;color:inherit;display:block">
                         <div class="project-info">
@@ -356,8 +364,8 @@
                                 <span class="card-bubble-sub">(${Math.round(p._signed)}/${p._needed})</span>
                             </div>
                             <div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:center">
-                                ${_toggleBtn}
-                                <button onclick="event.stopPropagation();delegateProjectPrompt('${p.id}')" style="background:var(--gold-light,#fdf0d5);color:var(--gold-dark,#8a6d2e);border:1px solid var(--gold,#dda965);border-radius:4px;cursor:pointer;padding:3px 10px;font-size:0.7rem;font-weight:600">${t('dashboard.delegate')}</button>
+                                ${_estCreateur ? _toggleBtn : ''}
+                                ${_estCreateur ? _delegueBtn : ''}
                             </div>
                         </div>
                     </a>

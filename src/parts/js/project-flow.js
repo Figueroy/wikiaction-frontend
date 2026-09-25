@@ -203,6 +203,9 @@
                         ${isOwner ? `
                         <div class="owner-actions" style="margin-top:1.5rem;margin-bottom:1.5rem;padding:1rem;border-radius:10px;background:var(--warm-2,#faf6f0);border:1px solid var(--gold-light,#f0e6d2);display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center">
                             <button class="btn btn-primary btn-small" onclick="showEditProject('${project.id}')">${t('project.edit') || 'Modifier'}</button>
+                            ${(project.delegatedTo && project.DelegatedUser)
+                                ? '<button class="btn btn-small" style="background:transparent;color:var(--gold-dark,#8a6d2e);border:1px solid var(--gold,#dda965)" onclick="delegateProjectPrompt(\'' + project.id + '\', true)">' + (t('dashboard.delegate-remove') || 'Retirer la délégation') + '</button>'
+                                : '<button class="btn btn-small" style="background:var(--gold-light,#fdf0d5);color:var(--gold-dark,#8a6d2e);border:1px solid var(--gold,#dda965)" onclick="delegateProjectPrompt(\'' + project.id + '\')">' + (t('dashboard.delegate') || 'Déléguer à') + '</button>'}
                             <button class="btn btn-small" style="background:${project.isPublished === false ? 'var(--gold-light)' : '#fff3e0'};color:${project.isPublished === false ? 'var(--gold-dark)' : '#e65100'};border:1px solid ${project.isPublished === false ? 'var(--gold)' : '#ffcc80'}" onclick="toggleProjectPublished('${project.id}', ${project.isPublished === false ? 'true' : 'false'})">${project.isPublished === false ? (t('dashboard.publish') || 'Publier') : (t('dashboard.unpublish') || 'Dépublier')}</button>
                             <button class="btn btn-small" style="background:transparent;color:#e74c3c;border:1px solid #e74c3c;margin-left:auto" onclick="cpDeleteProjectFromView('${project.id}', '${escapeHtml(project.title).replace(/'/g, "\\'")}')">${t('project.delete-project') || '🗑 Supprimer'}</button>
                         </div>` : ''}
@@ -617,39 +620,61 @@
             }
         }
 
-        // ========== DÉLÉGUER À (transférer la propriété du projet) ==========
-        // ⛔ Cette fonction était APPELÉE par les cartes du tableau de bord
-        // (views-and-search.js) sans exister nulle part : le bouton « Déléguer à »
-        // ne faisait donc RIEN, sans la moindre erreur visible.
-        // Elle transfère la propriété (Projects.userId) via
-        // POST /project/delegateProject/:id, qui exige d'être le propriétaire actuel
-        // et que l'adresse existe déjà comme compte.
-        async function delegateProjectPrompt(projectId) {
-            var email = prompt(t('dashboard.delegate-prompt') || 'Email du nouveau propriétaire :');
-            if (!email) return;                                  // annulé
-            email = email.trim().toLowerCase();
-            if (email.indexOf('@') < 1 || email.indexOf('.') < 0) {
-                toast(t('dashboard.delegate-invalid') || 'Adresse courriel invalide', 'error');
-                return;
+        // ========== DÉLÉGUER À (le créateur reste le créateur) ==========
+        // Deux gestes, un seul bouton : déléguer à une adresse, ou retirer la délégation.
+        // ⛔ Cette fonction était APPELÉE par les cartes du tableau de bord sans
+        // exister nulle part : le bouton « Déléguer à » ne faisait RIEN.
+        // ⛔ Le bouton est DANS le lien de la carte (`<a href=".../projets/...">`) :
+        // sans event.preventDefault(), le clic laissait le navigateur suivre le lien
+        // au lieu d'ouvrir le prompt — impossible de s'en servir. L'appel se fait
+        // maintenant avec preventDefault + stopPropagation.
+        // ⛔ L'ancienne version passait par `POST /project/delegateProject/:id`, qui
+        // change `Projects.userId` : elle TRANSFÉRAIT la propriété du projet. Ce
+        // n'est pas « déléguer » — et ça vidait le projet de son créateur. Le
+        // transfert reste possible côté serveur et par « Reprendre ce projet », mais
+        // aucun bouton ne le déclenche depuis la fiche.
+        async function delegateProjectPrompt(projectId, retirer) {
+            var email = '';
+            if (retirer) {
+                if (!confirm(t('dashboard.delegate-remove-confirm') || 'Retirer la délégation de ce projet ?')) return;
+            } else {
+                email = prompt(t('dashboard.delegate-prompt') || 'Adresse courriel de la personne à déléguer :') || '';
+                if (!email) return;                                  // annulé
+                email = email.trim().toLowerCase();
+                if (email.indexOf('@') < 1 || email.indexOf('.') < 0) {
+                    toast(t('dashboard.delegate-invalid') || 'Adresse courriel invalide', 'error');
+                    return;
+                }
+                if (!confirm(t('dashboard.delegate-confirm', { email: email }))) return;
             }
-            // Transfert définitif : on demande confirmation avant de perdre la main.
-            if (!confirm(t('dashboard.delegate-confirm', { email: email }))) return;
             try {
-                const res = await fetch(`${API}/project/delegateProject/${projectId}`, {
+                const corps = retirer ? { projectId: projectId } : { projectId: projectId, delegatedToEmail: email };
+                const res = await fetch(API + '/project/delegate', {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${authToken}` },
-                    body: JSON.stringify({ newOwnerEmail: email })
+                    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + authToken },
+                    body: JSON.stringify(corps)
                 });
-                const data = await res.json().catch(function() { return {}; });
+                const data = await res.json().catch(function () { return {}; });
                 if (res.ok) {
-                    toast(t('dashboard.delegate-success') || 'Projet délégué avec succès !', 'success');
-                    loadMyProjects();
+                    toast(retirer
+                        ? (t('dashboard.delegate-removed') || 'Délégation retirée.')
+                        : (t('dashboard.delegate-success') || 'Projet délégué avec succès !'), 'success');
+                    rafraichirApresDelegation(projectId);
+                } else if (res.status === 404) {
+                    toast(t('dashboard.delegate-not-found') || 'Aucun compte avec cette adresse.', 'error');
                 } else {
                     toast(data.message || t('dashboard.delegate-invalid') || 'Erreur', 'error');
                 }
             } catch (e) {
                 toast('Erreur: ' + e.message, 'error');
             }
+        }
+
+        // Redessine ce qui est sous les yeux : la fiche du projet si on y est,
+        // sinon le tableau de bord — pour que le badge apparaisse tout de suite.
+        function rafraichirApresDelegation(projectId) {
+            if (document.querySelector('.owner-actions')) { viewProject(projectId); return; }
+            loadMyProjects();
         }
 
         // ========== QR CODE ==========
