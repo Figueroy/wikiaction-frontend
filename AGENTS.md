@@ -10,21 +10,42 @@ build enregistré dans `tools/.build-manifest.json`), pour ne pas effacer le tra
 silence. Si ça t'arrive : porte la modification dans `src/index.html` puis relance le
 build — ne force pas avec `--force` sauf si tu acceptes de perdre le changement.
 
-Après **TOUTE** modification de `src/`, tu DOIS exécuter ces 2 étapes dans l'ordre :
+Après **TOUTE** modification de `src/`, tu DOIS exécuter ces 3 étapes **dans cet ordre** :
 
-### Étape 1 : Commit + Push
+### Étape 1 : Reconstruire les artefacts — AVANT de committer
+
+```bash
+python3 tools/wk-build.py          # écrit prod/ et staging/ depuis src/
+python3 tools/wk-build.py --check  # contrôle seul, sans rien écrire
+```
+
+⛔ **Ne jamais committer une modification de `src/` sans avoir relancé le build.**
+Les artefacts committés resteraient sur l'ancienne version : c'est une **dérive**,
+que la CI refuse (`Aucune dérive de prod/ ou staging/ par rapport a src/`) — et le
+dépôt reste incohérent jusqu'au commit suivant.
+**C'est arrivé le 2026-09-24** : un commit touchant `src/verifier-courriel.html` a été
+poussé avec `prod/` et `staging/` restés sur la page précédente ; la CI est passée au
+rouge en 15 s. Le réflexe correct est de **construire d'abord, committer ensuite**.
+
+### Étape 2 : Commit + Push
+
 ```bash
 git add -A
+git reset -q -- '*/.wrangler/*'   # suivis par git : ne doivent pas partir dans le commit
 git commit -m "description du changement"
 git push origin main
 ```
 
-### Étape 2 : Déployer sur Cloudflare Pages
+### Étape 3 : Déployer sur Cloudflare Pages
 
 ```bash
-python3 tools/wk-deploy.py staging   # contrôle invariants + JS, deploy, vérifications live
+python3 tools/wk-deploy.py staging   # rebuild + invariants + JS + deploy + vérifications live
 python3 tools/wk-deploy.py prod
 ```
+
+`wk-deploy.py` **refait** le build lui-même : si tu as déployé d'abord, il faut quand
+même committer les artefacts qu'il vient de régénérer (étape 2), sinon la même dérive
+revient au commit suivant.
 
 Le script remplace les commandes `wrangler` manuelles : il refuse de déployer si un
 invariant est cassé, et il vérifie le site après coup (en réessayant jusqu'à 2 min,
