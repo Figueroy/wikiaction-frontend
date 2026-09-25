@@ -58,8 +58,21 @@
                 
                         // Filter by scope (multi-select)
                         const filteredProjects = bubbleScopeFilter.includes('all') ? projects : projects.filter(p => bubbleScopeFilter.includes(p.scope));
-                
-                        const stats = filteredProjects.map(p => {
+
+                        // ⛔ UNE SEULE BULLE PAR BRANCHE — pas de double comptage.
+                        // Le seuil d'un projet parent est DEJA la somme de ses sous-projets
+                        // (getRollupThreshold, juste en dessous). Afficher en plus chaque
+                        // sous-projet comme bulle a part entiere comptait donc deux fois la
+                        // meme mobilisation sur l'accueil (mesure du 25 sept 2026 : 111 projets
+                        // publies dont 63 sous-projets, jusqu'a 11 enfants sous un meme parent).
+                        // On ne garde que les RACINES — et les orphelins (enfant dont le parent
+                        // n'est pas publie, donc absent de l'index) pour qu'aucun projet ne
+                        // disparaisse silencieusement du graphique.
+                        const branchRoots = filteredProjects.filter(function(p) {
+                            return !p.parentProjectId || !_projIndex[p.parentProjectId];
+                        });
+
+                        const stats = branchRoots.map(p => {
                             // Seuil de la BRANCHE (propre + sous-projets) : un parent ne
                             // porte pas ses propres actions, son seuil vit en dessous.
                             const roll = getRollupThreshold(p);

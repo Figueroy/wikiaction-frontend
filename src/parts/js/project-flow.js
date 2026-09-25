@@ -82,6 +82,25 @@
             }
         }
 
+        // Reprendre un projet sans porteur : le projet devient le sien (transfert
+        // complet, decision d'Andre du 25 sept 2026). Le serveur revalide tout de son
+        // cote (projet publie, proprietaire = compte de semence, repreneur verifie) :
+        // ce code ne fait qu'appeler et rapporter.
+        async function claimProject(id) {
+            if (!authToken) { alert(t('project.claim-login')); navigate('login'); return; }
+            if (!confirm(t('project.claim-confirm'))) return;
+            try {
+                const res = await fetch(API + '/project/claim/' + id, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + authToken }
+                });
+                const data = await res.json().catch(function() { return {}; });
+                if (!res.ok) { alert(data.message || t('project.claim-error')); return; }
+                alert(t('project.claim-success'));
+                viewProject(id);
+            } catch (e) { alert(t('project.claim-error')); }
+        }
+
         async function viewProject(id) {
             navigate('project-detail');
             history.replaceState({ page: 'project-detail', projectId: id }, '', basePath + pageRoutes['project-detail'] + '/' + id);
@@ -141,6 +160,11 @@
                         <h1 style="text-align:center">${escapeHtml(_pTitle)}</h1>
                         <div class="dates" style="font-size:0.85rem;color:var(--gray);display:flex;align-items:center;justify-content:center;gap:0.5rem"><span class="qr-icon-inline" data-pid="${id}" data-ptitle="${escapeHtml(_pTitle)}" onclick="showProjectQR(this.dataset.pid, this.dataset.ptitle)" title="QR Code" style="cursor:pointer;display:inline-flex;opacity:0.6;transition:opacity 0.2s" onmouseenter="this.style.opacity='1'" onmouseleave="this.style.opacity='0.6'"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="16" y="16" width="2" height="2"/><rect x="18" y="16" width="2" height="2"/><rect x="20" y="16" width="2" height="2"/><rect x="16" y="18" width="2" height="2"/><rect x="20" y="18" width="2" height="2"/><rect x="16" y="20" width="2" height="2"/><rect x="18" y="20" width="2" height="2"/><rect x="20" y="20" width="2" height="2"/></svg></span>${t('project.created-by', {date: new Date(project.createdAt).toLocaleDateString(getLocale()), user: project.User ? (getBotIcon(project.User) + escapeHtml(project.User.username)) : ''})}</div>
                         <div style="display:flex;flex-wrap:wrap;gap:0.3rem;justify-content:center;margin-top:0.3rem">${getLabelBadges(project.labels)}</div>${project.delegatedTo && project.DelegatedUser ? '<div class="dates" style="font-size:0.85rem;color:var(--gray);display:flex;align-items:center;justify-content:center;gap:0.5rem;margin-top:0.2rem">🤝 ' + t('project.delegated-to', {date: new Date(project.delegatedAt).toLocaleDateString(getLocale()), user: escapeHtml(project.DelegatedUser.username)}) + '</div>' : ''}
+                        ${project.seekingCarrier ? '<div style="margin-top:0.7rem;display:flex;flex-direction:column;align-items:center;gap:0.5rem">'
+                            + '<span style="display:inline-flex;align-items:center;gap:0.35rem;background:#fdf3d7;border:1px solid #e3c877;color:#6b4d00;border-radius:999px;padding:0.25rem 0.9rem;font-size:0.82rem;font-weight:700">\ud83d\udd0e ' + t('project.seeking-carrier') + '</span>'
+                            + (isOwner ? '' : '<button class="btn btn-primary btn-small" onclick="claimProject(\'' + project.id + '\')">' + t('project.claim') + '</button>'
+                                + '<span style="font-size:0.75rem;color:var(--gray);max-width:32rem;text-align:center">' + t('project.claim-note') + '</span>')
+                            + '</div>' : ''}
                                                 <div class="desc-row">
                             <div class="desc-col">
                                 <h3>${t('project.problem')}</h3>

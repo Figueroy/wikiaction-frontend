@@ -3232,7 +3232,7 @@ document.addEventListener('click', function(e) {
         // Les langues autres que la langue par defaut ne sont PLUS dans le fichier
         // servi : elles sont chargees au besoin. Mesure : 25% du poids transfere
         // en moins. Le francais reste embarque car c'est le repli de `t()`.
-        const DICT_URLS = {"en": "/i18n/en.651efb22.js", "es": "/i18n/es.dfcff55a.js", "hi": "/i18n/hi.a268940f.js", "it": "/i18n/it.21a469d9.js"};
+        const DICT_URLS = {"en": "/i18n/en.30976023.js", "es": "/i18n/es.5d95f983.js", "hi": "/i18n/hi.7e838625.js", "it": "/i18n/it.24aa0291.js"};
         const DICTS_EN_ECHEC = {};
         window.__DICT_URLS = DICT_URLS;
 
@@ -3505,6 +3505,13 @@ document.addEventListener('click', function(e) {
                 'project.add-action': '+ Ajouter une action',
                 'project.engage': "S'engager", 'project.signed': 'Engage',
                 'project.created-by': 'Créé le {date} par {user}',
+                'project.seeking-carrier': 'Cherche un porteur',
+                'project.claim': 'Reprendre ce projet',
+                'project.claim-note': 'Tu deviens propriétaire de ce projet : tu pourras le modifier, le dépublier ou le supprimer.',
+                'project.claim-confirm': 'Reprendre ce projet ? Il deviendra le tien : tu pourras le modifier, le dépublier ou le supprimer.',
+                'project.claim-success': 'C\'est fait : ce projet est maintenant le tien.',
+                'project.claim-error': 'La reprise a échoué. Réessaie dans un instant.',
+                'project.claim-login': 'Connecte-toi pour reprendre ce projet.',
                 'project.delegated-to': 'Délégué le {date} à {user}',
                 'engage.action-title': '{title}', 'engage.title': "Contrat d\'engagement", 'engage.sign': 'Signer',
                 'engage.cancel': 'Annuler', 'engage.email-label': 'Votre courriel',
@@ -6153,6 +6160,25 @@ document.addEventListener('click', function(e) {
             }
         }
 
+        // Reprendre un projet sans porteur : le projet devient le sien (transfert
+        // complet, decision d'Andre du 25 sept 2026). Le serveur revalide tout de son
+        // cote (projet publie, proprietaire = compte de semence, repreneur verifie) :
+        // ce code ne fait qu'appeler et rapporter.
+        async function claimProject(id) {
+            if (!authToken) { alert(t('project.claim-login')); navigate('login'); return; }
+            if (!confirm(t('project.claim-confirm'))) return;
+            try {
+                const res = await fetch(API + '/project/claim/' + id, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + authToken }
+                });
+                const data = await res.json().catch(function() { return {}; });
+                if (!res.ok) { alert(data.message || t('project.claim-error')); return; }
+                alert(t('project.claim-success'));
+                viewProject(id);
+            } catch (e) { alert(t('project.claim-error')); }
+        }
+
         async function viewProject(id) {
             navigate('project-detail');
             history.replaceState({ page: 'project-detail', projectId: id }, '', basePath + pageRoutes['project-detail'] + '/' + id);
@@ -6212,6 +6238,11 @@ document.addEventListener('click', function(e) {
                         <h1 style="text-align:center">${escapeHtml(_pTitle)}</h1>
                         <div class="dates" style="font-size:0.85rem;color:var(--gray);display:flex;align-items:center;justify-content:center;gap:0.5rem"><span class="qr-icon-inline" data-pid="${id}" data-ptitle="${escapeHtml(_pTitle)}" onclick="showProjectQR(this.dataset.pid, this.dataset.ptitle)" title="QR Code" style="cursor:pointer;display:inline-flex;opacity:0.6;transition:opacity 0.2s" onmouseenter="this.style.opacity='1'" onmouseleave="this.style.opacity='0.6'"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="16" y="16" width="2" height="2"/><rect x="18" y="16" width="2" height="2"/><rect x="20" y="16" width="2" height="2"/><rect x="16" y="18" width="2" height="2"/><rect x="20" y="18" width="2" height="2"/><rect x="16" y="20" width="2" height="2"/><rect x="18" y="20" width="2" height="2"/><rect x="20" y="20" width="2" height="2"/></svg></span>${t('project.created-by', {date: new Date(project.createdAt).toLocaleDateString(getLocale()), user: project.User ? (getBotIcon(project.User) + escapeHtml(project.User.username)) : ''})}</div>
                         <div style="display:flex;flex-wrap:wrap;gap:0.3rem;justify-content:center;margin-top:0.3rem">${getLabelBadges(project.labels)}</div>${project.delegatedTo && project.DelegatedUser ? '<div class="dates" style="font-size:0.85rem;color:var(--gray);display:flex;align-items:center;justify-content:center;gap:0.5rem;margin-top:0.2rem">🤝 ' + t('project.delegated-to', {date: new Date(project.delegatedAt).toLocaleDateString(getLocale()), user: escapeHtml(project.DelegatedUser.username)}) + '</div>' : ''}
+                        ${project.seekingCarrier ? '<div style="margin-top:0.7rem;display:flex;flex-direction:column;align-items:center;gap:0.5rem">'
+                            + '<span style="display:inline-flex;align-items:center;gap:0.35rem;background:#fdf3d7;border:1px solid #e3c877;color:#6b4d00;border-radius:999px;padding:0.25rem 0.9rem;font-size:0.82rem;font-weight:700">\ud83d\udd0e ' + t('project.seeking-carrier') + '</span>'
+                            + (isOwner ? '' : '<button class="btn btn-primary btn-small" onclick="claimProject(\'' + project.id + '\')">' + t('project.claim') + '</button>'
+                                + '<span style="font-size:0.75rem;color:var(--gray);max-width:32rem;text-align:center">' + t('project.claim-note') + '</span>')
+                            + '</div>' : ''}
                                                 <div class="desc-row">
                             <div class="desc-col">
                                 <h3>${t('project.problem')}</h3>
@@ -8231,8 +8262,21 @@ async function cpDeleteProject() {
                 
                         // Filter by scope (multi-select)
                         const filteredProjects = bubbleScopeFilter.includes('all') ? projects : projects.filter(p => bubbleScopeFilter.includes(p.scope));
-                
-                        const stats = filteredProjects.map(p => {
+
+                        // ⛔ UNE SEULE BULLE PAR BRANCHE — pas de double comptage.
+                        // Le seuil d'un projet parent est DEJA la somme de ses sous-projets
+                        // (getRollupThreshold, juste en dessous). Afficher en plus chaque
+                        // sous-projet comme bulle a part entiere comptait donc deux fois la
+                        // meme mobilisation sur l'accueil (mesure du 25 sept 2026 : 111 projets
+                        // publies dont 63 sous-projets, jusqu'a 11 enfants sous un meme parent).
+                        // On ne garde que les RACINES — et les orphelins (enfant dont le parent
+                        // n'est pas publie, donc absent de l'index) pour qu'aucun projet ne
+                        // disparaisse silencieusement du graphique.
+                        const branchRoots = filteredProjects.filter(function(p) {
+                            return !p.parentProjectId || !_projIndex[p.parentProjectId];
+                        });
+
+                        const stats = branchRoots.map(p => {
                             // Seuil de la BRANCHE (propre + sous-projets) : un parent ne
                             // porte pas ses propres actions, son seuil vit en dessous.
                             const roll = getRollupThreshold(p);
@@ -9482,7 +9526,7 @@ function openChatWithSigner(userId, username, projectName, actionsList) {
                         </div>
                         <div class="project-meta" style="display:flex;flex-direction:column;align-items:center;gap:0.4rem">
                             <span class="card-scope-label">${scopeLabel(p.scope, p.location)}</span>${_hierBadgesFor(p)}
-                            <div style="display:flex;flex-wrap:wrap;gap:0.2rem;margin-top:0.2rem">${getLabelBadges(p.labels)}</div>${((p.Actions || []).some(a => a.isPaid) || (p.SubProjects || []).some(sp => (sp.Actions || []).some(a => a.isPaid))) ? '<span style="display:inline-flex;align-items:center;gap:0.2rem;padding:2px 8px;border-radius:10px;font-size:0.72rem;font-weight:700;background:#d4edda;color:#155724;border:1px solid #c3e6cb;margin-top:0.2rem">💰 Rémunéré</span>' : ''}
+                            <div style="display:flex;flex-wrap:wrap;gap:0.2rem;margin-top:0.2rem">${getLabelBadges(p.labels)}</div>${((p.Actions || []).some(a => a.isPaid) || (p.SubProjects || []).some(sp => (sp.Actions || []).some(a => a.isPaid))) ? '<span style="display:inline-flex;align-items:center;gap:0.2rem;padding:2px 8px;border-radius:10px;font-size:0.72rem;font-weight:700;background:#d4edda;color:#155724;border:1px solid #c3e6cb;margin-top:0.2rem">💰 Rémunéré</span>' : ''}${p.seekingCarrier ? '<span style="display:inline-flex;align-items:center;gap:0.2rem;padding:2px 8px;border-radius:10px;font-size:0.72rem;font-weight:700;background:#fdf3d7;color:#6b4d00;border:1px solid #e3c877;margin-top:0.2rem">🔎 ' + t('project.seeking-carrier') + '</span>' : ''}
                             <div class="card-bubble-wrap">
                                 <div class="card-bubble" style="background:${colorForBubble(p._pct/100).fill}">${p._pct}%${p.isLaunched ? ' 🚀' : ''}</div>
                                 <span class="card-bubble-sub">(${Math.round(p._signed)}/${p._needed})</span>
