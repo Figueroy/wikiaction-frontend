@@ -8365,11 +8365,22 @@ async function cpDeleteProject() {
                         }
                         bubbleProjects = result;
                 
-                        // Sqrt scale radii
-                        const maxSigners = Math.max(1, ...bubbleProjects.map(p => p.signers));
                         const isMobile = _isMob; const MIN_R = 8, MAX_R = isMobile ? 55 : 110;
+                        // Sqrt scale radii
+                        // ⛔ Depuis que les compteurs publics n'affichent que le reel, TOUS
+                        // les projets peuvent etre a 0 engage : `signers / maxSigners` vaut
+                        // alors 0, toutes les bulles tombent a MIN_R (5 px) et l'accueil
+                        // ressemble a une page cassee. Tant que personne n'a d'engagement
+                        // reel, la taille suit donc le SEUIL (l'ambition du projet), qui est
+                        // une information vraie ; des le premier engagement reel, on revient
+                        // a la taille par les engages.
+                        const aucunEngageReel = Math.max(0, ...bubbleProjects.map(p => p.signers || 0)) <= 0;
+                        const maxRef = aucunEngageReel
+                            ? Math.max(1, ...bubbleProjects.map(p => p.needed || 0))
+                            : Math.max(1, ...bubbleProjects.map(p => p.signers || 0));
                         bubbleProjects = bubbleProjects.map(p => {
-                            p.r = MIN_R + (MAX_R - MIN_R) * Math.sqrt(p.signers / maxSigners);
+                            const valeur = aucunEngageReel ? (p.needed || 0) : (p.signers || 0);
+                            p.r = MIN_R + (MAX_R - MIN_R) * Math.sqrt(valeur / maxRef);
                             return p;
                         });
                 
