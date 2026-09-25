@@ -8495,11 +8495,13 @@ async function cpDeleteProject() {
                         // l'accueil ressemble a une page cassee. Dans ce cas la taille suit
                         // le SEUIL (l'ambition du projet) ; des qu'un engagement existe, on
                         // revient a la taille par les engages.
-                        // ⛔ PART_MINI : sans plancher, un seul projet au seuil enorme ecrase
-                        // tous les autres a MIN_R — « toutes minuscules et identiques »
-                        // (signale sur une capture avec le filtre Locaux). Le plancher
-                        // garantit que la plus petite bulle garde une part visible de
-                        // l'amplitude et que les tailles restent distinctes.
+                        // ⛔ Ce plancher ne doit servir QU'au cas « personne n'a
+                        // d'engagement » (taille par le seuil), pour lequel il a ete
+                        // ecrit. Applique aux engagements, il gonflait un projet a
+                        // 1 participant de 9 px a 44 px : « pourquoi des bulles aussi
+                        // grosses pour un participant ? » (signale sur capture), alors
+                        // que 39 projets sur 111 ont 2 engages ou moins. Sur les
+                        // engagements, l'echelle racine carree d'origine est retablie.
                         const PART_MINI = 0.35;
                         const aucunEngage = Math.max(0, ...bubbleProjects.map(p => p.signers || 0)) <= 0;
                         const maxRef = aucunEngage
@@ -8507,7 +8509,8 @@ async function cpDeleteProject() {
                             : Math.max(1, ...bubbleProjects.map(p => p.signers || 0));
                         bubbleProjects = bubbleProjects.map(p => {
                             const valeur = aucunEngage ? (p.needed || 0) : (p.signers || 0);
-                            p.r = MIN_R + (MAX_R - MIN_R) * (PART_MINI + (1 - PART_MINI) * Math.sqrt(valeur / maxRef));
+                            const part = aucunEngage ? PART_MINI : 0;
+                            p.r = MIN_R + (MAX_R - MIN_R) * (part + (1 - part) * Math.sqrt(Math.max(0, valeur) / maxRef));
                             return p;
                         });
                 
