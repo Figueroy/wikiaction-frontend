@@ -122,6 +122,8 @@ window.__enregistrerDictionnaire('hi', {
                 'dashboard.delegate': 'स्थानांतरित करें',
                 'dashboard.delegate-prompt': 'नए मालिक का ईमेल:',
                 'dashboard.delegate-success': 'परियोजना सफलतापूर्वक स्थानांतरित!',
+                'dashboard.delegate-confirm': 'आप यह प्रोजेक्ट {email} को स्थानांतरित करने वाले हैं। वे इसे बदल सकेंगे, अप्रकाशित कर सकेंगे या हटा सकेंगे, और आयफ इसके मालिक नहीं रहेंगे। जारी रखें?',
+                'dashboard.delegate-invalid': 'अमान्य ईमेल पता।',
                 'dashboard.draft': 'ड्राफ्ट',
                 'dashboard.draft-banner': 'यह प्रोजेक्ट प्रकाशित नहीं है — केवल आप इसे देख सकते हैं',
                 'dashboard.messages': 'संदेश',

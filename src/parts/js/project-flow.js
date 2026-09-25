@@ -617,6 +617,41 @@
             }
         }
 
+        // ========== DÉLÉGUER À (transférer la propriété du projet) ==========
+        // ⛔ Cette fonction était APPELÉE par les cartes du tableau de bord
+        // (views-and-search.js) sans exister nulle part : le bouton « Déléguer à »
+        // ne faisait donc RIEN, sans la moindre erreur visible.
+        // Elle transfère la propriété (Projects.userId) via
+        // POST /project/delegateProject/:id, qui exige d'être le propriétaire actuel
+        // et que l'adresse existe déjà comme compte.
+        async function delegateProjectPrompt(projectId) {
+            var email = prompt(t('dashboard.delegate-prompt') || 'Email du nouveau propriétaire :');
+            if (!email) return;                                  // annulé
+            email = email.trim().toLowerCase();
+            if (email.indexOf('@') < 1 || email.indexOf('.') < 0) {
+                toast(t('dashboard.delegate-invalid') || 'Adresse courriel invalide', 'error');
+                return;
+            }
+            // Transfert définitif : on demande confirmation avant de perdre la main.
+            if (!confirm(t('dashboard.delegate-confirm', { email: email }))) return;
+            try {
+                const res = await fetch(`${API}/project/delegateProject/${projectId}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${authToken}` },
+                    body: JSON.stringify({ newOwnerEmail: email })
+                });
+                const data = await res.json().catch(function() { return {}; });
+                if (res.ok) {
+                    toast(t('dashboard.delegate-success') || 'Projet délégué avec succès !', 'success');
+                    loadMyProjects();
+                } else {
+                    toast(data.message || t('dashboard.delegate-invalid') || 'Erreur', 'error');
+                }
+            } catch (e) {
+                toast('Erreur: ' + e.message, 'error');
+            }
+        }
+
         // ========== QR CODE ==========
         function showProjectQR(projectId, projectTitle) {
             var url = window.location.origin + '/projets/' + projectId;

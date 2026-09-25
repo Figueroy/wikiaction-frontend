@@ -122,6 +122,8 @@ window.__enregistrerDictionnaire('it', {
                 'dashboard.delegate': 'Delega a',
                 'dashboard.delegate-prompt': 'Email del nuovo proprietario:',
                 'dashboard.delegate-success': 'Progetto delegato con successo!',
+                'dashboard.delegate-confirm': 'Stai per trasferire questo progetto a {email}. Potrà modificarlo, ritirarlo dalla pubblicazione o eliminarlo, e tu non sarai più il proprietario. Continuare?',
+                'dashboard.delegate-invalid': 'Indirizzo e-mail non valido.',
                 'dashboard.draft': 'Bozza',
                 'dashboard.draft-banner': 'Questo progetto non è pubblicato — solo tu lo vedi',
                 'dashboard.messages': 'Messaggi',

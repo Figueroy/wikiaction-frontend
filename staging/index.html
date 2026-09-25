@@ -3232,7 +3232,7 @@ document.addEventListener('click', function(e) {
         // Les langues autres que la langue par defaut ne sont PLUS dans le fichier
         // servi : elles sont chargees au besoin. Mesure : 25% du poids transfere
         // en moins. Le francais reste embarque car c'est le repli de `t()`.
-        const DICT_URLS = {"en": "/i18n/en.30976023.js", "es": "/i18n/es.5d95f983.js", "hi": "/i18n/hi.7e838625.js", "it": "/i18n/it.24aa0291.js"};
+        const DICT_URLS = {"en": "/i18n/en.f4d2c413.js", "es": "/i18n/es.1c2ccf8e.js", "hi": "/i18n/hi.c0fe1940.js", "it": "/i18n/it.4cfafcdb.js"};
         const DICTS_EN_ECHEC = {};
         window.__DICT_URLS = DICT_URLS;
 
@@ -3538,6 +3538,8 @@ document.addEventListener('click', function(e) {
                 'dashboard.my-projects': 'Mes projets créés',
                 'dashboard.messages': 'Messages', 'messages.search-placeholder': 'Rechercher un utilisateur...', 'messages.input-placeholder': 'Votre message...', 'messages.send': 'Envoyer', 'messages.no-conversations': 'Aucune conversation', 'messages.no-results': 'Aucun utilisateur trouvé', 'messages.start-chat': 'Démarrer une conversation', 'messages.empty-chat': 'Commencez la conversation !',
                 'dashboard.delegate': 'Déléguer à', 'dashboard.draft': 'Brouillon', 'dashboard.publish': 'Publier', 'dashboard.unpublish': 'Dépublier', 'dashboard.now-published': 'Projet publié !', 'dashboard.now-unpublished': 'Projet retiré de la publication', 'dashboard.draft-banner': 'Ce projet n\'est pas publié — seul vous le voyez', 'dashboard.delegate-prompt': 'Email du nouveau propriétaire :', 'dashboard.delegate-success': 'Projet délégué avec succès !',
+                'dashboard.delegate-confirm': 'Tu vas transférer ce projet à {email}. Cette personne pourra le modifier, le dépublier ou le supprimer, et tu n\'en seras plus propriétaire. Continuer ?',
+                'dashboard.delegate-invalid': 'Adresse courriel invalide.',
                 'dashboard.my-engagements': 'Mes engagements',
                 'dashboard.credibility': 'Crédibilité', 'dashboard.my-profile': 'Mon profil', 'dashboard.my-account': 'Mon compte', 'settings.title': 'Mon compte', 'settings.personal-info': 'Informations personnelles', 'settings.username': 'Pseudo', 'settings.email': 'Email', 'settings.postal-code': 'Code postal', 'settings.save-profile': 'Enregistrer', 'settings.change-password': 'Changer le mot de passe', 'settings.current-password': 'Mot de passe actuel', 'settings.new-password': 'Nouveau mot de passe', 'settings.confirm-password': 'Confirmer', 'settings.save-password': 'Changer', 'settings.passwords-no-match': 'Les mots de passe ne correspondent pas', 'settings.profile-updated': 'Profil mis à jour', 'settings.password-changed': 'Mot de passe changé', 'settings.network-error': 'Erreur réseau', 'settings.error': 'Erreur',  'dashboard.tab-calendar': 'Calendrier', 'dashboard.tab-projects': 'Mes projets', 'dashboard.tab-actions': 'Mes actions', 'profile.member-since': 'Membre depuis', 'profile.projects-created': 'Projets créés', 'profile.actions-signed': 'Actions signées', 'profile.actions-realized': 'Actions réalisées', 'profile.send-message': 'Envoyer un message', 'profile.no-projects': 'Aucun projet créé', 'profile.no-engagements': 'Aucun engagement', 'profile.not-found': 'Profil introuvable', 'profile.realized': 'Réalisé', 'profile.skills': 'Compétences', 'profile.testimonials': 'Témoignages', 'profile.no-testimonials': 'Aucun témoignage pour le moment.', 'profile.leave-testimonial': 'Laisser un témoignage', 'profile.feedback-skill': 'Compétence', 'profile.feedback-rating': 'Note', 'profile.feedback-comment': 'Commentaire', 'profile.feedback-placeholder': 'Partagez votre expérience...', 'profile.feedback-submit': 'Envoyer', 'profile.feedback-success': 'Témoignage envoyé !', 'settings.my-skills': 'Mes compétences', 'settings.skills-hint': 'Sélectionnez vos compétences. Elles apparaîtront sur votre profil public.', 'settings.save-skills': 'Enregistrer les compétences', 'settings.skills-saved': 'Compétences enregistrées !', 'profile.make-private': 'Rendre privé', 'profile.make-public': 'Rendre public', 'profile.now-private': 'Action masquée du profil public', 'profile.now-public': 'Action visible sur le profil public', 'profile.no-skills': 'Aucune comp\u00e9tence d\u00e9clar\u00e9e.',
                 'dashboard.unengage': 'Se désengager',
@@ -6689,6 +6691,41 @@ document.addEventListener('click', function(e) {
                     }
                 } else {
                     toast(data.message || 'Erreur', 'error');
+                }
+            } catch (e) {
+                toast('Erreur: ' + e.message, 'error');
+            }
+        }
+
+        // ========== DÉLÉGUER À (transférer la propriété du projet) ==========
+        // ⛔ Cette fonction était APPELÉE par les cartes du tableau de bord
+        // (views-and-search.js) sans exister nulle part : le bouton « Déléguer à »
+        // ne faisait donc RIEN, sans la moindre erreur visible.
+        // Elle transfère la propriété (Projects.userId) via
+        // POST /project/delegateProject/:id, qui exige d'être le propriétaire actuel
+        // et que l'adresse existe déjà comme compte.
+        async function delegateProjectPrompt(projectId) {
+            var email = prompt(t('dashboard.delegate-prompt') || 'Email du nouveau propriétaire :');
+            if (!email) return;                                  // annulé
+            email = email.trim().toLowerCase();
+            if (email.indexOf('@') < 1 || email.indexOf('.') < 0) {
+                toast(t('dashboard.delegate-invalid') || 'Adresse courriel invalide', 'error');
+                return;
+            }
+            // Transfert définitif : on demande confirmation avant de perdre la main.
+            if (!confirm(t('dashboard.delegate-confirm', { email: email }))) return;
+            try {
+                const res = await fetch(`${API}/project/delegateProject/${projectId}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${authToken}` },
+                    body: JSON.stringify({ newOwnerEmail: email })
+                });
+                const data = await res.json().catch(function() { return {}; });
+                if (res.ok) {
+                    toast(t('dashboard.delegate-success') || 'Projet délégué avec succès !', 'success');
+                    loadMyProjects();
+                } else {
+                    toast(data.message || t('dashboard.delegate-invalid') || 'Erreur', 'error');
                 }
             } catch (e) {
                 toast('Erreur: ' + e.message, 'error');

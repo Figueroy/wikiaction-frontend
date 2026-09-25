@@ -122,6 +122,8 @@ window.__enregistrerDictionnaire('en', {
                 'dashboard.delegate': 'Delegate to',
                 'dashboard.delegate-prompt': 'New owner email:',
                 'dashboard.delegate-success': 'Project delegated successfully!',
+                'dashboard.delegate-confirm': 'You are about to transfer this project to {email}. They will be able to edit it, unpublish it or delete it, and you will no longer be its owner. Continue?',
+                'dashboard.delegate-invalid': 'Invalid email address.',
                 'dashboard.draft': 'Draft',
                 'dashboard.draft-banner': 'This project is not published — only you can see it',
                 'dashboard.messages': 'Messages',
