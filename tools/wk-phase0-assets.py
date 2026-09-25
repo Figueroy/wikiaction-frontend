@@ -119,17 +119,30 @@ MANIFEST = {
 
 
 def project_urls():
-    """URLs des projets publies, depuis l'API alleqee (listData)."""
+    """URLs des projets publies, depuis l'API alleqee (listData).
+
+    ⛔ Retourne None quand la reponse n'est PAS exploitable (API en erreur, JSON
+    inattendu, liste vide) : le sitemap DEJA EN PLACE est alors conserve.
+    Sans ce garde-fou, un 500 de l'API etait pris pour une reponse valide
+    (`data.get('projects', [])` -> liste vide) et le sitemap partait SANS AUCUNE
+    page projet : 580 pages tombees a 25, et la CI « invariants » a echoue.
+    Incident du 25 septembre 2026 (listData casse par une regle hors portee).
+    """
     try:
         out = subprocess.run(['curl', '-s', '--max-time', '30', API + '/project/listData'],
                              capture_output=True, text=True, timeout=60).stdout
         data = json.loads(out)
-        ids = [p['id'] for p in data.get('projects', []) if p.get('id')]
+        projets = data.get('projects') if isinstance(data, dict) else None
+        if not isinstance(projets, list):
+            raise ValueError('reponse inattendue de /project/listData : %s' % (list(data)[:4] if isinstance(data, dict) else type(data).__name__))
+        if not projets:
+            raise ValueError('liste de projets vide')
+        ids = [p['id'] for p in projets if p.get('id')]
         print('  sitemap : %d projet(s) publie(s) recupere(s) via /project/listData' % len(ids))
         return ids
     except Exception as e:  # noqa: BLE001 - le sitemap statique reste utile sans l'API
-        print('  ⚠ API indisponible (%s) : sitemap sans pages projet' % e)
-        return []
+        print('  ⚠ API indisponible ou reponse inattendue (%s) : sitemap existant conserve' % e)
+        return None
 
 
 def langues():
@@ -200,9 +213,13 @@ def make_icons(folder):
 def main():
     lgs, defaut = langues()
     ids = project_urls()
+    garder_sitemap = ids is None           # API en erreur : ne PAS toucher au sitemap
+    if garder_sitemap:
+        ids = []
     sm = sitemap_xml(ids, lgs, defaut)
     red = redirects(lgs, defaut)
-    print('  sitemap   : %d langue(s) x %d page(s)' % (len(lgs), sm.count('<loc>')))
+    print('  sitemap   : %d langue(s) x %d page(s)%s' % (len(lgs), sm.count('<loc>'),
+          ' (CONSERVE : API en erreur)' if garder_sitemap else ''))
     print('  redirects : %d regle(s) de redirection' % red.count('301'))
     for folder in FOLDERS:
         path = os.path.join(ROOT, folder)
@@ -213,6 +230,10 @@ def main():
             '_redirects': red,
             '_headers': HEADERS,
         }
+        # ⛔ Un sitemap sans page projet DESINDEXE les projets : mieux vaut garder
+        # l'ancien (tolerance documentee) que d'ecrire un sitemap vide.
+        if garder_sitemap:
+            files.pop('sitemap.xml', None)
         for name, content in files.items():
             open(os.path.join(path, name), 'w', encoding='utf-8').write(content)
         make_icons(path)
