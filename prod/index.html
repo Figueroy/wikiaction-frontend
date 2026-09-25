@@ -3232,7 +3232,7 @@ document.addEventListener('click', function(e) {
         // Les langues autres que la langue par defaut ne sont PLUS dans le fichier
         // servi : elles sont chargees au besoin. Mesure : 25% du poids transfere
         // en moins. Le francais reste embarque car c'est le repli de `t()`.
-        const DICT_URLS = {"en": "/i18n/en.f4d2c413.js", "es": "/i18n/es.1c2ccf8e.js", "hi": "/i18n/hi.c0fe1940.js", "it": "/i18n/it.4cfafcdb.js"};
+        const DICT_URLS = {"en": "/i18n/en.6aee49f9.js", "es": "/i18n/es.f96450a4.js", "hi": "/i18n/hi.b7341f26.js", "it": "/i18n/it.e219e2b8.js"};
         const DICTS_EN_ECHEC = {};
         window.__DICT_URLS = DICT_URLS;
 
@@ -3583,6 +3583,14 @@ document.addEventListener('click', function(e) {
                 'metro.station-days': 'Jours', 'metro.station-b4': 'Avant?', 'metro.station-dep': 'Dépend.',
                 'metro.project-label': 'Projet',
                 'metro.act-q1-title': "Titre de l'action",
+                'metro.act-agent-title': 'Qui peut faire cette action ?',
+                'metro.act-agent-hint': 'Un agent (robot) ne compte que si l\'action l\'accepte, et seulement s\'il fournit un livrable (la preuve que l\'action a été faite).',
+                'metro.agent-humains': 'Humains seulement',
+                'metro.agent-humains-desc': 'seules les personnes comptent',
+                'metro.agent-acceptes': 'Humains et agents',
+                'metro.agent-acceptes-desc': 'les agents comptent aussi, avec un livrable',
+                'metro.agent-agents': 'Agents seulement',
+                'metro.agent-agents-desc': 'tâche technique, aucune personne attendue',
                 'metro.act-q1-hint': "Un nom court et clair qui décrit l'action.",
                 'metro.act-q2-title': 'Description',
                 'metro.act-q2-hint': "Ce qu'il faut faire concrètement.",
@@ -5560,11 +5568,27 @@ document.addEventListener('click', function(e) {
 
             // Step 2: Location
             const locSel = a.actionLocation || '';
+            // « Qui peut la faire ? » — defaut calcule tant que la personne n'a pas
+            // repondu : humains seulement pour les boycotts, signatures, votes,
+            // presences physiques et precommandes (cf. cpPolitiqueParDefaut).
+            if (!cpActionLines[idx].agentPolicy || !cpActionLines[idx]._polTouche) {
+                cpActionLines[idx].agentPolicy = cpPolitiqueParDefaut(a);
+            }
+            const polSel = cpActionLines[idx].agentPolicy;
             html += wrap(2, t('metro.act-location-title') || "Où se réalise cette action ?", t('metro.act-location-hint') || "Précisez le lieu de réalisation.",
                 `<div class="metro-scope-grid" style="grid-template-columns:1fr">
                     <div class="metro-scope-btn${locSel==='online'?' selected':''}" onclick="cpSetActionLocation(${idx},'online',this)" style="text-align:left;padding:0.8rem 1rem"><b>${t('metro.loc-online')||'En ligne'}</b> \u2014 ${t('metro.loc-online-desc')||'action virtuelle, pas de lieu physique'}</div>
                     <div class="metro-scope-btn${locSel==='public'?' selected':''}" onclick="cpSetActionLocation(${idx},'public',this)" style="text-align:left;padding:0.8rem 1rem"><b>${t('metro.loc-public')||'Dans un lieu public'}</b> \u2014 ${t('metro.loc-public-desc')||'espace commun, parc, salle, etc.'}</div>
                     <div class="metro-scope-btn${locSel==='home'?' selected':''}" onclick="cpSetActionLocation(${idx},'home',this)" style="text-align:left;padding:0.8rem 1rem"><b>${t('metro.loc-home')||'Chez soi'}</b> \u2014 ${t('metro.loc-home-desc')||'au domicile du participant'}</div>
+                </div>
+                <div style="margin-top:1rem;border-top:1px solid #eee;padding-top:0.8rem">
+                    <b style="font-size:0.9rem">${t('metro.act-agent-title')||'Qui peut faire cette action ?'}</b>
+                    <div style="font-size:0.76rem;color:var(--gray);margin:0.2rem 0 0.5rem">${t('metro.act-agent-hint')||'Un agent ne compte que si l\'action l\'accepte, et seulement avec un livrable.'}</div>
+                    <div class="metro-scope-grid" style="grid-template-columns:1fr">
+                        <div class="metro-scope-btn${polSel==='humains_seulement'?' selected':''}" onclick="cpSetActionPolicy(${idx},'humains_seulement')" style="text-align:left;padding:0.7rem 1rem"><b>${t('metro.agent-humains')||'Humains seulement'}</b> \u2014 ${t('metro.agent-humains-desc')||'seules les personnes comptent'}</div>
+                        <div class="metro-scope-btn${polSel==='agents_acceptes'?' selected':''}" onclick="cpSetActionPolicy(${idx},'agents_acceptes')" style="text-align:left;padding:0.7rem 1rem"><b>${t('metro.agent-acceptes')||'Humains et agents'}</b> \u2014 ${t('metro.agent-acceptes-desc')||'les agents comptent s\'ils fournissent un livrable'}</div>
+                        <div class="metro-scope-btn${polSel==='agents_seulement'?' selected':''}" onclick="cpSetActionPolicy(${idx},'agents_seulement')" style="text-align:left;padding:0.7rem 1rem"><b>${t('metro.agent-agents')||'Agents seulement'}</b> \u2014 ${t('metro.agent-agents-desc')||'taches techniques, sans personne'}</div>
+                    </div>
                 </div>`);
 
             // Step 3: Address (only if public)
@@ -5731,6 +5755,27 @@ document.addEventListener('click', function(e) {
         function cpToggleActionDay(idx,day,el){const a=cpActionLines[idx];let d=(a.actionDays||'').split(',').filter(Boolean);if(d.includes(day)){d=d.filter(x=>x!==day);el.classList.remove('selected');}else{d.push(day);el.classList.add('selected');}a.actionDays=d.join(',');buildMetroLines();cpUpdateNav();}
         function cpSetActB4(idx,val,el){cpActionLines[idx].actB4Threshold=val;el.parentElement.querySelectorAll('.metro-scope-btn').forEach(b=>b.classList.remove('selected'));el.classList.add('selected');buildMetroLines();cpUpdateNav();}
         function cpSetActionLocation(idx,val,el){cpActionLines[idx].actionLocation=val;if(val!=='public'){cpActionLines[idx].actionAddress='';}el.parentElement.querySelectorAll('.metro-scope-btn').forEach(b=>b.classList.remove('selected'));el.classList.add('selected');cpRenderCurrentView();}
+        // ── « Qui peut faire cette action ? » ────────────────────────────────
+        // Meme regle que le serveur (helpers/agents.js) : un agent ne compte que si
+        // l'action l'accepte ET qu'un livrable est fourni. Le texte est envoyE au
+        // serveur qui reste seul juge ; ici on ne fait que proposer un defaut.
+        function cpPolitiqueParDefaut(a) {
+            a = a || {};
+            if (String(a.actionLocation || '').toLowerCase() === 'physical') return 'humains_seulement';
+            var texte = [a.title, a.desc, a.payDescription].filter(Boolean).join(' ');
+            var motifs = [/boycott/i, /p[eé]tition/i, /signature/i, /signer\b/i, /pl[eé]biscite/i,
+                /\bvote\b/i, /voter\b/i, /scrutin/i, /r[eé]f[eé]rendum/i, /[eé]lection/i,
+                /pr[eé]commande/i, /pr[eé]vente/i, /r[eé]servation/i, /manifestation/i,
+                /rassemblement/i, /pr[eé]sence/i, /sur place/i];
+            for (var i = 0; i < motifs.length; i++) { if (motifs[i].test(texte)) return 'humains_seulement'; }
+            return 'agents_acceptes';
+        }
+        function cpSetActionPolicy(idx, val) {
+            cpActionLines[idx].agentPolicy = val;
+            cpActionLines[idx]._polTouche = true;   // la reponse de la personne n'est plus ecrasee
+            cpRenderCurrentView();
+            if (typeof cpUpdateNav === 'function') cpUpdateNav();
+        }
         function cpSetActionDep(idx,val,el){cpActionLines[idx].actionDependance=val;if(val==='0'){cpActionLines[idx].actionDependanceIds=[];}el.parentElement.querySelectorAll('.metro-scope-btn').forEach(b=>b.classList.remove('selected'));el.classList.add('selected');cpRenderCurrentView();buildMetroLines();cpUpdateNav();}
         function cpAddTag(idx, val) {
             val = (val || '').trim();
@@ -6122,7 +6167,7 @@ document.addEventListener('click', function(e) {
             const collection = document.getElementById('proj-collection')?.value || '';
             const location = document.getElementById('proj-location').value;
 
-            const actionsPayload = cpActionLines.filter((_, i) => isActionComplete(i)).map(a => ({ id: a._actionId || null, title: a.title, contains: a.desc, peopleNeeded: a.peopleNeeded, deadlineValue: a.deadlineValue || 0, deadlineUnit: a.deadlineUnit || 'days', workDurationValue: a.workDurationValue || 0, workDurationUnit: a.workDurationUnit || 'days', actionType: a.actionType, actionDays: a.actionDays||null, start: a.start||null, end: a.end||null, actB4Threshold: a.actB4Threshold, actionDependance: a.actionDependance, actionDependanceIds: a.actionDependanceIds||[], actionLocation: a.actionLocation||'online', actionAddress: a.actionAddress||null, tags: a.tags||[], skills: a.skills||[], isPaid: a.isPaid||false, payDescription: a.payDescription||null, engagementUnit: a.engagementUnit||null, maxPerPerson: a.maxPerPerson||null, skills: a.skills||[], translations: a.translations||null }));
+            const actionsPayload = cpActionLines.filter((_, i) => isActionComplete(i)).map(a => ({ id: a._actionId || null, title: a.title, contains: a.desc, peopleNeeded: a.peopleNeeded, deadlineValue: a.deadlineValue || 0, deadlineUnit: a.deadlineUnit || 'days', workDurationValue: a.workDurationValue || 0, workDurationUnit: a.workDurationUnit || 'days', actionType: a.actionType, actionDays: a.actionDays||null, start: a.start||null, end: a.end||null, actB4Threshold: a.actB4Threshold, actionDependance: a.actionDependance, actionDependanceIds: a.actionDependanceIds||[], actionLocation: a.actionLocation||'online', actionAddress: a.actionAddress||null, tags: a.tags||[], skills: a.skills||[], isPaid: a.isPaid||false, payDescription: a.payDescription||null, engagementUnit: a.engagementUnit||null, maxPerPerson: a.maxPerPerson||null, agentPolicy: a.agentPolicy||cpPolitiqueParDefaut(a), skills: a.skills||[], translations: a.translations||null }));
 
             const errEl = document.getElementById('create-project-error');
             if (errEl) errEl.textContent = '';
@@ -8367,20 +8412,25 @@ async function cpDeleteProject() {
                 
                         const isMobile = _isMob; const MIN_R = 8, MAX_R = isMobile ? 55 : 110;
                         // Sqrt scale radii
-                        // ⛔ Depuis que les compteurs publics n'affichent que le reel, TOUS
-                        // les projets peuvent etre a 0 engage : `signers / maxSigners` vaut
-                        // alors 0, toutes les bulles tombent a MIN_R (5 px) et l'accueil
-                        // ressemble a une page cassee. Tant que personne n'a d'engagement
-                        // reel, la taille suit donc le SEUIL (l'ambition du projet), qui est
-                        // une information vraie ; des le premier engagement reel, on revient
-                        // a la taille par les engages.
-                        const aucunEngageReel = Math.max(0, ...bubbleProjects.map(p => p.signers || 0)) <= 0;
-                        const maxRef = aucunEngageReel
+                        // ⛔ Depuis que les compteurs publics peuvent n'afficher que le reel,
+                        // TOUS les projets d'un filtre peuvent etre a 0 engage : `signers /
+                        // maxSigners` vaut alors 0, toutes les bulles tombent a MIN_R et
+                        // l'accueil ressemble a une page cassee. Dans ce cas la taille suit
+                        // le SEUIL (l'ambition du projet) ; des qu'un engagement existe, on
+                        // revient a la taille par les engages.
+                        // ⛔ PART_MINI : sans plancher, un seul projet au seuil enorme ecrase
+                        // tous les autres a MIN_R — « toutes minuscules et identiques »
+                        // (signale sur une capture avec le filtre Locaux). Le plancher
+                        // garantit que la plus petite bulle garde une part visible de
+                        // l'amplitude et que les tailles restent distinctes.
+                        const PART_MINI = 0.35;
+                        const aucunEngage = Math.max(0, ...bubbleProjects.map(p => p.signers || 0)) <= 0;
+                        const maxRef = aucunEngage
                             ? Math.max(1, ...bubbleProjects.map(p => p.needed || 0))
                             : Math.max(1, ...bubbleProjects.map(p => p.signers || 0));
                         bubbleProjects = bubbleProjects.map(p => {
-                            const valeur = aucunEngageReel ? (p.needed || 0) : (p.signers || 0);
-                            p.r = MIN_R + (MAX_R - MIN_R) * Math.sqrt(valeur / maxRef);
+                            const valeur = aucunEngage ? (p.needed || 0) : (p.signers || 0);
+                            p.r = MIN_R + (MAX_R - MIN_R) * (PART_MINI + (1 - PART_MINI) * Math.sqrt(valeur / maxRef));
                             return p;
                         });
                 

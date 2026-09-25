@@ -107,11 +107,27 @@
 
             // Step 2: Location
             const locSel = a.actionLocation || '';
+            // « Qui peut la faire ? » — defaut calcule tant que la personne n'a pas
+            // repondu : humains seulement pour les boycotts, signatures, votes,
+            // presences physiques et precommandes (cf. cpPolitiqueParDefaut).
+            if (!cpActionLines[idx].agentPolicy || !cpActionLines[idx]._polTouche) {
+                cpActionLines[idx].agentPolicy = cpPolitiqueParDefaut(a);
+            }
+            const polSel = cpActionLines[idx].agentPolicy;
             html += wrap(2, t('metro.act-location-title') || "Où se réalise cette action ?", t('metro.act-location-hint') || "Précisez le lieu de réalisation.",
                 `<div class="metro-scope-grid" style="grid-template-columns:1fr">
                     <div class="metro-scope-btn${locSel==='online'?' selected':''}" onclick="cpSetActionLocation(${idx},'online',this)" style="text-align:left;padding:0.8rem 1rem"><b>${t('metro.loc-online')||'En ligne'}</b> \u2014 ${t('metro.loc-online-desc')||'action virtuelle, pas de lieu physique'}</div>
                     <div class="metro-scope-btn${locSel==='public'?' selected':''}" onclick="cpSetActionLocation(${idx},'public',this)" style="text-align:left;padding:0.8rem 1rem"><b>${t('metro.loc-public')||'Dans un lieu public'}</b> \u2014 ${t('metro.loc-public-desc')||'espace commun, parc, salle, etc.'}</div>
                     <div class="metro-scope-btn${locSel==='home'?' selected':''}" onclick="cpSetActionLocation(${idx},'home',this)" style="text-align:left;padding:0.8rem 1rem"><b>${t('metro.loc-home')||'Chez soi'}</b> \u2014 ${t('metro.loc-home-desc')||'au domicile du participant'}</div>
+                </div>
+                <div style="margin-top:1rem;border-top:1px solid #eee;padding-top:0.8rem">
+                    <b style="font-size:0.9rem">${t('metro.act-agent-title')||'Qui peut faire cette action ?'}</b>
+                    <div style="font-size:0.76rem;color:var(--gray);margin:0.2rem 0 0.5rem">${t('metro.act-agent-hint')||'Un agent ne compte que si l\'action l\'accepte, et seulement avec un livrable.'}</div>
+                    <div class="metro-scope-grid" style="grid-template-columns:1fr">
+                        <div class="metro-scope-btn${polSel==='humains_seulement'?' selected':''}" onclick="cpSetActionPolicy(${idx},'humains_seulement')" style="text-align:left;padding:0.7rem 1rem"><b>${t('metro.agent-humains')||'Humains seulement'}</b> \u2014 ${t('metro.agent-humains-desc')||'seules les personnes comptent'}</div>
+                        <div class="metro-scope-btn${polSel==='agents_acceptes'?' selected':''}" onclick="cpSetActionPolicy(${idx},'agents_acceptes')" style="text-align:left;padding:0.7rem 1rem"><b>${t('metro.agent-acceptes')||'Humains et agents'}</b> \u2014 ${t('metro.agent-acceptes-desc')||'les agents comptent s\'ils fournissent un livrable'}</div>
+                        <div class="metro-scope-btn${polSel==='agents_seulement'?' selected':''}" onclick="cpSetActionPolicy(${idx},'agents_seulement')" style="text-align:left;padding:0.7rem 1rem"><b>${t('metro.agent-agents')||'Agents seulement'}</b> \u2014 ${t('metro.agent-agents-desc')||'taches techniques, sans personne'}</div>
+                    </div>
                 </div>`);
 
             // Step 3: Address (only if public)
@@ -278,6 +294,27 @@
         function cpToggleActionDay(idx,day,el){const a=cpActionLines[idx];let d=(a.actionDays||'').split(',').filter(Boolean);if(d.includes(day)){d=d.filter(x=>x!==day);el.classList.remove('selected');}else{d.push(day);el.classList.add('selected');}a.actionDays=d.join(',');buildMetroLines();cpUpdateNav();}
         function cpSetActB4(idx,val,el){cpActionLines[idx].actB4Threshold=val;el.parentElement.querySelectorAll('.metro-scope-btn').forEach(b=>b.classList.remove('selected'));el.classList.add('selected');buildMetroLines();cpUpdateNav();}
         function cpSetActionLocation(idx,val,el){cpActionLines[idx].actionLocation=val;if(val!=='public'){cpActionLines[idx].actionAddress='';}el.parentElement.querySelectorAll('.metro-scope-btn').forEach(b=>b.classList.remove('selected'));el.classList.add('selected');cpRenderCurrentView();}
+        // ── « Qui peut faire cette action ? » ────────────────────────────────
+        // Meme regle que le serveur (helpers/agents.js) : un agent ne compte que si
+        // l'action l'accepte ET qu'un livrable est fourni. Le texte est envoyE au
+        // serveur qui reste seul juge ; ici on ne fait que proposer un defaut.
+        function cpPolitiqueParDefaut(a) {
+            a = a || {};
+            if (String(a.actionLocation || '').toLowerCase() === 'physical') return 'humains_seulement';
+            var texte = [a.title, a.desc, a.payDescription].filter(Boolean).join(' ');
+            var motifs = [/boycott/i, /p[eé]tition/i, /signature/i, /signer\b/i, /pl[eé]biscite/i,
+                /\bvote\b/i, /voter\b/i, /scrutin/i, /r[eé]f[eé]rendum/i, /[eé]lection/i,
+                /pr[eé]commande/i, /pr[eé]vente/i, /r[eé]servation/i, /manifestation/i,
+                /rassemblement/i, /pr[eé]sence/i, /sur place/i];
+            for (var i = 0; i < motifs.length; i++) { if (motifs[i].test(texte)) return 'humains_seulement'; }
+            return 'agents_acceptes';
+        }
+        function cpSetActionPolicy(idx, val) {
+            cpActionLines[idx].agentPolicy = val;
+            cpActionLines[idx]._polTouche = true;   // la reponse de la personne n'est plus ecrasee
+            cpRenderCurrentView();
+            if (typeof cpUpdateNav === 'function') cpUpdateNav();
+        }
         function cpSetActionDep(idx,val,el){cpActionLines[idx].actionDependance=val;if(val==='0'){cpActionLines[idx].actionDependanceIds=[];}el.parentElement.querySelectorAll('.metro-scope-btn').forEach(b=>b.classList.remove('selected'));el.classList.add('selected');cpRenderCurrentView();buildMetroLines();cpUpdateNav();}
         function cpAddTag(idx, val) {
             val = (val || '').trim();

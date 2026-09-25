@@ -126,20 +126,25 @@
                 
                         const isMobile = _isMob; const MIN_R = 8, MAX_R = isMobile ? 55 : 110;
                         // Sqrt scale radii
-                        // ⛔ Depuis que les compteurs publics n'affichent que le reel, TOUS
-                        // les projets peuvent etre a 0 engage : `signers / maxSigners` vaut
-                        // alors 0, toutes les bulles tombent a MIN_R (5 px) et l'accueil
-                        // ressemble a une page cassee. Tant que personne n'a d'engagement
-                        // reel, la taille suit donc le SEUIL (l'ambition du projet), qui est
-                        // une information vraie ; des le premier engagement reel, on revient
-                        // a la taille par les engages.
-                        const aucunEngageReel = Math.max(0, ...bubbleProjects.map(p => p.signers || 0)) <= 0;
-                        const maxRef = aucunEngageReel
+                        // ⛔ Depuis que les compteurs publics peuvent n'afficher que le reel,
+                        // TOUS les projets d'un filtre peuvent etre a 0 engage : `signers /
+                        // maxSigners` vaut alors 0, toutes les bulles tombent a MIN_R et
+                        // l'accueil ressemble a une page cassee. Dans ce cas la taille suit
+                        // le SEUIL (l'ambition du projet) ; des qu'un engagement existe, on
+                        // revient a la taille par les engages.
+                        // ⛔ PART_MINI : sans plancher, un seul projet au seuil enorme ecrase
+                        // tous les autres a MIN_R — « toutes minuscules et identiques »
+                        // (signale sur une capture avec le filtre Locaux). Le plancher
+                        // garantit que la plus petite bulle garde une part visible de
+                        // l'amplitude et que les tailles restent distinctes.
+                        const PART_MINI = 0.35;
+                        const aucunEngage = Math.max(0, ...bubbleProjects.map(p => p.signers || 0)) <= 0;
+                        const maxRef = aucunEngage
                             ? Math.max(1, ...bubbleProjects.map(p => p.needed || 0))
                             : Math.max(1, ...bubbleProjects.map(p => p.signers || 0));
                         bubbleProjects = bubbleProjects.map(p => {
-                            const valeur = aucunEngageReel ? (p.needed || 0) : (p.signers || 0);
-                            p.r = MIN_R + (MAX_R - MIN_R) * Math.sqrt(valeur / maxRef);
+                            const valeur = aucunEngage ? (p.needed || 0) : (p.signers || 0);
+                            p.r = MIN_R + (MAX_R - MIN_R) * (PART_MINI + (1 - PART_MINI) * Math.sqrt(valeur / maxRef));
                             return p;
                         });
                 
