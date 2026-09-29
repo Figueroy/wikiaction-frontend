@@ -411,7 +411,7 @@
                                     <div class="action-mobilization">
                                         <div class="action-mobilization-header">
                                             <strong>${signed.toLocaleString(getLocale())} ${signed > 1 ? t('action.engaged') : t('action.engaged-singular')}${signed === 0 ? ' · ' + t('action.first-to-engage') : ''}</strong>
-                                            <span>${t('action.threshold').toLowerCase()} : ${needed.toLocaleString(getLocale())}</span>
+                                            <span>${t('action.threshold').toLowerCase()} : ${needed.toLocaleString(getLocale())}${a.engagementUnit ? ' ' + escapeHtml(a.engagementUnit) : ''}</span>
                                         </div>
                                         <div class="progress-bar"><div class="fill" style="width:${pct}%"></div></div>
                                         <div class="action-deadline">
