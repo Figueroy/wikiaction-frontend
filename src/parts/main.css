@@ -796,6 +796,58 @@ body.dark-theme .btn-launch-project:disabled { background: #333A52; color: #7E83
         body.dark-theme .project-prose .project-table tr:nth-child(even) td { background: rgba(255,255,255,0.03); }
         body.dark-theme .project-prose strong { color: var(--dark); }
 
+        /* Plafond d'affichage des blocs Problème et Solution : le texte complet
+           reste dans la page, seul l'affichage est replié. */
+        .prose-more {
+            display: inline-block; margin-top: 0.6rem; padding: 0.3rem 0.9rem;
+            background: transparent; color: var(--gold-dark, #8a6d2e);
+            border: 1px solid var(--gold, #dda965); border-radius: 999px;
+            font-size: 0.85rem; font-weight: 600; cursor: pointer;
+            transition: var(--transition);
+        }
+        .prose-more:hover { background: var(--gold-light, #fdf0d5); }
+        .prose-more:focus-visible { outline: 2px solid var(--gold-dark, #8a6d2e); outline-offset: 2px; }
+        body.dark-theme .prose-more { color: var(--gold); border-color: var(--gold); }
+        body.dark-theme .prose-more:hover { background: rgba(221,169,101,0.15); }
+        .prose-rest[hidden] { display: none; }
+
+        /* Compteur indicatif de longueur du wizard : discret sous la limite,
+           ambre au-dessus. Il n'empeche jamais de publier. */
+        .cp-counter {
+            margin-top: 0.35rem; font-size: 0.78rem; color: var(--gray);
+            text-align: right; line-height: 1.35;
+        }
+        .cp-counter-over { color: #b7791f; }
+        body.dark-theme .cp-counter { color: #9a9aaa; }
+        body.dark-theme .cp-counter-over { color: #e0a458; }
+
+        /* Bloc « Données et méthode » : replié dans le wizard (saisie) et sur la
+           page du projet (lecture). Polymono pour la saisie, parce que ce bloc
+           reçoit des tableaux et des calculs. */
+        .cp-datamethod {
+            margin-top: 1rem; border: 1px solid var(--gold-light, #f0e6d2);
+            border-radius: var(--radius); padding: 0.6rem 0.9rem;
+            background: var(--warm-2, #fef5e7);
+        }
+        .cp-datamethod summary { cursor: pointer; font-weight: 700; font-size: 0.92rem; color: var(--gold-dark, #8a6d2e); }
+        .cp-datamethod-hint { font-size: 0.8rem; color: var(--gray); margin: 0.4rem 0 0.6rem; line-height: 1.4; }
+        .cp-datamethod textarea {
+            width: 100%; min-height: 9rem; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 0.88rem;
+        }
+        body.dark-theme .cp-datamethod { background: #16213e; border-color: #2a2a4a; }
+        body.dark-theme .cp-datamethod summary { color: var(--gold); }
+
+        .project-data-method {
+            margin: 1.2rem auto 0; max-width: 60rem; padding: 0.7rem 1rem;
+            border: 1px solid var(--gold-light, #f0e6d2); border-radius: var(--radius);
+            background: var(--warm-2, #fef5e7);
+        }
+        .project-data-method summary { cursor: pointer; font-weight: 700; color: var(--gold-dark, #8a6d2e); }
+        .project-data-method .project-prose { margin-top: 0.6rem; text-align: left; }
+        body.dark-theme .project-data-method { background: #16213e; border-color: #2a2a4a; }
+        body.dark-theme .project-data-method summary { color: var(--gold); }
+
         .desc-col-solution { text-align: right; }
         .desc-gauge-col {
             flex: 0 0 auto;

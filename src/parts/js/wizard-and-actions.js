@@ -1,3 +1,43 @@
+        // Compteur indicatif de longueur pour Problème et Solution.
+        // Pourquoi indicatif et non bloquant : la limite de 1500 est un plafond
+        // d'affichage (voir PROSE_LIMIT dans project-flow.js), pas une limite de
+        // saisie. Le compteur oriente l'écriture sans jamais empêcher de publier,
+        // et il est le seul endroit où l'auteur voit la contrainte au moment où
+        // il rédige. La mesure est faite sur 134 projets : médiane 422 caractères
+        // pour le problème, 353 pour la solution, donc 93 % des fiches passent
+        // déjà sous la limite.
+        var CP_PROSE_LIMIT = 1500;
+
+        function cpUpdateCounter(champ) {
+            var boite = document.getElementById('cp-count-' + champ.id);
+            if (!boite) return;
+            var n = (champ.value || '').length;
+            var affiche = n.toLocaleString(getLocale());
+            if (n > CP_PROSE_LIMIT) {
+                boite.textContent = t('wizard.chars-over', {
+                    n: affiche, limit: CP_PROSE_LIMIT.toLocaleString(getLocale())
+                });
+                boite.classList.add('cp-counter-over');
+            } else {
+                boite.textContent = t('wizard.chars', {n: affiche});
+                boite.classList.remove('cp-counter-over');
+            }
+        }
+
+        function cpRefreshCounters() {
+            ['proj-description', 'proj-solution'].forEach(function (id) {
+                var champ = document.getElementById(id);
+                if (champ) cpUpdateCounter(champ);
+            });
+        }
+
+        // Delegation sur document : le wizard est rendu dans un HTML statique,
+        // donc l'ecouteur peut etre pose une seule fois au chargement du script.
+        document.addEventListener('input', function (e) {
+            var c = e.target;
+            if (c && (c.id === 'proj-description' || c.id === 'proj-solution')) cpUpdateCounter(c);
+        });
+
         function cpGoToActionStep(step, actionIdx) {
             // Allow editing existing actions in edit mode
             cpActiveLine = 'action';
@@ -30,6 +70,9 @@
 
             buildMetroLines();
             cpUpdateNav();
+            // Le compteur doit refleter les valeurs deja saisies (ouverture en
+            // modification, retour arriere sur une etape), pas seulement la frappe.
+            cpRefreshCounters();
             // Adapt step 2 based on scope
             var step2 = document.getElementById('proj-step-2');
             if (step2 && cpProjectStep === 2 && cpActiveLine === 'project') {
@@ -1473,7 +1516,7 @@ function openChatWithSigner(userId, username, projectName, actionsList) {
             box.style.display = '';
         }
 
-        function updateEfficiencyGauge(projectId, totalSigned, totalNeeded, forceGreen, actionsMet, actionsTotal) {
+        function updateEfficiencyGauge(projectId, totalSigned, totalNeeded, forceGreen, actionsMet, actionsTotal, unitLabel) {
             const inner = document.getElementById(`eff-inner-${projectId}`);
             const text = document.getElementById(`eff-text-${projectId}`);
             if (!inner || !text) return;
@@ -1505,7 +1548,11 @@ function openChatWithSigner(userId, username, projectName, actionsList) {
                 text.innerHTML = `<strong>${actionsMet}</strong> / ${actionsTotal} ${t('project.actions-triggered')}<br>`
                     + `<span style="font-size:0.75rem;color:var(--gray)">${displaySigned} ${t('home.bubble-engaged')} \u00b7 ${pct}%</span>`;
             } else {
-                text.innerHTML = `<strong>${displaySigned}</strong> / ${totalNeeded} ${t('home.bubble-engaged')}<br><span style="font-size:0.75rem;color:var(--gray)">${t('project.threshold')} : ${pct}%</span>`;
+                // Quand le seuil est une quantite (hectares, tonnes, arbres), la
+                // jauge doit dire l'unite : « 4 606 ha / 1 280 000 ha », et non
+                // « engagés », qui laisserait croire a un nombre de personnes.
+                const _mesure = unitLabel || t('home.bubble-engaged');
+                text.innerHTML = `<strong>${displaySigned}</strong> / ${totalNeeded} ${_mesure}<br><span style="font-size:0.75rem;color:var(--gray)">${t('project.threshold')} : ${pct}%</span>`;
             }
         }
 

@@ -822,6 +822,58 @@ body.dark-theme .btn-launch-project:disabled { background: #333A52; color: #7E83
         body.dark-theme .project-prose .project-table tr:nth-child(even) td { background: rgba(255,255,255,0.03); }
         body.dark-theme .project-prose strong { color: var(--dark); }
 
+        /* Plafond d'affichage des blocs Problème et Solution : le texte complet
+           reste dans la page, seul l'affichage est replié. */
+        .prose-more {
+            display: inline-block; margin-top: 0.6rem; padding: 0.3rem 0.9rem;
+            background: transparent; color: var(--gold-dark, #8a6d2e);
+            border: 1px solid var(--gold, #dda965); border-radius: 999px;
+            font-size: 0.85rem; font-weight: 600; cursor: pointer;
+            transition: var(--transition);
+        }
+        .prose-more:hover { background: var(--gold-light, #fdf0d5); }
+        .prose-more:focus-visible { outline: 2px solid var(--gold-dark, #8a6d2e); outline-offset: 2px; }
+        body.dark-theme .prose-more { color: var(--gold); border-color: var(--gold); }
+        body.dark-theme .prose-more:hover { background: rgba(221,169,101,0.15); }
+        .prose-rest[hidden] { display: none; }
+
+        /* Compteur indicatif de longueur du wizard : discret sous la limite,
+           ambre au-dessus. Il n'empeche jamais de publier. */
+        .cp-counter {
+            margin-top: 0.35rem; font-size: 0.78rem; color: var(--gray);
+            text-align: right; line-height: 1.35;
+        }
+        .cp-counter-over { color: #b7791f; }
+        body.dark-theme .cp-counter { color: #9a9aaa; }
+        body.dark-theme .cp-counter-over { color: #e0a458; }
+
+        /* Bloc « Données et méthode » : replié dans le wizard (saisie) et sur la
+           page du projet (lecture). Polymono pour la saisie, parce que ce bloc
+           reçoit des tableaux et des calculs. */
+        .cp-datamethod {
+            margin-top: 1rem; border: 1px solid var(--gold-light, #f0e6d2);
+            border-radius: var(--radius); padding: 0.6rem 0.9rem;
+            background: var(--warm-2, #fef5e7);
+        }
+        .cp-datamethod summary { cursor: pointer; font-weight: 700; font-size: 0.92rem; color: var(--gold-dark, #8a6d2e); }
+        .cp-datamethod-hint { font-size: 0.8rem; color: var(--gray); margin: 0.4rem 0 0.6rem; line-height: 1.4; }
+        .cp-datamethod textarea {
+            width: 100%; min-height: 9rem; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 0.88rem;
+        }
+        body.dark-theme .cp-datamethod { background: #16213e; border-color: #2a2a4a; }
+        body.dark-theme .cp-datamethod summary { color: var(--gold); }
+
+        .project-data-method {
+            margin: 1.2rem auto 0; max-width: 60rem; padding: 0.7rem 1rem;
+            border: 1px solid var(--gold-light, #f0e6d2); border-radius: var(--radius);
+            background: var(--warm-2, #fef5e7);
+        }
+        .project-data-method summary { cursor: pointer; font-weight: 700; color: var(--gold-dark, #8a6d2e); }
+        .project-data-method .project-prose { margin-top: 0.6rem; text-align: left; }
+        body.dark-theme .project-data-method { background: #16213e; border-color: #2a2a4a; }
+        body.dark-theme .project-data-method summary { color: var(--gold); }
+
         .desc-col-solution { text-align: right; }
         .desc-gauge-col {
             flex: 0 0 auto;
@@ -2643,6 +2695,7 @@ body.dark-theme .metro-tag-pill { background:#5a4a20; }
                     <div class="metro-step-title" data-i18n="metro.step4-title">Quel problème voulez-vous résoudre ?</div>
                     <div class="metro-step-hint" data-i18n="metro.step4-hint">Décrivez la situation actuelle et pourquoi elle doit changer.</div>
                     <textarea id="proj-description" class="metro-input" data-i18n-placeholder="create-project.ph-problem" placeholder="Décrivez le problème..."></textarea>
+                    <div class="cp-counter" id="cp-count-proj-description" aria-live="polite"></div>
                     <div class="cp-trans-inline" id="trans-inline-proj-description">
                     <h4>Traductions</h4>
                     <div class="cp-trans-field-wrap"><label>English</label><textarea id="trans-en-proj-description" class="metro-input" placeholder="Traduction en English..."></textarea></div>
@@ -2656,6 +2709,7 @@ body.dark-theme .metro-tag-pill { background:#5a4a20; }
                     <div class="metro-step-title" data-i18n="metro.step5-title">Quelle solution collective proposez-vous ?</div>
                     <div class="metro-step-hint" data-i18n="metro.step5-hint">Comment votre projet va transformer la situation.</div>
                     <textarea id="proj-solution" class="metro-input" data-i18n-placeholder="create-project.ph-solution" placeholder="Décrivez votre solution..."></textarea>
+                    <div class="cp-counter" id="cp-count-proj-solution" aria-live="polite"></div>
                     <div class="cp-trans-inline" id="trans-inline-proj-solution">
                     <h4>Traductions</h4>
                     <div class="cp-trans-field-wrap"><label>English</label><textarea id="trans-en-proj-solution" class="metro-input" placeholder="Traduction en English..."></textarea></div>
@@ -2676,6 +2730,14 @@ body.dark-theme .metro-tag-pill { background:#5a4a20; }
                     <div class="cp-trans-field-wrap"><label>Italiano</label><textarea id="trans-it-proj-mobilization" class="metro-input" placeholder="Traduction en Italiano..."></textarea></div>
                     <div class="cp-trans-field-wrap"><label>हिंदी</label><textarea id="trans-hi-proj-mobilization" class="metro-input" placeholder="Traduction en हिंदी..."></textarea></div>
                     </div>
+                    <!-- Bloc « Données et méthode » : facultatif, replié, sans limite.
+                         Il recueille les tableaux, chiffres et calculs qui encombraient
+                         la prose du problème et de la solution. -->
+                    <details class="cp-datamethod">
+                        <summary data-i18n="create-project.datamethod-title">Données et méthode (facultatif)</summary>
+                        <p class="cp-datamethod-hint" data-i18n="create-project.datamethod-hint">Tableaux, chiffres et calculs qui appuient votre problème ou votre solution. Aucune limite de longueur.</p>
+                        <textarea id="proj-datamethod" class="metro-input"></textarea>
+                    </details>
                 </div>
                 <div class="metro-step" id="proj-step-7">
                     <div class="metro-line-tag" style="background:var(--gold)" data-i18n="metro.project-line">Ligne Projet</div>
@@ -3297,7 +3359,7 @@ document.addEventListener('click', function(e) {
         // Les langues autres que la langue par defaut ne sont PLUS dans le fichier
         // servi : elles sont chargees au besoin. Mesure : 25% du poids transfere
         // en moins. Le francais reste embarque car c'est le repli de `t()`.
-        const DICT_URLS = {"en": "/i18n/en.5f2ced47.js", "es": "/i18n/es.fc8461e5.js", "hi": "/i18n/hi.e245c596.js", "it": "/i18n/it.06089d71.js"};
+        const DICT_URLS = {"en": "/i18n/en.1b46b798.js", "es": "/i18n/es.d059c918.js", "hi": "/i18n/hi.9666e2b3.js", "it": "/i18n/it.27b3ae21.js"};
         const DICTS_EN_ECHEC = {};
         window.__DICT_URLS = DICT_URLS;
 
@@ -3471,6 +3533,8 @@ document.addEventListener('click', function(e) {
                 'create-project.label-end': 'Date de fin',
                 'create-project.label-start': 'Date de début',
                 'create-project.ph-mobilization': 'Décrivez comment vous avez calculé le seuil...',
+                'create-project.datamethod-title': 'Données et méthode (facultatif)',
+                'create-project.datamethod-hint': 'Tableaux, chiffres et calculs qui appuient votre problème ou votre solution. Aucune limite de longueur : ce bloc reste replié sur la page du projet.',
                 'create-project.label-mobilization': 'Comment le seuil a-t-il été calculé ?',
                 'create-project.label-scope': 'Portée du projet',
                 'create-project.label-collection': 'Collection (optionnel)', 'create-project.ph-collection': 'Ex: Vêtements Montréal',
@@ -3501,6 +3565,7 @@ document.addEventListener('click', function(e) {
                 'create-project.btn': 'Créer le projet',
                 'create-project.title': 'Créer un projet',
                 'project.threshold': 'Seuil',
+                'project.data-method': 'Données et méthode',
                 'projects.no-projects-sub': 'Soyez le premier à créer un projet collectif !',
                 'projects.no-projects': 'Aucun projet pour l\'instant',
                 'form.password-label': 'Mot de passe', 'form.password-placeholder': 'Choisissez un mot de passe', 'form.username-placeholder': 'Votre pseudo',
@@ -3529,6 +3594,8 @@ document.addEventListener('click', function(e) {
                 'badge.mobilizing': 'En phase de mobilisation',
                 'badge.launched': 'Lancé',
                 'home.bubble-engaged': 'engagés',
+                'wizard.chars-over': '{n} caractères. Au-delà de {limit}, la page projet repliera le texte derrière « Voir tout ». Rien n\'est perdu.',
+                'wizard.chars': '{n} caractères',
                 'project.view-signers': 'Voir les signataires',
                 'project.signers-title': 'Personnes engagées',
                 'project.no-signers': 'Aucun signataire',
@@ -3557,7 +3624,9 @@ document.addEventListener('click', function(e) {
                 'project.back-list': 'Retour',
                 'project.problem': 'Problème identifié',
                 'project.solution': 'Solution proposée',
+                'project.see-all': 'Voir tout',
                 'project.mobilization': 'Calcul du seuil',
+                'project.see-less': 'Voir moins',
                 'project.actions': 'Actions', 'project.edit': 'Modifier',
         'project.delete-project': '🗑 Supprimer le projet',
         'project.confirm-delete': '⚠️ Confirmer la suppression',
@@ -5548,6 +5617,46 @@ document.addEventListener('click', function(e) {
         }
 
         // Navigate action steps
+        // Compteur indicatif de longueur pour Problème et Solution.
+        // Pourquoi indicatif et non bloquant : la limite de 1500 est un plafond
+        // d'affichage (voir PROSE_LIMIT dans project-flow.js), pas une limite de
+        // saisie. Le compteur oriente l'écriture sans jamais empêcher de publier,
+        // et il est le seul endroit où l'auteur voit la contrainte au moment où
+        // il rédige. La mesure est faite sur 134 projets : médiane 422 caractères
+        // pour le problème, 353 pour la solution, donc 93 % des fiches passent
+        // déjà sous la limite.
+        var CP_PROSE_LIMIT = 1500;
+
+        function cpUpdateCounter(champ) {
+            var boite = document.getElementById('cp-count-' + champ.id);
+            if (!boite) return;
+            var n = (champ.value || '').length;
+            var affiche = n.toLocaleString(getLocale());
+            if (n > CP_PROSE_LIMIT) {
+                boite.textContent = t('wizard.chars-over', {
+                    n: affiche, limit: CP_PROSE_LIMIT.toLocaleString(getLocale())
+                });
+                boite.classList.add('cp-counter-over');
+            } else {
+                boite.textContent = t('wizard.chars', {n: affiche});
+                boite.classList.remove('cp-counter-over');
+            }
+        }
+
+        function cpRefreshCounters() {
+            ['proj-description', 'proj-solution'].forEach(function (id) {
+                var champ = document.getElementById(id);
+                if (champ) cpUpdateCounter(champ);
+            });
+        }
+
+        // Delegation sur document : le wizard est rendu dans un HTML statique,
+        // donc l'ecouteur peut etre pose une seule fois au chargement du script.
+        document.addEventListener('input', function (e) {
+            var c = e.target;
+            if (c && (c.id === 'proj-description' || c.id === 'proj-solution')) cpUpdateCounter(c);
+        });
+
         function cpGoToActionStep(step, actionIdx) {
             // Allow editing existing actions in edit mode
             cpActiveLine = 'action';
@@ -5580,6 +5689,9 @@ document.addEventListener('click', function(e) {
 
             buildMetroLines();
             cpUpdateNav();
+            // Le compteur doit refleter les valeurs deja saisies (ouverture en
+            // modification, retour arriere sur une etape), pas seulement la frappe.
+            cpRefreshCounters();
             // Adapt step 2 based on scope
             var step2 = document.getElementById('proj-step-2');
             if (step2 && cpProjectStep === 2 && cpActiveLine === 'project') {
@@ -6213,6 +6325,52 @@ document.addEventListener('click', function(e) {
             cpRenderCurrentView();
         }
 
+        // Plafond d'affichage des blocs Problème et Solution.
+        // Pourquoi un plafond d'affichage et non une limite de saisie : les deux
+        // blocs sont cote a cote, donc deux hauteurs tres inegales cassent la mise
+        // en page. Mesure sur les 134 projets : a 1500 caracteres, ce qui depasserait
+        // est a 55 % de la prose (verifie par Jev : sur 17 portions, 7 de la prose
+        // pure, 6 des melanges, 4 des donnees). Couper en base detruirait ce texte ;
+        // le plafond d'affichage le garde et le rend consultable.
+        // Une modification de PROSE_LIMIT doit rester alignee avec la limite du
+        // compteur du wizard (voir CP_PROSE_LIMIT dans wizard-and-actions.js).
+        var PROSE_LIMIT = 1500;
+
+        function splitProse(texte) {
+            if (!texte || texte.length <= PROSE_LIMIT) return null;
+            // Coupe sur une frontiere naturelle : fin de ligne, sinon espace.
+            var coupe = texte.lastIndexOf('\n', PROSE_LIMIT);
+            if (coupe < PROSE_LIMIT * 0.6) coupe = texte.lastIndexOf(' ', PROSE_LIMIT);
+            if (coupe <= 0) coupe = PROSE_LIMIT;
+            return [texte.slice(0, coupe), texte.slice(coupe)];
+        }
+
+        // Rend un bloc : complet s'il est court, tronque avec « voir tout » sinon.
+        // Le texte complet reste dans le DOM (donc lisible par les moteurs de
+        // recherche et les lecteurs d'ecran) : seul l'affichage est replie.
+        function renderProse(texte, cle) {
+            var parts = splitProse(texte || '');
+            if (!parts) return renderMarkdown(texte || '');
+            return renderMarkdown(parts[0])
+                + '<div class="prose-rest" id="prose-rest-' + cle + '" hidden>'
+                + renderMarkdown(parts[1]) + '</div>'
+                + '<button type="button" class="prose-more" onclick="toggleProse(\'' + cle
+                + '\', this)" aria-expanded="false">' + t('project.see-all') + '</button>';
+        }
+
+        function toggleProse(cle, bouton) {
+            var reste = document.getElementById('prose-rest-' + cle);
+            if (!reste) return;
+            var replie = reste.hasAttribute('hidden');
+            if (replie) {
+                reste.removeAttribute('hidden');
+            } else {
+                reste.setAttribute('hidden', '');
+            }
+            bouton.setAttribute('aria-expanded', replie ? 'true' : 'false');
+            bouton.textContent = replie ? t('project.see-less') : t('project.see-all');
+        }
+
         function cpAddActionToEdit() {
             if (!window._cpEditingProjectId) return;
             window._cpEditShowForm = true;
@@ -6249,6 +6407,10 @@ document.addEventListener('click', function(e) {
             const description = document.getElementById('proj-description').value;
             const solution = document.getElementById('proj-solution').value;
             const mobilization = document.getElementById('proj-mobilization').value;
+            // Bloc facultatif : une chaine vide ou blanche doit partir en null,
+            // sinon le bloc s'afficherait vide sur la page du projet.
+            const _dmEl = document.getElementById('proj-datamethod');
+            const dataMethod = (_dmEl && _dmEl.value.trim()) ? _dmEl.value : null;
             const isTimeless = document.getElementById('proj-timeless').checked;
             const start = isTimeless ? null : document.getElementById('proj-start').value;
             const end = isTimeless ? null : document.getElementById('proj-end').value;
@@ -6267,7 +6429,7 @@ document.addEventListener('click', function(e) {
                 const res = await fetch(updateUrl, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${authToken}` },
-                    body: JSON.stringify({ title, description, solution, mobilization, start, end, scope, collection, location, translations: (cpSyncInlineTranslations(), cpBuildTranslationsPayload()), labels: _cpSelectedLabels, actions: actionsPayload, parentProjectId: window._cpParentProjectId || null })
+                    body: JSON.stringify({ title, description, solution, mobilization, dataMethod, start, end, scope, collection, location, translations: (cpSyncInlineTranslations(), cpBuildTranslationsPayload()), labels: _cpSelectedLabels, actions: actionsPayload, parentProjectId: window._cpParentProjectId || null })
                 });
                 const data = await res.json();
                 if (res.ok) {
@@ -6364,6 +6526,10 @@ document.addEventListener('click', function(e) {
                 const _pDesc = (_pt && _pt.description) || project.description;
                 const _pSol = (_pt && _pt.solution) || project.solution;
                 const _pMob = (_pt && _pt.mobilization) || project.mobilization;
+                // « Données et méthode » : bloc facultatif, replié par défaut.
+                // La traduction est lue en priorité, comme les autres blocs, pour
+                // que le champ soit traduisible plus tard sans retoucher l'affichage.
+                const _pData = (_pt && _pt.dataMethod) || project.dataMethod;
 
                 // Check if current user is the owner (by userId, not email)
                 const isOwner = currentUser && (Number(currentUser.id) === Number(project.userId) || (project.User && currentUser.email === project.User.email));
@@ -6382,7 +6548,7 @@ document.addEventListener('click', function(e) {
                                                 <div class="desc-row">
                             <div class="desc-col">
                                 <h3>${t('project.problem')}</h3>
-                                <div class="project-prose">${renderMarkdown(_pDesc || '')}</div>
+                                <div class="project-prose">${renderProse(_pDesc, 'prob-' + project.id)}</div>
                             </div>
                             <div class="desc-gauge-col">
                                 <div class="eff-gauge" id="eff-gauge-${project.id}">
@@ -6407,13 +6573,18 @@ document.addEventListener('click', function(e) {
                             </div>
                             <div class="desc-col desc-col-solution">
                                 <h3>${t('project.solution')}</h3>
-                                <div class="project-prose">${renderMarkdown(_pSol || '')}</div>
+                                <div class="project-prose">${renderProse(_pSol, 'sol-' + project.id)}</div>
                             </div>
                         </div>
                         <div class="desc" style="margin-top:0.5rem">
                             <h3 style="text-align:center">${t('project.mobilization')}</h3>
                             <p style="text-align:center;font-size:0.95rem;line-height:1.6">${renderMarkdown(_pMob || '')}</p>
                         </div>
+                        ${_pData ? `
+                        <details class="project-data-method">
+                            <summary>${t('project.data-method')}</summary>
+                            <div class="project-prose">${renderMarkdown(_pData)}</div>
+                        </details>` : ''}
                         ${isOwner ? `
                         <div class="owner-actions" style="margin-top:1.5rem;margin-bottom:1.5rem;padding:1rem;border-radius:10px;background:var(--warm-2,#faf6f0);border:1px solid var(--gold-light,#f0e6d2);display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center">
                             <button class="btn btn-primary btn-small" onclick="showEditProject('${project.id}')">${t('project.edit') || 'Modifier'}</button>
@@ -6626,6 +6797,18 @@ document.addEventListener('click', function(e) {
                 // Compute efficiency totals from action data
                 let totalSigned = rawSignerCount(actions);
                 let totalNeeded = actions.reduce(function(s, a) { return s + (a.peopleNeeded || 0); }, 0);
+                // Unite de la jauge. Sur 43 actions le seuil est une QUANTITE
+                // (hectares, tonnes, arbres) et non un nombre de personnes : sans
+                // cela la jauge annonce « 4 606 engages sur 1 280 000 » pour des
+                // hectares. On n'affiche l'unite que si TOUTES les actions a seuil
+                // la partagent, car additionner des personnes et des hectares n'a
+                // aucun sens.
+                let _unites = {};
+                actions.forEach(function (a) {
+                    if ((a.peopleNeeded || 0) > 0) _unites[a.engagementUnit || ''] = true;
+                });
+                let _clesUnites = Object.keys(_unites);
+                let unitLabel = (_clesUnites.length === 1 && _clesUnites[0]) ? _clesUnites[0] : null;
 
                 // La jauge suit les ACTIONS DECLENCHEES, pas la somme des engagements :
                 // 60 engages / 36 de seuil cumule affichait 100 % alors que 3 actions sur 7
@@ -6635,7 +6818,7 @@ document.addEventListener('click', function(e) {
                 const _progActions = _immediates.length > 0 ? _immediates : _withThreshold;
                 const _progMet = _progActions.filter(function(a) { return getActionSignedCount(a) >= a.peopleNeeded; }).length;
 
-                updateEfficiencyGauge(id, totalSigned, totalNeeded, project.isLaunched, _progMet, _progActions.length);
+                updateEfficiencyGauge(id, totalSigned, totalNeeded, project.isLaunched, _progMet, _progActions.length, unitLabel);
                 // Arborescence : chaine d'ancetres, sous-projets chiffres, agregat de la branche
                 loadProjectHierarchy(id, project);
                 // Load project map
@@ -7509,6 +7692,16 @@ async function cpDeleteProject() {
                     document.getElementById('proj-description').value = project.description || '';
                     document.getElementById('proj-solution').value = project.solution || '';
                     document.getElementById('proj-mobilization').value = project.mobilization || '';
+                    // Le bloc « Donnees et methode » est replie : sans ce pre-remplissage
+                    // silencieux, une modification du projet l'effacerait.
+                    var _dmEdit = document.getElementById('proj-datamethod');
+                    if (_dmEdit) {
+                        _dmEdit.value = project.dataMethod || '';
+                        if (project.dataMethod) {
+                            var _dmBox = _dmEdit.closest('details');
+                            if (_dmBox) _dmBox.open = true;
+                        }
+                    }
                     document.getElementById('proj-location').value = project.location || '';
                     // Pre-fill labels
                     _cpSelectedLabels = project.labels || [];
@@ -8956,7 +9149,7 @@ function openChatWithSigner(userId, username, projectName, actionsList) {
             box.style.display = '';
         }
 
-        function updateEfficiencyGauge(projectId, totalSigned, totalNeeded, forceGreen, actionsMet, actionsTotal) {
+        function updateEfficiencyGauge(projectId, totalSigned, totalNeeded, forceGreen, actionsMet, actionsTotal, unitLabel) {
             const inner = document.getElementById(`eff-inner-${projectId}`);
             const text = document.getElementById(`eff-text-${projectId}`);
             if (!inner || !text) return;
@@ -8988,7 +9181,11 @@ function openChatWithSigner(userId, username, projectName, actionsList) {
                 text.innerHTML = `<strong>${actionsMet}</strong> / ${actionsTotal} ${t('project.actions-triggered')}<br>`
                     + `<span style="font-size:0.75rem;color:var(--gray)">${displaySigned} ${t('home.bubble-engaged')} \u00b7 ${pct}%</span>`;
             } else {
-                text.innerHTML = `<strong>${displaySigned}</strong> / ${totalNeeded} ${t('home.bubble-engaged')}<br><span style="font-size:0.75rem;color:var(--gray)">${t('project.threshold')} : ${pct}%</span>`;
+                // Quand le seuil est une quantite (hectares, tonnes, arbres), la
+                // jauge doit dire l'unite : « 4 606 ha / 1 280 000 ha », et non
+                // « engagés », qui laisserait croire a un nombre de personnes.
+                const _mesure = unitLabel || t('home.bubble-engaged');
+                text.innerHTML = `<strong>${displaySigned}</strong> / ${totalNeeded} ${_mesure}<br><span style="font-size:0.75rem;color:var(--gray)">${t('project.threshold')} : ${pct}%</span>`;
             }
         }
 

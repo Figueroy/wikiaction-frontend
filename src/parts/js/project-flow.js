@@ -1,4 +1,50 @@
 
+        // Plafond d'affichage des blocs Problème et Solution.
+        // Pourquoi un plafond d'affichage et non une limite de saisie : les deux
+        // blocs sont cote a cote, donc deux hauteurs tres inegales cassent la mise
+        // en page. Mesure sur les 134 projets : a 1500 caracteres, ce qui depasserait
+        // est a 55 % de la prose (verifie par Jev : sur 17 portions, 7 de la prose
+        // pure, 6 des melanges, 4 des donnees). Couper en base detruirait ce texte ;
+        // le plafond d'affichage le garde et le rend consultable.
+        // Une modification de PROSE_LIMIT doit rester alignee avec la limite du
+        // compteur du wizard (voir CP_PROSE_LIMIT dans wizard-and-actions.js).
+        var PROSE_LIMIT = 1500;
+
+        function splitProse(texte) {
+            if (!texte || texte.length <= PROSE_LIMIT) return null;
+            // Coupe sur une frontiere naturelle : fin de ligne, sinon espace.
+            var coupe = texte.lastIndexOf('\n', PROSE_LIMIT);
+            if (coupe < PROSE_LIMIT * 0.6) coupe = texte.lastIndexOf(' ', PROSE_LIMIT);
+            if (coupe <= 0) coupe = PROSE_LIMIT;
+            return [texte.slice(0, coupe), texte.slice(coupe)];
+        }
+
+        // Rend un bloc : complet s'il est court, tronque avec « voir tout » sinon.
+        // Le texte complet reste dans le DOM (donc lisible par les moteurs de
+        // recherche et les lecteurs d'ecran) : seul l'affichage est replie.
+        function renderProse(texte, cle) {
+            var parts = splitProse(texte || '');
+            if (!parts) return renderMarkdown(texte || '');
+            return renderMarkdown(parts[0])
+                + '<div class="prose-rest" id="prose-rest-' + cle + '" hidden>'
+                + renderMarkdown(parts[1]) + '</div>'
+                + '<button type="button" class="prose-more" onclick="toggleProse(\'' + cle
+                + '\', this)" aria-expanded="false">' + t('project.see-all') + '</button>';
+        }
+
+        function toggleProse(cle, bouton) {
+            var reste = document.getElementById('prose-rest-' + cle);
+            if (!reste) return;
+            var replie = reste.hasAttribute('hidden');
+            if (replie) {
+                reste.removeAttribute('hidden');
+            } else {
+                reste.setAttribute('hidden', '');
+            }
+            bouton.setAttribute('aria-expanded', replie ? 'true' : 'false');
+            bouton.textContent = replie ? t('project.see-less') : t('project.see-all');
+        }
+
         function cpAddActionToEdit() {
             if (!window._cpEditingProjectId) return;
             window._cpEditShowForm = true;
@@ -35,6 +81,10 @@
             const description = document.getElementById('proj-description').value;
             const solution = document.getElementById('proj-solution').value;
             const mobilization = document.getElementById('proj-mobilization').value;
+            // Bloc facultatif : une chaine vide ou blanche doit partir en null,
+            // sinon le bloc s'afficherait vide sur la page du projet.
+            const _dmEl = document.getElementById('proj-datamethod');
+            const dataMethod = (_dmEl && _dmEl.value.trim()) ? _dmEl.value : null;
             const isTimeless = document.getElementById('proj-timeless').checked;
             const start = isTimeless ? null : document.getElementById('proj-start').value;
             const end = isTimeless ? null : document.getElementById('proj-end').value;
@@ -53,7 +103,7 @@
                 const res = await fetch(updateUrl, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${authToken}` },
-                    body: JSON.stringify({ title, description, solution, mobilization, start, end, scope, collection, location, translations: (cpSyncInlineTranslations(), cpBuildTranslationsPayload()), labels: _cpSelectedLabels, actions: actionsPayload, parentProjectId: window._cpParentProjectId || null })
+                    body: JSON.stringify({ title, description, solution, mobilization, dataMethod, start, end, scope, collection, location, translations: (cpSyncInlineTranslations(), cpBuildTranslationsPayload()), labels: _cpSelectedLabels, actions: actionsPayload, parentProjectId: window._cpParentProjectId || null })
                 });
                 const data = await res.json();
                 if (res.ok) {
@@ -150,6 +200,10 @@
                 const _pDesc = (_pt && _pt.description) || project.description;
                 const _pSol = (_pt && _pt.solution) || project.solution;
                 const _pMob = (_pt && _pt.mobilization) || project.mobilization;
+                // « Données et méthode » : bloc facultatif, replié par défaut.
+                // La traduction est lue en priorité, comme les autres blocs, pour
+                // que le champ soit traduisible plus tard sans retoucher l'affichage.
+                const _pData = (_pt && _pt.dataMethod) || project.dataMethod;
 
                 // Check if current user is the owner (by userId, not email)
                 const isOwner = currentUser && (Number(currentUser.id) === Number(project.userId) || (project.User && currentUser.email === project.User.email));
@@ -168,7 +222,7 @@
                                                 <div class="desc-row">
                             <div class="desc-col">
                                 <h3>${t('project.problem')}</h3>
-                                <div class="project-prose">${renderMarkdown(_pDesc || '')}</div>
+                                <div class="project-prose">${renderProse(_pDesc, 'prob-' + project.id)}</div>
                             </div>
                             <div class="desc-gauge-col">
                                 <div class="eff-gauge" id="eff-gauge-${project.id}">
@@ -193,13 +247,18 @@
                             </div>
                             <div class="desc-col desc-col-solution">
                                 <h3>${t('project.solution')}</h3>
-                                <div class="project-prose">${renderMarkdown(_pSol || '')}</div>
+                                <div class="project-prose">${renderProse(_pSol, 'sol-' + project.id)}</div>
                             </div>
                         </div>
                         <div class="desc" style="margin-top:0.5rem">
                             <h3 style="text-align:center">${t('project.mobilization')}</h3>
                             <p style="text-align:center;font-size:0.95rem;line-height:1.6">${renderMarkdown(_pMob || '')}</p>
                         </div>
+                        ${_pData ? `
+                        <details class="project-data-method">
+                            <summary>${t('project.data-method')}</summary>
+                            <div class="project-prose">${renderMarkdown(_pData)}</div>
+                        </details>` : ''}
                         ${isOwner ? `
                         <div class="owner-actions" style="margin-top:1.5rem;margin-bottom:1.5rem;padding:1rem;border-radius:10px;background:var(--warm-2,#faf6f0);border:1px solid var(--gold-light,#f0e6d2);display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center">
                             <button class="btn btn-primary btn-small" onclick="showEditProject('${project.id}')">${t('project.edit') || 'Modifier'}</button>
@@ -412,6 +471,18 @@
                 // Compute efficiency totals from action data
                 let totalSigned = rawSignerCount(actions);
                 let totalNeeded = actions.reduce(function(s, a) { return s + (a.peopleNeeded || 0); }, 0);
+                // Unite de la jauge. Sur 43 actions le seuil est une QUANTITE
+                // (hectares, tonnes, arbres) et non un nombre de personnes : sans
+                // cela la jauge annonce « 4 606 engages sur 1 280 000 » pour des
+                // hectares. On n'affiche l'unite que si TOUTES les actions a seuil
+                // la partagent, car additionner des personnes et des hectares n'a
+                // aucun sens.
+                let _unites = {};
+                actions.forEach(function (a) {
+                    if ((a.peopleNeeded || 0) > 0) _unites[a.engagementUnit || ''] = true;
+                });
+                let _clesUnites = Object.keys(_unites);
+                let unitLabel = (_clesUnites.length === 1 && _clesUnites[0]) ? _clesUnites[0] : null;
 
                 // La jauge suit les ACTIONS DECLENCHEES, pas la somme des engagements :
                 // 60 engages / 36 de seuil cumule affichait 100 % alors que 3 actions sur 7
@@ -421,7 +492,7 @@
                 const _progActions = _immediates.length > 0 ? _immediates : _withThreshold;
                 const _progMet = _progActions.filter(function(a) { return getActionSignedCount(a) >= a.peopleNeeded; }).length;
 
-                updateEfficiencyGauge(id, totalSigned, totalNeeded, project.isLaunched, _progMet, _progActions.length);
+                updateEfficiencyGauge(id, totalSigned, totalNeeded, project.isLaunched, _progMet, _progActions.length, unitLabel);
                 // Arborescence : chaine d'ancetres, sous-projets chiffres, agregat de la branche
                 loadProjectHierarchy(id, project);
                 // Load project map
@@ -1295,6 +1366,16 @@ async function cpDeleteProject() {
                     document.getElementById('proj-description').value = project.description || '';
                     document.getElementById('proj-solution').value = project.solution || '';
                     document.getElementById('proj-mobilization').value = project.mobilization || '';
+                    // Le bloc « Donnees et methode » est replie : sans ce pre-remplissage
+                    // silencieux, une modification du projet l'effacerait.
+                    var _dmEdit = document.getElementById('proj-datamethod');
+                    if (_dmEdit) {
+                        _dmEdit.value = project.dataMethod || '';
+                        if (project.dataMethod) {
+                            var _dmBox = _dmEdit.closest('details');
+                            if (_dmBox) _dmBox.open = true;
+                        }
+                    }
                     document.getElementById('proj-location').value = project.location || '';
                     // Pre-fill labels
                     _cpSelectedLabels = project.labels || [];

@@ -53,6 +53,7 @@
                     <div class="metro-step-title" data-i18n="metro.step4-title">Quel problème voulez-vous résoudre ?</div>
                     <div class="metro-step-hint" data-i18n="metro.step4-hint">Décrivez la situation actuelle et pourquoi elle doit changer.</div>
                     <textarea id="proj-description" class="metro-input" data-i18n-placeholder="create-project.ph-problem" placeholder="Décrivez le problème..."></textarea>
+                    <div class="cp-counter" id="cp-count-proj-description" aria-live="polite"></div>
                     <div class="cp-trans-inline" id="trans-inline-proj-description">
                     <h4>Traductions</h4>
                     <div class="cp-trans-field-wrap"><label>English</label><textarea id="trans-en-proj-description" class="metro-input" placeholder="Traduction en English..."></textarea></div>
@@ -66,6 +67,7 @@
                     <div class="metro-step-title" data-i18n="metro.step5-title">Quelle solution collective proposez-vous ?</div>
                     <div class="metro-step-hint" data-i18n="metro.step5-hint">Comment votre projet va transformer la situation.</div>
                     <textarea id="proj-solution" class="metro-input" data-i18n-placeholder="create-project.ph-solution" placeholder="Décrivez votre solution..."></textarea>
+                    <div class="cp-counter" id="cp-count-proj-solution" aria-live="polite"></div>
                     <div class="cp-trans-inline" id="trans-inline-proj-solution">
                     <h4>Traductions</h4>
                     <div class="cp-trans-field-wrap"><label>English</label><textarea id="trans-en-proj-solution" class="metro-input" placeholder="Traduction en English..."></textarea></div>
@@ -86,6 +88,14 @@
                     <div class="cp-trans-field-wrap"><label>Italiano</label><textarea id="trans-it-proj-mobilization" class="metro-input" placeholder="Traduction en Italiano..."></textarea></div>
                     <div class="cp-trans-field-wrap"><label>हिंदी</label><textarea id="trans-hi-proj-mobilization" class="metro-input" placeholder="Traduction en हिंदी..."></textarea></div>
                     </div>
+                    <!-- Bloc « Données et méthode » : facultatif, replié, sans limite.
+                         Il recueille les tableaux, chiffres et calculs qui encombraient
+                         la prose du problème et de la solution. -->
+                    <details class="cp-datamethod">
+                        <summary data-i18n="create-project.datamethod-title">Données et méthode (facultatif)</summary>
+                        <p class="cp-datamethod-hint" data-i18n="create-project.datamethod-hint">Tableaux, chiffres et calculs qui appuient votre problème ou votre solution. Aucune limite de longueur.</p>
+                        <textarea id="proj-datamethod" class="metro-input"></textarea>
+                    </details>
                 </div>
                 <div class="metro-step" id="proj-step-7">
                     <div class="metro-line-tag" style="background:var(--gold)" data-i18n="metro.project-line">Ligne Projet</div>
