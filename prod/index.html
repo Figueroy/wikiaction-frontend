@@ -177,12 +177,25 @@
         .page { display: none; animation: fadeIn 0.3s ease; }
         .page.active { display: block; }
         #page-home.page.active { display: flex; flex-direction: column; height: calc(100vh - 70px); overflow: hidden; }
-        /* Accroche + trois etapes de l'accueil : une ligne de texte au-dessus du
-           graphique. Aucune image, aucune couleur nouvelle. En hauteur, elle se sert
-           dans l'espace libre (le hero est en flex:1) ; en largeur, rien n'est pris
-           aux bulles. */
-        .home-hook { flex: 0 0 auto; margin: 0.4rem auto 0; padding: 0 1rem; max-width: 90rem; text-align: center; font-size: 0.92rem; line-height: 1.4; }
-        .home-hook-steps { color: var(--gray); white-space: nowrap; }
+        /* Accroche de l'accueil : la phrase seule sur une ligne courte, puis les
+           trois etapes en pastilles sur une seconde ligne. Deux lignes courtes se
+           lisent mieux qu'une ligne de 90rem ou les etapes se perdaient dans le
+           gris. Hauteur contenue (le hero reste en flex:1, min-height:0) et
+           pastilles teintees or translucide : lisibles en clair comme en sombre. */
+        .home-hook {
+            flex: 0 0 auto; margin: 0.5rem auto 0; padding: 0 1rem;
+            display: flex; flex-direction: column; align-items: center;
+            gap: 0.5rem; text-align: center;
+        }
+        .home-hook-line { max-width: 44rem; font-size: 1rem; line-height: 1.45; color: var(--dark); }
+        .home-hook-steps { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; }
+        .home-hook-steps > span {
+            padding: 0.22rem 0.7rem; border-radius: 999px;
+            background: rgba(221,169,101,0.10);
+            box-shadow: inset 0 0 0 1px rgba(221,169,101,0.38);
+            color: var(--dark); font-size: 0.82rem; font-weight: 600;
+            white-space: nowrap;
+        }
         #page-home #bubble-hero { flex: 1; min-height: 0; display: flex; align-items: stretch; }
         #page-home .section { flex-shrink: 0; padding-top: 0.25rem; padding-bottom: 0.25rem; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
@@ -685,8 +698,9 @@ body.dark-theme .btn-launch-project:disabled { background: #333A52; color: #7E83
             .hero h1 { font-size: 2rem; }
             /* Accroche de l'accueil : plus compacte sur telephone, les trois etapes
                passent a la ligne (elles restent une seule ligne sur grand ecran). */
-            .home-hook { font-size: 0.85rem; margin-top: 0.25rem; padding: 0 0.7rem; }
-            .home-hook-steps { display: block; margin-top: 0.1rem; white-space: normal; }
+            .home-hook { margin-top: 0.3rem; padding: 0 0.7rem; gap: 0.35rem; }
+            .home-hook-line { font-size: 0.85rem; }
+            .home-hook-steps > span { font-size: 0.72rem; padding: 0.18rem 0.5rem; }
             .hero p { font-size: 1rem; }
             nav { padding: 0.8rem 1rem; }
             nav .nav-links { gap: 0.5rem; }
@@ -2451,14 +2465,19 @@ body.dark-theme .metro-tag-pill { background:#5a4a20; }
 
     <!-- HOME PAGE -->
     <div class="page active" id="page-home">
-        <!-- Accroche + les trois etapes, sur une ligne, texte seul, au-dessus du
-             graphique : largeur des bulles intacte (la ligne se sert dans l'espace
-             libre en hauteur). Les libelles des etapes sont ceux deja utilises sur
-             la page A propos (home.step1-title...), donc aucune formulation nouvelle. -->
-        <p class="home-hook">
-            <span data-i18n="home.hook">Chaque bulle est un projet. Il ne démarre que lorsque assez de personnes s'engagent.</span>
-            <span class="home-hook-steps"><span data-i18n="home.step1-title">1. Créez un projet</span> · <span data-i18n="home.step2-title">2. Ajoutez des actions</span> · <span data-i18n="home.step3-title">3. Engagez-vous</span></span>
-        </p>
+        <!-- Accroche + les trois etapes, au-dessus du graphique. Deux lignes
+             courtes (la phrase, puis les etapes en pastilles) remplacent l'unique
+             ligne de 90rem qui traversait tout l'ecran et ou les etapes se
+             noyaient dans le gris. Les libelles des etapes restent ceux de la
+             page A propos (home.step1-title...), aucune formulation nouvelle. -->
+        <div class="home-hook">
+            <span class="home-hook-line" data-i18n="home.hook">Chaque bulle est un projet. Il ne démarre que lorsque assez de personnes s'engagent.</span>
+            <span class="home-hook-steps">
+                <span data-i18n="home.step1-title">1. Créez un projet</span>
+                <span data-i18n="home.step2-title">2. Ajoutez des actions</span>
+                <span data-i18n="home.step3-title">3. Engagez-vous</span>
+            </span>
+        </div>
         <div class="hero" id="bubble-hero">
             <div id="bubble-container"></div>
             <div class="threshold-legend">

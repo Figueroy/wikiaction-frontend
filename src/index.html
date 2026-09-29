@@ -133,14 +133,19 @@
 
     <!-- HOME PAGE -->
     <div class="page active" id="page-home">
-        <!-- Accroche + les trois etapes, sur une ligne, texte seul, au-dessus du
-             graphique : largeur des bulles intacte (la ligne se sert dans l'espace
-             libre en hauteur). Les libelles des etapes sont ceux deja utilises sur
-             la page A propos (home.step1-title...), donc aucune formulation nouvelle. -->
-        <p class="home-hook">
-            <span data-i18n="home.hook">Chaque bulle est un projet. Il ne démarre que lorsque assez de personnes s'engagent.</span>
-            <span class="home-hook-steps"><span data-i18n="home.step1-title">1. Créez un projet</span> · <span data-i18n="home.step2-title">2. Ajoutez des actions</span> · <span data-i18n="home.step3-title">3. Engagez-vous</span></span>
-        </p>
+        <!-- Accroche + les trois etapes, au-dessus du graphique. Deux lignes
+             courtes (la phrase, puis les etapes en pastilles) remplacent l'unique
+             ligne de 90rem qui traversait tout l'ecran et ou les etapes se
+             noyaient dans le gris. Les libelles des etapes restent ceux de la
+             page A propos (home.step1-title...), aucune formulation nouvelle. -->
+        <div class="home-hook">
+            <span class="home-hook-line" data-i18n="home.hook">Chaque bulle est un projet. Il ne démarre que lorsque assez de personnes s'engagent.</span>
+            <span class="home-hook-steps">
+                <span data-i18n="home.step1-title">1. Créez un projet</span>
+                <span data-i18n="home.step2-title">2. Ajoutez des actions</span>
+                <span data-i18n="home.step3-title">3. Engagez-vous</span>
+            </span>
+        </div>
         <div class="hero" id="bubble-hero">
             <div id="bubble-container"></div>
             <div class="threshold-legend">
