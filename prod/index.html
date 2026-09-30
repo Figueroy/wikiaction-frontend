@@ -10160,6 +10160,14 @@ function renderMarkdown(text) {
     
     // Bold: **text**
     safe = safe.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+
+    // Liens : [texte](/url) et [texte](https://...). Les sources citees dans
+    // les fiches projet portent l'adresse officielle de l'organisme dans la
+    // langue du lecteur. ⛔ Le texte a deja ete echappe plus haut et on
+    // n'accepte que http et https : une adresse en javascript: ne peut pas
+    // passer.
+    safe = safe.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,
+        '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
     
     // Line breaks for remaining \n (not inside tags)
     safe = safe.replace(/\n/g, '<br>');
