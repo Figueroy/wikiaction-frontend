@@ -267,6 +267,8 @@ window.__enregistrerDictionnaire('ar', {
                 'metro.act-q2-title': 'الوصف',
                 'metro.act-q3-hint': 'كم عدد الأشخاص المطلوبين لهذا الإجراء؟',
                 'metro.act-q3-title': 'الأشخاص المطلوبون',
+                'metro.act-q3-hint-unite': 'كم وحدة مطلوبة لكي يصبح هذا الإجراء فعّالاً؟',
+                'metro.act-q3-title-unite': 'الوحدات المطلوبة',
                 'metro.act-q4-hint': 'كم من الوقت بعد إطلاق المشروع يجب الاهتمام به؟',
                 'metro.act-q4-title': 'المهلة بعد الإطلاق',
                 'metro.act-q5-hint': 'كم من وقت العمل الفعلي يتطلبه هذا الإجراء؟',

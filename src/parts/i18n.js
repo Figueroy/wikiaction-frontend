@@ -328,6 +328,8 @@
                 'metro.act-q2-title': 'Description',
                 'metro.act-q2-hint': "Ce qu'il faut faire concrètement.",
                 'metro.act-q3-title': 'Personnes nécessaires',
+                'metro.act-q3-title-unite': 'Unités nécessaires',
+                'metro.act-q3-hint-unite': 'Combien d\'unités pour que cette action soit effective ?',
                 'metro.act-q3-hint': "Combien de personnes pour que cette action soit effective ?",
                 'metro.act-q4-title': 'Délai après le lancement',
                 'metro.act-q4-hint': "Combien de temps après le lancement du projet pour s'en occuper ?",

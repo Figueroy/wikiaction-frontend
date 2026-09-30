@@ -267,6 +267,8 @@ window.__enregistrerDictionnaire('en', {
                 'metro.act-q2-title': 'Description',
                 'metro.act-q3-hint': 'How many people are needed for this action to be effective?',
                 'metro.act-q3-title': 'People needed',
+                'metro.act-q3-hint-unite': 'How many units are needed for this action to be effective?',
+                'metro.act-q3-title-unite': 'Units needed',
                 'metro.act-q4-hint': 'How long after the project launches to take care of this?',
                 'metro.act-q4-title': 'Deadline after launch',
                 'metro.act-q5-hint': 'How much actual work time does this action require?',

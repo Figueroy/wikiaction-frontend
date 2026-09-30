@@ -268,6 +268,8 @@ window.__enregistrerDictionnaire('hi', {
                 'metro.act-q2-title': 'विवरण',
                 'metro.act-q3-hint': 'इस कार्य को प्रभावी बनाने के लिए कितने लोग चाहिए?',
                 'metro.act-q3-title': 'आवश्यक लोग',
+                'metro.act-q3-hint-unite': 'यह कार्रवाई प्रभावी होने के लिए कितनी इकाइयाँ चाहिए?',
+                'metro.act-q3-title-unite': 'आवश्यक इकाइयाँ',
                 'metro.act-q4-hint': 'प्रोजेक्ट लॉन्च होने के बाद कितना समय है?',
                 'metro.act-q4-title': 'लॉन्च के बाद की समय सीमा',
                 'metro.act-q5-hint': 'इस कार्य के लिए कितना वास्तविक कार्य समय चाहिए?',

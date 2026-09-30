@@ -199,8 +199,11 @@
                 actTransHtml += '</div>';
                 html += actTransHtml;
             }
-            // Step 3+off: People needed
-            html += wrap(3+off, t('metro.act-q3-title') || "Personnes nécessaires", t('metro.act-q3-hint') || "Combien de personnes pour que cette action soit effective ?",
+            // Step 3+off: seuil. Le libelle suit l'unite choisie : une action
+            // vendue « par douzaine » ou « par arbre » n'attend pas des personnes
+            // mais des unites (le seuil est alors SUM(quantity)).
+            const _seuilEnUnites = !!(a.engagementUnit && a.engagementUnit.trim());
+            html += wrap(3+off, _seuilEnUnites ? (t('metro.act-q3-title-unite') || "Unités nécessaires") : (t('metro.act-q3-title') || "Personnes nécessaires"), _seuilEnUnites ? (t('metro.act-q3-hint-unite') || "Combien d'unités pour que cette action soit effective ?") : (t('metro.act-q3-hint') || "Combien de personnes pour que cette action soit effective ?"),
                 `<input type="number" id="act-edit-people" class="metro-input" value="${a.peopleNeeded || ''}" min="1" oninput="cpUpdateActionField(${idx}, 'peopleNeeded', parseInt(this.value) || 0)" placeholder="Ex: 12">`);
             // Step 4+off: Deadline
             html += wrap(4+off, t('metro.act-q4-title') || "Délai après le lancement", t('metro.act-q4-hint') || "Combien de temps après le lancement du projet pour s'en occuper ?",
@@ -857,7 +860,7 @@
                 list.innerHTML = actions.map(a => `
                     <label style="display:flex;align-items:center;gap:0.5rem;padding:8px 12px;margin-bottom:4px;border:1px solid #eee;border-radius:6px;cursor:pointer;background:white">
                         <input type="checkbox" value="${a.id}" class="aw-dep-cb" onchange="awUpdateDepActions()">
-                        <span style="font-size:0.9rem">${escapeHtml(a.title)} <span style="color:var(--gray);font-size:0.8rem">(${a.peopleNeeded || 0} pers.)</span></span>
+                        <span style="font-size:0.9rem">${escapeHtml(a.title)} <span style="color:var(--gray);font-size:0.8rem">(${a.peopleNeeded || 0} ${a.engagementUnit ? escapeHtml(a.engagementUnit) : 'pers.'})</span></span>
                     </label>
                 `).join('');
                 document.getElementById('aw-submit-btn').style.display = 'inline-block';

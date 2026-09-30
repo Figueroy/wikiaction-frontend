@@ -1113,7 +1113,7 @@ ${project.delegatedTo && project.DelegatedUser ? '<div class="dates" style="font
                             item.style.cssText = 'display:flex;align-items:center;justify-content:space-between;padding:0.6rem;border:1px solid #eee;border-radius:8px;margin-bottom:0.4rem';
                             var info = document.createElement('div');
                             info.innerHTML = '<strong style="font-size:0.9rem">' + (a.isPaid ? '\ud83d\udcb0 ' : '') + escapeHtml(a.title) + '</strong>' +
-                                '<br><small style="color:var(--gray)">' + escapeHtml(a.projectTitle) + (a.peopleNeeded ? ' \u00b7 ' + a.peopleNeeded + ' pers.' : '') + '</small>';
+                                '<br><small style="color:var(--gray)">' + escapeHtml(a.projectTitle) + (a.peopleNeeded ? ' \u00b7 ' + a.peopleNeeded + ' ' + (a.engagementUnit ? escapeHtml(a.engagementUnit) : 'pers.') : '') + '</small>';
                             item.appendChild(info);
                             var linkBtn = document.createElement('button');
                             linkBtn.style.cssText = 'padding:0.3rem 0.8rem;font-size:0.8rem;background:var(--gold-dark);color:white;border:none;border-radius:6px;cursor:pointer';

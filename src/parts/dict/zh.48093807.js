@@ -267,6 +267,8 @@ window.__enregistrerDictionnaire('zh', {
                 'metro.act-q2-title': '描述',
                 'metro.act-q3-hint': '需要多少人才能使此行动生效？',
                 'metro.act-q3-title': '所需人数',
+                'metro.act-q3-hint-unite': '需要多少单位，这项行动才能生效？',
+                'metro.act-q3-title-unite': '所需单位数量',
                 'metro.act-q4-hint': '项目启动后多久处理？',
                 'metro.act-q4-title': '启动后的期限',
                 'metro.act-q5-hint': '此行动需要多少实际工作时间？',

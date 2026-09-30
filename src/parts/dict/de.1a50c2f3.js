@@ -267,6 +267,8 @@ window.__enregistrerDictionnaire('de', {
                 'metro.act-q2-title': 'Beschreibung',
                 'metro.act-q3-hint': 'Wie viele Personen sind für diese Aktion erforderlich?',
                 'metro.act-q3-title': 'Benötigte Personen',
+                'metro.act-q3-hint-unite': 'Wie viele Einheiten sind nötig, damit diese Aktion wirksam wird?',
+                'metro.act-q3-title-unite': 'Benötigte Einheiten',
                 'metro.act-q4-hint': 'Wie lange nach Projektstart soll sich darum gekümmert werden?',
                 'metro.act-q4-title': 'Frist nach dem Start',
                 'metro.act-q5-hint': 'Wie viel effektive Arbeitszeit erfordert diese Aktion?',

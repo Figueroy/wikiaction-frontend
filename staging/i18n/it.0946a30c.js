@@ -267,6 +267,8 @@ window.__enregistrerDictionnaire('it', {
                 'metro.act-q2-title': 'Descrizione',
                 'metro.act-q3-hint': 'Quante persone servono affinché questa azione sia efficace?',
                 'metro.act-q3-title': 'Persone necessarie',
+                'metro.act-q3-hint-unite': 'Quante unità servono perché questa azione sia efficace?',
+                'metro.act-q3-title-unite': 'Unità necessarie',
                 'metro.act-q4-hint': 'Quanto tempo dopo il lancio del progetto per occuparsene?',
                 'metro.act-q4-title': 'Scadenza dopo il lancio',
                 'metro.act-q5-hint': 'Quanto tempo di lavoro effettivo richiede questa azione?',
