@@ -32,6 +32,9 @@ document.addEventListener('click', function(e) {
         // ⚠️ Liste pilotee par src/languages.json, injectee au build.
         // Ajouter une langue = editer ce fichier + son dictionnaire : zero code.
         const LANGUAGES = ___LANGUES___;
+        // Langues qui se lisent de droite a gauche. Sert a poser `dir="rtl"` sur
+        // le document : tout le reste de la mise en page suit ce sens.
+        const LANGUES_RTL = ['ar'];
         const LANGUE_DEFAUT = ___LANGUE_DEFAUT___;
 
         // ---------- Langues dans l'URL (Phase 4) ----------
@@ -615,6 +618,10 @@ document.addEventListener('click', function(e) {
                 // Langue du document + hreflang : c'est ce qui permet a Google de
                 // servir la bonne version selon la langue de la recherche.
                 document.documentElement.setAttribute('lang', currentLang);
+                // Sens de lecture. L'arabe se lit de droite a gauche : sans `dir`,
+                // le texte, les colonnes et les alignements restent a l'envers.
+                document.documentElement.setAttribute(
+                    'dir', LANGUES_RTL.indexOf(currentLang) !== -1 ? 'rtl' : 'ltr');
                 var chemin = cheminSansLangue(window.location.pathname);
                 LANGUAGES.concat(['x-default']).forEach(function (lg) {
                     var code = (lg === 'x-default') ? LANGUE_DEFAUT : lg;

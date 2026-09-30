@@ -841,7 +841,7 @@ body.dark-theme .btn-launch-project:disabled { background: #333A52; color: #7E83
            ambre au-dessus. Il n'empeche jamais de publier. */
         .cp-counter {
             margin-top: 0.35rem; font-size: 0.78rem; color: var(--gray);
-            text-align: right; line-height: 1.35;
+            text-align: end; line-height: 1.35;
         }
         .cp-counter-over { color: #b7791f; }
         body.dark-theme .cp-counter { color: #9a9aaa; }
@@ -874,7 +874,7 @@ body.dark-theme .btn-launch-project:disabled { background: #333A52; color: #7E83
         body.dark-theme .project-data-method { background: #16213e; border-color: #2a2a4a; }
         body.dark-theme .project-data-method summary { color: var(--gold); }
 
-        .desc-col-solution { text-align: right; }
+        .desc-col-solution { text-align: end; }
         .desc-gauge-col {
             flex: 0 0 auto;
             display: flex; flex-direction: column; align-items: center;
@@ -1636,7 +1636,7 @@ body.dark-theme .btn-launch-project:disabled { background: #333A52; color: #7E83
             text-transform: uppercase;
             letter-spacing: 0.5px;
             padding: 4px 8px 4px 0;
-            text-align: right;
+            text-align: end;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -1985,7 +1985,7 @@ body.dark-theme .cp-trans-field-wrap label { color: #888; }
     text-overflow: ellipsis;
 }
 .msg-conv-meta {
-    text-align: right;
+    text-align: end;
     flex-shrink: 0;
 }
 .msg-conv-time {
@@ -2452,6 +2452,10 @@ body.dark-theme .metro-tag-pill { background:#5a4a20; }
                 <option value="es">ES</option>
                 <option value="it">IT</option>
                 <option value="hi">HI</option>
+                <option value="de">DE</option>
+                <option value="ru">RU</option>
+                <option value="zh">ZH</option>
+                <option value="ar">AR</option>
             </select>
             <button class="theme-toggle-btn" onclick="toggleTheme()" id="theme-toggle" title="Theme">&#9790;</button>
             <a onclick="(function(){window._cpEditingProjectId=null;window._cpEditShowForm=false;var db=document.getElementById('metro-delete-project-btn');if(db)db.style.display='none';createOrLogin();})()" id="nav-create" class="nav-cta" data-i18n="home.create">Créez votre projet</a>
@@ -2480,6 +2484,10 @@ body.dark-theme .metro-tag-pill { background:#5a4a20; }
                     <option value="es">Español</option>
                     <option value="it">Italiano</option>
                     <option value="hi">हिन्दी</option>
+                    <option value="de">Deutsch</option>
+                    <option value="ru">Русский</option>
+                    <option value="zh">中文</option>
+                    <option value="ar">العربية</option>
                 </select>
                 <button class="nav-right-close" onclick="document.querySelector('.nav-right').classList.remove('open');document.querySelector('.menu-overlay').classList.remove('open')" aria-label="Fermer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
             </div>
@@ -3330,7 +3338,10 @@ document.addEventListener('click', function(e) {
         // ========== I18N ==========
         // ⚠️ Liste pilotee par src/languages.json, injectee au build.
         // Ajouter une langue = editer ce fichier + son dictionnaire : zero code.
-        const LANGUAGES = ['fr', 'en', 'es', 'it', 'hi'];
+        const LANGUAGES = ['fr', 'en', 'es', 'it', 'hi', 'de', 'ru', 'zh', 'ar'];
+        // Langues qui se lisent de droite a gauche. Sert a poser `dir="rtl"` sur
+        // le document : tout le reste de la mise en page suit ce sens.
+        const LANGUES_RTL = ['ar'];
         const LANGUE_DEFAUT = 'fr';
 
         // ---------- Langues dans l'URL (Phase 4) ----------
@@ -3359,7 +3370,7 @@ document.addEventListener('click', function(e) {
         // Les langues autres que la langue par defaut ne sont PLUS dans le fichier
         // servi : elles sont chargees au besoin. Mesure : 25% du poids transfere
         // en moins. Le francais reste embarque car c'est le repli de `t()`.
-        const DICT_URLS = {"en": "/i18n/en.24ec0a18.js", "es": "/i18n/es.31dbee6d.js", "hi": "/i18n/hi.fe89d5ea.js", "it": "/i18n/it.4b9f1142.js"};
+        const DICT_URLS = {"ar": "/i18n/ar.cdc78f87.js", "de": "/i18n/de.fd58070e.js", "en": "/i18n/en.24ec0a18.js", "es": "/i18n/es.31dbee6d.js", "hi": "/i18n/hi.fe89d5ea.js", "it": "/i18n/it.4b9f1142.js", "ru": "/i18n/ru.4508608f.js", "zh": "/i18n/zh.fa61111a.js"};
         const DICTS_EN_ECHEC = {};
         window.__DICT_URLS = DICT_URLS;
 
@@ -4579,6 +4590,10 @@ document.addEventListener('click', function(e) {
                 // Langue du document + hreflang : c'est ce qui permet a Google de
                 // servir la bonne version selon la langue de la recherche.
                 document.documentElement.setAttribute('lang', currentLang);
+                // Sens de lecture. L'arabe se lit de droite a gauche : sans `dir`,
+                // le texte, les colonnes et les alignements restent a l'envers.
+                document.documentElement.setAttribute(
+                    'dir', LANGUES_RTL.indexOf(currentLang) !== -1 ? 'rtl' : 'ltr');
                 var chemin = cheminSansLangue(window.location.pathname);
                 LANGUAGES.concat(['x-default']).forEach(function (lg) {
                     var code = (lg === 'x-default') ? LANGUE_DEFAUT : lg;

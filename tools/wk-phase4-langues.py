@@ -29,9 +29,10 @@ SRC = os.path.join(ROOT, 'src')
 LANGUES_JSON = os.path.join(SRC, 'languages.json')
 CORE = os.path.join(SRC, 'parts', 'js', 'core.js')
 
-DEFAUT_LANGUES = {"langues": ["fr", "en", "es", "it", "hi"], "defaut": "fr"}
+DEFAUT_LANGUES = {"langues": ["fr", "en", "es", "it", "hi", "de", "ru", "zh", "ar"],
+                  "defaut": "fr"}
 
-A_LANGUES = "        const LANGUAGES = ['fr', 'en', 'es', 'it', 'hi'];\n"
+A_LANGUES = "        const LANGUAGES = ['fr', 'en', 'es', 'it', 'hi', 'de', 'ru', 'zh', 'ar'];\n"
 N_LANGUES = """        // ⚠️ Liste pilotee par src/languages.json, injectee au build.
         // Ajouter une langue = editer ce fichier + son dictionnaire : zero code.
         const LANGUAGES = ___LANGUES___;

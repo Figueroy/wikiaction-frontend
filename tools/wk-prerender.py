@@ -88,12 +88,23 @@ def main():
         print('  %d projet(s) indexe(s) sur %d' % (len(donnees), len(liste)))
         return
     ancien = open(CIBLE, encoding='utf-8').read() if os.path.exists(CIBLE) else ''
-    # On ne compare pas la date (elle change a chaque appel) : seulement les donnees.
-    if ancien.split('export const PROJETS = ')[-1] == contenu.split('export const PROJETS = ')[-1]:
+
+    # On ne compare pas la date (elle change a chaque appel), mais on compare
+    # TOUT le reste, liste des langues comprise. Comparer seulement la partie
+    # apres `PROJETS` faisait passer l'ajout d'une langue pour « inchange » :
+    # le fichier n'etait jamais reecrit, donc le middleware continuait de servir
+    # l'ancienne liste et les nouvelles adresses /de/, /ru/, /zh/, /ar/ n'etaient
+    # pas reconnues comme des langues.
+    def sans_date(txt):
+        return '\n'.join(l for l in txt.split('\n')
+                         if not l.startswith('export const GENERE'))
+
+    if sans_date(ancien) == sans_date(contenu):
         print('  meta-projets.js : inchange (%d projet(s))' % len(donnees))
         return
     open(CIBLE, 'w', encoding='utf-8').write(contenu)
-    print('  meta-projets.js : ecrit — %d projet(s) sur %d, %d langue(s)' % (len(donnees), len(liste), len(lgs)))
+    print('  meta-projets.js : ecrit — %d projet(s) sur %d, %d langue(s)'
+          % (len(donnees), len(liste), len(lgs)))
 
     absentes = sum(len(lgs) - len(k) for _, k in incomplets)
     if incomplets:

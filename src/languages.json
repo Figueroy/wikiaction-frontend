@@ -4,7 +4,11 @@
     "en",
     "es",
     "it",
-    "hi"
+    "hi",
+    "de",
+    "ru",
+    "zh",
+    "ar"
   ],
   "defaut": "fr"
 }

@@ -1,6 +1,10 @@
 {
+  "ar": "/i18n/ar.cdc78f87.js",
+  "de": "/i18n/de.fd58070e.js",
   "en": "/i18n/en.24ec0a18.js",
   "es": "/i18n/es.31dbee6d.js",
   "hi": "/i18n/hi.fe89d5ea.js",
-  "it": "/i18n/it.4b9f1142.js"
+  "it": "/i18n/it.4b9f1142.js",
+  "ru": "/i18n/ru.4508608f.js",
+  "zh": "/i18n/zh.fa61111a.js"
 }

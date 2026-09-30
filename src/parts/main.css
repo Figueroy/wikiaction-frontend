@@ -815,7 +815,7 @@ body.dark-theme .btn-launch-project:disabled { background: #333A52; color: #7E83
            ambre au-dessus. Il n'empeche jamais de publier. */
         .cp-counter {
             margin-top: 0.35rem; font-size: 0.78rem; color: var(--gray);
-            text-align: right; line-height: 1.35;
+            text-align: end; line-height: 1.35;
         }
         .cp-counter-over { color: #b7791f; }
         body.dark-theme .cp-counter { color: #9a9aaa; }
@@ -848,7 +848,7 @@ body.dark-theme .btn-launch-project:disabled { background: #333A52; color: #7E83
         body.dark-theme .project-data-method { background: #16213e; border-color: #2a2a4a; }
         body.dark-theme .project-data-method summary { color: var(--gold); }
 
-        .desc-col-solution { text-align: right; }
+        .desc-col-solution { text-align: end; }
         .desc-gauge-col {
             flex: 0 0 auto;
             display: flex; flex-direction: column; align-items: center;
@@ -1610,7 +1610,7 @@ body.dark-theme .btn-launch-project:disabled { background: #333A52; color: #7E83
             text-transform: uppercase;
             letter-spacing: 0.5px;
             padding: 4px 8px 4px 0;
-            text-align: right;
+            text-align: end;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -1959,7 +1959,7 @@ body.dark-theme .cp-trans-field-wrap label { color: #888; }
     text-overflow: ellipsis;
 }
 .msg-conv-meta {
-    text-align: right;
+    text-align: end;
     flex-shrink: 0;
 }
 .msg-conv-time {
