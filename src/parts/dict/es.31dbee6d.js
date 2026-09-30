@@ -202,7 +202,7 @@ window.__enregistrerDictionnaire('es', {
                 'forum.recent': 'Mas recientes',
                 'forum.title': 'Debate',
                 'forum.top': 'Mejor valorados',
-                'home.bubble-engaged': 'comprometidos',
+                'home.bubble-engaged': 'compromisos',
                 'wizard.chars-over': '{n} caracteres. Por encima de {limit}, la página del proyecto plegará el texto detrás de «Ver todo». No se pierde nada.',
                 'wizard.chars': '{n} caracteres',
                 'home.bubble-legend': 'Umbral',

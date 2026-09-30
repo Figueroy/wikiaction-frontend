@@ -202,7 +202,7 @@ window.__enregistrerDictionnaire('en', {
                 'forum.recent': 'Most recent',
                 'forum.title': 'Debate',
                 'forum.top': 'Best rated',
-                'home.bubble-engaged': 'engaged',
+                'home.bubble-engaged': 'commitments',
                 'wizard.chars-over': '{n} characters. Beyond {limit}, the project page folds the text behind "See all". Nothing is lost.',
                 'wizard.chars': '{n} characters',
                 'home.bubble-legend': 'Threshold',

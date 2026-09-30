@@ -202,7 +202,7 @@ window.__enregistrerDictionnaire('it', {
                 'forum.recent': 'Piu recenti',
                 'forum.title': 'Dibattito',
                 'forum.top': 'I migliori',
-                'home.bubble-engaged': 'impegnati',
+                'home.bubble-engaged': 'impegni',
                 'wizard.chars-over': '{n} caratteri. Oltre {limit}, la pagina del progetto ripiegherà il testo dietro «Vedi tutto». Niente va perso.',
                 'wizard.chars': '{n} caratteri',
                 'home.bubble-legend': 'Soglia',

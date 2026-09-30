@@ -166,7 +166,7 @@
                 'projects.downvote': 'Vote négatif',
                 'badge.mobilizing': 'En phase de mobilisation',
                 'badge.launched': 'Lancé',
-                'home.bubble-engaged': 'engagés',
+                'home.bubble-engaged': 'engagements',
                 'wizard.chars-over': '{n} caractères. Au-delà de {limit}, la page projet repliera le texte derrière « Voir tout ». Rien n\'est perdu.',
                 'wizard.chars': '{n} caractères',
                 'project.view-signers': 'Voir les signataires',

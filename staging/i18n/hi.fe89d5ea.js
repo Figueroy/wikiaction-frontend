@@ -203,7 +203,7 @@ window.__enregistrerDictionnaire('hi', {
                 'forum.recent': 'नवीनतम',
                 'forum.title': 'चर्चा',
                 'forum.top': 'सर्वश्रेष्ठ',
-                'home.bubble-engaged': 'प्रतिबद्ध',
+                'home.bubble-engaged': 'प्रतिबद्धताएँ',
                 'wizard.chars-over': '{n} अक्षर। {limit} से अधिक पर परियोजना पृष्ठ पाठ को «सब देखें» के पीछे मोड़ देगा। कुछ भी खोया नहीं जाता।',
                 'wizard.chars': '{n} अक्षर',
                 'home.bubble-legend': 'सीमा',
