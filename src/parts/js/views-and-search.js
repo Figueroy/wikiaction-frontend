@@ -404,7 +404,8 @@
         
         // ========== LOCALE HELPER ==========
         function getLocale() {
-            const map = { fr: 'fr-CA', en: 'en-CA', es: 'es-MX', it: 'it-IT', hi: 'hi-IN' };
+            const map = { fr: 'fr-CA', en: 'en-CA', es: 'es-MX', it: 'it-IT', hi: 'hi-IN',
+                          de: 'de-DE', ru: 'ru-RU', zh: 'zh-CN', ar: 'ar-SA' };
             return map[currentLang] || 'fr-CA';
         }
         
