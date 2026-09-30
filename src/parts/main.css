@@ -49,7 +49,11 @@
             align-items: center;
             gap: 0.5rem;
         }
-        nav .logo img { height: 55px; }
+        /* Logo 1,8x plus grand (demande du 30 sept 2026) : 55 -> 99 px.
+           L'image est carree (1024x1024), donc l'agrandir ne touche pas la
+           largeur de la barre. Le meme fichier sert aux deux themes, avec un
+           filtre de luminosite en theme sombre : une seule regle suffit. */
+        nav .logo img { height: 99px; }
         nav .logo:hover { opacity: 0.8; }
         .beta-badge { background: #e74c3c; color: white; padding: 2px 8px; border-radius: 4px; font-size: 0.7rem; font-weight: 700; margin-left: 8px; letter-spacing: 1px; vertical-align: middle; align-self: flex-start; }
         nav .nav-links { display: flex; gap: 0.8rem; align-items: center; }
@@ -1047,7 +1051,7 @@ body.dark-theme .btn-launch-project:disabled { background: #333A52; color: #7E83
             .logo { margin-left: auto; }
             /* === MOBILE MENU - Compact slide-in drawer === */
             .nav-links { display: none !important; }
-            nav { position: relative; }
+            nav { position: relative; min-height: 88px; }
             .nav-center-logo { display: flex; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 50; }
             .nav-right > .logo { display: none; }
             .theme-toggle-permanent { display: none; }
