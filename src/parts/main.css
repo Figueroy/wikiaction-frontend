@@ -811,6 +811,22 @@ body.dark-theme .btn-launch-project:disabled { background: #333A52; color: #7E83
         body.dark-theme .prose-more:hover { background: rgba(221,169,101,0.15); }
         .prose-rest[hidden] { display: none; }
 
+        /* Description d'action repliee a 3 lignes (.action-desc). Le bouton
+           « Voir tout » n'est revele que si le texte deborde reellement, la
+           mesure etant faite apres rendu (initActionDescToggles). Le texte
+           complet reste dans le DOM : seul l'affichage est replie. */
+        .action-card .action-desc.expanded { display: block; overflow: visible; -webkit-line-clamp: unset; }
+        .action-card .action-desc-more {
+            display: inline-block; margin-top: 0.4rem; padding: 0;
+            background: none; border: none; color: var(--gold-dark, #8a6d2e);
+            font: inherit; font-size: 0.85rem; font-weight: 600;
+            cursor: pointer; text-decoration: underline;
+        }
+        .action-card .action-desc-more:hover { color: var(--dark, #3A2A1E); }
+        .action-card .action-desc-more:focus-visible { outline: 2px solid var(--gold-dark, #8a6d2e); outline-offset: 2px; }
+        body.dark-theme .action-card .action-desc-more { color: var(--gold); }
+        .action-card .action-desc-more[hidden] { display: none; }
+
         /* Compteur indicatif de longueur du wizard : discret sous la limite,
            ambre au-dessus. Il n'empeche jamais de publier. */
         .cp-counter {

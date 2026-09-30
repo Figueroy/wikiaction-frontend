@@ -45,6 +45,34 @@
             bouton.textContent = replie ? t('project.see-less') : t('project.see-all');
         }
 
+        // Description d'action : repliee a 3 lignes par le CSS (.action-desc).
+        // On ne montre « Voir tout » que si le texte deborde vraiment : sinon on
+        // afficherait un bouton qui ne deplace rien. La hauteur repliee et la
+        // hauteur complete sont mesurees sur l'element lui-meme (certains moteurs
+        // renvoient un scrollHeight deja ecrete par -webkit-line-clamp).
+        function initActionDescToggles(racine) {
+            var portee = racine || document;
+            var descs = portee.querySelectorAll('.action-card .action-desc');
+            for (var i = 0; i < descs.length; i++) {
+                var p = descs[i];
+                var bouton = p.parentNode ? p.parentNode.querySelector('.action-desc-more') : null;
+                if (!bouton) continue;
+                var repliee = p.clientHeight;
+                p.classList.add('expanded');
+                var complete = p.clientHeight;
+                p.classList.remove('expanded');
+                bouton.hidden = (complete - repliee) <= 2;
+            }
+        }
+
+        function toggleActionDesc(bouton) {
+            var p = bouton.parentNode ? bouton.parentNode.querySelector('.action-desc') : null;
+            if (!p) return;
+            var ouvert = p.classList.toggle('expanded');
+            bouton.setAttribute('aria-expanded', ouvert ? 'true' : 'false');
+            bouton.textContent = ouvert ? t('project.see-less') : t('project.see-all');
+        }
+
         function cpAddActionToEdit() {
             if (!window._cpEditingProjectId) return;
             window._cpEditShowForm = true;
@@ -395,6 +423,7 @@
                                     </div>
                                     <h3>${escapeHtml((a.translations && a.translations[_lang] && a.translations[_lang].title) || a.title || '')}</h3>
                                     <p class="action-desc">${escapeHtml((a.translations && a.translations[_lang] && a.translations[_lang].contains) || a.contains || '')}</p>
+                                    <button type="button" class="action-desc-more" hidden aria-expanded="false" onclick="toggleActionDesc(this)">${t('project.see-all')}</button>
                                     ${(() => {
                                         const metrics = [];
                                         if (a.engagementUnit && a.maxPerPerson) {
@@ -456,6 +485,10 @@
                     </div>
                 `;
 
+
+                // « Voir tout » sur les descriptions d'action : la mesure doit
+                // suivre le rendu, d'ou l'appel ici et non dans le gabarit.
+                initActionDescToggles(container);
 
                 // Inject draft banner for owner if project is unpublished
                 if (isOwner && project.isPublished === false) {

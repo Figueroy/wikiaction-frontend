@@ -837,6 +837,22 @@ body.dark-theme .btn-launch-project:disabled { background: #333A52; color: #7E83
         body.dark-theme .prose-more:hover { background: rgba(221,169,101,0.15); }
         .prose-rest[hidden] { display: none; }
 
+        /* Description d'action repliee a 3 lignes (.action-desc). Le bouton
+           « Voir tout » n'est revele que si le texte deborde reellement, la
+           mesure etant faite apres rendu (initActionDescToggles). Le texte
+           complet reste dans le DOM : seul l'affichage est replie. */
+        .action-card .action-desc.expanded { display: block; overflow: visible; -webkit-line-clamp: unset; }
+        .action-card .action-desc-more {
+            display: inline-block; margin-top: 0.4rem; padding: 0;
+            background: none; border: none; color: var(--gold-dark, #8a6d2e);
+            font: inherit; font-size: 0.85rem; font-weight: 600;
+            cursor: pointer; text-decoration: underline;
+        }
+        .action-card .action-desc-more:hover { color: var(--dark, #3A2A1E); }
+        .action-card .action-desc-more:focus-visible { outline: 2px solid var(--gold-dark, #8a6d2e); outline-offset: 2px; }
+        body.dark-theme .action-card .action-desc-more { color: var(--gold); }
+        .action-card .action-desc-more[hidden] { display: none; }
+
         /* Compteur indicatif de longueur du wizard : discret sous la limite,
            ambre au-dessus. Il n'empeche jamais de publier. */
         .cp-counter {
@@ -6411,6 +6427,34 @@ document.addEventListener('click', function(e) {
             bouton.textContent = replie ? t('project.see-less') : t('project.see-all');
         }
 
+        // Description d'action : repliee a 3 lignes par le CSS (.action-desc).
+        // On ne montre « Voir tout » que si le texte deborde vraiment : sinon on
+        // afficherait un bouton qui ne deplace rien. La hauteur repliee et la
+        // hauteur complete sont mesurees sur l'element lui-meme (certains moteurs
+        // renvoient un scrollHeight deja ecrete par -webkit-line-clamp).
+        function initActionDescToggles(racine) {
+            var portee = racine || document;
+            var descs = portee.querySelectorAll('.action-card .action-desc');
+            for (var i = 0; i < descs.length; i++) {
+                var p = descs[i];
+                var bouton = p.parentNode ? p.parentNode.querySelector('.action-desc-more') : null;
+                if (!bouton) continue;
+                var repliee = p.clientHeight;
+                p.classList.add('expanded');
+                var complete = p.clientHeight;
+                p.classList.remove('expanded');
+                bouton.hidden = (complete - repliee) <= 2;
+            }
+        }
+
+        function toggleActionDesc(bouton) {
+            var p = bouton.parentNode ? bouton.parentNode.querySelector('.action-desc') : null;
+            if (!p) return;
+            var ouvert = p.classList.toggle('expanded');
+            bouton.setAttribute('aria-expanded', ouvert ? 'true' : 'false');
+            bouton.textContent = ouvert ? t('project.see-less') : t('project.see-all');
+        }
+
         function cpAddActionToEdit() {
             if (!window._cpEditingProjectId) return;
             window._cpEditShowForm = true;
@@ -6761,6 +6805,7 @@ document.addEventListener('click', function(e) {
                                     </div>
                                     <h3>${escapeHtml((a.translations && a.translations[_lang] && a.translations[_lang].title) || a.title || '')}</h3>
                                     <p class="action-desc">${escapeHtml((a.translations && a.translations[_lang] && a.translations[_lang].contains) || a.contains || '')}</p>
+                                    <button type="button" class="action-desc-more" hidden aria-expanded="false" onclick="toggleActionDesc(this)">${t('project.see-all')}</button>
                                     ${(() => {
                                         const metrics = [];
                                         if (a.engagementUnit && a.maxPerPerson) {
@@ -6822,6 +6867,10 @@ document.addEventListener('click', function(e) {
                     </div>
                 `;
 
+
+                // « Voir tout » sur les descriptions d'action : la mesure doit
+                // suivre le rendu, d'ou l'appel ici et non dans le gabarit.
+                initActionDescToggles(container);
 
                 // Inject draft banner for owner if project is unpublished
                 if (isOwner && project.isPublished === false) {
