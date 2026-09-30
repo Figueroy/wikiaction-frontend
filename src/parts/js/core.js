@@ -622,6 +622,21 @@ document.addEventListener('click', function(e) {
                 // le texte, les colonnes et les alignements restent a l'envers.
                 document.documentElement.setAttribute(
                     'dir', LANGUES_RTL.indexOf(currentLang) !== -1 ? 'rtl' : 'ltr');
+                // Titre et description de l'onglet, dans la langue choisie.
+                // Les fiches projet portent leur propre titre, pose par le
+                // middleware : on ne l'ecrase pas, sinon on perdrait le titre
+                // propre au projet et la fiche perdrait son referencement.
+                if (!/\/projets\//.test(window.location.pathname)) {
+                    var titreTraduit = t('meta.title');
+                    if (titreTraduit && titreTraduit !== 'meta.title') {
+                        document.title = titreTraduit;
+                    }
+                    var metaDesc = document.querySelector('meta[name="description"]');
+                    var descTraduite = t('meta.description');
+                    if (metaDesc && descTraduite && descTraduite !== 'meta.description') {
+                        metaDesc.setAttribute('content', descTraduite);
+                    }
+                }
                 var chemin = cheminSansLangue(window.location.pathname);
                 LANGUAGES.concat(['x-default']).forEach(function (lg) {
                     var code = (lg === 'x-default') ? LANGUE_DEFAUT : lg;

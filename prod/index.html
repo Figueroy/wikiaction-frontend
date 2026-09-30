@@ -3370,7 +3370,7 @@ document.addEventListener('click', function(e) {
         // Les langues autres que la langue par defaut ne sont PLUS dans le fichier
         // servi : elles sont chargees au besoin. Mesure : 25% du poids transfere
         // en moins. Le francais reste embarque car c'est le repli de `t()`.
-        const DICT_URLS = {"ar": "/i18n/ar.cdc78f87.js", "de": "/i18n/de.fd58070e.js", "en": "/i18n/en.24ec0a18.js", "es": "/i18n/es.31dbee6d.js", "hi": "/i18n/hi.fe89d5ea.js", "it": "/i18n/it.4b9f1142.js", "ru": "/i18n/ru.4508608f.js", "zh": "/i18n/zh.fa61111a.js"};
+        const DICT_URLS = {"ar": "/i18n/ar.948fee40.js", "de": "/i18n/de.a4bb2975.js", "en": "/i18n/en.50670e60.js", "es": "/i18n/es.bacb8121.js", "hi": "/i18n/hi.ee54210b.js", "it": "/i18n/it.65ad1c80.js", "ru": "/i18n/ru.fe7ae199.js", "zh": "/i18n/zh.7ba65bb4.js"};
         const DICTS_EN_ECHEC = {};
         window.__DICT_URLS = DICT_URLS;
 
@@ -3480,7 +3480,9 @@ document.addEventListener('click', function(e) {
                 'nav.feedback': 'Donner votre avis',
                 'nav.about': 'À propos',
                 'about.title': 'À propos de Wikiaction',
+                'meta.title': 'Wikiaction — Plateforme d\'actions collectives',
                 'about.subtitle': 'Une plateforme universelle d\'action collective fondée sur les seuils d\'engagement',
+                'meta.description': 'Rejoignez des projets d\'action collective concrets. Engagez-vous pour transformer votre communauté.',
                 'about.what-is': 'Qu\'est-ce que Wikiaction ?',
                 'about.what-is-desc': 'Wikiaction est une plateforme collaborative qui permet à des citoyens de créer, rejoindre et réaliser des projets d\'action collective. Notre approche repose sur un modèle de seuils d\'engagement : chaque projet définit un nombre minimum de participants nécessaire à son lancement, garantissant que l\'action collective ne démarre que lorsque la masse critique est atteinte.',
                 'about.mission': 'Notre mission',
@@ -4594,6 +4596,21 @@ document.addEventListener('click', function(e) {
                 // le texte, les colonnes et les alignements restent a l'envers.
                 document.documentElement.setAttribute(
                     'dir', LANGUES_RTL.indexOf(currentLang) !== -1 ? 'rtl' : 'ltr');
+                // Titre et description de l'onglet, dans la langue choisie.
+                // Les fiches projet portent leur propre titre, pose par le
+                // middleware : on ne l'ecrase pas, sinon on perdrait le titre
+                // propre au projet et la fiche perdrait son referencement.
+                if (!/\/projets\//.test(window.location.pathname)) {
+                    var titreTraduit = t('meta.title');
+                    if (titreTraduit && titreTraduit !== 'meta.title') {
+                        document.title = titreTraduit;
+                    }
+                    var metaDesc = document.querySelector('meta[name="description"]');
+                    var descTraduite = t('meta.description');
+                    if (metaDesc && descTraduite && descTraduite !== 'meta.description') {
+                        metaDesc.setAttribute('content', descTraduite);
+                    }
+                }
                 var chemin = cheminSansLangue(window.location.pathname);
                 LANGUAGES.concat(['x-default']).forEach(function (lg) {
                     var code = (lg === 'x-default') ? LANGUE_DEFAUT : lg;
