@@ -472,6 +472,16 @@ function renderMarkdown(text) {
     // Bold: **text**
     safe = safe.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
 
+    // Titres : # a ######. Sans cette regle, « ## Le mecanisme » s'affichait
+    // avec ses dieses en clair, au milieu du texte. Sur les 9 projets les plus
+    // documentes, cela faisait 1 250 lignes.
+    // ⛔ Le niveau 1 devient un h3, jamais un h1 : le h1 de la page est deja le
+    // titre du projet, on ne veut pas deux h1 dans le document.
+    safe = safe.replace(/^(#{1,6})[ \t]+(.+?)[ \t]*$/gm, function(m, dieses, texte) {
+        var n = Math.min(dieses.length + 2, 6);
+        return '<h' + n + ' class="project-h">' + texte + '</h' + n + '>';
+    });
+
     // Liens : [texte](/url) et [texte](https://...). Les sources citees dans
     // les fiches projet portent l'adresse officielle de l'organisme dans la
     // langue du lecteur. ⛔ Le texte a deja ete echappe plus haut et on
