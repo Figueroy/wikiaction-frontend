@@ -75,11 +75,7 @@
             align-items: center;
             gap: 0.5rem;
         }
-        /* Logo 1,8x plus grand (demande du 30 sept 2026) : 55 -> 99 px.
-           L'image est carree (1024x1024), donc l'agrandir ne touche pas la
-           largeur de la barre. Le meme fichier sert aux deux themes, avec un
-           filtre de luminosite en theme sombre : une seule regle suffit. */
-        nav .logo img { height: 99px; }
+        nav .logo img { height: 55px; }
         nav .logo:hover { opacity: 0.8; }
         .beta-badge { background: #e74c3c; color: white; padding: 2px 8px; border-radius: 4px; font-size: 0.7rem; font-weight: 700; margin-left: 8px; letter-spacing: 1px; vertical-align: middle; align-self: flex-start; }
         nav .nav-links { display: flex; gap: 0.8rem; align-items: center; }
@@ -1077,7 +1073,7 @@ body.dark-theme .btn-launch-project:disabled { background: #333A52; color: #7E83
             .logo { margin-left: auto; }
             /* === MOBILE MENU - Compact slide-in drawer === */
             .nav-links { display: none !important; }
-            nav { position: relative; min-height: 88px; }
+            nav { position: relative; }
             .nav-center-logo { display: flex; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 50; }
             .nav-right > .logo { display: none; }
             .theme-toggle-permanent { display: none; }
@@ -2445,6 +2441,21 @@ body.dark-theme .metro-tag-pill { background:#5a4a20; }
         .wiki-lang-dropdown::before {
             content: ''; position: absolute; left: 0; right: 0; top: -8px; height: 8px;
         }
+
+        /* Symbole de theme (le soleil et la lune ☀ / ☾) : 1,8x plus grand.
+           Taille mesuree avant : 15,2 px.
+           ⛔ Ce n'est PAS un manque de regle qui posait probleme, c'est la
+           SPECIFICITE : `nav .nav-links button` (une classe, deux elements)
+           fixe 0.95rem et bat `.theme-toggle-btn` (une classe), quel que soit
+           l'ordre des regles. C'est pour cela qu'une regle ajoutee en fin de
+           feuille ne changeait rien, et qu'un style inline, lui, gagnait.
+           Le selecteur ci-dessous fait deux classes et deux elements : il passe
+           devant. 15,2 px x 1,8 = 27,4 px, soit 1,71rem.
+           Il couvre aussi le tiroir mobile, qui reutilise cette meme barre. */
+        nav .nav-links button.theme-toggle-btn { font-size: 1.71rem; }
+        /* Meme symbole dans le tiroir mobile : c'est un SVG, pas un caractere,
+           donc on agrandit ses dimensions (16 x 1,8 = 29). */
+        .nav-theme-toggle svg { width: 29px; height: 29px; }
 </style>
 
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous" />
@@ -2464,7 +2475,7 @@ body.dark-theme .metro-tag-pill { background:#5a4a20; }
     <!-- NAV -->
     <nav>
         <button class="hamburger" onclick="document.querySelector('.nav-right').classList.toggle('open');document.querySelector('.menu-overlay').classList.toggle('open')" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
-        <div class="nav-center-logo" onclick="navigate('home')" style="cursor:pointer"><img src="/logo-w.png" alt="wikiaction.org" style="height:72px;vertical-align:middle"></div>
+        <div class="nav-center-logo" onclick="navigate('home')" style="cursor:pointer"><img src="/logo-w.png" alt="wikiaction.org" style="height:40px;vertical-align:middle"></div>
         <button class="theme-toggle-permanent" onclick="toggleTheme()" id="theme-toggle-perm" title="Theme">&#9790;</button>
         <button class="nav-search-mobile" onclick="navigate('projects')" title="Rechercher"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
         <div class="nav-links" id="nav-links">
