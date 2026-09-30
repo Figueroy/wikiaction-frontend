@@ -1011,12 +1011,20 @@ body.dark-theme .btn-launch-project:disabled { background: #333A52; color: #7E83
         .wiki-lang-dropdown button {
             display: flex; align-items: center; gap: 0.6rem;
             width: 100%; padding: 0.5rem 1rem; border: none; background: none;
-            cursor: pointer; font-size: 0.95rem; color: #333; text-align: left;
+            cursor: pointer; font-size: 0.95rem; color: #333; text-align: start;
             box-sizing: border-box;
         }
         .wiki-lang-dropdown button:hover { background: #f5f5f5; }
         .wiki-lang-dropdown button.active-lang { font-weight: 700; color: #1a5276; }
         .wiki-lang-dropdown button .lang-code { font-size: 0.8rem; color: #888; min-width: 22px; }
+        /* Drapeau du selecteur de langue. Il est decoratif : le nom de la langue
+           reste le texte, donc le bouton garde un libelle lisible par les
+           lecteurs d'ecran et un repli si la police ne dessine pas les drapeaux
+           (Windows n'en dessine pas : il affiche alors les lettres du pays). */
+        .wiki-lang-dropdown button .lang-flag {
+            font-size: 1.1rem; line-height: 1; flex-shrink: 0;
+            font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+        }
         .wiki-lang-wrap { position: relative; display: inline-flex; align-items: center; }
         @media (max-width: 768px) {
             body { font-size: 17px; }
@@ -1082,12 +1090,20 @@ body.dark-theme .btn-launch-project:disabled { background: #333A52; color: #7E83
             .wiki-lang-dropdown button {
                 display: flex; align-items: center; gap: 0.6rem;
                 width: 100%; padding: 0.5rem 1rem; border: none; background: none;
-                cursor: pointer; font-size: 0.95rem; color: #333; text-align: left;
+                cursor: pointer; font-size: 0.95rem; color: #333; text-align: start;
                 box-sizing: border-box;
             }
             .wiki-lang-dropdown button:hover { background: #f5f5f5; }
             .wiki-lang-dropdown button.active-lang { font-weight: 700; color: #1a5276; }
             .wiki-lang-dropdown button .lang-code { font-size: 0.8rem; color: #888; min-width: 22px; }
+        /* Drapeau du selecteur de langue. Il est decoratif : le nom de la langue
+           reste le texte, donc le bouton garde un libelle lisible par les
+           lecteurs d'ecran et un repli si la police ne dessine pas les drapeaux
+           (Windows n'en dessine pas : il affiche alors les lettres du pays). */
+        .wiki-lang-dropdown button .lang-flag {
+            font-size: 1.1rem; line-height: 1; flex-shrink: 0;
+            font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+        }
             .wiki-lang-wrap { position: relative; display: inline-flex; align-items: center; }
             /* Override .nav-right button styles that break wiki-lang-btn */
             .nav-right-header .wiki-lang-btn {
@@ -2439,11 +2455,15 @@ body.dark-theme .metro-tag-pill { background:#5a4a20; }
                     </svg>
                 </button>
                 <div class="wiki-lang-dropdown" id="lang-dropdown-desktop">
-                    <button data-lang="fr" onclick="switchLang('fr');closeLangDropdowns()"><span>Français</span></button>
-                    <button data-lang="en" onclick="switchLang('en');closeLangDropdowns()"><span>English</span></button>
-                    <button data-lang="es" onclick="switchLang('es');closeLangDropdowns()"><span>Español</span></button>
-                    <button data-lang="it" onclick="switchLang('it');closeLangDropdowns()"><span>Italiano</span></button>
-                    <button data-lang="hi" onclick="switchLang('hi');closeLangDropdowns()"><span>हिन्दी</span></button>
+                    <button data-lang="fr" onclick="switchLang('fr');closeLangDropdowns()"><span class="lang-flag">🇫🇷</span><span>Français</span></button>
+                    <button data-lang="en" onclick="switchLang('en');closeLangDropdowns()"><span class="lang-flag">🇬🇧</span><span>English</span></button>
+                    <button data-lang="es" onclick="switchLang('es');closeLangDropdowns()"><span class="lang-flag">🇪🇸</span><span>Español</span></button>
+                    <button data-lang="it" onclick="switchLang('it');closeLangDropdowns()"><span class="lang-flag">🇮🇹</span><span>Italiano</span></button>
+                    <button data-lang="hi" onclick="switchLang('hi');closeLangDropdowns()"><span class="lang-flag">🇮🇳</span><span>हिन्दी</span></button>
+                    <button data-lang="de" onclick="switchLang('de');closeLangDropdowns()"><span class="lang-flag">🇩🇪</span><span>Deutsch</span></button>
+                    <button data-lang="ru" onclick="switchLang('ru');closeLangDropdowns()"><span class="lang-flag">🇷🇺</span><span>Русский</span></button>
+                    <button data-lang="zh" onclick="switchLang('zh');closeLangDropdowns()"><span class="lang-flag">🇨🇳</span><span>中文</span></button>
+                    <button data-lang="ar" onclick="switchLang('ar');closeLangDropdowns()"><span class="lang-flag">🇸🇦</span><span>العربية</span></button>
                 </div>
             </div>
             <select id="lang-select" class="lang-select" onchange="switchLang(this.value)" style="padding:3px 8px;border:1px solid #ddd;border-radius:6px;background:white;font-size:1rem;cursor:pointer;display:none">
@@ -2471,11 +2491,15 @@ body.dark-theme .metro-tag-pill { background:#5a4a20; }
                         </svg>
                     </button>
                     <div class="wiki-lang-dropdown" id="lang-dropdown-mobile" style="left:0;right:auto">
-                        <button data-lang="fr" onclick="event.stopPropagation();switchLang('fr');closeLangDropdowns()"><span>Français</span></button>
-                        <button data-lang="en" onclick="event.stopPropagation();switchLang('en');closeLangDropdowns()"><span>English</span></button>
-                        <button data-lang="es" onclick="event.stopPropagation();switchLang('es');closeLangDropdowns()"><span>Español</span></button>
-                        <button data-lang="it" onclick="event.stopPropagation();switchLang('it');closeLangDropdowns()"><span>Italiano</span></button>
-                        <button data-lang="hi" onclick="event.stopPropagation();switchLang('hi');closeLangDropdowns()"><span>हिन्दी</span></button>
+                        <button data-lang="fr" onclick="event.stopPropagation();switchLang('fr');closeLangDropdowns()"><span class="lang-flag">🇫🇷</span><span>Français</span></button>
+                        <button data-lang="en" onclick="event.stopPropagation();switchLang('en');closeLangDropdowns()"><span class="lang-flag">🇬🇧</span><span>English</span></button>
+                        <button data-lang="es" onclick="event.stopPropagation();switchLang('es');closeLangDropdowns()"><span class="lang-flag">🇪🇸</span><span>Español</span></button>
+                        <button data-lang="it" onclick="event.stopPropagation();switchLang('it');closeLangDropdowns()"><span class="lang-flag">🇮🇹</span><span>Italiano</span></button>
+                        <button data-lang="hi" onclick="event.stopPropagation();switchLang('hi');closeLangDropdowns()"><span class="lang-flag">🇮🇳</span><span>हिन्दी</span></button>
+                        <button data-lang="de" onclick="event.stopPropagation();switchLang('de');closeLangDropdowns()"><span class="lang-flag">🇩🇪</span><span>Deutsch</span></button>
+                        <button data-lang="ru" onclick="event.stopPropagation();switchLang('ru');closeLangDropdowns()"><span class="lang-flag">🇷🇺</span><span>Русский</span></button>
+                        <button data-lang="zh" onclick="event.stopPropagation();switchLang('zh');closeLangDropdowns()"><span class="lang-flag">🇨🇳</span><span>中文</span></button>
+                        <button data-lang="ar" onclick="event.stopPropagation();switchLang('ar');closeLangDropdowns()"><span class="lang-flag">🇸🇦</span><span>العربية</span></button>
                     </div>
                 </div>
                 <select id="lang-select-mobile" class="lang-select" onchange="switchLang(this.value)" style="display:none">

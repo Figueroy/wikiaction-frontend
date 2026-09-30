@@ -55,11 +55,15 @@
                     </svg>
                 </button>
                 <div class="wiki-lang-dropdown" id="lang-dropdown-desktop">
-                    <button data-lang="fr" onclick="switchLang('fr');closeLangDropdowns()"><span>Français</span></button>
-                    <button data-lang="en" onclick="switchLang('en');closeLangDropdowns()"><span>English</span></button>
-                    <button data-lang="es" onclick="switchLang('es');closeLangDropdowns()"><span>Español</span></button>
-                    <button data-lang="it" onclick="switchLang('it');closeLangDropdowns()"><span>Italiano</span></button>
-                    <button data-lang="hi" onclick="switchLang('hi');closeLangDropdowns()"><span>हिन्दी</span></button>
+                    <button data-lang="fr" onclick="switchLang('fr');closeLangDropdowns()"><span class="lang-flag">🇫🇷</span><span>Français</span></button>
+                    <button data-lang="en" onclick="switchLang('en');closeLangDropdowns()"><span class="lang-flag">🇬🇧</span><span>English</span></button>
+                    <button data-lang="es" onclick="switchLang('es');closeLangDropdowns()"><span class="lang-flag">🇪🇸</span><span>Español</span></button>
+                    <button data-lang="it" onclick="switchLang('it');closeLangDropdowns()"><span class="lang-flag">🇮🇹</span><span>Italiano</span></button>
+                    <button data-lang="hi" onclick="switchLang('hi');closeLangDropdowns()"><span class="lang-flag">🇮🇳</span><span>हिन्दी</span></button>
+                    <button data-lang="de" onclick="switchLang('de');closeLangDropdowns()"><span class="lang-flag">🇩🇪</span><span>Deutsch</span></button>
+                    <button data-lang="ru" onclick="switchLang('ru');closeLangDropdowns()"><span class="lang-flag">🇷🇺</span><span>Русский</span></button>
+                    <button data-lang="zh" onclick="switchLang('zh');closeLangDropdowns()"><span class="lang-flag">🇨🇳</span><span>中文</span></button>
+                    <button data-lang="ar" onclick="switchLang('ar');closeLangDropdowns()"><span class="lang-flag">🇸🇦</span><span>العربية</span></button>
                 </div>
             </div>
             <select id="lang-select" class="lang-select" onchange="switchLang(this.value)" style="padding:3px 8px;border:1px solid #ddd;border-radius:6px;background:white;font-size:1rem;cursor:pointer;display:none">
@@ -87,11 +91,15 @@
                         </svg>
                     </button>
                     <div class="wiki-lang-dropdown" id="lang-dropdown-mobile" style="left:0;right:auto">
-                        <button data-lang="fr" onclick="event.stopPropagation();switchLang('fr');closeLangDropdowns()"><span>Français</span></button>
-                        <button data-lang="en" onclick="event.stopPropagation();switchLang('en');closeLangDropdowns()"><span>English</span></button>
-                        <button data-lang="es" onclick="event.stopPropagation();switchLang('es');closeLangDropdowns()"><span>Español</span></button>
-                        <button data-lang="it" onclick="event.stopPropagation();switchLang('it');closeLangDropdowns()"><span>Italiano</span></button>
-                        <button data-lang="hi" onclick="event.stopPropagation();switchLang('hi');closeLangDropdowns()"><span>हिन्दी</span></button>
+                        <button data-lang="fr" onclick="event.stopPropagation();switchLang('fr');closeLangDropdowns()"><span class="lang-flag">🇫🇷</span><span>Français</span></button>
+                        <button data-lang="en" onclick="event.stopPropagation();switchLang('en');closeLangDropdowns()"><span class="lang-flag">🇬🇧</span><span>English</span></button>
+                        <button data-lang="es" onclick="event.stopPropagation();switchLang('es');closeLangDropdowns()"><span class="lang-flag">🇪🇸</span><span>Español</span></button>
+                        <button data-lang="it" onclick="event.stopPropagation();switchLang('it');closeLangDropdowns()"><span class="lang-flag">🇮🇹</span><span>Italiano</span></button>
+                        <button data-lang="hi" onclick="event.stopPropagation();switchLang('hi');closeLangDropdowns()"><span class="lang-flag">🇮🇳</span><span>हिन्दी</span></button>
+                        <button data-lang="de" onclick="event.stopPropagation();switchLang('de');closeLangDropdowns()"><span class="lang-flag">🇩🇪</span><span>Deutsch</span></button>
+                        <button data-lang="ru" onclick="event.stopPropagation();switchLang('ru');closeLangDropdowns()"><span class="lang-flag">🇷🇺</span><span>Русский</span></button>
+                        <button data-lang="zh" onclick="event.stopPropagation();switchLang('zh');closeLangDropdowns()"><span class="lang-flag">🇨🇳</span><span>中文</span></button>
+                        <button data-lang="ar" onclick="event.stopPropagation();switchLang('ar');closeLangDropdowns()"><span class="lang-flag">🇸🇦</span><span>العربية</span></button>
                     </div>
                 </div>
                 <select id="lang-select-mobile" class="lang-select" onchange="switchLang(this.value)" style="display:none">
