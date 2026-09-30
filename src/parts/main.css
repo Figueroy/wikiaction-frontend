@@ -811,6 +811,13 @@ body.dark-theme .btn-launch-project:disabled { background: #333A52; color: #7E83
         body.dark-theme .prose-more:hover { background: rgba(221,169,101,0.15); }
         .prose-rest[hidden] { display: none; }
 
+        /* Labels de projet et badge « Cherche un porteur » : au-dessus du titre,
+           alignes a droite, pour degager la ligne sous le titre (creation + QR). */
+        .project-top-badges {
+            display: flex; justify-content: flex-end; align-items: center;
+            gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.5rem;
+        }
+
         /* Description d'action repliee a 3 lignes (.action-desc). Le bouton
            « Voir tout » n'est revele que si le texte deborde reellement, la
            mesure etant faite apres rendu (initActionDescToggles). Le texte
