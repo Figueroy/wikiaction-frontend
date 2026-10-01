@@ -202,6 +202,7 @@
                 'project.see-all': 'Voir tout',
                 'project.mobilization': 'Calcul du seuil',
                 'project.see-less': 'Voir moins',
+                'project.see-other-actions': 'Voir les {n} autres actions',
                 'project.actions': 'Actions', 'project.edit': 'Modifier',
         'project.delete-project': '🗑 Supprimer le projet',
         'project.confirm-delete': '⚠️ Confirmer la suppression',

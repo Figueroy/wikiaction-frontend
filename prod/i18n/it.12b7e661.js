@@ -452,6 +452,7 @@ window.__enregistrerDictionnaire('it', {
                 'project.link-subproject-title': 'Collega un sottoprogetto',
                 'project.mobilization': 'Calcolo della soglia',
                 'project.see-less': 'Vedi meno',
+                'project.see-other-actions': 'Vedi le altre {n} azioni',
                 'project.no-other-actions': 'Nessuna azione disponibile nei tuoi altri progetti.',
                 'project.no-signers': 'Nessun firmatario',
                 'project.no-actions': 'Nessuna azione per questo progetto.',

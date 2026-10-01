@@ -453,6 +453,7 @@ window.__enregistrerDictionnaire('hi', {
                 'project.link-subproject-title': 'एक उप-परियोजना जोड़ें',
                 'project.mobilization': 'सीमा की गणना',
                 'project.see-less': 'कम देखें',
+                'project.see-other-actions': 'अन्य {n} कार्रवाइयाँ देखें',
                 'project.no-other-actions': 'आपके अन्य परियोजनाओं में कोई कार्य उपलब्ध नहीं है।',
                 'project.no-signers': 'कोई हस्ताक्षरकर्ता नहीं',
                 'project.no-actions': 'इस परियोजना के लिए अभी कोई कार्रवाई नहीं।',

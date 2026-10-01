@@ -455,6 +455,7 @@ window.__enregistrerDictionnaire('ru', {
                 'project.link-subproject-title': 'Связать подпроект',
                 'project.mobilization': 'Расчет порога',
                 'project.see-less': 'Посмотреть меньше',
+                'project.see-other-actions': 'Показать остальные действия ({n})',
                 'project.no-other-actions': 'Нет других действий, доступных в ваших других проектах.',
                 'project.no-signers': 'Нет подписантов',
                 'project.no-actions': 'Нет действий для этого проекта.',

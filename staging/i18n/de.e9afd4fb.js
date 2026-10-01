@@ -455,6 +455,7 @@ window.__enregistrerDictionnaire('de', {
                 'project.link-subproject-title': 'Unterprojekt verknüpfen',
                 'project.mobilization': 'Schwellenwertberechnung',
                 'project.see-less': 'Weniger anzeigen',
+                'project.see-other-actions': 'Die anderen {n} Aktionen anzeigen',
                 'project.no-other-actions': 'Keine anderen Aktionen in deinen anderen Projekten verfügbar.',
                 'project.no-signers': 'Keine Unterzeichner',
                 'project.no-actions': 'Keine Aktionen für dieses Projekt.',

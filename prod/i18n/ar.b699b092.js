@@ -455,6 +455,7 @@ window.__enregistrerDictionnaire('ar', {
                 'project.link-subproject-title': 'ربط مشروع فرعي',
                 'project.mobilization': 'حساب العتبة',
                 'project.see-less': 'مشاهدة أقل',
+                'project.see-other-actions': 'عرض الإجراءات الأخرى ({n})',
                 'project.no-other-actions': 'لا توجد إجراءات أخرى متاحة في مشاريعك الأخرى.',
                 'project.no-signers': 'لا يوجد موقعون',
                 'project.no-actions': 'لا توجد إجراءات لهذا المشروع.',

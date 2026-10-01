@@ -455,6 +455,7 @@ window.__enregistrerDictionnaire('en', {
                 'project.link-subproject-title': 'Link a sub-project',
                 'project.mobilization': 'Threshold calculation',
                 'project.see-less': 'See less',
+                'project.see-other-actions': 'Show the other {n} actions',
                 'project.no-other-actions': 'No action available in your other projects.',
                 'project.no-signers': 'No signers yet',
                 'project.no-actions': 'No actions for this project yet.',

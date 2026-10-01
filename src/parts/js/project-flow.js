@@ -45,6 +45,20 @@
             bouton.textContent = replie ? t('project.see-less') : t('project.see-all');
         }
 
+        // Actions au-dela des 4 premieres : repliees tant que le projet n'est pas lance.
+        function toggleAutresActions(bouton) {
+            var section = bouton.closest('.actions-section') || document;
+            var toutes = section.querySelectorAll('.action-card');
+            var deplier = section.querySelectorAll('.action-card[hidden]').length > 0;
+            toutes.forEach(function(c, i) {
+                if (i < 4) return;
+                if (deplier) { c.removeAttribute('hidden'); } else { c.setAttribute('hidden', ''); }
+            });
+            bouton.setAttribute('aria-expanded', deplier ? 'true' : 'false');
+            bouton.textContent = deplier ? t('project.see-less')
+                : t('project.see-other-actions', { n: Math.max(0, toutes.length - 4) });
+        }
+
         // Description d'action : repliee a 3 lignes par le CSS (.action-desc).
         // On ne montre « Voir tout » que si le texte deborde vraiment : sinon on
         // afficherait un bouton qui ne deplace rien. La hauteur repliee et la
@@ -412,13 +426,17 @@ ${project.delegatedTo && project.DelegatedUser ? '<div class="dates" style="font
                                         return _out;
                                     })()}
                         ${actions.length ? '<div style="margin:0 0 1rem;padding:0.9rem 1.1rem;border-radius:10px;background:var(--warm-2,#faf6f0);border:1px solid var(--gold-light,#f0e6d2);font-size:0.92rem;line-height:1.55"><span>' + t('project.reassure') + '</span> <a href="#" onclick="event.preventDefault();navigate(\'about\')" style="color:var(--gold-dark,#8a6d2e);text-decoration:underline">' + t('project.reassure-link') + ' &rarr;</a></div>' : ''}
-                        ${actions.length ? `<div class="actions-grid">${actions.map(a => {
+                        ${actions.length ? `<div class="actions-grid">${actions.map((a, _ai) => {
+                            // Avant le franchissement du seuil, on ne montre que 4 actions :
+                            // au-dela, la liste (jusqu'a 19) decourage. Les autres restent
+                            // dans le DOM, repliees (SEO + lecteurs d'ecran).
+                            const _repliee = _ai >= 4 && !project.isLaunched;
                             const signed = getActionSignedCount(a);
                             const needed = a.peopleNeeded || 0;
                             const pct = needed > 0 ? Math.min(100, Math.round((signed / needed) * 100)) : 0;
                             return `
 
-                                <div class="action-card">
+                                <div class="action-card"${_repliee ? ' hidden' : ''}>
                                     <div class="action-badges">
                                         <span class="action-badge action-badge-type">
                                             <svg viewBox="0 0 24 24"><path d="${a.actionType === 'repeated' ? 'M17 1l4 4-4 4' : a.actionType === 'ongoing' ? 'M12 2v20M2 12h20' : 'M5 12h14M12 5l7 7-7 7'}"/></svg>
@@ -490,7 +508,7 @@ ${project.delegatedTo && project.DelegatedUser ? '<div class="dates" style="font
                                     })()}
                                 </div>
                             `;
-                        }).join('')}</div>` : '<div class="empty-state"><p>'+t('project.no-actions')+'</p></div>'}
+                        }).join('')}</div>${(actions.length > 4 && !project.isLaunched) ? '<div style="text-align:center;margin:1rem 0 0"><button type="button" class="prose-more" aria-expanded="false" onclick="toggleAutresActions(this)">' + t('project.see-other-actions', { n: actions.length - 4 }) + '</button></div>' : ''}` : '<div class="empty-state"><p>'+t('project.no-actions')+'</p></div>'}
                     </div>
                 `;
 

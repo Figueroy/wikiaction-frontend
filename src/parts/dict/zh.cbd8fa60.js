@@ -455,6 +455,7 @@ window.__enregistrerDictionnaire('zh', {
                 'project.link-subproject-title': '链接子项目',
                 'project.mobilization': '阈值计算',
                 'project.see-less': '查看更少',
+                'project.see-other-actions': '查看其余 {n} 项行动',
                 'project.no-other-actions': '您的其他项目中没有可用的其他行动。',
                 'project.no-signers': '无签署人',
                 'project.no-actions': '此项目无任何行动。',

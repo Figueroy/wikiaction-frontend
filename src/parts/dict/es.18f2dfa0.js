@@ -452,6 +452,7 @@ window.__enregistrerDictionnaire('es', {
                 'project.link-subproject-title': 'Vincular un subproyecto',
                 'project.mobilization': 'Cálculo del umbral',
                 'project.see-less': 'Ver menos',
+                'project.see-other-actions': 'Ver las otras {n} acciones',
                 'project.no-other-actions': 'No hay acciones disponibles en tus otros proyectos.',
                 'project.no-signers': 'Sin firmantes aún',
                 'project.no-actions': 'Aún no hay acciones para este proyecto.',
