@@ -1056,10 +1056,11 @@
         }
                 function getActionSignedCount(action) {
             if (!action.UserActions || action.UserActions.length === 0) return 0;
+            // Meme plafond d'affichage que core.js (donnees de test, 3 % du seuil).
             if (action.engagementUnit) {
-                return action.UserActions.reduce(function(sum, ua) { return sum + (ua.quantity || 1); }, 0);
+                return plafondTest(action.UserActions.reduce(function(sum, ua) { return sum + (ua.quantity || 1); }, 0), action.peopleNeeded);
             }
-            return action.UserActions.length;
+            return plafondTest(action.UserActions.length, action.peopleNeeded);
         }
 
         function showEngagePage(actionId, actionTitle, projectId) {

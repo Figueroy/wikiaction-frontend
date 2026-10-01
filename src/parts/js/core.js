@@ -305,6 +305,33 @@ document.addEventListener('click', function(e) {
         let authToken = localStorage.getItem('wikiaction_token');
 
         // ========== CREDIBILITY SCORE ==========
+        // ⛔ Plafond d'affichage des donnees de TEST.
+        // Toutes les personnes engagees de cette base sont des comptes de test
+        // (@wikiaction.org) : sur le site public, une action ne doit jamais
+        // afficher plus de 3 % de son seuil, sinon la jauge laisse croire a une
+        // mobilisation reelle et le projet parait declenche.
+        // Le beta (staging / *.pages.dev / localhost) garde les chiffres reels :
+        // les deux servent la MEME base, la regle est donc un plafond d'affichage,
+        // pas une suppression de donnees.
+        // INTERRUPTEUR : mettre 0 pour revenir au comportement d'avant.
+        const PLAFOND_TEST_SEUIL = 0.03;
+        const PLAFOND_TEST_ACTIF = (function() {
+            var h = (window.location.hostname || '');
+            if (!h) return false;                      // hors navigateur : aucune raison de plafonner
+            if (h.indexOf('pages.dev') >= 0) return false;   // beta / preversions
+            if (h.indexOf('staging') >= 0 || h.indexOf('beta') >= 0) return false;
+            if (h === 'localhost' || h === '127.0.0.1') return false;
+            return PLAFOND_TEST_SEUIL > 0;
+        })();
+        // Plafonne un nombre d'engages au seuil de l'action. Le seuil est dans
+        // l'unite de l'action quand il y en a une (arbres, tonnes...).
+        function plafondTest(n, needed) {
+            if (!PLAFOND_TEST_ACTIF) return n;
+            var seuil = needed || 0;
+            if (seuil <= 0) return n;
+            return Math.min(n, Math.floor(PLAFOND_TEST_SEUIL * seuil));
+        }
+
         function weightedSigned(actions) {
             return (actions || []).reduce(function(sum, a) {
                 return sum + (a.UserActions || []).reduce(function(s, ua) {
@@ -316,9 +343,9 @@ document.addEventListener('click', function(e) {
             return (actions || []).reduce(function(sum, a) {
                 if (!a.UserActions || a.UserActions.length === 0) return sum;
                 if (a.engagementUnit) {
-                    return sum + a.UserActions.reduce(function(s, ua) { return s + (ua.quantity || 1); }, 0);
+                    return sum + plafondTest(a.UserActions.reduce(function(s, ua) { return s + (ua.quantity || 1); }, 0), a.peopleNeeded);
                 }
-                return sum + a.UserActions.length;
+                return sum + plafondTest(a.UserActions.length, a.peopleNeeded);
             }, 0);
         }
 
@@ -802,7 +829,7 @@ document.addEventListener('click', function(e) {
                 var child = _projIndex[sp.id];
                 if (child) { var r = getRollupThreshold(child, _seen); needed += r.needed; signers += r.signers; }
             });
-            return { needed: needed, signers: signers };
+            return { needed: needed, signers: plafondTest(signers, needed) };
         }
         // Ratio d'engagement d'un projet, selon son mode d'agregation du seuil.
         //  'somme' (defaut, historique) : engages / seuil, seuils additionnes.
@@ -819,6 +846,7 @@ document.addEventListener('click', function(e) {
                 var own = typeof project.progress === 'number'
                     ? project.progress
                     : (function() { var n = project.needed || 0, s = project.signers || 0; return n > 0 ? Math.min(1, s / n) : 0; })();
+                if (PLAFOND_TEST_ACTIF && own > PLAFOND_TEST_SEUIL) own = PLAFOND_TEST_SEUIL;
                 var ratios = [own];
                 (project.SubProjects || []).forEach(function(sp) {
                     var child = _projIndex[sp.id];

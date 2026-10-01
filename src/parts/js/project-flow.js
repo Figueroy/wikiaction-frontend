@@ -365,8 +365,10 @@ ${project.delegatedTo && project.DelegatedUser ? '<div class="dates" style="font
                                             const _rows = _serverSides
                                                 ? _serverSides.map(function(s) {
                                                     const a = actions.filter(function(x) { return x.id === s.id; })[0] || {};
+                                                    const _eng = plafondTest(s.engaged || 0, s.needed || 0);
                                                     return { title: (a.translations && a.translations[_lang] && a.translations[_lang].title) || s.title || a.title || '',
-                                                             needed: s.needed, engaged: s.engaged, ratio: s.ratio };
+                                                             needed: s.needed, engaged: _eng,
+                                                             ratio: (s.needed > 0 ? Math.min(1, _eng / s.needed) : 0) };
                                                 })
                                                 : _useRows.map(function(a) {
                                                     const n = a.peopleNeeded || 0;
