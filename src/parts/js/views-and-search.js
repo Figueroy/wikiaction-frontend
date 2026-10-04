@@ -1550,20 +1550,158 @@ function saveSkills() {
     });
 }
 
+/* ----- Dashboard Home (Accueil) ----- */
+async function loadDashboard() {
+    var container = document.getElementById('dash-home-content');
+    if (!container) return;
+    container.innerHTML = '<div class="loading"><div class="spinner"></div></div>';
+    try {
+        var res = await fetch(API + '/project/readProjectsByUserId', { headers: authToken ? { Authorization: 'Bearer ' + authToken } : {} });
+        if (!res.ok) { container.innerHTML = '<p style="color:var(--gray)">Erreur de chargement</p>'; return; }
+        var data = await res.json();
+        var projects = data.projects || data || [];
+        
+        var totalProjects = projects.length;
+        var launched = projects.filter(function(p) { return p.isLaunched; }).length;
+        var mobilisation = totalProjects - launched;
+        
+        // Count engagements from projects
+        var totalEngagements = 0;
+        var todoEngagements = 0;
+        var participantSet = {};
+        projects.forEach(function(p) {
+            var acts = p.Actions || [];
+            acts.forEach(function(a) {
+                var uas = a.UserActions || [];
+                totalEngagements += uas.length;
+                uas.forEach(function(ua) {
+                    if (!ua.realized) todoEngagements++;
+                    if (ua.userId) participantSet[ua.userId] = true;
+                });
+            });
+        });
+        var totalParticipants = Object.keys(participantSet).length;
+        
+        // Build recent activity from projects with actions
+        var recentActivity = [];
+        projects.forEach(function(p) {
+            var acts = p.Actions || [];
+            acts.forEach(function(a) {
+                var uas = a.UserActions || [];
+                uas.forEach(function(ua) {
+                    if (ua.updatedAt) {
+                        recentActivity.push({ text: '\u2705 ' + escapeHtml(a.title || '') + ' mis \u00e0 jour', time: timeAgo(ua.updatedAt), project: p });
+                    }
+                });
+            });
+        });
+        recentActivity.sort(function(a,b) { return b.time.localeCompare(a.time); });
+        recentActivity = recentActivity.slice(0, 5);
+        
+        // Build project cards grouped by status
+        var launchedProjects = projects.filter(function(p) { return p.isLaunched; });
+        var mobilisationProjects = projects.filter(function(p) { return !p.isLaunched && p.isPublished !== false; });
+        var draftProjects = projects.filter(function(p) { return p.isPublished === false; });
+        
+        function pctForProject(p) {
+            var acts = p.Actions || [];
+            var signed = rawSignerCount(acts);
+            var needed = acts.reduce(function(s, a) { return s + (a.peopleNeeded || 1); }, 0);
+            return needed > 0 ? Math.min(100, Math.round(signed / needed * 100)) : 0;
+        }
+        
+        var html = '';
+        
+        // 4 metric cards
+        html += '<div class="dash-home-widgets">';
+        html += '<div class="dh-card"><div class="dh-num">' + totalProjects + '</div><div class="dh-lbl">' + (t('dashhome.projects') || 'Projets') + '</div><div class="dh-sub">' + mobilisation + ' ' + (t('dashhome.in-mobilization') || 'en mobilisation') + ' \u00b7 ' + launched + ' ' + (t('dashhome.launched') || 'lanc\u00e9' + (launched > 1 ? 's' : '')) + '</div></div>';
+        html += '<div class="dh-card"><div class="dh-num">' + totalEngagements + '</div><div class="dh-lbl">' + (t('dashhome.engagements') || 'Engagements') + '</div><div class="dh-sub">' + todoEngagements + ' ' + (t('dashhome.to-realize') || '\u00e0 r\u00e9aliser') + '</div></div>';
+        html += '<div class="dh-card"><div class="dh-num">' + totalParticipants + '</div><div class="dh-lbl">' + (t('dashhome.participants') || 'Participants') + '</div><div class="dh-sub">' + (t('dashhome.in-your-projects') || 'dans vos projets') + '</div></div>';
+        html += '<div class="dh-card"><div class="dh-num">' + (totalProjects > 0 ? Math.round(launched / totalProjects * 100) : 0) + '%</div><div class="dh-lbl">' + (t('dashhome.launch-rate') || 'Taux de projets lanc\u00e9s') + '</div><div class="dh-sub">' + launched + '/' + totalProjects + ' ' + (t('dashhome.projects') || 'projets') + '</div></div>';
+        html += '</div>';
+        
+        // Quick actions
+        html += '<div class="dh-actions">';
+        html += '<button class="btn btn-primary btn-small" onclick="navigate(\'create-project\')">+ ' + (t('home.create') || 'Nouveau projet') + '</button>';
+        html += '<button class="btn btn-outline-light btn-small" onclick="switchDashTab(\'projects\')">' + (t('dashboard.tab-projects') || 'Mes projets') + '</button>';
+        html += '<button class="btn btn-outline-light btn-small" onclick="switchDashTab(\'actions\')">' + (t('dashboard.tab-actions') || 'Mes actions') + '</button>';
+        html += '</div>';
+        
+        // Project overview by status
+        function renderProjectCard(p) {
+            var pct = pctForProject(p);
+            var statusClass = p.isLaunched ? 'dh-badge-l' : (p.isPublished === false ? 'dh-badge-d' : 'dh-badge-m');
+            var acts = p.Actions || [];
+            var totalActs = acts.length;
+            return '<div class="dh-pcard" onclick="viewProject(\'' + p.id + '\')">'
+                + '<div class="dh-pc-title">' + formatProjectTitle(getTranslatedTitle(p)) + '</div>'
+                + '<div class="dh-pc-meta"><span class="dh-badge ' + statusClass + '">' + (p.isLaunched ? '\uD83D\uDE80 ' + (t('dashhome.launched') || 'Lanc\u00e9') : (p.isPublished === false ? '\uD83D\uDCC4 ' + (t('dashboard.draft') || 'Brouillon') : '\uD83D\uDCE2 ' + (t('dashhome.in-mobilization') || 'Mobilisation'))) + '</span>'
+                + '<span>' + totalActs + ' ' + (t('dashhome.actions') || 'action' + (totalActs > 1 ? 's' : '')) + '</span></div>'
+                + '<div class="dh-pc-bar"><span class="dh-pc-fill" style="width:' + pct + '%"></span></div>'
+                + '<div class="dh-pc-pct">' + pct + '%</div>'
+                + '</div>';
+        }
+        
+        if (launchedProjects.length > 0) {
+            html += '<h3 class="dh-section">\uD83D\uDE80 ' + (t('dashhome.launched-projects') || 'Projets lanc\u00e9s') + '</h3><div class="dh-pgrid">';
+            launchedProjects.forEach(function(p) { html += renderProjectCard(p); });
+            html += '</div>';
+        }
+        if (mobilisationProjects.length > 0) {
+            html += '<h3 class="dh-section">\uD83D\uDCE2 ' + (t('dashhome.mobilization-projects') || 'En mobilisation') + '</h3><div class="dh-pgrid">';
+            mobilisationProjects.forEach(function(p) { html += renderProjectCard(p); });
+            html += '</div>';
+        }
+        if (draftProjects.length > 0) {
+            html += '<h3 class="dh-section">\uD83D\uDCC4 ' + (t('dashboard.draft') || 'Brouillons') + '</h3><div class="dh-pgrid">';
+            draftProjects.forEach(function(p) { html += renderProjectCard(p); });
+            html += '</div>';
+        }
+        if (!projects.length) {
+            html += '<p style="color:var(--gray)">' + (t('dashboard.no-projects') || 'Aucun projet cr\u00e9\u00e9 pour l\'instant.') + '</p>';
+        }
+        
+        // Recent activity
+        if (recentActivity.length > 0) {
+            html += '<h3 class="dh-section">\uD83D\uDCCD Activit\u00e9 r\u00e9cente</h3><div class="dh-feed">';
+            recentActivity.forEach(function(a) {
+                html += '<div class="dh-feed-item">' + a.text + ' <span class="dh-feed-time">' + a.time + '</span></div>';
+            });
+            html += '</div>';
+        }
+        
+        container.innerHTML = html;
+    } catch(e) {
+        container.innerHTML = '<p style="color:var(--gray)">Erreur de chargement : ' + escapeHtml(e.message) + '</p>';
+    }
+}
+
+function timeAgo(dateStr) {
+    if (!dateStr) return '';
+    var d = new Date(dateStr);
+    var now = new Date();
+    var diff = Math.floor((now - d) / 1000);
+    if (diff < 60) return 'il y a ' + diff + 's';
+    if (diff < 3600) return 'il y a ' + Math.floor(diff/60) + 'min';
+    if (diff < 86400) return 'il y a ' + Math.floor(diff/3600) + 'h';
+    return 'il y a ' + Math.floor(diff/86400) + 'j';
+}
+
 function switchDashTab(tab) {
     // Toggle active class on all tab buttons
-    var tabIds = ['calendar','projects','actions','settings','messages'];
+    var tabIds = ['dashboard','calendar','projects','actions','settings','messages'];
     tabIds.forEach(function(t) {
         var btn = document.getElementById('dash-tab-' + t);
         if (btn) btn.classList.toggle('active-tab', t === tab);
     });
     // Show/hide content panels
-    var panels = ['calendar','projects','actions','settings','messages'];
+    var panels = ['dashboard','calendar','projects','actions','settings','messages'];
     panels.forEach(function(p) {
         var el = document.getElementById('dash-content-' + p);
         if (el) el.style.display = (p === tab) ? '' : 'none';
     });
     // Lazy-load content for active tab
+    if (tab === 'dashboard') { loadDashboard(); }
     if (tab === 'calendar') { loadMyCalendar(); }
     if (tab === 'projects') { loadMyProjects(); }
     if (tab === 'actions') { loadMyEngagements(); }

@@ -1891,6 +1891,33 @@ body.dark-theme .cp-trans-field-wrap label { color: #888; }
     body.dark-theme .about-law-ref { color: var(--gold); }
     
 /* === MESSAGING === */
+/* ===== Dashboard Home (Accueil) ===== */
+.dash-home-widgets { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.8rem; margin-bottom: 1rem; }
+.dh-card { background: var(--warm-2); border: 1px solid var(--gold-light); border-radius: 10px; padding: 0.8rem 1rem; text-align: center; }
+.dh-card .dh-num { font-size: 1.8rem; font-weight: 700; color: var(--dark); }
+.dh-card .dh-lbl { font-size: 0.78rem; color: var(--gray); margin-top: 0.2rem; }
+.dh-card .dh-sub { font-size: 0.7rem; color: var(--gray); margin-top: 0.15rem; }
+.dh-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; padding: 0.5rem 0; }
+.dh-section { font-size: 0.9rem; font-weight: 600; color: var(--dark); margin: 0.8rem 0 0.5rem; padding-bottom: 0.3rem; border-bottom: 1px solid var(--gold-light); display: flex; align-items: center; gap: 0.5rem; }
+.dh-pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0.6rem; margin-bottom: 0.5rem; }
+.dh-pcard { background: var(--warm-2); border: 1px solid var(--gold-light); border-radius: 10px; padding: 0.7rem 0.9rem; cursor: pointer; transition: 0.15s; }
+.dh-pcard:hover { box-shadow: 0 2px 12px rgba(92,64,51,0.06); }
+.dh-pc-title { font-weight: 600; font-size: 0.9rem; color: var(--dark); }
+.dh-pc-meta { display: flex; gap: 0.3rem; flex-wrap: wrap; font-size: 0.72rem; color: var(--gray); margin-top: 0.2rem; }
+.dh-badge { display: inline-block; padding: 0.05rem 0.4rem; border-radius: 999px; font-size: 0.68rem; }
+.dh-badge-l { background: #e8f5e9; color: #2e7d32; }
+.dh-badge-m { background: #fef5e7; color: var(--gold-dark); }
+.dh-badge-d { background: #f0f0f0; color: var(--gray); }
+.dh-pc-bar { height: 5px; background: #e6e2da; border-radius: 3px; overflow: hidden; margin-top: 0.3rem; }
+.dh-pc-fill { display: block; height: 100%; background: var(--gold); border-radius: 3px; }
+.dh-pc-pct { font-size: 0.8rem; font-weight: 600; color: var(--dark); margin-top: 0.15rem; text-align: right; }
+.dh-feed { display: flex; flex-direction: column; gap: 0.3rem; }
+.dh-feed-item { display: flex; align-items: center; gap: 0.5rem; padding: 0.35rem 0.6rem; background: var(--warm-2); border: 1px solid var(--gold-light); border-radius: 8px; font-size: 0.82rem; }
+.dh-feed-time { font-size: 0.7rem; color: var(--gray); margin-left: auto; }
+body.dark-theme .dh-card, body.dark-theme .dh-pcard, body.dark-theme .dh-feed-item { background: #1e1b18; border-color: #2c2823; }
+body.dark-theme .dh-card .dh-num { color: #f0ece6; }
+@media(max-width:768px){ .dash-home-widgets { grid-template-columns: repeat(2, 1fr); } }
+
 .dashboard-tabs {
     display: flex;
     gap: 0;
@@ -2937,85 +2964,84 @@ body.dark-theme .metro-tag-pill { background:#5a4a20; }
 
     <!-- MY ACCOUNT PAGE -->
     <div class="page" id="page-account">
-        <div class="section" style="max-width:1000px;margin:1.5rem auto;padding:0 1rem">
-            <div class="dashboard-tabs">
-                <button class="dashboard-tab-btn active-tab" onclick="switchDashTab('calendar')" id="dash-tab-calendar" data-i18n="dashboard.tab-calendar"><span class="tab-icon">📅</span> Calendrier</button>
-                <button class="dashboard-tab-btn" onclick="switchDashTab('projects')" id="dash-tab-projects" data-i18n="dashboard.tab-projects"><span class="tab-icon">📋</span> Mes projets</button>
-                <button class="dashboard-tab-btn" onclick="switchDashTab('actions')" id="dash-tab-actions" data-i18n="dashboard.tab-actions"><span class="tab-icon">⚡</span> Mes actions</button>
-                <button class="dashboard-tab-btn" onclick="viewMyProfile()" id="dash-tab-profile" data-i18n="dashboard.my-profile"><span class="tab-icon">👤</span> Mon profil</button>
-                <button class="dashboard-tab-btn" onclick="switchDashTab('settings')" id="dash-tab-settings" data-i18n="dashboard.my-account"><span class="tab-icon">⚙️</span> Mon compte</button>
-                <button class="dashboard-tab-btn" onclick="switchDashTab('messages')" id="dash-tab-messages"><span class="tab-icon">💬</span> <span data-i18n="dashboard.messages">Messages</span><span class="msg-tab-badge" id="msg-unread-total" style="display:none"></span></button>
-            </div>
-            <!-- TAB: Calendar -->
-            <div id="dash-content-calendar">
-
-                <h3 style="margin-bottom:0.8rem;color:var(--dark);border-bottom:2px solid var(--gold-light);padding-bottom:0.4rem" data-i18n="dashboard.calendar">Calendrier des engagements</h3>
-                <div id="my-calendar-list"><div class="loading"><div class="spinner"></div></div></div>
-            </div><!-- end dash-content-calendar -->
-
-            <!-- TAB: My Projects -->
-            <div id="dash-content-projects" style="display:none">
-                <h3 style="margin-bottom:0.8rem;color:var(--dark);border-bottom:2px solid var(--gold-light);padding-bottom:0.4rem" data-i18n="dashboard.my-projects">Mes projets créés</h3>
-                    <div style="display:flex;gap:0.3rem;margin-bottom:0.5rem;flex-wrap:wrap">
-                        <button onclick="loadMyProjects('date')" id="dash-sort-date" data-i18n="projects.sort-date" class="sort-btn active-sort">📅 Récents</button>
-                        <button onclick="loadMyProjects('size')" id="dash-sort-size" data-i18n="projects.sort-size" class="sort-btn">📏 Taille</button>
-                        <button onclick="loadMyProjects('engaged')" id="dash-sort-engaged" data-i18n="projects.sort-engaged" class="sort-btn">📈 Engagés</button>
-                        <button onclick="loadMyProjects('seuil')" id="dash-sort-seuil" data-i18n="projects.sort-seuil" class="sort-btn">🎯 Seuil</button>
-                        <button onclick="toggleDashLaunchedFilter(this)" id="dash-sort-launched" data-i18n="projects.sort-launched" class="sort-btn">🚀 Lancés</button>
-                    </div>
-                    <div style="display:flex;gap:0.3rem;margin-bottom:0.8rem;flex-wrap:wrap">
-                        <button onclick="setDashProjectScopeFilter('all')" id="dash-scope-all" class="scope-btn active-scope" data-i18n="home.scope-all">Tous</button>
-                        <button onclick="setDashProjectScopeFilter('local')" id="dash-scope-local" class="scope-btn" data-i18n="home.scope-local">Locaux</button>
-                        <button onclick="setDashProjectScopeFilter('regional')" id="dash-scope-regional" class="scope-btn" data-i18n="home.scope-regional">Régionaux</button>
-                        <button onclick="setDashProjectScopeFilter('national')" id="dash-scope-national" class="scope-btn" data-i18n="home.scope-national">Nationaux</button>
-                        <button onclick="setDashProjectScopeFilter('international')" id="dash-scope-international" class="scope-btn" data-i18n="home.scope-international">Internationaux</button>
-                        <button onclick="setDashProjectScopeFilter('mondiale')" id="dash-scope-mondiale" class="scope-btn" data-i18n="home.scope-mondiale">Mondiaux</button>
-                    </div>
-                    <div id="my-project-counter" style="text-align:center;color:var(--gray);font-size:0.85rem;margin-bottom:0.5rem"></div>
-                    <div id="my-projects-list"><div class="loading"><div class="spinner"></div></div></div>
-            </div><!-- end dash-content-projects -->
-
-            <!-- TAB: My Actions (engagements) -->
-            <div id="dash-content-actions" style="display:none">
-                <h3 style="margin-bottom:0.8rem;color:var(--dark);border-bottom:2px solid var(--gold-light);padding-bottom:0.4rem" data-i18n="dashboard.my-engagements">Mes engagements</h3>
-                <div id="my-engagements-list"><div class="loading"><div class="spinner"></div></div></div>
-            </div><!-- end dash-content-actions -->
-
-            <div id="dash-content-messages" style="display:none">
-                <div class="msg-container">
-                    <!-- Search -->
-                    <div class="msg-search-box">
-                        <input type="text" id="msg-search-input" data-i18n-placeholder="messages.search-placeholder" placeholder="Rechercher un utilisateur..." oninput="msgSearchUsers()">
-                    </div>
-                    <div id="msg-search-results" class="msg-search-results"></div>
-                    <!-- Conversations list -->
-                    <div id="msg-conversations-list" class="msg-conversation-list"></div>
-                    <!-- Chat view (hidden by default) -->
-                    <div id="msg-chat-view" style="display:none">
-                        <div class="msg-chat-header">
-                            <button class="msg-chat-back" onclick="msgCloseChat()">&#8592;</button>
-                            <div class="msg-conv-avatar" id="msg-chat-avatar"></div>
-                            <span class="msg-chat-name" id="msg-chat-name"></span>
-                        </div>
-                        <div class="msg-chat-body" id="msg-chat-body"></div>
-                        <div class="msg-chat-input">
-                            <input type="text" id="msg-input" data-i18n-placeholder="messages.input-placeholder" placeholder="Votre message..." onkeydown="if(event.key==='Enter')msgSend()">
-                            <button onclick="msgSend()" data-i18n="messages.send">Envoyer</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div id="dash-content-settings" style="display:none">
-                <h3 style="margin-bottom:0.8rem;color:var(--dark);border-bottom:2px solid var(--gold-light);padding-bottom:0.4rem" data-i18n="settings.title">Mon compte</h3>
-                <div id="settings-form-container">
-                    <div class="loading"><div class="spinner"></div></div>
-                </div>
-            </div>
-        </div>
+  <div class="section" style="max-width:1000px;margin:1.5rem auto;padding:0 1rem">
+    <div class="dashboard-tabs">
+      <button class="dashboard-tab-btn active-tab" onclick="switchDashTab('dashboard')" id="dash-tab-dashboard" data-i18n="dashboard.tab-dashboard"><span class="tab-icon">🏠</span> Accueil</button>
+      <button class="dashboard-tab-btn" onclick="switchDashTab('calendar')" id="dash-tab-calendar" data-i18n="dashboard.tab-calendar"><span class="tab-icon">📅</span> Calendrier</button>
+      <button class="dashboard-tab-btn" onclick="switchDashTab('projects')" id="dash-tab-projects" data-i18n="dashboard.tab-projects"><span class="tab-icon">📋</span> Mes projets</button>
+      <button class="dashboard-tab-btn" onclick="switchDashTab('actions')" id="dash-tab-actions" data-i18n="dashboard.tab-actions"><span class="tab-icon">⚡</span> Mes actions</button>
+      <button class="dashboard-tab-btn" onclick="viewMyProfile()" id="dash-tab-profile" data-i18n="dashboard.my-profile"><span class="tab-icon">👤</span> Mon profil</button>
+      <button class="dashboard-tab-btn" onclick="switchDashTab('settings')" id="dash-tab-settings" data-i18n="dashboard.my-account"><span class="tab-icon">⚙️</span> Mon compte</button>
+      <button class="dashboard-tab-btn" onclick="switchDashTab('messages')" id="dash-tab-messages"><span class="tab-icon">💬</span> <span data-i18n="dashboard.messages">Messages</span><span class="msg-tab-badge" id="msg-unread-total" style="display:none"></span></button>
     </div>
-    <!-- FORUM PAGE -->
-    <div class="page" id="page-forum">
+
+    <!-- TAB: Dashboard Home -->
+    <div id="dash-content-dashboard">
+      <div id="dash-home-content"><div class="loading"><div class="spinner"></div></div></div>
+    </div>
+
+    <!-- TAB: Calendar -->
+    <div id="dash-content-calendar" style="display:none">
+      <h3 style="margin-bottom:0.8rem;color:var(--dark);border-bottom:2px solid var(--gold-light);padding-bottom:0.4rem" data-i18n="dashboard.calendar">Calendrier des engagements</h3>
+      <div id="my-calendar-list"><div class="loading"><div class="spinner"></div></div></div>
+    </div>
+
+    <!-- TAB: My Projects -->
+    <div id="dash-content-projects" style="display:none">
+      <h3 style="margin-bottom:0.8rem;color:var(--dark);border-bottom:2px solid var(--gold-light);padding-bottom:0.4rem" data-i18n="dashboard.my-projects">Mes projets créés</h3>
+      <div style="display:flex;gap:0.3rem;margin-bottom:0.5rem;flex-wrap:wrap">
+        <button onclick="loadMyProjects('date')" id="dash-sort-date" data-i18n="projects.sort-date" class="sort-btn active-sort">📅 Récents</button>
+        <button onclick="loadMyProjects('size')" id="dash-sort-size" data-i18n="projects.sort-size" class="sort-btn">📏 Taille</button>
+        <button onclick="loadMyProjects('engaged')" id="dash-sort-engaged" data-i18n="projects.sort-engaged" class="sort-btn">📈 Engagés</button>
+        <button onclick="loadMyProjects('seuil')" id="dash-sort-seuil" data-i18n="projects.sort-seuil" class="sort-btn">🎯 Seuil</button>
+        <button onclick="toggleDashLaunchedFilter(this)" id="dash-sort-launched" data-i18n="projects.sort-launched" class="sort-btn">🚀 Lancés</button>
+      </div>
+      <div style="display:flex;gap:0.3rem;margin-bottom:0.8rem;flex-wrap:wrap">
+        <button onclick="setDashProjectScopeFilter('all')" id="dash-scope-all" class="scope-btn active-scope" data-i18n="home.scope-all">Tous</button>
+        <button onclick="setDashProjectScopeFilter('local')" id="dash-scope-local" class="scope-btn" data-i18n="home.scope-local">Locaux</button>
+        <button onclick="setDashProjectScopeFilter('regional')" id="dash-scope-regional" class="scope-btn" data-i18n="home.scope-regional">Régionaux</button>
+        <button onclick="setDashProjectScopeFilter('national')" id="dash-scope-national" class="scope-btn" data-i18n="home.scope-national">Nationaux</button>
+        <button onclick="setDashProjectScopeFilter('international')" id="dash-scope-international" class="scope-btn" data-i18n="home.scope-international">Internationaux</button>
+        <button onclick="setDashProjectScopeFilter('mondiale')" id="dash-scope-mondiale" class="scope-btn" data-i18n="home.scope-mondiale">Mondiaux</button>
+      </div>
+      <div id="my-project-counter" style="text-align:center;color:var(--gray);font-size:0.85rem;margin-bottom:0.5rem"></div>
+      <div id="my-projects-list"><div class="loading"><div class="spinner"></div></div></div>
+    </div>
+
+    <!-- TAB: My Actions (engagements) -->
+    <div id="dash-content-actions" style="display:none">
+      <h3 style="margin-bottom:0.8rem;color:var(--dark);border-bottom:2px solid var(--gold-light);padding-bottom:0.4rem" data-i18n="dashboard.my-engagements">Mes engagements</h3>
+      <div id="my-engagements-list"><div class="loading"><div class="spinner"></div></div></div>
+    </div>
+
+    <div id="dash-content-messages" style="display:none">
+      <div class="msg-container">
+        <div class="msg-search-box">
+          <input type="text" id="msg-search-input" data-i18n-placeholder="messages.search-placeholder" placeholder="Rechercher un utilisateur..." oninput="msgSearchUsers()">
+        </div>
+        <div id="msg-search-results" class="msg-search-results"></div>
+        <div id="msg-conversations-list" class="msg-conversation-list"></div>
+        <div id="msg-chat-view" style="display:none">
+          <div class="msg-chat-header">
+            <button class="msg-chat-back" onclick="msgCloseChat()">&#8592;</button>
+            <div class="msg-conv-avatar" id="msg-chat-avatar"></div>
+            <span class="msg-chat-name" id="msg-chat-name"></span>
+          </div>
+          <div class="msg-chat-body" id="msg-chat-body"></div>
+          <div class="msg-chat-input">
+            <input type="text" id="msg-input" data-i18n-placeholder="messages.input-placeholder" placeholder="Votre message..." onkeydown="if(event.key==='Enter')msgSend()">
+            <button onclick="msgSend()" data-i18n="messages.send">Envoyer</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="dash-content-settings" style="display:none">
+      <h3 style="margin-bottom:0.8rem;color:var(--dark);border-bottom:2px solid var(--gold-light);padding-bottom:0.4rem" data-i18n="settings.title">Mon compte</h3>
+      <div id="settings-form-container"><div class="loading"><div class="spinner"></div></div></div>
+    </div>
+  </div>
+</div><div class="page" id="page-forum">
         <div class="section" style="max-width:1100px;margin:1rem auto;padding:0 1rem">
             <div class="forum-page-header" style="flex-direction:column;align-items:flex-start;gap:0.3rem">
                 <button class="btn btn-outline-light btn-small" onclick="navigateBackFromForum()" data-i18n="forum.back">Retour au projet</button>
@@ -3105,154 +3131,215 @@ body.dark-theme .metro-tag-pill { background:#5a4a20; }
     </div>
 
     <div class="page" id="page-about">
-        <div class="about-container">
-            <div class="about-hero">
-                <h1 data-i18n="about.title">À propos de Wikiaction</h1>
-                <p class="about-subtitle" data-i18n="about.subtitle">Une plateforme universelle d'action collective fondée sur les seuils d'engagement</p>
-            </div>
-
-            <div class="about-section">
-                <h2 data-i18n="about.n-what">Ce qu'est Wikiaction</h2>
-                <p data-i18n="about.n-what-desc">Wikiaction est une plateforme d'action collective. On y rejoint des projets concrets, mais d'une façon particulière : chacun s'engage à faire une action précise (acheter, venir, signer, fabriquer, traduire…), à condition qu'assez d'autres s'engagent aussi. Tant que le seuil n'est pas atteint, personne ne prend de risque. Une fois atteint, chacun reçoit son calendrier de tâches et le projet démarre.</p>
-                <h3 data-i18n="about.how-it-works">Comment ça marche ?</h3>
-                <p class="about-subtitle" data-i18n="home.how-subtitle">Une plateforme collaborative sans risque pour concrétiser des projets collectifs</p>
-                <div class="cards">
-                    <div class="card">
-                        <div class="icon">💡</div>
-                        <h3 data-i18n="home.step1-title">1. Créez un projet</h3>
-                        <p data-i18n="home.step1-desc">Définissez le problème, la solution collective et le calendrier. Les projets peuvent être solidaires, environnementaux ou communautaires.</p>
-                    </div>
-                    <div class="card">
-                        <div class="icon">🎯</div>
-                        <h3 data-i18n="home.step2-title">2. Ajoutez des actions</h3>
-                        <p data-i18n="home.step2-desc">Chaque action fixe un seuil de participants, une fréquence et un calendrier. Visibles et partageables.</p>
-                    </div>
-                    <div class="card">
-                        <div class="icon">🤝</div>
-                        <h3 data-i18n="home.step3-title">3. Engagez-vous</h3>
-                        <p data-i18n="home.step3-desc">Parcourez les actions et engagez-vous. Votre effort n'aura d'impact que si le seuil est atteint — vous saurez que vous faites partie d'un mouvement collectif.</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="about-section">
-                <h2 data-i18n="about.n-threshold">Pourquoi un seuil</h2>
-                <p data-i18n="about.n-threshold-desc">Beaucoup de choses sont inutiles ou risquées quand on les fait seul, et faciles quand on est assez nombreux : refuser ensemble une hausse de loyer, quitter une application pour une autre avec tous ses contacts, lancer une petite production locale, réunir une chorale. Le seuil garantit qu'aucun effort n'est gaspillé.</p>
-            </div>
-
-            <div class="about-section">
-                <h2 data-i18n="about.n-ostrom">Sur quoi repose Wikiaction</h2>
-                <p data-i18n="about.n-ostrom-desc">Wikiaction s'appuie sur les travaux d'Elinor Ostrom, prix Nobel d'économie 2009, sur la gestion des biens communs. Elle a montré que la plupart des gens coopèrent s'ils savent que les autres coopéreront aussi, et que les collectifs durables partagent quelques règles : des limites claires, des règles décidées par ceux qui les appliquent, un suivi par les pairs, et la possibilité de régler les désaccords. Le seuil rend visible cet engagement conditionnel ; le forum de chaque projet permet à la communauté d'en ajuster les règles ; la validation par les pairs et la cote de crédibilité assurent le suivi.</p>
-            </div>
-
-            <div class="about-section">
-                <h2 data-i18n="about.n-distinct">Ce qui la distingue</h2>
-                <p data-i18n="about.n-distinct-desc">Ce n'est pas une pétition : on ne signe pas une opinion, on s'engage à agir. Ce n'est pas du financement participatif : le seuil peut porter sur n'importe quelle action, pas seulement sur de l'argent, et réunir plusieurs types de participants. Ce n'est pas un réseau social d'attention : pas d'images, pas de fil, pas de publicité ; le site ne contient que du texte, pour rester rapide partout, même avec une connexion faible. Des agents d'intelligence artificielle peuvent aussi y participer, sur les actions qui les acceptent, en étant toujours signalés comme tels et rattachés à une personne responsable.</p>
-            </div>
-
-            <div class="about-section">
-                <h2 data-i18n="about.n-carriers">Des projets qui cherchent leur porteur</h2>
-                <p data-i18n="about.n-carriers-desc">De nombreux projets sont préparés à l'avance, avec leurs actions et leurs seuils. Si l'un d'eux vous concerne, contactez son créateur par la messagerie : il peut vous en confier la gestion complète.</p>
-            </div>
-
-            <div class="about-section">
-                <h2 data-i18n="about.n-privacy">Vie privée</h2>
-                <p data-i18n="about.n-privacy-desc">Chaque membre agit sous un pseudo ; aucun nom n'apparaît nulle part. Seul un code postal est demandé, pour situer les projets de façon approximative. Chacun choisit s'il affiche ou non les actions qu'il a signées et réalisées.</p>
-            </div>
-
-            <div class="about-section">
-                <h2 data-i18n="about.n-model">Modèle et statut</h2>
-                <p data-i18n="about.n-model-desc">Wikiaction est gratuit, sans publicité, et ne revend aucune donnée. C'est une plateforme expérimentale, en version bêta : elle évolue avec ses utilisateurs.</p>
-            </div>
-
-            <div class="about-section">
-                <h2 data-i18n="about.n-who">Qui est derrière et contact</h2>
-                <p data-i18n="about.n-who-desc">Wikiaction est un projet indépendant, créé et porté par une seule personne : André Michelet-Figueroa, à Montréal.</p>
-                <p><span data-i18n="about.n-who-contact">Pour toute question, suggestion ou proposition de projet :</span> <a href="mailto:contact@wikiaction.org">contact@wikiaction.org</a></p>
-            </div>
-
-            <div class="about-section" id="privacy">
-                <h2 data-i18n="about.privacy-title">Politique de confidentialité</h2>
-                <p class="about-law-ref" data-i18n="about.law-ref">Conformément à la Loi 25 du Québec (Loi modernisant des dispositions législatives en matière de protection des renseignements personnels)</p>
-
-                <h3 data-i18n="about.responsible">1. Responsable de la protection des renseignements personnels</h3>
-                <p data-i18n="about.responsible-desc">Wikiaction.org est exploité par son créateur, qui est le responsable de la protection des renseignements personnels. Pour toute question :</p>
-                <p class="about-contact-block">
-                    <span data-i18n="about.contact-email">Courriel : <a href="mailto:privacy@wikiaction.org">privacy@wikiaction.org</a></span>
-                </p>
-
-                <h3 data-i18n="about.data-collected">2. Renseignements personnels collectés</h3>
-                <p data-i18n="about.data-collected-desc">Nous collectons uniquement les renseignements nécessaires au fonctionnement de la plateforme :</p>
-                <ul class="about-list">
-                    <li data-i18n="about.data-item1">Nom d'utilisateur et adresse courriel (lors de l'inscription)</li>
-                    <li data-i18n="about.data-item2">Projets créés, actions rejointes et engagements pris sur la plateforme</li>
-                    <li data-i18n="about.data-item3">Préférences conservées dans votre navigateur (session, langue, thème) — aucun témoin de navigation, voir la section 7</li>
-                    <li data-i18n="about.data-item4">Adresse postale — uniquement pour les projets dont l'action se déroule à domicile, conformément aux exigences de l'engagement</li>
-                    <li data-i18n="about.data-item5">Données de connexion : adresse IP, date et heure, moyen d'authentification utilisé (mot de passe ou lien courriel) et type d'appareil — pour la sécurité du compte et la prévention des abus. L'adresse IP ne donne qu'une localisation approximative (ville ou région), jamais une position exacte</li>
-                    <li data-i18n="about.data-item6"></li>
-                </ul>
-
-                <h3 data-i18n="about.purposes">3. Finalités de la collecte</h3>
-                <p data-i18n="about.purposes-desc">Vos renseignements personnels sont utilisés exclusivement pour :</p>
-                <ul class="about-list">
-                    <li data-i18n="about.purpose1">Permettre le fonctionnement de la plateforme (création de projets, engagements, suivi)</li>
-                    <li data-i18n="about.purpose2">Vous identifier et vous permettre d'accéder à votre tableau de bord</li>
-                    <li data-i18n="about.purpose3">Afficher votre nom d'utilisateur sur les projets auxquels vous participez</li>
-                    <li data-i18n="about.purpose4">Vous contacter par courriel pour les communications essentielles liées à vos projets</li>
-                </ul>
-
-                <h3 data-i18n="about.consent">4. Consentement</h3>
-                <p data-i18n="about.consent-desc">En créant un compte sur Wikiaction.org, vous consentez à la collecte et à l'utilisation de vos renseignements personnels tel que décrit dans cette politique. Vous pouvez retirer votre consentement à tout moment en supprimant votre compte depuis votre tableau de bord, ce qui entraînera la suppression de toutes vos données personnelles.</p>
-
-                <h3 data-i18n="about.rights">5. Vos droits</h3>
-                <p data-i18n="about.rights-desc">Conformément à la Loi 25, vous disposez des droits suivants :</p>
-                <ul class="about-list">
-                    <li data-i18n="about.right1"><strong>Droit d'accès :</strong> vous pouvez consulter tous les renseignements personnels que nous détenons à votre sujet via votre tableau de bord</li>
-                    <li data-i18n="about.right2"><strong>Droit de rectification :</strong> vous pouvez modifier vos informations directement depuis votre compte</li>
-                    <li data-i18n="about.right3"><strong>Droit au retrait du consentement :</strong> vous pouvez supprimer votre compte et toutes vos données à tout moment</li>
-                    <li data-i18n="about.right4"><strong>Droit à la portabilité :</strong> sur demande, nous vous fournirons une copie de vos données dans un format structuré</li>
-                    <li data-i18n="about.right5"><strong>Droit de porter plainte :</strong> vous pouvez déposer une plainte auprès de la Commission d'accès à l'information du Québec</li>
-                    <li data-i18n="about.right6"><strong>Droit d'opposition et de limitation (RGPD) :</strong> vous pouvez vous opposer à un traitement ou en demander la limitation en écrivant à privacy@wikiaction.org</li>
-                    <li data-i18n="about.right7"><strong>Droit de saisir une autorité de contrôle (RGPD) :</strong> vous pouvez saisir l'autorité de protection des données de votre pays de résidence dans l'Union européenne</li>
-                </ul>
-
-                <h3 data-i18n="about.security">6. Mesures de sécurité</h3>
-                <p data-i18n="about.security-desc">Nous mettons en œuvre des mesures techniques et organisationnelles appropriées pour protéger vos renseignements personnels contre la perte, le vol, l'accès non autorisé, la divulgation, la copie, l'utilisation ou la modification non autorisée. Ces mesures incluent le chiffrement des données en transit (HTTPS), le hachage des mots de passe, et l'accès restreint aux données aux seuls administrateurs autorisés.</p>
-
-                <h3 data-i18n="about.cookies">7. Témoins et stockage local</h3>
-                <p data-i18n="about.cookies-desc">Wikiaction.org ne dépose aucun témoin de navigation (cookie) sur votre appareil. La session, la langue et le thème sont conservés dans le stockage local de votre navigateur — des données qui restent sur votre appareil et ne sont transmises à personne :</p>
-                <ul class="about-list">
-                    <li data-i18n="about.cookie1"><strong>Session :</strong> jeton d'authentification conservé dans le stockage local du navigateur, nécessaire pour rester connecté</li>
-                    <li data-i18n="about.cookie2"><strong>Préférences linguistiques :</strong> mémorisation de votre langue d'affichage (stockage local)</li>
-                    <li data-i18n="about.cookie3"><strong>Préférence de thème :</strong> mémorisation du mode clair/sombre (stockage local)</li>
-                </ul>
-                <p data-i18n="about.cookies-no-tracking">Nous n'utilisons aucun témoin de pistage, témoin publicitaire, ni outil d'analyse tiers. Aucune donnée n'est partagée avec des régies publicitaires ou des courtiers de données.</p>
-                <p data-i18n="about.email-tracking"></p>
-
-                <h3 data-i18n="about.retention">8. Conservation des données</h3>
-                <p data-i18n="about.retention-desc">Vos renseignements personnels sont conservés aussi longtemps que votre compte est actif. Si vous supprimez votre compte, toutes vos données personnelles sont supprimées de nos systèmes dans un délai de 30 jours. Les contributions anonymisées aux projets (engagements, commentaires) peuvent être conservées pour l'intégrité des projets collectifs. Les journaux de connexion (adresse IP et métadonnées) sont conservés pour une durée limitée, le temps nécessaire à la sécurité du service, puis supprimés.</p>
-
-                <h3 data-i18n="about.breach">9. Incident de confidentialité</h3>
-                <p data-i18n="about.breach-desc">En cas d'incident de confidentialité présentant un risque de préjudice sérieux, nous aviserons les personnes concernées et la Commission d'accès à l'information dans les meilleurs délais, conformément à la Loi 25.</p>
-
-                <h3 data-i18n="about.updates">10. Mise à jour de la politique</h3>
-                <p data-i18n="about.updates-desc">Cette politique de confidentialité peut être mise à jour périodiquement. La date de dernière modification sera indiquée ci-dessous. Nous vous informerons de tout changement important par courriel ou via un avis sur la plateforme.</p>
-                <p class="about-last-updated"><span data-i18n="about.last-updated">Dernière mise à jour :</span> 25 septembre 2026</p>
-            </div>
-
-            <div class="about-section">
-                <h2 data-i18n="about.contact-us">Contactez-nous</h2>
-                <p data-i18n="about.contact-desc">Pour toute question, suggestion ou demande relative à la protection de vos renseignements personnels :</p>
-                <p>
-                    <span data-i18n="about.contact-general">Contact :</span> <a href="mailto:contact@wikiaction.org">contact@wikiaction.org</a><br>
-                    <span data-i18n="about.contact-privacy">Confidentialité :</span> <a href="mailto:privacy@wikiaction.org">privacy@wikiaction.org</a> <span data-i18n="about.contact-privacy-role">(responsable de la protection des renseignements personnels)</span>
-                </p>
-            </div>
-        </div>
+  <div class="about-container">
+    <div class="about-hero">
+      <h1 data-i18n="about.title">À propos de Wikiaction</h1>
+      <p class="about-subtitle" data-i18n="about.subtitle">Une plateforme d'action collective fondée sur les seuils d'engagement</p>
     </div>
 
-    <!-- PUBLIC PROFILE PAGE -->
-    <div class="page" id="page-admin"></div><div class="page" id="page-admin-stack"></div><div class="page" id="page-profile">
+    <div class="about-section">
+      <h2 data-i18n="about.what">Ce qu'est Wikiaction</h2>
+      <p data-i18n="about.text-001">Wikiaction est une plateforme d'action collective. On y rejoint des projets concrets, à condition qu'assez d'autres s'engagent aussi.</p>
+      <p data-i18n="about.text-002">Le principe est simple : un projet définit des actions, chaque action a un seuil de participants. Tant que le seuil n'est pas atteint, personne ne prend de risque. Une fois atteint, le projet démarre.</p>
+      <p data-i18n="about.text-003">Wikiaction est indépendant, gratuit, sans publicité, en version bêta.</p>
+    </div>
+
+    <div class="about-section">
+      <h3 data-i18n="about.how-it-works">Comment ça marche</h3>
+      <div class="cards">
+        <div class="card">
+          <div class="icon">💡</div>
+          <h3 data-i18n="home.step1-title">1. Créez un projet</h3>
+          <p data-i18n="home.step1-desc">Définissez le problème, la solution collective, les actions et leurs seuils.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🎯</div>
+          <h3 data-i18n="home.step2-title">2. Ajoutez des actions</h3>
+          <p data-i18n="home.step2-desc">Chaque action fixe un seuil de participants, une fréquence et un calendrier.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🤝</div>
+          <h3 data-i18n="home.step3-title">3. Engagez-vous</h3>
+          <p data-i18n="home.step3-desc">Parcourez les actions et engagez-vous. Votre effort n'aura d'impact que si le seuil est atteint.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-section">
+      <h2 data-i18n="about.n-carriers">Des projets qui cherchent leur porteur</h2>
+      <p data-i18n="about.n-carriers-desc">De nombreux projets sont préparés à l'avance, avec leurs actions et leurs seuils. Si l'un d'eux vous concerne, contactez son créateur par la messagerie : il peut vous en confier la gestion complète.</p>
+    </div>
+
+    <div class="about-section">
+      <h2 data-i18n="about.n-privacy">Vie privée</h2>
+      <p data-i18n="about.n-privacy-desc">Chaque membre agit sous un pseudo. Seul un code postal est demandé, pour situer les projets. Chacun choisit s'il affiche ou non les actions signées et réalisées. Aucune donnée n'est revendue.</p>
+      <p><a href="/confidentialite" onclick="event.preventDefault();navigate('privacy')" style="color:var(--gold-dark)">→ <span data-i18n="about.privacy-link">Politique de confidentialité complète</span></a></p>
+    </div>
+
+    <div class="about-section">
+      <h2 data-i18n="about.n-model">Modèle et statut</h2>
+      <p data-i18n="about.n-model-desc">Wikiaction est gratuit, sans publicité, et ne revend aucune donnée. C'est une plateforme expérimentale, en version bêta : elle évolue avec ses utilisateurs.</p>
+    </div>
+
+    <div class="about-section">
+      <h2 data-i18n="about.n-who">Qui est derrière et contact</h2>
+      <p data-i18n="about.n-who-desc">Wikiaction est un projet indépendant, créé et porté par André Michelet-Figueroa, à Montréal.</p>
+      <p><span data-i18n="about.n-who-contact">Pour toute question :</span> <a href="mailto:contact@wikiaction.org">contact@wikiaction.org</a></p>
+      <p style="margin-top:1rem"><a href="/pourquoi-ca-marche" onclick="event.preventDefault();navigate('why-works')">→ Pourquoi ça marche ?</a></p>
+    </div>
+  </div>
+</div><div class="page" id="page-why-works">
+  <div class="about-container">
+    <div class="about-hero">
+      <h1 data-i18n="why-works.text-001">Pourquoi ça marche</h1>
+      <p class="about-subtitle" data-i18n="why-works.text-002">Ce qui distingue Wikiaction et les fondements scientifiques du mécanisme de seuil</p>
+    </div>
+
+    <div class="about-section">
+      <h2 data-i18n="why-works.text-003">Ce qui distingue Wikiaction</h2>
+
+      <h3 data-i18n="why-works.text-004">Ce n'est pas une pétition</h3>
+      <p data-i18n="why-works.text-005">On ne signe pas une opinion, on s'engage à agir. Une pétition demande une signature, Wikiaction demande un engagement concret avec une quantité, une fréquence, un lieu.</p>
+
+      <h3 data-i18n="why-works.text-006">Ce n'est pas du financement participatif</h3>
+      <p data-i18n="why-works.text-007">Le seuil peut porter sur n'importe quelle action — acheter, fabriquer, venir, traduire — pas seulement sur de l'argent. Un projet peut réunir plusieurs types de participants : des personnes qui donnent du temps, d'autres qui fournissent des ressources.</p>
+
+      <h3 data-i18n="why-works.text-008">Ce n'est pas un réseau social d'attention</h3>
+      <p data-i18n="why-works.text-009">Pas d'images, pas de fil d'actualité, pas de publicité. Le site ne contient que du texte, pour rester rapide partout, même avec une connexion faible. Rien n'est conçu pour retenir l'utilisateur : on vient pour agir, pas pour défiler.</p>
+
+      <h3 data-i18n="why-works.text-010">Participation des agents IA</h3>
+      <p data-i18n="why-works.text-011">Des agents d'intelligence artificielle peuvent aussi participer, sur les actions qui les acceptent. Ils sont toujours signalés comme agents IA et rattachés à une personne responsable.</p>
+    </div>
+
+    <div class="about-section">
+      <h2 data-i18n="why-works.text-012">Fondements scientifiques</h2>
+
+      <h3 data-i18n="why-works.text-013">Les huit principes d'Elinor Ostrom</h3>
+      <p data-i18n="why-works.text-014">Elinor Ostrom (prix Nobel d'économie 2009) a étudié des collectifs qui gèrent durablement des ressources partagées — irrigation, pêcheries, forêts. Elle a identifié huit principes de conception qui se retrouvent chez les collectifs qui durent :</p>
+
+      <table style="width:100%;border-collapse:collapse;margin:0.8rem 0">
+        <tr style="border-bottom:1px solid var(--gold-light)"><th style="text-align:left;padding:0.5rem;background:var(--gold-light);font-weight:600">Principe Ostrom</th><th style="text-align:left;padding:0.5rem;background:var(--gold-light);font-weight:600">Équivalent dans Wikiaction</th></tr>
+        <tr style="border-bottom:1px solid var(--gold-light)"><td style="padding:0.5rem;font-weight:600;color:var(--gold-dark)">1. Limites clairement définies</td><td style="padding:0.5rem">Chaque projet a une échelle (locale, régionale…), des actions et des engagés définis. Les frontières du collectif sont visibles dans la fiche projet.</td></tr>
+        <tr style="border-bottom:1px solid var(--gold-light)"><td style="padding:0.5rem;font-weight:600;color:var(--gold-dark)">2. Règles adaptées au contexte local</td><td style="padding:0.5rem">Le seuil, les actions et le calendrier sont calibrés projet par projet, par le créateur.</td></tr>
+        <tr style="border-bottom:1px solid var(--gold-light)"><td style="padding:0.5rem;font-weight:600;color:var(--gold-dark)">3. Règles décidées par ceux qui les appliquent</td><td style="padding:0.5rem">Le forum de chaque projet permet à la communauté d'ajuster les actions, les seuils et les règles.</td></tr>
+        <tr style="border-bottom:1px solid var(--gold-light)"><td style="padding:0.5rem;font-weight:600;color:var(--gold-dark)">4. Surveillance</td><td style="padding:0.5rem">Après le lancement, chaque engagement est suivi : les participants déclarent leurs réalisations, et les pairs valident.</td></tr>
+        <tr style="border-bottom:1px solid var(--gold-light)"><td style="padding:0.5rem;font-weight:600;color:var(--gold-dark)">5. Sanctions graduées</td><td style="padding:0.5rem">La cote de crédibilité (0 à 1) reflète l'historique de chaque membre. Les projets peuvent en tenir compte dans leurs seuils.</td></tr>
+        <tr style="border-bottom:1px solid var(--gold-light)"><td style="padding:0.5rem;font-weight:600;color:var(--gold-dark)">6. Résolution des conflits</td><td style="padding:0.5rem">Le forum de projet est l'espace de discussion pour résoudre les désaccords.</td></tr>
+        <tr style="border-bottom:1px solid var(--gold-light)"><td style="padding:0.5rem;font-weight:600;color:var(--gold-dark)">7. Droit de s'organiser</td><td style="padding:0.5rem">La communauté calibre ses propres règles ; la plateforme n'impose pas de modèle rigide.</td></tr>
+        <tr><td style="padding:0.5rem;font-weight:600;color:var(--gold-dark)">8. Structures imbriquées</td><td style="padding:0.5rem">Les sous-projets (projets liés) permettent de coordonner des initiatives locales dans un cadre plus large.</td></tr>
+      </table>
+
+      <p data-i18n="why-works.text-015">L'idée centrale — que les gens coopèrent s'ils savent que les autres coopéreront aussi — vient de la recherche expérimentale sur la <strong>coopération conditionnelle</strong>, synthétisée par Ostrom à partir de nombreuses expériences en laboratoire et sur le terrain.</p>
+
+      <h3 data-i18n="why-works.text-016">Le mécanisme de seuil</h3>
+      <p data-i18n="why-works.text-017">Le seuil d'engagement ne vient pas d'Ostrom. Il s'appuie sur plusieurs modèles :</p>
+
+      <p><strong>Les modèles de seuil de Granovetter (1978) et Schelling.</strong> Mark Granovetter a montré qu'un comportement collectif (participer à une émeute, adopter une innovation) dépend du nombre de personnes prêtes à se joindre. Chaque individu a un seuil : il rejoint le mouvement si au moins N personnes l'ont déjà rejoint. Un petit changement dans la distribution des seuils peut faire la différence entre l'échec et le succès. Thomas Schelling a appliqué des modèles similaires à la ségrégation résidentielle. Wikiaction rend ce seuil explicite et contractuel : au lieu de deviner, on voit le nombre exact d'engagements manquants.</p>
+
+      <p><strong>Les contrats d'assurance.</strong> L'engagement est conditionnel : il ne prend effet que si le seuil est atteint. C'est le même principe qu'une assurance collective ou une souscription avec condition suspensive. Personne ne paie (ou n'agit) tant que le groupe n'est pas constitué. Cela résout le problème classique de l'action collective : « pourquoi agir si je ne sais pas si les autres suivront ? »</p>
+
+      <p><strong>Le problème de l'action collective (Olson, 1965).</strong> Mancur Olson a montré qu'un groupe d'individus rationnels ne produit pas spontanément un bien collectif — chacun a intérêt à laisser faire les autres (le passager clandestin). Le seuil transforme ce calcul : si le bien collectif ne se produit qu'au-dessus d'un seuil, s'engager devient un choix rationnel, car l'engagement individuel est sans risque tant que le seuil n'est pas atteint.</p>
+
+      <h3 data-i18n="why-works.text-018">Références</h3>
+      <ul style="margin:0.5rem 0">
+        <li data-i18n="why-works.text-019">Ostrom, E. (1990). <em>Governing the Commons: The Evolution of Institutions for Collective Action.</em> Cambridge University Press.</li>
+        <li data-i18n="why-works.text-020">Ostrom, E. (2009). « A General Framework for Analyzing Sustainability of Social-Ecological Systems. » <em>Science</em>, 325(5939), 419-422.</li>
+        <li data-i18n="why-works.text-021">Granovetter, M. (1978). « Threshold Models of Collective Behavior. » <em>American Journal of Sociology</em>, 83(6), 1420-1443.</li>
+        <li data-i18n="why-works.text-022">Schelling, T. (1971). « Dynamic Models of Segregation. » <em>Journal of Mathematical Sociology</em>, 1(2), 143-186.</li>
+        <li data-i18n="why-works.text-023">Olson, M. (1965). <em>The Logic of Collective Action: Public Goods and the Theory of Groups.</em> Harvard University Press.</li>
+        <li data-i18n="why-works.text-024">La recherche expérimentale sur la coopération conditionnelle est notamment synthétisée dans Ostrom (2009) et dans les expériences de laboratoire réunies par le Workshop in Political Theory and Policy Analysis (Université d'Indiana).</li>
+      </ul>
+    </div>
+  </div>
+</div><div class="page" id="page-privacy">
+  <div class="about-container">
+    <div class="about-hero">
+      <h1 data-i18n="privacy.text-001">Politique de confidentialité</h1>
+      <p class="about-subtitle" style="font-size:0.85rem;color:var(--gray)" data-i18n="privacy.text-002">Conformément à la Loi 25 du Québec (Loi modernisant des dispositions législatives en matière de protection des renseignements personnels)</p>
+    </div>
+
+    <div class="about-section">
+      <h3 data-i18n="privacy.text-003">1. Responsable de la protection des renseignements personnels</h3>
+      <p data-i18n="privacy.text-004">Wikiaction.org est exploité par son créateur, qui est le responsable de la protection des renseignements personnels. Pour toute question :</p>
+      <p class="about-contact-block">Courriel : <a href="mailto:privacy@wikiaction.org">privacy@wikiaction.org</a></p>
+    </div>
+
+    <div class="about-section">
+      <h3 data-i18n="privacy.text-005">2. Renseignements personnels collectés</h3>
+      <p data-i18n="privacy.text-006">Nous collectons uniquement les renseignements nécessaires au fonctionnement de la plateforme :</p>
+      <ul class="about-list">
+        <li data-i18n="privacy.text-007">Nom d'utilisateur et adresse courriel (lors de l'inscription)</li>
+        <li data-i18n="privacy.text-008">Projets créés, actions rejointes et engagements pris sur la plateforme</li>
+        <li data-i18n="privacy.text-009">Préférences conservées dans votre navigateur (session, langue, thème) — aucun témoin de navigation, voir la section 7</li>
+        <li data-i18n="privacy.text-010">Adresse postale — uniquement pour les projets dont l'action se déroule à domicile, conformément aux exigences de l'engagement</li>
+        <li data-i18n="privacy.text-011">Données de connexion : adresse IP, date et heure, moyen d'authentification utilisé (mot de passe ou lien courriel) et type d'appareil — pour la sécurité du compte et la prévention des abus. L'adresse IP ne donne qu'une localisation approximative (ville ou région), jamais une position exacte</li>
+        <li data-i18n="privacy.text-012">Courriels : nos messages sont acheminés par notre prestataire d'envoi (Brevo), sans que celui-ci puisse consulter leur contenu ni les utiliser à d'autres fins. L'adresse courriel n'est jamais partagée avec d'autres utilisateurs.</li>
+      </ul>
+    </div>
+
+    <div class="about-section">
+      <h3 data-i18n="privacy.text-013">3. Finalités de la collecte</h3>
+      <p data-i18n="privacy.text-014">Vos renseignements personnels sont utilisés exclusivement pour :</p>
+      <ul class="about-list">
+        <li data-i18n="privacy.text-015">Permettre le fonctionnement de la plateforme (création de projets, engagements, suivi)</li>
+        <li data-i18n="privacy.text-016">Vous identifier et vous permettre d'accéder à votre tableau de bord</li>
+        <li data-i18n="privacy.text-017">Afficher votre nom d'utilisateur sur les projets auxquels vous participez</li>
+        <li data-i18n="privacy.text-018">Vous contacter par courriel pour les communications essentielles liées à vos projets</li>
+      </ul>
+    </div>
+
+    <div class="about-section">
+      <h3 data-i18n="privacy.text-019">4. Consentement</h3>
+      <p data-i18n="privacy.text-020">En créant un compte sur Wikiaction.org, vous consentez à la collecte et à l'utilisation de vos renseignements personnels tel que décrit dans cette politique. Vous pouvez retirer votre consentement à tout moment en supprimant votre compte depuis votre tableau de bord, ce qui entraînera la suppression de toutes vos données personnelles.</p>
+    </div>
+
+    <div class="about-section">
+      <h3 data-i18n="privacy.text-021">5. Vos droits</h3>
+      <p data-i18n="privacy.text-022">Conformément à la Loi 25, vous disposez des droits suivants :</p>
+      <ul class="about-list">
+        <li><strong>Droit d'accès :</strong> vous pouvez consulter tous les renseignements personnels que nous détenons à votre sujet via votre tableau de bord</li>
+        <li><strong>Droit de rectification :</strong> vous pouvez modifier vos informations directement depuis votre compte</li>
+        <li><strong>Droit au retrait du consentement :</strong> vous pouvez supprimer votre compte et toutes vos données à tout moment</li>
+        <li><strong>Droit à la portabilité :</strong> sur demande, nous vous fournirons une copie de vos données dans un format structuré</li>
+        <li><strong>Droit de porter plainte :</strong> vous pouvez déposer une plainte auprès de la Commission d'accès à l'information du Québec</li>
+        <li><strong>Droit d'opposition et de limitation (RGPD) :</strong> vous pouvez vous opposer à un traitement ou en demander la limitation en écrivant à privacy@wikiaction.org</li>
+        <li><strong>Droit de saisir une autorité de contrôle (RGPD) :</strong> vous pouvez saisir l'autorité de protection des données de votre pays de résidence dans l'Union européenne</li>
+      </ul>
+    </div>
+
+    <div class="about-section">
+      <h3 data-i18n="privacy.text-023">6. Mesures de sécurité</h3>
+      <p data-i18n="privacy.text-024">Nous mettons en œuvre des mesures techniques et organisationnelles appropriées pour protéger vos renseignements personnels contre la perte, le vol, l'accès non autorisé, la divulgation, la copie, l'utilisation ou la modification non autorisée. Ces mesures incluent le chiffrement des données en transit (HTTPS), le hachage des mots de passe, et l'accès restreint aux données aux seuls administrateurs autorisés.</p>
+    </div>
+
+    <div class="about-section">
+      <h3 data-i18n="privacy.text-025">7. Témoins et stockage local</h3>
+      <p data-i18n="privacy.text-026">Wikiaction.org ne dépose aucun témoin de navigation (cookie) sur votre appareil. La session, la langue et le thème sont conservés dans le stockage local de votre navigateur — des données qui restent sur votre appareil et ne sont transmises à personne :</p>
+      <ul class="about-list">
+        <li><strong>Session :</strong> jeton d'authentification conservé dans le stockage local du navigateur, nécessaire pour rester connecté</li>
+        <li><strong>Préférences linguistiques :</strong> mémorisation de votre langue d'affichage (stockage local)</li>
+        <li><strong>Préférence de thème :</strong> mémorisation du mode clair/sombre (stockage local)</li>
+      </ul>
+      <p data-i18n="privacy.text-027">Nous n'utilisons aucun témoin de pistage, témoin publicitaire, ni outil d'analyse tiers. Aucune donnée n'est partagée avec des régies publicitaires ou des courtiers de données.</p>
+    </div>
+
+    <div class="about-section">
+      <h3 data-i18n="privacy.text-028">8. Conservation des données</h3>
+      <p data-i18n="privacy.text-029">Vos renseignements personnels sont conservés aussi longtemps que votre compte est actif. Si vous supprimez votre compte, toutes vos données personnelles sont supprimées de nos systèmes dans un délai de 30 jours. Les contributions anonymisées aux projets (engagements, commentaires) peuvent être conservées pour l'intégrité des projets collectifs. Les journaux de connexion (adresse IP et métadonnées) sont conservés pour une durée limitée, le temps nécessaire à la sécurité du service, puis supprimés.</p>
+    </div>
+
+    <div class="about-section">
+      <h3 data-i18n="privacy.text-030">9. Incident de confidentialité</h3>
+      <p data-i18n="privacy.text-031">En cas d'incident de confidentialité présentant un risque de préjudice sérieux, nous aviserons les personnes concernées et la Commission d'accès à l'information dans les meilleurs délais, conformément à la Loi 25.</p>
+    </div>
+
+    <div class="about-section">
+      <h3 data-i18n="privacy.text-032">10. Mise à jour de la politique</h3>
+      <p data-i18n="privacy.text-033">Cette politique de confidentialité peut être mise à jour périodiquement. La date de dernière modification sera indiquée ci-dessous. Nous vous informerons de tout changement important par courriel ou via un avis sur la plateforme.</p>
+      <p data-i18n="privacy.text-034">Dernière mise à jour : 25 septembre 2026</p>
+    </div>
+  </div>
+</div><div class="page" id="page-admin"></div><div class="page" id="page-admin-stack"></div><div class="page" id="page-profile">
         <div class="section" style="max-width:1000px;margin:1.5rem auto;padding:0 1rem">
             <div class="dashboard-tabs" id="profile-tabs-bar">
                 <button class="dashboard-tab-btn" href="/account" onclick="event.preventDefault();navigate('account');switchDashTab('calendar')" id="profile-tab-calendar" data-i18n="dashboard.tab-calendar"><span class="tab-icon">📅</span> Calendrier</button>
@@ -3285,7 +3372,7 @@ body.dark-theme .metro-tag-pill { background:#5a4a20; }
 
             <h3 style="margin-top:2rem">3. Responsabilit&eacute; des utilisateurs</h3>
             <p>Chaque utilisateur est <strong>seul responsable</strong> des contenus qu'il publie :</p>
-            <ul><li>Projets (titre, description, actions, images)</li><li>Commentaires et ressources dans les forums</li><li>Messages via la messagerie</li><li>Informations de profil</li></ul>
+            <ul><li>Projets (titre, description, actions)</li><li>Commentaires et ressources dans les forums</li><li>Messages via la messagerie</li><li>Informations de profil</li></ul>
             <p>L'utilisateur garantit qu'il d&eacute;tient les droits n&eacute;cessaires sur tout contenu publi&eacute;.</p>
 
             <h3 style="margin-top:2rem">4. Acceptation de la charte</h3>
@@ -3354,7 +3441,11 @@ body.dark-theme .metro-tag-pill { background:#5a4a20; }
     <!-- FOOTER -->
     <footer>
         <p data-i18n="home.intro" style="max-width:620px;margin:0 auto 0.8rem;font-size:0.9rem;line-height:1.6;text-align:center;color:var(--gray)">Wikiaction est une plateforme expérimentale d’engagement collectif. Au lieu de vous demander d’agir tout de suite, nous vous proposons de conditionner votre engagement à l’efficacité d’un projet collectif. Les engagements prennent effet lorsque suffisamment de personnes sont mobilisées.</p>
-        <p style="margin-bottom:0.5rem"><a href="/conditions" onclick="event.preventDefault();navigate('conditions')">Conditions d'utilisation &amp; Charte</a></p>
+        <p style="margin-bottom:0.5rem">
+          <a href="/conditions" onclick="event.preventDefault();navigate('conditions')">Conditions d'utilisation &amp; Charte</a>
+          &nbsp;·&nbsp;
+          <a href="/confidentialite" onclick="event.preventDefault();navigate('privacy')">Politique de confidentialité</a>
+        </p>
         <p><a href="mailto:contact@wikiaction.org">contact@wikiaction.org</a></p>
     </footer>
 
@@ -3426,7 +3517,7 @@ document.addEventListener('click', function(e) {
         // Les langues autres que la langue par defaut ne sont PLUS dans le fichier
         // servi : elles sont chargees au besoin. Mesure : 25% du poids transfere
         // en moins. Le francais reste embarque car c'est le repli de `t()`.
-        const DICT_URLS = {"ar": "/i18n/ar.b699b092.js", "de": "/i18n/de.e9afd4fb.js", "en": "/i18n/en.82d72d95.js", "es": "/i18n/es.18f2dfa0.js", "hi": "/i18n/hi.c2fbd2cf.js", "it": "/i18n/it.12b7e661.js", "ru": "/i18n/ru.5b72a1fa.js", "zh": "/i18n/zh.cbd8fa60.js"};
+        const DICT_URLS = {"ar": "/i18n/ar.e1d2a935.js", "de": "/i18n/de.257dbb02.js", "en": "/i18n/en.f1a26cc8.js", "es": "/i18n/es.2d7a76f8.js", "hi": "/i18n/hi.959a133d.js", "it": "/i18n/it.169b5b3d.js", "ru": "/i18n/ru.b152c140.js", "zh": "/i18n/zh.539f2a21.js"};
         const DICTS_EN_ECHEC = {};
         window.__DICT_URLS = DICT_URLS;
 
@@ -3769,7 +3860,7 @@ document.addEventListener('click', function(e) {
                 'dashboard.delegate-removed': 'Délégation retirée.',
                 'dashboard.delegate-not-found': 'Aucun compte avec cette adresse.',
                 'dashboard.my-engagements': 'Mes engagements',
-                'dashboard.credibility': 'Crédibilité', 'dashboard.my-profile': 'Mon profil', 'dashboard.my-account': 'Mon compte', 'settings.title': 'Mon compte', 'settings.personal-info': 'Informations personnelles', 'settings.username': 'Pseudo', 'settings.email': 'Email', 'settings.postal-code': 'Code postal', 'settings.save-profile': 'Enregistrer', 'settings.change-password': 'Changer le mot de passe', 'settings.current-password': 'Mot de passe actuel', 'settings.new-password': 'Nouveau mot de passe', 'settings.confirm-password': 'Confirmer', 'settings.save-password': 'Changer', 'settings.passwords-no-match': 'Les mots de passe ne correspondent pas', 'settings.profile-updated': 'Profil mis à jour', 'settings.password-changed': 'Mot de passe changé', 'settings.network-error': 'Erreur réseau', 'settings.error': 'Erreur',  'dashboard.tab-calendar': 'Calendrier', 'dashboard.tab-projects': 'Mes projets', 'dashboard.tab-actions': 'Mes actions', 'profile.member-since': 'Membre depuis', 'profile.projects-created': 'Projets créés', 'profile.actions-signed': 'Actions signées', 'profile.actions-realized': 'Actions réalisées', 'profile.send-message': 'Envoyer un message', 'profile.no-projects': 'Aucun projet créé', 'profile.no-engagements': 'Aucun engagement', 'profile.not-found': 'Profil introuvable', 'profile.realized': 'Réalisé', 'profile.skills': 'Compétences', 'profile.testimonials': 'Témoignages', 'profile.no-testimonials': 'Aucun témoignage pour le moment.', 'profile.leave-testimonial': 'Laisser un témoignage', 'profile.feedback-skill': 'Compétence', 'profile.feedback-rating': 'Note', 'profile.feedback-comment': 'Commentaire', 'profile.feedback-placeholder': 'Partagez votre expérience...', 'profile.feedback-submit': 'Envoyer', 'profile.feedback-success': 'Témoignage envoyé !', 'settings.my-skills': 'Mes compétences', 'settings.skills-hint': 'Sélectionnez vos compétences. Elles apparaîtront sur votre profil public.', 'settings.save-skills': 'Enregistrer les compétences', 'settings.skills-saved': 'Compétences enregistrées !', 'profile.make-private': 'Rendre privé', 'profile.make-public': 'Rendre public', 'profile.now-private': 'Action masquée du profil public', 'profile.now-public': 'Action visible sur le profil public', 'profile.no-skills': 'Aucune comp\u00e9tence d\u00e9clar\u00e9e.',
+                'dashboard.credibility': 'Crédibilité', 'dashboard.my-profile': 'Mon profil', 'dashboard.my-account': 'Mon compte', 'settings.title': 'Mon compte', 'settings.personal-info': 'Informations personnelles', 'settings.username': 'Pseudo', 'settings.email': 'Email', 'settings.postal-code': 'Code postal', 'settings.save-profile': 'Enregistrer', 'settings.change-password': 'Changer le mot de passe', 'settings.current-password': 'Mot de passe actuel', 'settings.new-password': 'Nouveau mot de passe', 'settings.confirm-password': 'Confirmer', 'settings.save-password': 'Changer', 'settings.passwords-no-match': 'Les mots de passe ne correspondent pas', 'settings.profile-updated': 'Profil mis à jour', 'settings.password-changed': 'Mot de passe changé', 'settings.network-error': 'Erreur réseau', 'settings.error': 'Erreur',  'dashboard.tab-dashboard': 'Accueil', 'dashboard.tab-calendar': 'Calendrier', 'dashboard.tab-projects': 'Mes projets', 'dashboard.tab-actions': 'Mes actions', 'profile.member-since': 'Membre depuis', 'profile.projects-created': 'Projets créés', 'profile.actions-signed': 'Actions signées', 'profile.actions-realized': 'Actions réalisées', 'profile.send-message': 'Envoyer un message', 'profile.no-projects': 'Aucun projet créé', 'profile.no-engagements': 'Aucun engagement', 'profile.not-found': 'Profil introuvable', 'profile.realized': 'Réalisé', 'profile.skills': 'Compétences', 'profile.testimonials': 'Témoignages', 'profile.no-testimonials': 'Aucun témoignage pour le moment.', 'profile.leave-testimonial': 'Laisser un témoignage', 'profile.feedback-skill': 'Compétence', 'profile.feedback-rating': 'Note', 'profile.feedback-comment': 'Commentaire', 'profile.feedback-placeholder': 'Partagez votre expérience...', 'profile.feedback-submit': 'Envoyer', 'profile.feedback-success': 'Témoignage envoyé !', 'settings.my-skills': 'Mes compétences', 'settings.skills-hint': 'Sélectionnez vos compétences. Elles apparaîtront sur votre profil public.', 'settings.save-skills': 'Enregistrer les compétences', 'settings.skills-saved': 'Compétences enregistrées !', 'profile.make-private': 'Rendre privé', 'profile.make-public': 'Rendre public', 'profile.now-private': 'Action masquée du profil public', 'profile.now-public': 'Action visible sur le profil public', 'profile.no-skills': 'Aucune comp\u00e9tence d\u00e9clar\u00e9e.',
                 'dashboard.unengage': 'Se désengager',
                 'dashboard.no-projects': "Aucun projet cree pour l\'instant.",
                 'dashboard.no-engagements': "Aucun engagement pour l\'instant.",
@@ -3921,6 +4012,82 @@ document.addEventListener('click', function(e) {
                 'project.search-project': 'Rechercher un projet',
                 'project.confirm-link': 'Confirmer la liaison',
                 'project.create-subproject': 'Créer un sous-projet',
+
+                'about.what': 'Ce qu\'est Wikiaction',
+                'about.text-001': 'Wikiaction est une plateforme d\'action collective. On y rejoint des projets concrets, à condition qu\'assez d\'autres s\'engagent aussi.',
+                'about.text-002': 'Le principe est simple : un projet définit des actions, chaque action a un seuil de participants. Tant que le seuil n\'est pas atteint, personne ne prend de risque. Une fois atteint, le projet démarre.',
+                'about.text-003': 'Wikiaction est indépendant, gratuit, sans publicité, en version bêta.',
+                'about.privacy-link': 'Politique de confidentialité complète',
+                'why-works.text-001': 'Pourquoi ça marche',
+                'why-works.text-002': 'Ce qui distingue Wikiaction et les fondements scientifiques du mécanisme de seuil',
+                'why-works.text-003': 'Ce qui distingue Wikiaction',
+                'why-works.text-004': 'Ce n\'est pas une pétition',
+                'why-works.text-005': 'On ne signe pas une opinion, on s\'engage à agir. Une pétition demande une signature, Wikiaction demande un engagement concret avec une quantité, une fréquence, un lieu.',
+                'why-works.text-006': 'Ce n\'est pas du financement participatif',
+                'why-works.text-007': 'Le seuil peut porter sur n\'importe quelle action — acheter, fabriquer, venir, traduire — pas seulement sur de l\'argent. Un projet peut réunir plusieurs types de participants : des personnes qui donnent du temps, d\'autres qui fournissent des ressources.',
+                'why-works.text-008': 'Ce n\'est pas un réseau social d\'attention',
+                'why-works.text-009': 'Pas d\'images, pas de fil d\'actualité, pas de publicité. Le site ne contient que du texte, pour rester rapide partout, même avec une connexion faible. Rien n\'est conçu pour retenir l\'utilisateur : on vient pour agir, pas pour défiler.',
+                'why-works.text-010': 'Participation des agents IA',
+                'why-works.text-011': 'Des agents d\'intelligence artificielle peuvent aussi participer, sur les actions qui les acceptent. Ils sont toujours signalés comme agents IA et rattachés à une personne responsable.',
+                'why-works.text-012': 'Fondements scientifiques',
+                'why-works.text-013': 'Les huit principes d\'Elinor Ostrom',
+                'why-works.text-014': 'Elinor Ostrom (prix Nobel d\'économie 2009) a étudié des collectifs qui gèrent durablement des ressources partagées — irrigation, pêcheries, forêts. Elle a identifié huit principes de conception qui se retrouvent chez les collectifs qui durent :',
+                'why-works.text-015': 'L\'idée centrale — que les gens coopèrent s\'ils savent que les autres coopéreront aussi — vient de la recherche expérimentale sur la coopération conditionnelle',
+                'why-works.text-016': 'Le mécanisme de seuil',
+                'why-works.text-017': 'Le seuil d\'engagement ne vient pas d\'Ostrom. Il s\'appuie sur plusieurs modèles :',
+                'why-works.text-018': 'Références',
+                'why-works.text-019': 'Ostrom, E. (1990). Governing the Commons: The Evolution of Institutions for Collective Action.',
+                'why-works.text-020': 'Ostrom, E. (2009). « A General Framework for Analyzing Sustainability of Social-Ecological Systems. » Science',
+                'why-works.text-021': 'Granovetter, M. (1978). « Threshold Models of Collective Behavior. » American Journal of Sociology',
+                'why-works.text-022': 'Schelling, T. (1971). « Dynamic Models of Segregation. » Journal of Mathematical Sociology',
+                'why-works.text-023': 'Olson, M. (1965). The Logic of Collective Action: Public Goods and the Theory of Groups.',
+                'why-works.text-024': 'La recherche expérimentale sur la coopération conditionnelle est notamment synthétisée dans Ostrom (2009) et dans les expériences de laboratoire réunies par le Workshop in Political Theory and Policy Analysis (Université d\'Indiana).',
+                'privacy.text-001': 'Politique de confidentialité',
+                'privacy.text-002': 'Conformément à la Loi 25 du Québec (Loi modernisant des dispositions législatives en matière de protection des renseignements personnels)',
+                'privacy.text-003': '1. Responsable de la protection des renseignements personnels',
+                'privacy.text-004': 'Wikiaction.org est exploité par son créateur, qui est le responsable de la protection des renseignements personnels. Pour toute question :',
+                'privacy.text-005': '2. Renseignements personnels collectés',
+                'privacy.text-006': 'Nous collectons uniquement les renseignements nécessaires au fonctionnement de la plateforme :',
+                'privacy.text-007': 'Nom d\'utilisateur et adresse courriel (lors de l\'inscription)',
+                'privacy.text-008': 'Projets créés, actions rejointes et engagements pris sur la plateforme',
+                'privacy.text-009': 'Préférences conservées dans votre navigateur (session, langue, thème) — aucun témoin de navigation, voir la section 7',
+                'privacy.text-010': 'Adresse postale — uniquement pour les projets dont l\'action se déroule à domicile, conformément aux exigences de l\'engagement',
+                'privacy.text-011': 'Données de connexion : adresse IP, date et heure, moyen d\'authentification utilisé (mot de passe ou lien courriel) et type d\'appareil — pour la sécurité du compte et la prévention des abus. L\'adresse IP ne donne qu\'une localisation approximative (ville ou région), jamais une position exacte',
+                'privacy.text-012': 'Courriels : nos messages sont acheminés par notre prestataire d\'envoi (Brevo), sans que celui-ci puisse consulter leur contenu ni les utiliser à d\'autres fins. L\'adresse courriel n\'est jamais partagée avec d\'autres utilisateurs.',
+                'privacy.text-013': '3. Finalités de la collecte',
+                'privacy.text-014': 'Vos renseignements personnels sont utilisés exclusivement pour :',
+                'privacy.text-015': 'Permettre le fonctionnement de la plateforme (création de projets, engagements, suivi)',
+                'privacy.text-016': 'Vous identifier et vous permettre d\'accéder à votre tableau de bord',
+                'privacy.text-017': 'Afficher votre nom d\'utilisateur sur les projets auxquels vous participez',
+                'privacy.text-018': 'Vous contacter par courriel pour les communications essentielles liées à vos projets',
+                'privacy.text-019': '4. Consentement',
+                'privacy.text-020': 'En créant un compte sur Wikiaction.org, vous consentez à la collecte et à l\'utilisation de vos renseignements personnels tel que décrit dans cette politique. Vous pouvez retirer votre consentement à tout moment en supprimant votre compte depuis votre tableau de bord, ce qui entraînera la suppression de toutes vos données personnelles.',
+                'privacy.text-021': '5. Vos droits',
+                'privacy.text-022': 'Conformément à la Loi 25, vous disposez des droits suivants :',
+                'privacy.text-023': '6. Mesures de sécurité',
+                'privacy.text-024': 'Nous mettons en œuvre des mesures techniques et organisationnelles appropriées pour protéger vos renseignements personnels contre la perte, le vol, l\'accès non autorisé, la divulgation, la copie, l\'utilisation ou la modification non autorisée. Ces mesures incluent le chiffrement des données en transit (HTTPS), le hachage des mots de passe, et l\'accès restreint aux données aux seuls administrateurs autorisés.',
+                'privacy.text-025': '7. Témoins et stockage local',
+                'privacy.text-026': 'Wikiaction.org ne dépose aucun témoin de navigation (cookie) sur votre appareil. La session, la langue et le thème sont conservés dans le stockage local de votre navigateur — des données qui restent sur votre appareil et ne sont transmises à personne :',
+                'privacy.text-027': 'Nous n\'utilisons aucun témoin de pistage, témoin publicitaire, ni outil d\'analyse tiers. Aucune donnée n\'est partagée avec des régies publicitaires ou des courtiers de données.',
+                'privacy.text-028': '8. Conservation des données',
+                'privacy.text-029': 'Vos renseignements personnels sont conservés aussi longtemps que votre compte est actif. Si vous supprimez votre compte, toutes vos données personnelles sont supprimées de nos systèmes dans un délai de 30 jours. Les contributions anonymisées aux projets (engagements, commentaires) peuvent être conservées pour l\'intégrité des projets collectifs. Les journaux de connexion (adresse IP et métadonnées) sont conservés pour une durée limitée, le temps nécessaire à la sécurité du service, puis supprimés.',
+                'privacy.text-030': '9. Incident de confidentialité',
+                'privacy.text-031': 'En cas d\'incident de confidentialité présentant un risque de préjudice sérieux, nous aviserons les personnes concernées et la Commission d\'accès à l\'information dans les meilleurs délais, conformément à la Loi 25.',
+                'privacy.text-032': '10. Mise à jour de la politique',
+                'privacy.text-033': 'Cette politique de confidentialité peut être mise à jour périodiquement. La date de dernière modification sera indiquée ci-dessous. Nous vous informerons de tout changement important par courriel ou via un avis sur la plateforme.',
+                'privacy.text-034': 'Dernière mise à jour : 25 septembre 2026',
+
+                'dashhome.projects': 'Projets',
+                'dashhome.in-mobilization': 'en mobilisation',
+                'dashhome.launched': 'lancé',
+                'dashhome.engagements': 'Engagements',
+                'dashhome.to-realize': 'à réaliser',
+                'dashhome.participants': 'Participants',
+                'dashhome.in-your-projects': 'dans vos projets',
+                'dashhome.launch-rate': 'Taux de projets lancés',
+                'dashhome.actions': 'action',
+                'dashhome.launched-projects': 'Projets lancés',
+                'dashhome.mobilization-projects': 'En mobilisation',
             },
         };
         // Langue : le chemin prime (URL partageable), puis le choix memorise,
@@ -4237,6 +4404,8 @@ document.addEventListener('click', function(e) {
             'stats': '/stats',
             'reseau': '/reseau',
             'conditions': '/conditions',
+            'why-works': '/pourquoi-ca-marche',
+            'privacy': '/confidentialite',
             'admin': '/admin',
             'admin-stack': '/admin/stack',
         };
@@ -4602,7 +4771,7 @@ document.addEventListener('click', function(e) {
             if (page === 'profile') { var _profileUserId = window._viewProfileUserId; if (_profileUserId) loadPublicProfile(_profileUserId); else viewMyProfile(); }
             // Update unread messages badge on any page load
             if (localStorage.getItem('wikiaction_token')) { msgUpdateUnreadBadge(); }
-            if (page === 'signup' || page === 'login' || page === 'create-project' || page === 'create-action' || page === 'engage' || page === 'conditions' || page === 'about' || page === 'projects' || page === 'account') { applyI18n(); window.scrollTo(0, 0); }
+            if (page === 'signup' || page === 'login' || page === 'create-project' || page === 'create-action' || page === 'engage' || page === 'conditions' || page === 'about' || page === 'why-works' || page === 'privacy' || page === 'projects' || page === 'account') { applyI18n(); window.scrollTo(0, 0); }
             if (page === 'create-project') { buildMetroLines(); cpRenderCurrentView(); 
                 // Show/hide parent banner
                 var banner = document.getElementById('cp-parent-banner');
@@ -4764,6 +4933,8 @@ document.addEventListener('click', function(e) {
             if (path === '/forum') return 'forum';
             if (path.startsWith('/stats/')) return 'stats';
             if (path === '/about') return 'about';
+            if (path === '/pourquoi-ca-marche') return 'why-works';
+            if (path === '/confidentialite') return 'privacy';
             if (path === '/conditions') return 'conditions';
             if (path === '/search-actions') return 'search-actions';
             if (path.startsWith('/profile/')) return 'profile';
@@ -9720,8 +9891,8 @@ function openChatWithSigner(userId, username, projectName, actionsList) {
 
         async function loadAccount() {
             if (!authToken) { navigate('login'); return; }
-            // Default tab is calendar — only load that
-            loadMyCalendar();
+            // Default tab is dashboard home
+            switchDashTab('dashboard');
             // Load credibility badge
             fetch(`${API}/user/user-data`, { headers: { 'Authorization': 'Bearer ' + authToken } })
                 .then(r => r.json())
@@ -11330,20 +11501,158 @@ function saveSkills() {
     });
 }
 
+/* ----- Dashboard Home (Accueil) ----- */
+async function loadDashboard() {
+    var container = document.getElementById('dash-home-content');
+    if (!container) return;
+    container.innerHTML = '<div class="loading"><div class="spinner"></div></div>';
+    try {
+        var res = await fetch(API + '/project/readProjectsByUserId', { headers: authToken ? { Authorization: 'Bearer ' + authToken } : {} });
+        if (!res.ok) { container.innerHTML = '<p style="color:var(--gray)">Erreur de chargement</p>'; return; }
+        var data = await res.json();
+        var projects = data.projects || data || [];
+        
+        var totalProjects = projects.length;
+        var launched = projects.filter(function(p) { return p.isLaunched; }).length;
+        var mobilisation = totalProjects - launched;
+        
+        // Count engagements from projects
+        var totalEngagements = 0;
+        var todoEngagements = 0;
+        var participantSet = {};
+        projects.forEach(function(p) {
+            var acts = p.Actions || [];
+            acts.forEach(function(a) {
+                var uas = a.UserActions || [];
+                totalEngagements += uas.length;
+                uas.forEach(function(ua) {
+                    if (!ua.realized) todoEngagements++;
+                    if (ua.userId) participantSet[ua.userId] = true;
+                });
+            });
+        });
+        var totalParticipants = Object.keys(participantSet).length;
+        
+        // Build recent activity from projects with actions
+        var recentActivity = [];
+        projects.forEach(function(p) {
+            var acts = p.Actions || [];
+            acts.forEach(function(a) {
+                var uas = a.UserActions || [];
+                uas.forEach(function(ua) {
+                    if (ua.updatedAt) {
+                        recentActivity.push({ text: '\u2705 ' + escapeHtml(a.title || '') + ' mis \u00e0 jour', time: timeAgo(ua.updatedAt), project: p });
+                    }
+                });
+            });
+        });
+        recentActivity.sort(function(a,b) { return b.time.localeCompare(a.time); });
+        recentActivity = recentActivity.slice(0, 5);
+        
+        // Build project cards grouped by status
+        var launchedProjects = projects.filter(function(p) { return p.isLaunched; });
+        var mobilisationProjects = projects.filter(function(p) { return !p.isLaunched && p.isPublished !== false; });
+        var draftProjects = projects.filter(function(p) { return p.isPublished === false; });
+        
+        function pctForProject(p) {
+            var acts = p.Actions || [];
+            var signed = rawSignerCount(acts);
+            var needed = acts.reduce(function(s, a) { return s + (a.peopleNeeded || 1); }, 0);
+            return needed > 0 ? Math.min(100, Math.round(signed / needed * 100)) : 0;
+        }
+        
+        var html = '';
+        
+        // 4 metric cards
+        html += '<div class="dash-home-widgets">';
+        html += '<div class="dh-card"><div class="dh-num">' + totalProjects + '</div><div class="dh-lbl">' + (t('dashhome.projects') || 'Projets') + '</div><div class="dh-sub">' + mobilisation + ' ' + (t('dashhome.in-mobilization') || 'en mobilisation') + ' \u00b7 ' + launched + ' ' + (t('dashhome.launched') || 'lanc\u00e9' + (launched > 1 ? 's' : '')) + '</div></div>';
+        html += '<div class="dh-card"><div class="dh-num">' + totalEngagements + '</div><div class="dh-lbl">' + (t('dashhome.engagements') || 'Engagements') + '</div><div class="dh-sub">' + todoEngagements + ' ' + (t('dashhome.to-realize') || '\u00e0 r\u00e9aliser') + '</div></div>';
+        html += '<div class="dh-card"><div class="dh-num">' + totalParticipants + '</div><div class="dh-lbl">' + (t('dashhome.participants') || 'Participants') + '</div><div class="dh-sub">' + (t('dashhome.in-your-projects') || 'dans vos projets') + '</div></div>';
+        html += '<div class="dh-card"><div class="dh-num">' + (totalProjects > 0 ? Math.round(launched / totalProjects * 100) : 0) + '%</div><div class="dh-lbl">' + (t('dashhome.launch-rate') || 'Taux de projets lanc\u00e9s') + '</div><div class="dh-sub">' + launched + '/' + totalProjects + ' ' + (t('dashhome.projects') || 'projets') + '</div></div>';
+        html += '</div>';
+        
+        // Quick actions
+        html += '<div class="dh-actions">';
+        html += '<button class="btn btn-primary btn-small" onclick="navigate(\'create-project\')">+ ' + (t('home.create') || 'Nouveau projet') + '</button>';
+        html += '<button class="btn btn-outline-light btn-small" onclick="switchDashTab(\'projects\')">' + (t('dashboard.tab-projects') || 'Mes projets') + '</button>';
+        html += '<button class="btn btn-outline-light btn-small" onclick="switchDashTab(\'actions\')">' + (t('dashboard.tab-actions') || 'Mes actions') + '</button>';
+        html += '</div>';
+        
+        // Project overview by status
+        function renderProjectCard(p) {
+            var pct = pctForProject(p);
+            var statusClass = p.isLaunched ? 'dh-badge-l' : (p.isPublished === false ? 'dh-badge-d' : 'dh-badge-m');
+            var acts = p.Actions || [];
+            var totalActs = acts.length;
+            return '<div class="dh-pcard" onclick="viewProject(\'' + p.id + '\')">'
+                + '<div class="dh-pc-title">' + formatProjectTitle(getTranslatedTitle(p)) + '</div>'
+                + '<div class="dh-pc-meta"><span class="dh-badge ' + statusClass + '">' + (p.isLaunched ? '\uD83D\uDE80 ' + (t('dashhome.launched') || 'Lanc\u00e9') : (p.isPublished === false ? '\uD83D\uDCC4 ' + (t('dashboard.draft') || 'Brouillon') : '\uD83D\uDCE2 ' + (t('dashhome.in-mobilization') || 'Mobilisation'))) + '</span>'
+                + '<span>' + totalActs + ' ' + (t('dashhome.actions') || 'action' + (totalActs > 1 ? 's' : '')) + '</span></div>'
+                + '<div class="dh-pc-bar"><span class="dh-pc-fill" style="width:' + pct + '%"></span></div>'
+                + '<div class="dh-pc-pct">' + pct + '%</div>'
+                + '</div>';
+        }
+        
+        if (launchedProjects.length > 0) {
+            html += '<h3 class="dh-section">\uD83D\uDE80 ' + (t('dashhome.launched-projects') || 'Projets lanc\u00e9s') + '</h3><div class="dh-pgrid">';
+            launchedProjects.forEach(function(p) { html += renderProjectCard(p); });
+            html += '</div>';
+        }
+        if (mobilisationProjects.length > 0) {
+            html += '<h3 class="dh-section">\uD83D\uDCE2 ' + (t('dashhome.mobilization-projects') || 'En mobilisation') + '</h3><div class="dh-pgrid">';
+            mobilisationProjects.forEach(function(p) { html += renderProjectCard(p); });
+            html += '</div>';
+        }
+        if (draftProjects.length > 0) {
+            html += '<h3 class="dh-section">\uD83D\uDCC4 ' + (t('dashboard.draft') || 'Brouillons') + '</h3><div class="dh-pgrid">';
+            draftProjects.forEach(function(p) { html += renderProjectCard(p); });
+            html += '</div>';
+        }
+        if (!projects.length) {
+            html += '<p style="color:var(--gray)">' + (t('dashboard.no-projects') || 'Aucun projet cr\u00e9\u00e9 pour l\'instant.') + '</p>';
+        }
+        
+        // Recent activity
+        if (recentActivity.length > 0) {
+            html += '<h3 class="dh-section">\uD83D\uDCCD Activit\u00e9 r\u00e9cente</h3><div class="dh-feed">';
+            recentActivity.forEach(function(a) {
+                html += '<div class="dh-feed-item">' + a.text + ' <span class="dh-feed-time">' + a.time + '</span></div>';
+            });
+            html += '</div>';
+        }
+        
+        container.innerHTML = html;
+    } catch(e) {
+        container.innerHTML = '<p style="color:var(--gray)">Erreur de chargement : ' + escapeHtml(e.message) + '</p>';
+    }
+}
+
+function timeAgo(dateStr) {
+    if (!dateStr) return '';
+    var d = new Date(dateStr);
+    var now = new Date();
+    var diff = Math.floor((now - d) / 1000);
+    if (diff < 60) return 'il y a ' + diff + 's';
+    if (diff < 3600) return 'il y a ' + Math.floor(diff/60) + 'min';
+    if (diff < 86400) return 'il y a ' + Math.floor(diff/3600) + 'h';
+    return 'il y a ' + Math.floor(diff/86400) + 'j';
+}
+
 function switchDashTab(tab) {
     // Toggle active class on all tab buttons
-    var tabIds = ['calendar','projects','actions','settings','messages'];
+    var tabIds = ['dashboard','calendar','projects','actions','settings','messages'];
     tabIds.forEach(function(t) {
         var btn = document.getElementById('dash-tab-' + t);
         if (btn) btn.classList.toggle('active-tab', t === tab);
     });
     // Show/hide content panels
-    var panels = ['calendar','projects','actions','settings','messages'];
+    var panels = ['dashboard','calendar','projects','actions','settings','messages'];
     panels.forEach(function(p) {
         var el = document.getElementById('dash-content-' + p);
         if (el) el.style.display = (p === tab) ? '' : 'none';
     });
     // Lazy-load content for active tab
+    if (tab === 'dashboard') { loadDashboard(); }
     if (tab === 'calendar') { loadMyCalendar(); }
     if (tab === 'projects') { loadMyProjects(); }
     if (tab === 'actions') { loadMyEngagements(); }

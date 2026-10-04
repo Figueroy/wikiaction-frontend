@@ -444,6 +444,8 @@ document.addEventListener('click', function(e) {
             'stats': '/stats',
             'reseau': '/reseau',
             'conditions': '/conditions',
+            'why-works': '/pourquoi-ca-marche',
+            'privacy': '/confidentialite',
             'admin': '/admin',
             'admin-stack': '/admin/stack',
         };
@@ -569,7 +571,7 @@ document.addEventListener('click', function(e) {
             if (page === 'profile') { var _profileUserId = window._viewProfileUserId; if (_profileUserId) loadPublicProfile(_profileUserId); else viewMyProfile(); }
             // Update unread messages badge on any page load
             if (localStorage.getItem('wikiaction_token')) { msgUpdateUnreadBadge(); }
-            if (page === 'signup' || page === 'login' || page === 'create-project' || page === 'create-action' || page === 'engage' || page === 'conditions' || page === 'about' || page === 'projects' || page === 'account') { applyI18n(); window.scrollTo(0, 0); }
+            if (page === 'signup' || page === 'login' || page === 'create-project' || page === 'create-action' || page === 'engage' || page === 'conditions' || page === 'about' || page === 'why-works' || page === 'privacy' || page === 'projects' || page === 'account') { applyI18n(); window.scrollTo(0, 0); }
             if (page === 'create-project') { buildMetroLines(); cpRenderCurrentView(); 
                 // Show/hide parent banner
                 var banner = document.getElementById('cp-parent-banner');
@@ -731,6 +733,8 @@ document.addEventListener('click', function(e) {
             if (path === '/forum') return 'forum';
             if (path.startsWith('/stats/')) return 'stats';
             if (path === '/about') return 'about';
+            if (path === '/pourquoi-ca-marche') return 'why-works';
+            if (path === '/confidentialite') return 'privacy';
             if (path === '/conditions') return 'conditions';
             if (path === '/search-actions') return 'search-actions';
             if (path.startsWith('/profile/')) return 'profile';

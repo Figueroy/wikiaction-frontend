@@ -1901,8 +1901,8 @@ function openChatWithSigner(userId, username, projectName, actionsList) {
 
         async function loadAccount() {
             if (!authToken) { navigate('login'); return; }
-            // Default tab is calendar — only load that
-            loadMyCalendar();
+            // Default tab is dashboard home
+            switchDashTab('dashboard');
             // Load credibility badge
             fetch(`${API}/user/user-data`, { headers: { 'Authorization': 'Bearer ' + authToken } })
                 .then(r => r.json())
