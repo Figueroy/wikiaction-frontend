@@ -2579,10 +2579,10 @@ body.dark-theme .metro-tag-pill { background:#5a4a20; }
             <div class="nav-section-label">Compte</div>
             <a href="/login" onclick="event.preventDefault();navigate('login')" id="nav-login" data-i18n="nav.login">Connexion</a>
             <a href="/signup" onclick="event.preventDefault();navigate('signup')" id="nav-signup" data-i18n="nav.signup">S'inscrire</a>
-            <a href="/account" onclick="event.preventDefault();navigate('account')" id="nav-account" style="display:none" title="Tableau de bord">Tableau de bord</a>
+            <a href="/account" onclick="event.preventDefault();navigate('account')" id="nav-account" style="display:none" title="Tableau de bord" data-i18n="nav.dashboard">Tableau de bord</a>
             <button onclick="logout()" id="nav-logout" style="display:none" data-i18n="nav.logout">Déconnexion</button>
             <div class="nav-section-label">Info</div>
-            <a onclick="toggleTheme()" class="nav-theme-toggle"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg> Thème sombre</a>
+            <a onclick="toggleTheme()" class="nav-theme-toggle"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg> <span data-i18n="nav.theme-dark">Thème sombre</span></a>
             <a href="/about" onclick="event.preventDefault();navigate('about')" id="nav-about" data-i18n="nav.about">À propos</a>
             <div class="logo" onclick="navigate('home')" style="cursor:pointer"><img src="/logo-w.png" alt="wikiaction.org" style="vertical-align:middle;margin:0;display:inline-block"></div>
         </div>
@@ -3442,9 +3442,9 @@ body.dark-theme .metro-tag-pill { background:#5a4a20; }
     <footer>
         <p data-i18n="home.intro" style="max-width:620px;margin:0 auto 0.8rem;font-size:0.9rem;line-height:1.6;text-align:center;color:var(--gray)">Wikiaction est une plateforme expérimentale d’engagement collectif. Au lieu de vous demander d’agir tout de suite, nous vous proposons de conditionner votre engagement à l’efficacité d’un projet collectif. Les engagements prennent effet lorsque suffisamment de personnes sont mobilisées.</p>
         <p style="margin-bottom:0.5rem">
-          <a href="/conditions" onclick="event.preventDefault();navigate('conditions')">Conditions d'utilisation &amp; Charte</a>
+          <a href="/conditions" onclick="event.preventDefault();navigate('conditions')" data-i18n="footer.conditions">Conditions d'utilisation &amp; Charte</a>
           &nbsp;·&nbsp;
-          <a href="/confidentialite" onclick="event.preventDefault();navigate('privacy')">Politique de confidentialité</a>
+          <a href="/confidentialite" onclick="event.preventDefault();navigate('privacy')" data-i18n="footer.privacy">Politique de confidentialité</a>
         </p>
         <p><a href="mailto:contact@wikiaction.org">contact@wikiaction.org</a></p>
     </footer>
@@ -3517,7 +3517,7 @@ document.addEventListener('click', function(e) {
         // Les langues autres que la langue par defaut ne sont PLUS dans le fichier
         // servi : elles sont chargees au besoin. Mesure : 25% du poids transfere
         // en moins. Le francais reste embarque car c'est le repli de `t()`.
-        const DICT_URLS = {"ar": "/i18n/ar.e1d2a935.js", "de": "/i18n/de.257dbb02.js", "en": "/i18n/en.f1a26cc8.js", "es": "/i18n/es.2d7a76f8.js", "hi": "/i18n/hi.959a133d.js", "it": "/i18n/it.169b5b3d.js", "ru": "/i18n/ru.b152c140.js", "zh": "/i18n/zh.539f2a21.js"};
+        const DICT_URLS = {"ar": "/i18n/ar.94e57962.js", "de": "/i18n/de.7132a99d.js", "en": "/i18n/en.20ec71d8.js", "es": "/i18n/es.fbb4a66f.js", "hi": "/i18n/hi.4e140ac1.js", "it": "/i18n/it.eccf4fd7.js", "ru": "/i18n/ru.10039314.js", "zh": "/i18n/zh.dda3a5b8.js"};
         const DICTS_EN_ECHEC = {};
         window.__DICT_URLS = DICT_URLS;
 
@@ -4088,6 +4088,10 @@ document.addEventListener('click', function(e) {
                 'dashhome.actions': 'action',
                 'dashhome.launched-projects': 'Projets lancés',
                 'dashhome.mobilization-projects': 'En mobilisation',
+
+
+                'footer.conditions': 'Conditions d\'utilisation & Charte',
+                'footer.privacy': 'Politique de confidentialité',
             },
         };
         // Langue : le chemin prime (URL partageable), puis le choix memorise,

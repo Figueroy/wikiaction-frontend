@@ -120,10 +120,10 @@
             <div class="nav-section-label">Compte</div>
             <a href="/login" onclick="event.preventDefault();navigate('login')" id="nav-login" data-i18n="nav.login">Connexion</a>
             <a href="/signup" onclick="event.preventDefault();navigate('signup')" id="nav-signup" data-i18n="nav.signup">S'inscrire</a>
-            <a href="/account" onclick="event.preventDefault();navigate('account')" id="nav-account" style="display:none" title="Tableau de bord">Tableau de bord</a>
+            <a href="/account" onclick="event.preventDefault();navigate('account')" id="nav-account" style="display:none" title="Tableau de bord" data-i18n="nav.dashboard">Tableau de bord</a>
             <button onclick="logout()" id="nav-logout" style="display:none" data-i18n="nav.logout">Déconnexion</button>
             <div class="nav-section-label">Info</div>
-            <a onclick="toggleTheme()" class="nav-theme-toggle"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg> Thème sombre</a>
+            <a onclick="toggleTheme()" class="nav-theme-toggle"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg> <span data-i18n="nav.theme-dark">Thème sombre</span></a>
             <a href="/about" onclick="event.preventDefault();navigate('about')" id="nav-about" data-i18n="nav.about">À propos</a>
             <div class="logo" onclick="navigate('home')" style="cursor:pointer"><img src="/logo-w.png" alt="wikiaction.org" style="vertical-align:middle;margin:0;display:inline-block"></div>
         </div>

@@ -503,5 +503,9 @@
                 'dashhome.actions': 'action',
                 'dashhome.launched-projects': 'Projets lancés',
                 'dashhome.mobilization-projects': 'En mobilisation',
+
+
+                'footer.conditions': 'Conditions d\'utilisation & Charte',
+                'footer.privacy': 'Politique de confidentialité',
             },
         };
