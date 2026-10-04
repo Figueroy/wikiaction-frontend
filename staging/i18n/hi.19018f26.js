@@ -657,5 +657,6 @@ window.__enregistrerDictionnaire('hi', {
                 "why-works.text-023": "Olson, M. (1965). The Logic of Collective Action: Public Goods and the Theory of Groups.",
                 "why-works.text-024": "सशर्त सहयोग पर प्रायोगिक शोध का संश्लेषण विशेष रूप से Ostrom (2009) में और Workshop in Political Theory and Policy Analysis (Université d'Indiana) द्वारा एकत्रित प्रयोगशाला प्रयोगों में किया गया है।",
                 "footer.conditions": "उपयोग की शर्तें और चार्टर",
-                "footer.privacy": "गोपनीयता नीति"
+                "footer.privacy": "गोपनीयता नीति",
+                "dashhome.see-all-n": "अन्य {n} देखें"
 });

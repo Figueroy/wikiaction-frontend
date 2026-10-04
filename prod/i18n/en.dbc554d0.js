@@ -659,5 +659,6 @@ window.__enregistrerDictionnaire('en', {
                 "why-works.text-023": "Schelling, T. (1971). \"Dynamic Models of Segregation.\" Journal of Mathematical Sociology, 1(2), 143-186.",
                 "why-works.text-024": "Olson, M. (1965). The Logic of Collective Action: Public Goods and the Theory of Groups. Harvard University Press.",
                 "footer.conditions": "Terms of Use & Charter",
-                "footer.privacy": "Privacy Policy"
+                "footer.privacy": "Privacy Policy",
+                "dashhome.see-all-n": "See all {n} more"
 });

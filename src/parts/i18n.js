@@ -507,5 +507,7 @@
 
                 'footer.conditions': 'Conditions d\'utilisation & Charte',
                 'footer.privacy': 'Politique de confidentialité',
+
+                'dashhome.see-all-n': 'Voir les {n} autres',
             },
         };

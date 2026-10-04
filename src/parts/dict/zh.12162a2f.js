@@ -659,5 +659,6 @@ window.__enregistrerDictionnaire('zh', {
                 "why-works.text-023": "Olson, M. (1965). The Logic of Collective Action: Public Goods and the Theory of Groups.",
                 "why-works.text-024": "关于条件性合作的实验研究尤其汇集于 Ostrom（2009），以及由 Workshop in Political Theory and Policy Analysis（Université d'Indiana）开展的实验室实验中。",
                 "footer.conditions": "使用条款与章程",
-                "footer.privacy": "隐私政策"
+                "footer.privacy": "隐私政策",
+                "dashhome.see-all-n": "查看其余 {n} 个"
 });

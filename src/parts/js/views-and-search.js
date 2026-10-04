@@ -1612,11 +1612,34 @@ async function loadDashboard() {
         
         var html = '';
         
+        // Limite d'affichage : un compte peut posséder des centaines de projets ;
+        // rendre 130+ cartes est inutile et lent. On montre les plus récents et on
+        // renvoie vers l'onglet « Mes projets » pour la liste complète.
+        var LIMITE = 6;
+        function trierRecents(arr) {
+            return arr.slice().sort(function(a, b) {
+                return new Date(b.createdAt || 0) - new Date(a.createdAt || 0);
+            });
+        }
+        function blocProjets(titre, classe, listed) {
+            if (!listed.length) return '';
+            var shown = trierRecents(listed).slice(0, LIMITE);
+            var out = '<h3 class="dh-section">' + titre + '</h3><div class="dh-pgrid">';
+            shown.forEach(function(p) { out += renderProjectCard(p); });
+            out += '</div>';
+            if (listed.length > LIMITE) {
+                var reste = listed.length - LIMITE;
+                out += '<div style="text-align:center;margin:0.4rem 0 0.8rem"><button class="btn btn-outline-light btn-small" onclick="switchDashTab(\'projects\')">' +
+                       (t('dashhome.see-all-n') || 'Voir les {n} autres') .replace('{n}', reste) + ' →</button></div>';
+            }
+            return out;
+        }
+        
         // 4 metric cards
         html += '<div class="dash-home-widgets">';
         html += '<div class="dh-card"><div class="dh-num">' + totalProjects + '</div><div class="dh-lbl">' + (t('dashhome.projects') || 'Projets') + '</div><div class="dh-sub">' + mobilisation + ' ' + (t('dashhome.in-mobilization') || 'en mobilisation') + ' \u00b7 ' + launched + ' ' + (t('dashhome.launched') || 'lanc\u00e9' + (launched > 1 ? 's' : '')) + '</div></div>';
-        html += '<div class="dh-card"><div class="dh-num">' + totalEngagements + '</div><div class="dh-lbl">' + (t('dashhome.engagements') || 'Engagements') + '</div><div class="dh-sub">' + todoEngagements + ' ' + (t('dashhome.to-realize') || '\u00e0 r\u00e9aliser') + '</div></div>';
-        html += '<div class="dh-card"><div class="dh-num">' + totalParticipants + '</div><div class="dh-lbl">' + (t('dashhome.participants') || 'Participants') + '</div><div class="dh-sub">' + (t('dashhome.in-your-projects') || 'dans vos projets') + '</div></div>';
+        html += '<div class="dh-card"><div class="dh-num">' + totalEngagements.toLocaleString(getLocale()) + '</div><div class="dh-lbl">' + (t('dashhome.engagements') || 'Engagements') + '</div><div class="dh-sub">' + todoEngagements.toLocaleString(getLocale()) + ' ' + (t('dashhome.to-realize') || '\u00e0 r\u00e9aliser') + '</div></div>';
+        html += '<div class="dh-card"><div class="dh-num">' + totalParticipants.toLocaleString(getLocale()) + '</div><div class="dh-lbl">' + (t('dashhome.participants') || 'Participants') + '</div><div class="dh-sub">' + (t('dashhome.in-your-projects') || 'dans vos projets') + '</div></div>';
         html += '<div class="dh-card"><div class="dh-num">' + (totalProjects > 0 ? Math.round(launched / totalProjects * 100) : 0) + '%</div><div class="dh-lbl">' + (t('dashhome.launch-rate') || 'Taux de projets lanc\u00e9s') + '</div><div class="dh-sub">' + launched + '/' + totalProjects + ' ' + (t('dashhome.projects') || 'projets') + '</div></div>';
         html += '</div>';
         
@@ -1642,21 +1665,9 @@ async function loadDashboard() {
                 + '</div>';
         }
         
-        if (launchedProjects.length > 0) {
-            html += '<h3 class="dh-section">\uD83D\uDE80 ' + (t('dashhome.launched-projects') || 'Projets lanc\u00e9s') + '</h3><div class="dh-pgrid">';
-            launchedProjects.forEach(function(p) { html += renderProjectCard(p); });
-            html += '</div>';
-        }
-        if (mobilisationProjects.length > 0) {
-            html += '<h3 class="dh-section">\uD83D\uDCE2 ' + (t('dashhome.mobilization-projects') || 'En mobilisation') + '</h3><div class="dh-pgrid">';
-            mobilisationProjects.forEach(function(p) { html += renderProjectCard(p); });
-            html += '</div>';
-        }
-        if (draftProjects.length > 0) {
-            html += '<h3 class="dh-section">\uD83D\uDCC4 ' + (t('dashboard.draft') || 'Brouillons') + '</h3><div class="dh-pgrid">';
-            draftProjects.forEach(function(p) { html += renderProjectCard(p); });
-            html += '</div>';
-        }
+        html += blocProjets('\uD83D\uDE80 ' + (t('dashhome.launched-projects') || 'Projets lanc\u00e9s'), 'l', launchedProjects);
+        html += blocProjets('\uD83D\uDCE2 ' + (t('dashhome.mobilization-projects') || 'En mobilisation'), 'm', mobilisationProjects);
+        html += blocProjets('\uD83D\uDCC4 ' + (t('dashboard.draft') || 'Brouillons'), 'd', draftProjects);
         if (!projects.length) {
             html += '<p style="color:var(--gray)">' + (t('dashboard.no-projects') || 'Aucun projet cr\u00e9\u00e9 pour l\'instant.') + '</p>';
         }

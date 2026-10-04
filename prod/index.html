@@ -3517,7 +3517,7 @@ document.addEventListener('click', function(e) {
         // Les langues autres que la langue par defaut ne sont PLUS dans le fichier
         // servi : elles sont chargees au besoin. Mesure : 25% du poids transfere
         // en moins. Le francais reste embarque car c'est le repli de `t()`.
-        const DICT_URLS = {"ar": "/i18n/ar.94e57962.js", "de": "/i18n/de.7132a99d.js", "en": "/i18n/en.20ec71d8.js", "es": "/i18n/es.fbb4a66f.js", "hi": "/i18n/hi.4e140ac1.js", "it": "/i18n/it.eccf4fd7.js", "ru": "/i18n/ru.10039314.js", "zh": "/i18n/zh.dda3a5b8.js"};
+        const DICT_URLS = {"ar": "/i18n/ar.8299117f.js", "de": "/i18n/de.c0349d29.js", "en": "/i18n/en.dbc554d0.js", "es": "/i18n/es.dfd397c3.js", "hi": "/i18n/hi.19018f26.js", "it": "/i18n/it.4d0b6b53.js", "ru": "/i18n/ru.322fcc10.js", "zh": "/i18n/zh.12162a2f.js"};
         const DICTS_EN_ECHEC = {};
         window.__DICT_URLS = DICT_URLS;
 
@@ -4092,6 +4092,8 @@ document.addEventListener('click', function(e) {
 
                 'footer.conditions': 'Conditions d\'utilisation & Charte',
                 'footer.privacy': 'Politique de confidentialité',
+
+                'dashhome.see-all-n': 'Voir les {n} autres',
             },
         };
         // Langue : le chemin prime (URL partageable), puis le choix memorise,
@@ -11567,11 +11569,34 @@ async function loadDashboard() {
         
         var html = '';
         
+        // Limite d'affichage : un compte peut posséder des centaines de projets ;
+        // rendre 130+ cartes est inutile et lent. On montre les plus récents et on
+        // renvoie vers l'onglet « Mes projets » pour la liste complète.
+        var LIMITE = 6;
+        function trierRecents(arr) {
+            return arr.slice().sort(function(a, b) {
+                return new Date(b.createdAt || 0) - new Date(a.createdAt || 0);
+            });
+        }
+        function blocProjets(titre, classe, listed) {
+            if (!listed.length) return '';
+            var shown = trierRecents(listed).slice(0, LIMITE);
+            var out = '<h3 class="dh-section">' + titre + '</h3><div class="dh-pgrid">';
+            shown.forEach(function(p) { out += renderProjectCard(p); });
+            out += '</div>';
+            if (listed.length > LIMITE) {
+                var reste = listed.length - LIMITE;
+                out += '<div style="text-align:center;margin:0.4rem 0 0.8rem"><button class="btn btn-outline-light btn-small" onclick="switchDashTab(\'projects\')">' +
+                       (t('dashhome.see-all-n') || 'Voir les {n} autres') .replace('{n}', reste) + ' →</button></div>';
+            }
+            return out;
+        }
+        
         // 4 metric cards
         html += '<div class="dash-home-widgets">';
         html += '<div class="dh-card"><div class="dh-num">' + totalProjects + '</div><div class="dh-lbl">' + (t('dashhome.projects') || 'Projets') + '</div><div class="dh-sub">' + mobilisation + ' ' + (t('dashhome.in-mobilization') || 'en mobilisation') + ' \u00b7 ' + launched + ' ' + (t('dashhome.launched') || 'lanc\u00e9' + (launched > 1 ? 's' : '')) + '</div></div>';
-        html += '<div class="dh-card"><div class="dh-num">' + totalEngagements + '</div><div class="dh-lbl">' + (t('dashhome.engagements') || 'Engagements') + '</div><div class="dh-sub">' + todoEngagements + ' ' + (t('dashhome.to-realize') || '\u00e0 r\u00e9aliser') + '</div></div>';
-        html += '<div class="dh-card"><div class="dh-num">' + totalParticipants + '</div><div class="dh-lbl">' + (t('dashhome.participants') || 'Participants') + '</div><div class="dh-sub">' + (t('dashhome.in-your-projects') || 'dans vos projets') + '</div></div>';
+        html += '<div class="dh-card"><div class="dh-num">' + totalEngagements.toLocaleString(getLocale()) + '</div><div class="dh-lbl">' + (t('dashhome.engagements') || 'Engagements') + '</div><div class="dh-sub">' + todoEngagements.toLocaleString(getLocale()) + ' ' + (t('dashhome.to-realize') || '\u00e0 r\u00e9aliser') + '</div></div>';
+        html += '<div class="dh-card"><div class="dh-num">' + totalParticipants.toLocaleString(getLocale()) + '</div><div class="dh-lbl">' + (t('dashhome.participants') || 'Participants') + '</div><div class="dh-sub">' + (t('dashhome.in-your-projects') || 'dans vos projets') + '</div></div>';
         html += '<div class="dh-card"><div class="dh-num">' + (totalProjects > 0 ? Math.round(launched / totalProjects * 100) : 0) + '%</div><div class="dh-lbl">' + (t('dashhome.launch-rate') || 'Taux de projets lanc\u00e9s') + '</div><div class="dh-sub">' + launched + '/' + totalProjects + ' ' + (t('dashhome.projects') || 'projets') + '</div></div>';
         html += '</div>';
         
@@ -11597,21 +11622,9 @@ async function loadDashboard() {
                 + '</div>';
         }
         
-        if (launchedProjects.length > 0) {
-            html += '<h3 class="dh-section">\uD83D\uDE80 ' + (t('dashhome.launched-projects') || 'Projets lanc\u00e9s') + '</h3><div class="dh-pgrid">';
-            launchedProjects.forEach(function(p) { html += renderProjectCard(p); });
-            html += '</div>';
-        }
-        if (mobilisationProjects.length > 0) {
-            html += '<h3 class="dh-section">\uD83D\uDCE2 ' + (t('dashhome.mobilization-projects') || 'En mobilisation') + '</h3><div class="dh-pgrid">';
-            mobilisationProjects.forEach(function(p) { html += renderProjectCard(p); });
-            html += '</div>';
-        }
-        if (draftProjects.length > 0) {
-            html += '<h3 class="dh-section">\uD83D\uDCC4 ' + (t('dashboard.draft') || 'Brouillons') + '</h3><div class="dh-pgrid">';
-            draftProjects.forEach(function(p) { html += renderProjectCard(p); });
-            html += '</div>';
-        }
+        html += blocProjets('\uD83D\uDE80 ' + (t('dashhome.launched-projects') || 'Projets lanc\u00e9s'), 'l', launchedProjects);
+        html += blocProjets('\uD83D\uDCE2 ' + (t('dashhome.mobilization-projects') || 'En mobilisation'), 'm', mobilisationProjects);
+        html += blocProjets('\uD83D\uDCC4 ' + (t('dashboard.draft') || 'Brouillons'), 'd', draftProjects);
         if (!projects.length) {
             html += '<p style="color:var(--gray)">' + (t('dashboard.no-projects') || 'Aucun projet cr\u00e9\u00e9 pour l\'instant.') + '</p>';
         }

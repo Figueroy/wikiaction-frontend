@@ -659,5 +659,6 @@ window.__enregistrerDictionnaire('de', {
                 "why-works.text-023": "Olson, M. (1965). The Logic of Collective Action: Public Goods and the Theory of Groups.",
                 "why-works.text-024": "Die experimentelle Forschung zur bedingten Kooperation ist insbesondere in Ostrom (2009) und in den Laborversuchen zusammengefasst, die vom Workshop in Political Theory and Policy Analysis (Université d'Indiana) gesammelt wurden.",
                 "footer.conditions": "Nutzungsbedingungen und Charta",
-                "footer.privacy": "Datenschutzerklärung"
+                "footer.privacy": "Datenschutzerklärung",
+                "dashhome.see-all-n": "Die anderen {n} ansehen"
 });

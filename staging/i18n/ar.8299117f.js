@@ -659,5 +659,6 @@ window.__enregistrerDictionnaire('ar', {
                 "why-works.text-023": "Olson, M. (1965). The Logic of Collective Action: Public Goods and the Theory of Groups.",
                 "why-works.text-024": "البحث التجريبي حول التعاون المشروط مُجمَّع على وجه الخصوص في Ostrom (2009) وفي التجارب المختبرية التي جمعها Workshop in Political Theory and Policy Analysis (Université d'Indiana).",
                 "footer.conditions": "شروط الاستخدام والميثاق",
-                "footer.privacy": "سياسة الخصوصية"
+                "footer.privacy": "سياسة الخصوصية",
+                "dashhome.see-all-n": "عرض {n} الآخرين"
 });

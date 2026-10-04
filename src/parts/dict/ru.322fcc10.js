@@ -659,5 +659,6 @@ window.__enregistrerDictionnaire('ru', {
                 "why-works.text-023": "Olson, M. (1965). The Logic of Collective Action: Public Goods and the Theory of Groups.",
                 "why-works.text-024": "Экспериментальные исследования условной кооперации, в частности, обобщены в работе Ostrom (2009) и в лабораторных экспериментах, собранных Workshop in Political Theory and Policy Analysis (Université d'Indiana).",
                 "footer.conditions": "Условия использования и устав",
-                "footer.privacy": "Политика конфиденциальности"
+                "footer.privacy": "Политика конфиденциальности",
+                "dashhome.see-all-n": "Показать ещё {n}"
 });

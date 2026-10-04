@@ -656,5 +656,6 @@ window.__enregistrerDictionnaire('it', {
                 "why-works.text-023": "Olson, M. (1965). The Logic of Collective Action: Public Goods and the Theory of Groups.",
                 "why-works.text-024": "La ricerca sperimentale sulla cooperazione condizionale è in particolare sintetizzata in Ostrom (2009) e negli esperimenti di laboratorio riuniti dal Workshop in Political Theory and Policy Analysis (Université d'Indiana).",
                 "footer.conditions": "Condizioni d'uso e carta",
-                "footer.privacy": "Informativa sulla privacy"
+                "footer.privacy": "Informativa sulla privacy",
+                "dashhome.see-all-n": "Vedi gli altri {n}"
 });
