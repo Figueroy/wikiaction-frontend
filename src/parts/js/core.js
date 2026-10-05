@@ -129,7 +129,7 @@ document.addEventListener('click', function(e) {
                 };
             });
         })();
-@@INCLUDE:parts/i18n.js@@
+@@INCLUDE:parts/i18n.js@@@@INCLUDE:parts/js/locations.js@@
         // Langue : le chemin prime (URL partageable), puis le choix memorise,
         // puis la langue par defaut.
         let currentLang = langueDuChemin(window.location.pathname)
@@ -408,12 +408,24 @@ document.addEventListener('click', function(e) {
             document.getElementById('nav-account').style.display = loggedIn ? '' : 'none';
         }
 
+        function translateLocation(loc) {
+            // Libellé géographique (Projects.location) dans la langue courante.
+            // Le dictionnaire LOCATION_TRANSLATIONS vit dans parts/js/locations.js.
+            if (!loc) return '';
+            var m = (typeof LOCATION_TRANSLATIONS !== 'undefined' && LOCATION_TRANSLATIONS[loc]) || null;
+            var v = m && m[currentLang];
+            return (v && v !== '') ? v : loc;
+        }
+
         function scopeLabel(scope, location) {
-            if (scope === 'mondiale') return (typeof t === 'function' ? t('sa.scope.worldwide') : 'Mondial');
-            if (scope === 'international') return (typeof t === 'function' ? t('sa.scope.international') : 'International');
-            if (location) return location;
-            var key = { local: 'sa.scope.local', regional: 'sa.scope.regional', national: 'sa.scope.national' }[scope];
-            return key ? (typeof t === 'function' ? t(key) : scope) : (scope || '');
+            // Certains projets portent une portée historique au feminin
+            // ('internationale', 'nationale') : on la normalise.
+            var s = (scope === 'internationale') ? 'international' : (scope === 'nationale') ? 'national' : scope;
+            if (s === 'mondiale') return (typeof t === 'function' ? t('sa.scope.worldwide') : 'Worldwide');
+            if (s === 'international') return (typeof t === 'function' ? t('sa.scope.international') : 'International');
+            if (location) return translateLocation(location);
+            var key = { local: 'sa.scope.local', regional: 'sa.scope.regional', national: 'sa.scope.national' }[s];
+            return key ? (typeof t === 'function' ? t(key) : (s || '')) : (s || '');
         }
 
         function applyI18n() {

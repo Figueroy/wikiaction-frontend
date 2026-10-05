@@ -1229,7 +1229,7 @@ function renderPublicProfile(data) {
                 ? Math.round((typeof p.progress === 'number' ? p.progress : aggregateActionRatio(actions, 'toutes')) * 100)
                 : (totalNeeded > 0 ? Math.min(100, Math.round((totalSigned / totalNeeded) * 100)) : 0);
             var bubbleColor = colorForBubble(pct / 100).fill;
-            var scopeLabel = p.location || p.scope || '';
+            var scopeLabelText = scopeLabel(p.scope, p.location);
             html += '<div class="project-card" onclick="viewProject(\'' + p.id + '\')" style="cursor:pointer;position:relative">';
             // Publish/Unpublish button (own profile only)
             if (isOwnProfile) {
@@ -1243,7 +1243,7 @@ function renderPublicProfile(data) {
             html += '<p style="margin:0;color:var(--gray);font-size:0.88rem">' + (p.description || '').substring(0, 120) + (p.description && p.description.length > 120 ? '...' : '') + '</p>';
             html += '</div>';
             html += '<div class="project-meta">';
-            html += '<span class="card-scope-label">' + scopeLabel + '</span>';
+            html += '<span class="card-scope-label">' + scopeLabelText + '</span>';
             html += '<div class="card-bubble" style="background:' + bubbleColor + ';width:80px;height:80px;font-size:1.1rem">' + pct + '%' + (p.isLaunched ? ' \uD83D\uDE80' : '') + '</div>';
             html += '<div class="card-bubble-sub">' + Math.round(totalSigned) + ' / ' + totalNeeded + '</div>';
             html += '</div></div>';
@@ -1816,7 +1816,7 @@ function initAutocompleteOnInputs() {
                         + '<div style="font-weight:600;font-size:0.95rem;margin-bottom:0.3rem">' + launchedBadge + m.title + '</div>'
                         + '<p style="margin:0 0 0.5rem 0;font-size:0.83rem;color:#666">' + desc + '</p>'
                         + '<div style="display:flex;justify-content:space-between;align-items:center">'
-                        + '<span style="font-size:0.75rem;background:' + color + '22;color:' + color + ';padding:2px 8px;border-radius:8px">' + m.scope + ' \u2014 ' + (m.location || '') + '</span>'
+                        + '<span style="font-size:0.75rem;background:' + color + '22;color:' + color + ';padding:2px 8px;border-radius:8px">' + scopeLabel(m.scope, m.location) + '</span>'
                         + '<button onclick="document.getElementById(\'world-map-overlay\').style.display=\'none\';viewProject(\'' + m.id + '\')" style="padding:0.2rem 0.6rem;border-radius:10px;border:1px solid var(--gold);background:var(--gold-light);color:var(--gold-dark);cursor:pointer;font-size:0.75rem;font-weight:600">Voir \u2192</button>'
                         + '</div></div>';
                     var marker = L.marker([m.lat, m.lon], { icon: icon, _scope: m.scope })

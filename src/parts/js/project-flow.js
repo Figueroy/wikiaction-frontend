@@ -338,7 +338,7 @@ ${project.delegatedTo && project.DelegatedUser ? '<div class="dates" style="font
                                 }).join(' ');
                                 html += '<a class="sub-project-card" onclick="event.preventDefault();viewProject(\'' + sub.id + '\')" href="' + basePath + avecLangue('/projets/' + sub.id) + '">';
                                 html += '<h3>' + escapeHtml(sub.title) + '</h3>';
-                                if (sub.location) html += '<div class="sub-location">' + escapeHtml(sub.location) + '</div>';
+                                if (sub.location) html += '<div class="sub-location">' + escapeHtml(translateLocation(sub.location)) + '</div>';
                                 html += '<div class="sub-percent" id="sub-pct-' + sub.id + '" style="font-size:1.4rem;font-weight:700;color:var(--gold-dark)">—</div>';
                                 html += '<div class="sub-percent-label" id="sub-info-' + sub.id + '" style="font-size:0.75rem;color:var(--gray)">Chargement...</div>';
                                 html += '<div class="sub-bar"><div class="sub-bar-fill" id="sub-bar-' + sub.id + '" style="width:0%"></div></div>';
@@ -1047,7 +1047,7 @@ ${project.delegatedTo && project.DelegatedUser ? '<div class="dates" style="font
                             var item = document.createElement('div');
                             item.style.cssText = 'display:flex;align-items:center;justify-content:space-between;padding:0.6rem;border:1px solid #eee;border-radius:8px;margin-bottom:0.4rem';
                             var info = document.createElement('div');
-                            info.innerHTML = '<strong style="font-size:0.9rem">' + escapeHtml(p.title) + '</strong>' + (p.location ? '<br><small style="color:var(--gray)">' + escapeHtml(p.location) + '</small>' : '');
+                            info.innerHTML = '<strong style="font-size:0.9rem">' + escapeHtml(p.title) + '</strong>' + (p.location ? '<br><small style="color:var(--gray)">' + escapeHtml(translateLocation(p.location)) + '</small>' : '');
                             item.appendChild(info);
                             var linkBtn = document.createElement('button');
                             linkBtn.style.cssText = 'padding:0.3rem 0.8rem;font-size:0.8rem;background:var(--gold-dark);color:white;border:none;border-radius:6px;cursor:pointer';
