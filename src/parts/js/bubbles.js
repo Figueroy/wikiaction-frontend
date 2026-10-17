@@ -1,6 +1,6 @@
 
                 function initBubbles() {
-                    const container = document.getElementById('bubble-container');
+                    const container = window._bubbleCible || document.getElementById('bubble-container');
                     if (!container) return;
                     // Vitrine fermee : on ne charge meme pas les donnees du graphique
                     // (l'API repondrait 401). Le bloc d'accueil de remplacement est
@@ -42,11 +42,11 @@
                 }
 
                 async function loadBubbleProjects() {
-                    const container = document.getElementById('bubble-container');
+     const container = window._bubbleCible || document.getElementById('bubble-container');
                     if (!container) return;
             
                     try {
-                        const res = await fetch(`${API}/project/bubbleData`);
+                        const res = await fetch(`${API}/project/bubbleData`, entetesSite());
                         const data = await res.json();
                         const projects = (data.allProjects || data.projects || data || []).filter(function(p) { return p.isPublished !== false; });
 

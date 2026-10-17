@@ -361,12 +361,47 @@ document.addEventListener('click', function(e) {
         var vitrineOuverte = true;
         var vitrineConnue = false;
 
+        // Apercu « comme un visiteur » : la cle d'administration rend la vue
+        // complete, donc celui qui vient de basculer ne peut PAS voir le resultat
+        // dans son propre navigateur. Ce drapeau, pose depuis le tableau de bord,
+        // force la vue visiteur sans retirer la cle (le tableau de bord continue
+        // de fonctionner : il lit la cle directement, pas par estAdminLocal()).
+        var APERCU_VISITEUR_KEY = 'wikiaction_apercu_visiteur';
+
+        function apercuVisiteurActif() {
+            try { return localStorage.getItem(APERCU_VISITEUR_KEY) === '1'; } catch (e) { return false; }
+        }
+
+        function basculerApercuVisiteur(actif) {
+            try {
+                if (actif) localStorage.setItem(APERCU_VISITEUR_KEY, '1');
+                else localStorage.removeItem(APERCU_VISITEUR_KEY);
+            } catch (e) {}
+            window.location.reload();
+        }
+
         function estAdminLocal() {
+            if (apercuVisiteurActif()) return false;
             try { return !!localStorage.getItem(ADM_STORAGE_KEY); } catch (e) { return false; }
         }
 
         function vitrineAutorise() {
             return vitrineOuverte || estAdminLocal();
+        }
+
+        // ⛔ En-tetes des appels qui exposent l'ensemble du site (graphique,
+        // liste, carte, recherche). Quand une cle d'administration est presente,
+        // on l'envoie : sans cela, un administrateur qui ferme la vitrine ne voit
+        // plus le graphique NI la recherche dans son propre navigateur, parce que
+        // ces routes repondent 401. Le cadre s'affichait, les donnees non.
+        // `window._apiAdminToujours` force l'envoi (blocs internes du tableau de
+        // bord, qui doivent marcher meme en apercu visiteur).
+        function entetesSite() {
+            var k = '';
+            try { k = localStorage.getItem(ADM_STORAGE_KEY) || ''; } catch (e) { k = ''; }
+            if (!k) return {};
+            if (window._apiAdminToujours) return { headers: { 'x-admin-key': k } };
+            return estAdminLocal() ? { headers: { 'x-admin-key': k } } : {};
         }
 
         async function chargerReglages() {
@@ -1221,7 +1256,7 @@ document.addEventListener('click', function(e) {
 
             try {
                 const uid = authToken ? (currentUser ? currentUser.id : '') : '';
-                const res = await fetch(`${API}/project/listData${uid ? '?userId=' + uid : ''}`);
+                const res = await fetch(`${API}/project/listData${uid ? '?userId=' + uid : ''}`, entetesSite());
                 const data = await res.json();
                 let projects = (data.projects || []).filter(function(p) { return p.isPublished !== false; });
                 // Index complet : necessaire pour remonter la chaine et agreger les seuils

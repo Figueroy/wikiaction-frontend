@@ -100,6 +100,11 @@
                     : 'Vitrine <strong>fermée</strong> : le graphique d\'accueil, la liste des projets et la recherche ne sont plus publics, et le sitemap cesse de publier les fiches projet. Un visiteur qui arrive par un lien partagé ne voit que son projet.') +
                 '</div>' +
                 '<button class="adm-btn" id="adm-vitrine-btn">' + (ouvert ? 'Fermer la vitrine' : 'Ouvrir la vitrine') + '</button>' +
+                // Apercu visiteur : indispensable pour verifier le resultat, la cle
+                // d'administration donnant par ailleurs la vue complete.
+                '<button class="adm-btn" id="adm-apercu-btn" style="margin-left:10px;background:' +
+                    (apercuVisiteurActif() ? '#27ae60' : '#8c7b6b') + '">' +
+                    (apercuVisiteurActif() ? 'Revenir à la vue complète' : 'Voir comme un visiteur') + '</button>' +
                 // Deux raccourcis pour verifier ce que voit un visiteur, sans
                 // quitter le tableau de bord. Ouverts dans un nouvel onglet : la
                 // cle d'administration y est deja presente, donc ces deux pages
@@ -116,6 +121,8 @@
                 '</div>';
             var b = document.getElementById('adm-vitrine-btn');
             if (b) b.addEventListener('click', function () { admVitrineBasculer(!ouvert, b); });
+            var ap = document.getElementById('adm-apercu-btn');
+            if (ap) ap.addEventListener('click', function () { basculerApercuVisiteur(!apercuVisiteurActif()); });
         }
 
         function admVitrineBasculer(valeur, bouton) {
@@ -146,6 +153,64 @@
                     if (zone) zone.textContent = 'Bascule impossible : ' + (e && e.message ? e.message : e);
                     if (bouton) { bouton.disabled = false; bouton.textContent = valeur ? 'Ouvrir la vitrine' : 'Fermer la vitrine'; }
                 });
+        }
+
+        // ---------- Apercu interne (graphique + recherche) ----------
+        // ⛔ Ces deux blocs doivent marcher VITRINE FERMEE : la cle est donc
+        // envoyee explicitement (window._apiAdminToujours), sans quoi les routes
+        // repondent 401 et les blocs restent vides.
+        async function admApercuInterne() {
+            window._apiAdminToujours = true;
+            try {
+                var zone = document.getElementById('adm-apercu-graphique');
+                if (zone) {
+                    zone.innerHTML = '<div class="adm-foot" style="padding:10px">chargement…</div>';
+                    window._bubbleCible = zone;
+                    if (typeof loadBubbleProjects === 'function') await loadBubbleProjects();
+                }
+            } catch (e) {
+                var z = document.getElementById('adm-apercu-graphique');
+                if (z) z.innerHTML = '<div class="adm-foot" style="padding:10px">graphique indisponible : ' + admEsc(e && e.message ? e.message : e) + '</div>';
+            } finally {
+                window._bubbleCible = null;
+            }
+            try {
+                var r = await fetch(API + '/project/actions/search', entetesSite());
+                var d = await r.json();
+                window._admActions = d.actions || [];
+                admActionsRendre('');
+                var f = document.getElementById('adm-filtre-actions');
+                if (f && !f._admBound) {
+                    f._admBound = true;
+                    f.addEventListener('input', function () { admActionsRendre(f.value); });
+                }
+            } catch (e) {
+                var l = document.getElementById('adm-actions-liste');
+                if (l) l.innerHTML = '<div class="adm-foot">liste indisponible : ' + admEsc(e && e.message ? e.message : e) + '</div>';
+            }
+            window._apiAdminToujours = false;
+        }
+
+        function admActionsRendre(filtre) {
+            var zone = document.getElementById('adm-actions-liste');
+            if (!zone) return;
+            var f = String(filtre || '').toLowerCase();
+            var toutes = window._admActions || [];
+            var liste = toutes.filter(function (a) {
+                if (!f) return true;
+                var projet = a.Project ? (a.Project.title || '') : '';
+                return ((a.title || '') + ' ' + projet + ' ' + (a.contains || '')).toLowerCase().indexOf(f) >= 0;
+            });
+            var lignes = liste.slice(0, 400).map(function (a) {
+                var projet = a.Project ? (a.Project.title || '') : '';
+                var seuil = admN(a.signerCount || 0) + ' / ' + admN(a.peopleNeeded || 0);
+                return '<tr><td>' + admEsc(projet) + '</td><td>' + admEsc(a.title) + '</td><td>' + admEsc(seuil) + '</td></tr>';
+            }).join('');
+            zone.innerHTML =
+                '<div class="adm-foot">' + admEsc(admN(liste.length)) + ' action(s)' +
+                (liste.length > 400 ? ' — les 400 premières sont affichées' : '') + '</div>' +
+                '<table><thead><tr><th>Projet</th><th>Action</th><th>Engagés / seuil</th></tr></thead><tbody>' +
+                (lignes || '<tr><td colspan="3">Aucune action.</td></tr>') + '</tbody></table>';
         }
 
         function initAdminPage() {
@@ -210,6 +275,7 @@
                 c += admCard(admN(o.actions.seuils_incoherents) + ' / ' + admN(o.actions.total), 'seuils à revoir');
                 document.getElementById('adm-cards').innerHTML = c;
                 admVitrineRendre(res[4]);
+                admApercuInterne();
 
                 var lignes = (u.utilisateurs || []).map(function (x) {
                     var idDet = 'adm-det-' + x.id;

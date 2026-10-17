@@ -1759,7 +1759,7 @@ function initAutocompleteOnInputs() {
             statusEl.textContent = 'Chargement...';
 
             try {
-                var res = await fetch(API + '/project/mapMarkers');
+                var res = await fetch(API + '/project/mapMarkers', entetesSite());
                 var data = await res.json();
                 var markers = data.markers || [];
                 var geocoded = markers.filter(function(m) { return m.lat !== null; });
@@ -1949,7 +1949,7 @@ function initAutocompleteOnInputs() {
             document.getElementById('sa-empty').style.display = 'none';
             document.getElementById('sa-results').innerHTML = '';
             try {
-                var res = await fetch(API + '/project/actions/search');
+                var res = await fetch(API + '/project/actions/search', entetesSite());
                 var data = await res.json();
                 _saActions = data.actions || [];
                 document.getElementById('sa-loading').style.display = 'none';

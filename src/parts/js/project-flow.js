@@ -584,7 +584,7 @@ ${project.delegatedTo && project.DelegatedUser ? '<div class="dates" style="font
                         try {
                             // bubbleData suffit pour ce widget : il renvoie id, title et collection
                             // (readAllProjects chargeait ~19 Mo pour n'en garder que ces 3 champs)
-                            const relRes = await fetch(`${API}/project/bubbleData`);
+                            const relRes = await fetch(`${API}/project/bubbleData`, entetesSite());
                             const relData = await relRes.json();
                             const all = relData.projects || [];
                             const related = all.filter(p => p.collection === project.collection && p.id !== id);
