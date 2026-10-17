@@ -172,32 +172,11 @@
             </div>
         </div>
         <!-- Vitrine fermee (interrupteur « Vitrine publique » du tableau de bord) :
-             accueil de remplacement, sobre, sans graphique ni compteur. Les textes
-             sont ceux deja traduits dans les 9 langues (about.subtitle, home.step*).
-             Masque par defaut, affiche par appliquerVitrine() (parts/js/core.js). -->
-        <div id="home-vitrine-fermee" style="display:none">
-            <div class="section" style="max-width:760px;text-align:center;padding-top:2.5rem">
-                <h1 style="font-size:2rem;margin-bottom:0.6rem">Wikiaction</h1>
-                <p class="section-subtitle" data-i18n="about.subtitle" style="margin-bottom:1.6rem">Une plateforme universelle d'action collective fondée sur les seuils d'engagement</p>
-                <div class="cards" style="text-align:left">
-                    <div class="card">
-                        <div class="icon">💡</div>
-                        <h3 data-i18n="home.step1-title">1. Créez un projet</h3>
-                        <p data-i18n="home.step1-desc">Définissez le problème, la solution collective et le calendrier. Les projets peuvent être solidaires, environnementaux ou communautaires.</p>
-                    </div>
-                    <div class="card">
-                        <div class="icon">🎯</div>
-                        <h3 data-i18n="home.step2-title">2. Ajoutez des actions</h3>
-                        <p data-i18n="home.step2-desc">Chaque action fixe un seuil de participants, une fréquence et un calendrier. Visibles et partageables.</p>
-                    </div>
-                    <div class="card">
-                        <div class="icon">🤝</div>
-                        <h3 data-i18n="home.step3-title">3. Engagez-vous</h3>
-                        <p data-i18n="home.step3-desc">Personne ne se déplace avant que le seuil soit atteint. Une fois atteint, tout le monde agit en même temps.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
+             accueil de remplacement. Le contenu est construit par rendreModeEmploi()
+             (parts/js/core.js) a partir des textes DEJA traduits dans les 9 langues
+             (about.n-what, home.how-*, about.step1-4, about.n-threshold) : aucun
+             texte nouveau a traduire. Masque par defaut, affiche par appliquerVitrine(). -->
+        <div id="home-vitrine-fermee" style="display:none"></div>
         <div class="section" id="home-scopes" style="padding-top:0.15rem;padding-bottom:0.2rem">
             
             <div style="text-align:center;margin-bottom:0.3rem">

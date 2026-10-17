@@ -2604,32 +2604,11 @@ body.dark-theme .metro-tag-pill { background:#5a4a20; }
             </div>
         </div>
         <!-- Vitrine fermee (interrupteur « Vitrine publique » du tableau de bord) :
-             accueil de remplacement, sobre, sans graphique ni compteur. Les textes
-             sont ceux deja traduits dans les 9 langues (about.subtitle, home.step*).
-             Masque par defaut, affiche par appliquerVitrine() (parts/js/core.js). -->
-        <div id="home-vitrine-fermee" style="display:none">
-            <div class="section" style="max-width:760px;text-align:center;padding-top:2.5rem">
-                <h1 style="font-size:2rem;margin-bottom:0.6rem">Wikiaction</h1>
-                <p class="section-subtitle" data-i18n="about.subtitle" style="margin-bottom:1.6rem">Une plateforme universelle d'action collective fondée sur les seuils d'engagement</p>
-                <div class="cards" style="text-align:left">
-                    <div class="card">
-                        <div class="icon">💡</div>
-                        <h3 data-i18n="home.step1-title">1. Créez un projet</h3>
-                        <p data-i18n="home.step1-desc">Définissez le problème, la solution collective et le calendrier. Les projets peuvent être solidaires, environnementaux ou communautaires.</p>
-                    </div>
-                    <div class="card">
-                        <div class="icon">🎯</div>
-                        <h3 data-i18n="home.step2-title">2. Ajoutez des actions</h3>
-                        <p data-i18n="home.step2-desc">Chaque action fixe un seuil de participants, une fréquence et un calendrier. Visibles et partageables.</p>
-                    </div>
-                    <div class="card">
-                        <div class="icon">🤝</div>
-                        <h3 data-i18n="home.step3-title">3. Engagez-vous</h3>
-                        <p data-i18n="home.step3-desc">Personne ne se déplace avant que le seuil soit atteint. Une fois atteint, tout le monde agit en même temps.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
+             accueil de remplacement. Le contenu est construit par rendreModeEmploi()
+             (parts/js/core.js) a partir des textes DEJA traduits dans les 9 langues
+             (about.n-what, home.how-*, about.step1-4, about.n-threshold) : aucun
+             texte nouveau a traduire. Masque par defaut, affiche par appliquerVitrine(). -->
+        <div id="home-vitrine-fermee" style="display:none"></div>
         <div class="section" id="home-scopes" style="padding-top:0.15rem;padding-bottom:0.2rem">
             
             <div style="text-align:center;margin-bottom:0.3rem">
@@ -4269,6 +4248,35 @@ document.addEventListener('click', function(e) {
             });
             var bloc = document.getElementById(VITRINE_BLOC_FERME);
             if (bloc) bloc.style.display = complet ? 'none' : '';
+            if (!complet) rendreModeEmploi();
+        }
+
+        // Mode d'emploi de la page d'accueil quand la vitrine est fermee.
+        // ⛔ Compose UNIQUEMENT de textes deja traduits (about.*, home.*) : le
+        // site vit en 9 langues et un texte nouveau obligerait a le traduire
+        // huit fois. Les etapes contiennent du <strong>, d'ou innerHTML.
+        function rendreModeEmploi() {
+            var zone = document.getElementById(VITRINE_BLOC_FERME);
+            if (!zone) return;
+            if (zone.getAttribute('data-langue') === currentLang) return;
+            var etapes = ['about.step1', 'about.step2', 'about.step3', 'about.step4']
+                .map(function (c) { return '<li style="margin-bottom:0.45rem">' + t(c) + '</li>'; })
+                .join('');
+            var bloc = function (titre, texte) {
+                return '<h2 style="font-size:1.15rem;margin:1.7rem 0 0.4rem 0">' + t(titre) + '</h2>' +
+                       '<p style="margin:0;color:var(--dark-2)">' + t(texte) + '</p>';
+            };
+            zone.innerHTML =
+                '<div class="section" style="max-width:760px;margin:0 auto;padding-top:2rem;padding-bottom:1.5rem">' +
+                    '<h1 style="font-size:2rem;margin-bottom:0.5rem">Wikiaction</h1>' +
+                    '<p style="margin:0;color:var(--gray)">' + t('about.subtitle') + '</p>' +
+                    bloc('about.n-what', 'about.n-what-desc') +
+                    '<h2 style="font-size:1.15rem;margin:1.7rem 0 0.2rem 0">' + t('home.how-title') + '</h2>' +
+                    '<p style="margin:0 0 0.7rem 0;color:var(--gray)">' + t('home.how-subtitle') + '</p>' +
+                    '<ol style="margin:0 0 0 1.3rem;padding:0;color:var(--dark-2)">' + etapes + '</ol>' +
+                    bloc('about.n-threshold', 'about.n-threshold-desc') +
+                '</div>';
+            zone.setAttribute('data-langue', currentLang);
         }
 
         // ========== INIT ==========
@@ -4493,6 +4501,14 @@ document.addEventListener('click', function(e) {
                     : 'Vitrine <strong>fermée</strong> : le graphique d\'accueil, la liste des projets et la recherche ne sont plus publics, et le sitemap cesse de publier les fiches projet. Un visiteur qui arrive par un lien partagé ne voit que son projet.') +
                 '</div>' +
                 '<button class="adm-btn" id="adm-vitrine-btn">' + (ouvert ? 'Fermer la vitrine' : 'Ouvrir la vitrine') + '</button>' +
+                // Deux raccourcis pour verifier ce que voit un visiteur, sans
+                // quitter le tableau de bord. Ouverts dans un nouvel onglet : la
+                // cle d'administration y est deja presente, donc ces deux pages
+                // s'affichent en entier meme vitrine fermee.
+                '<div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">' +
+                '<a class="adm-btn" style="text-decoration:none" target="_blank" rel="noopener" href="' + basePath + avecLangue('/') + '">Voir la page d\'accueil</a>' +
+                '<a class="adm-btn" style="text-decoration:none" target="_blank" rel="noopener" href="' + basePath + avecLangue('/projects') + '">Rechercher un projet</a>' +
+                '</div>' +
                 '<div style="font-size:12px;color:var(--gray);margin-top:10px">' +
                 (quand ? 'Dernière bascule : ' + admEsc(quand) + (v.maj_par ? ' (' + admEsc(v.maj_par) + ')' : '')
                        : 'Aucune bascule enregistrée : la vitrine est ouverte depuis la mise en service.') +
@@ -4810,7 +4826,7 @@ document.addEventListener('click', function(e) {
             seoSetNoindex(false);
             if (page === 'projects') loadProjects();
             if (page === 'search-actions') initSearchActionsPage();
-            if (page === 'home') { initBubbles(); window.scrollTo(0, 0); }
+            if (page === 'home') { appliquerVitrine(); initBubbles(); window.scrollTo(0, 0); }
             if (page === 'projects') window.scrollTo(0, 0);
             if (page === 'account') loadAccount();
             if (page === 'admin') { initAdminPage(); window.scrollTo(0, 0); }

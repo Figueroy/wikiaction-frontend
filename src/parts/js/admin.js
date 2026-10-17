@@ -100,6 +100,14 @@
                     : 'Vitrine <strong>fermée</strong> : le graphique d\'accueil, la liste des projets et la recherche ne sont plus publics, et le sitemap cesse de publier les fiches projet. Un visiteur qui arrive par un lien partagé ne voit que son projet.') +
                 '</div>' +
                 '<button class="adm-btn" id="adm-vitrine-btn">' + (ouvert ? 'Fermer la vitrine' : 'Ouvrir la vitrine') + '</button>' +
+                // Deux raccourcis pour verifier ce que voit un visiteur, sans
+                // quitter le tableau de bord. Ouverts dans un nouvel onglet : la
+                // cle d'administration y est deja presente, donc ces deux pages
+                // s'affichent en entier meme vitrine fermee.
+                '<div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">' +
+                '<a class="adm-btn" style="text-decoration:none" target="_blank" rel="noopener" href="' + basePath + avecLangue('/') + '">Voir la page d\'accueil</a>' +
+                '<a class="adm-btn" style="text-decoration:none" target="_blank" rel="noopener" href="' + basePath + avecLangue('/projects') + '">Rechercher un projet</a>' +
+                '</div>' +
                 '<div style="font-size:12px;color:var(--gray);margin-top:10px">' +
                 (quand ? 'Dernière bascule : ' + admEsc(quand) + (v.maj_par ? ' (' + admEsc(v.maj_par) + ')' : '')
                        : 'Aucune bascule enregistrée : la vitrine est ouverte depuis la mise en service.') +

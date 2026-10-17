@@ -398,6 +398,35 @@ document.addEventListener('click', function(e) {
             });
             var bloc = document.getElementById(VITRINE_BLOC_FERME);
             if (bloc) bloc.style.display = complet ? 'none' : '';
+            if (!complet) rendreModeEmploi();
+        }
+
+        // Mode d'emploi de la page d'accueil quand la vitrine est fermee.
+        // ⛔ Compose UNIQUEMENT de textes deja traduits (about.*, home.*) : le
+        // site vit en 9 langues et un texte nouveau obligerait a le traduire
+        // huit fois. Les etapes contiennent du <strong>, d'ou innerHTML.
+        function rendreModeEmploi() {
+            var zone = document.getElementById(VITRINE_BLOC_FERME);
+            if (!zone) return;
+            if (zone.getAttribute('data-langue') === currentLang) return;
+            var etapes = ['about.step1', 'about.step2', 'about.step3', 'about.step4']
+                .map(function (c) { return '<li style="margin-bottom:0.45rem">' + t(c) + '</li>'; })
+                .join('');
+            var bloc = function (titre, texte) {
+                return '<h2 style="font-size:1.15rem;margin:1.7rem 0 0.4rem 0">' + t(titre) + '</h2>' +
+                       '<p style="margin:0;color:var(--dark-2)">' + t(texte) + '</p>';
+            };
+            zone.innerHTML =
+                '<div class="section" style="max-width:760px;margin:0 auto;padding-top:2rem;padding-bottom:1.5rem">' +
+                    '<h1 style="font-size:2rem;margin-bottom:0.5rem">Wikiaction</h1>' +
+                    '<p style="margin:0;color:var(--gray)">' + t('about.subtitle') + '</p>' +
+                    bloc('about.n-what', 'about.n-what-desc') +
+                    '<h2 style="font-size:1.15rem;margin:1.7rem 0 0.2rem 0">' + t('home.how-title') + '</h2>' +
+                    '<p style="margin:0 0 0.7rem 0;color:var(--gray)">' + t('home.how-subtitle') + '</p>' +
+                    '<ol style="margin:0 0 0 1.3rem;padding:0;color:var(--dark-2)">' + etapes + '</ol>' +
+                    bloc('about.n-threshold', 'about.n-threshold-desc') +
+                '</div>';
+            zone.setAttribute('data-langue', currentLang);
         }
 
         // ========== INIT ==========
@@ -637,7 +666,7 @@ document.addEventListener('click', function(e) {
             seoSetNoindex(false);
             if (page === 'projects') loadProjects();
             if (page === 'search-actions') initSearchActionsPage();
-            if (page === 'home') { initBubbles(); window.scrollTo(0, 0); }
+            if (page === 'home') { appliquerVitrine(); initBubbles(); window.scrollTo(0, 0); }
             if (page === 'projects') window.scrollTo(0, 0);
             if (page === 'account') loadAccount();
             if (page === 'admin') { initAdminPage(); window.scrollTo(0, 0); }
