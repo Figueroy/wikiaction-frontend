@@ -201,14 +201,14 @@
                 var projet = a.Project ? (a.Project.title || '') : '';
                 return ((a.title || '') + ' ' + projet + ' ' + (a.contains || '')).toLowerCase().indexOf(f) >= 0;
             });
-            var lignes = liste.slice(0, 400).map(function (a) {
+            var lignes = liste.slice(0, 150).map(function (a) {
                 var projet = a.Project ? (a.Project.title || '') : '';
                 var seuil = admN(a.signerCount || 0) + ' / ' + admN(a.peopleNeeded || 0);
                 return '<tr><td>' + admEsc(projet) + '</td><td>' + admEsc(a.title) + '</td><td>' + admEsc(seuil) + '</td></tr>';
             }).join('');
             zone.innerHTML =
                 '<div class="adm-foot">' + admEsc(admN(liste.length)) + ' action(s)' +
-                (liste.length > 400 ? ' — les 400 premières sont affichées' : '') + '</div>' +
+                (liste.length > 150 ? ' — les 150 premières sont affichées, affine le filtre' : '') + '</div>' +
                 '<table><thead><tr><th>Projet</th><th>Action</th><th>Engagés / seuil</th></tr></thead><tbody>' +
                 (lignes || '<tr><td colspan="3">Aucune action.</td></tr>') + '</tbody></table>';
         }
