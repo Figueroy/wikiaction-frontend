@@ -2,6 +2,13 @@
                 function initBubbles() {
                     const container = document.getElementById('bubble-container');
                     if (!container) return;
+                    // Vitrine fermee : on ne charge meme pas les donnees du graphique
+                    // (l'API repondrait 401). Le bloc d'accueil de remplacement est
+                    // affiche par appliquerVitrine().
+                    if (typeof vitrineAutorise === 'function' && !vitrineAutorise()) {
+                        container.innerHTML = '';
+                        return;
+                    }
                     container.innerHTML = '';
                     loadBubbleProjects();
                 }
@@ -65,11 +72,15 @@
                         // sous-projet comme bulle a part entiere comptait donc deux fois la
                         // meme mobilisation sur l'accueil (mesure du 25 sept 2026 : 111 projets
                         // publies dont 63 sous-projets, jusqu'a 11 enfants sous un meme parent).
-                        // On ne garde que les RACINES — et les orphelins (enfant dont le parent
-                        // n'est pas publie, donc absent de l'index) pour qu'aucun projet ne
-                        // disparaisse silencieusement du graphique.
+                        // ⛔ AUCUNE EXCEPTION POUR LES ORPHELINS. La regle precedente gardait
+                        // l'enfant dont le parent n'est pas publie « pour qu'aucun projet ne
+                        // disparaisse du graphique » : ces enfants s'affichaient donc comme des
+                        // projets a part entiere (« Reboiser 15%... », « Restaurer le pH marin »)
+                        // alors qu'ils font partie d'un projet plus grand. Le graphique ne montre
+                        // plus que les racines ; un sous-projet ne s'atteint que par son parent,
+                        // par lien direct ou par partage.
                         const branchRoots = filteredProjects.filter(function(p) {
-                            return !p.parentProjectId || !_projIndex[p.parentProjectId];
+                            return !p.parentProjectId;
                         });
 
                         const stats = branchRoots.map(p => {

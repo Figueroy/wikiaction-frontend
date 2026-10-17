@@ -80,6 +80,66 @@
             if (c) c.style.display = 'none';
         }
 
+        // ---------- Interrupteur « vitrine publique » ----------
+        // Un seul bouton, dans le tableau de bord, qui commande d'un coup le
+        // graphique d'accueil, la liste des projets, la recherche et le contenu du
+        // sitemap. L'etat vit en base (table Settings, cote backend) : la bascule
+        // est immediate, sans redeploiement.
+        function admVitrineRendre(v) {
+            var zone = document.getElementById('adm-vitrine');
+            if (!zone) return;
+            var ouvert = !v || v.vitrine_publique !== false;
+            var quand = (v && v.maj_le) ? admDate(v.maj_le) : null;
+            var cadre = 'padding:16px;border-radius:10px;border:2px solid ' + (ouvert ? 'var(--gold)' : '#e74c3c') +
+                        ';background:' + (ouvert ? 'var(--warm-2)' : '#fdecea');
+            zone.innerHTML =
+                '<div style="' + cadre + '">' +
+                '<div style="margin-bottom:12px">' +
+                (ouvert
+                    ? 'Vitrine <strong>ouverte</strong> : le graphique d\'accueil, la liste des projets et la recherche sont publics.'
+                    : 'Vitrine <strong>fermée</strong> : le graphique d\'accueil, la liste des projets et la recherche ne sont plus publics, et le sitemap cesse de publier les fiches projet. Un visiteur qui arrive par un lien partagé ne voit que son projet.') +
+                '</div>' +
+                '<button class="adm-btn" id="adm-vitrine-btn">' + (ouvert ? 'Fermer la vitrine' : 'Ouvrir la vitrine') + '</button>' +
+                '<div style="font-size:12px;color:var(--gray);margin-top:10px">' +
+                (quand ? 'Dernière bascule : ' + admEsc(quand) + (v.maj_par ? ' (' + admEsc(v.maj_par) + ')' : '')
+                       : 'Aucune bascule enregistrée : la vitrine est ouverte depuis la mise en service.') +
+                '</div>' +
+                '<div id="adm-vitrine-err" class="adm-err"></div>' +
+                '</div>';
+            var b = document.getElementById('adm-vitrine-btn');
+            if (b) b.addEventListener('click', function () { admVitrineBasculer(!ouvert, b); });
+        }
+
+        function admVitrineBasculer(valeur, bouton) {
+            if (!valeur) {
+                var ok = window.confirm('Fermer la vitrine publique ?\n\nLe graphique d\'accueil, la liste des projets et la recherche ne seront plus publics. Les moteurs de recherche cesseront de recevoir les fiches projet.');
+                if (!ok) return;
+            }
+            var err = document.getElementById('adm-vitrine-err');
+            if (err) err.textContent = '';
+            if (bouton) { bouton.disabled = true; bouton.textContent = 'Bascule…'; }
+            fetch(API + '/admin/settings', {
+                method: 'PATCH',
+                headers: { 'x-admin-key': admKey(), 'Content-Type': 'application/json' },
+                body: JSON.stringify({ vitrine_publique: valeur })
+            })
+                .then(function (r) {
+                    return r.json().then(function (d) { return { code: r.status, d: d }; });
+                })
+                .then(function (res) {
+                    if (res.code !== 200) throw new Error((res.d && res.d.error) || ('HTTP ' + res.code));
+                    admVitrineRendre(res.d);
+                    // L'interface suit tout de suite, sans recharger la page.
+                    if (typeof vitrineOuverte !== 'undefined') vitrineOuverte = res.d.vitrine_publique !== false;
+                    if (typeof appliquerVitrine === 'function') appliquerVitrine();
+                })
+                .catch(function (e) {
+                    var zone = document.getElementById('adm-vitrine-err');
+                    if (zone) zone.textContent = 'Bascule impossible : ' + (e && e.message ? e.message : e);
+                    if (bouton) { bouton.disabled = false; bouton.textContent = valeur ? 'Ouvrir la vitrine' : 'Fermer la vitrine'; }
+                });
+        }
+
         function initAdminPage() {
             // page interne : on demande aux moteurs de recherche de l'ignorer
             try {
@@ -119,7 +179,8 @@
                 fetch(API + '/admin/overview', { headers: h }).then(function (r) { return r.status === 401 ? { _refus: true } : r.json(); }),
                 fetch(API + '/admin/real-users', { headers: h }).then(function (r) { return r.status === 401 ? { _refus: true, utilisateurs: [] } : r.json(); }),
                 fetch(API + '/admin/ips', { headers: h }).then(function (r) { return r.status === 401 ? { _refus: true, adresses: [] } : r.json(); }),
-                fetch(API + '/admin/bots', { headers: h }).then(function (r) { return r.status === 401 ? { _refus: true, bots: [] } : r.json(); })
+                fetch(API + '/admin/bots', { headers: h }).then(function (r) { return r.status === 401 ? { _refus: true, bots: [] } : r.json(); }),
+                fetch(API + '/admin/settings', { headers: h }).then(function (r) { return r.status === 401 ? { _refus: true } : r.json(); })
             ]).then(function (res) {
                 var o = res[0], u = res[1], ip = res[2], bo = res[3];
                 if (o && o._refus) {
@@ -140,6 +201,7 @@
                 c += admCard(admN(o.engagements.valides) + ' / ' + admN(o.engagements.total), 'engagements validés');
                 c += admCard(admN(o.actions.seuils_incoherents) + ' / ' + admN(o.actions.total), 'seuils à revoir');
                 document.getElementById('adm-cards').innerHTML = c;
+                admVitrineRendre(res[4]);
 
                 var lignes = (u.utilisateurs || []).map(function (x) {
                     var idDet = 'adm-det-' + x.id;

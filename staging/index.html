@@ -2477,7 +2477,7 @@ body.dark-theme .metro-tag-pill { background:#5a4a20; }
         <button class="hamburger" onclick="document.querySelector('.nav-right').classList.toggle('open');document.querySelector('.menu-overlay').classList.toggle('open')" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
         <div class="nav-center-logo" onclick="navigate('home')" style="cursor:pointer"><img src="/logo-w.png" alt="wikiaction.org" style="height:40px;vertical-align:middle"></div>
         <button class="theme-toggle-permanent" onclick="toggleTheme()" id="theme-toggle-perm" title="Theme">&#9790;</button>
-        <button class="nav-search-mobile" onclick="navigate('projects')" title="Rechercher"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
+        <button class="nav-search-mobile" id="nav-search-mobile" onclick="navigate('projects')" title="Rechercher"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
         <div class="nav-links" id="nav-links">
             <div class="wiki-lang-wrap">
                 <button class="wiki-lang-btn" aria-label="Language" aria-expanded="false" onclick="toggleLangDropdown('desktop')">
@@ -2548,7 +2548,7 @@ body.dark-theme .metro-tag-pill { background:#5a4a20; }
                 <button class="nav-right-close" onclick="document.querySelector('.nav-right').classList.remove('open');document.querySelector('.menu-overlay').classList.remove('open')" aria-label="Fermer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
             </div>
             <a onclick="(function(){window._cpEditingProjectId=null;window._cpEditShowForm=false;var db=document.getElementById('metro-delete-project-btn');if(db)db.style.display='none';createOrLogin();})()" class="mobile-only-cta" data-i18n="home.create">Créez votre projet</a>
-            <a href="/projects" onclick="event.preventDefault();navigate('projects')" class="mobile-only-cta" data-i18n="home.search">Explorer les projets</a>
+            <a href="/projects" onclick="event.preventDefault();navigate('projects')" id="nav-explorer-mobile" class="mobile-only-cta" data-i18n="home.search">Explorer les projets</a>
             <div class="nav-section-label">Compte</div>
             <a href="/login" onclick="event.preventDefault();navigate('login')" id="nav-login" data-i18n="nav.login">Connexion</a>
             <a href="/signup" onclick="event.preventDefault();navigate('signup')" id="nav-signup" data-i18n="nav.signup">S'inscrire</a>
@@ -2586,7 +2586,7 @@ body.dark-theme .metro-tag-pill { background:#5a4a20; }
              ligne de 90rem qui traversait tout l'ecran et ou les etapes se
              noyaient dans le gris. Les libelles des etapes restent ceux de la
              page A propos (home.step1-title...), aucune formulation nouvelle. -->
-        <div class="home-hook">
+        <div class="home-hook" id="home-hook">
             <span class="home-hook-line" data-i18n="home.hook">Chaque bulle est un projet. Il ne démarre que lorsque assez de personnes s'engagent.</span>
             <span class="home-hook-steps">
                 <span data-i18n="home.step1-title">1. Créez un projet</span>
@@ -2603,7 +2603,34 @@ body.dark-theme .metro-tag-pill { background:#5a4a20; }
                 <div class="legend-title" data-i18n="home.engagement-rate">taux d'engagement</div>
             </div>
         </div>
-        <div class="section" style="padding-top:0.15rem;padding-bottom:0.2rem">
+        <!-- Vitrine fermee (interrupteur « Vitrine publique » du tableau de bord) :
+             accueil de remplacement, sobre, sans graphique ni compteur. Les textes
+             sont ceux deja traduits dans les 9 langues (about.subtitle, home.step*).
+             Masque par defaut, affiche par appliquerVitrine() (parts/js/core.js). -->
+        <div id="home-vitrine-fermee" style="display:none">
+            <div class="section" style="max-width:760px;text-align:center;padding-top:2.5rem">
+                <h1 style="font-size:2rem;margin-bottom:0.6rem">Wikiaction</h1>
+                <p class="section-subtitle" data-i18n="about.subtitle" style="margin-bottom:1.6rem">Une plateforme universelle d'action collective fondée sur les seuils d'engagement</p>
+                <div class="cards" style="text-align:left">
+                    <div class="card">
+                        <div class="icon">💡</div>
+                        <h3 data-i18n="home.step1-title">1. Créez un projet</h3>
+                        <p data-i18n="home.step1-desc">Définissez le problème, la solution collective et le calendrier. Les projets peuvent être solidaires, environnementaux ou communautaires.</p>
+                    </div>
+                    <div class="card">
+                        <div class="icon">🎯</div>
+                        <h3 data-i18n="home.step2-title">2. Ajoutez des actions</h3>
+                        <p data-i18n="home.step2-desc">Chaque action fixe un seuil de participants, une fréquence et un calendrier. Visibles et partageables.</p>
+                    </div>
+                    <div class="card">
+                        <div class="icon">🤝</div>
+                        <h3 data-i18n="home.step3-title">3. Engagez-vous</h3>
+                        <p data-i18n="home.step3-desc">Personne ne se déplace avant que le seuil soit atteint. Une fois atteint, tout le monde agit en même temps.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="section" id="home-scopes" style="padding-top:0.15rem;padding-bottom:0.2rem">
             
             <div style="text-align:center;margin-bottom:0.3rem">
                 <div style="display:flex;justify-content:center;gap:0.3rem;padding:0;flex-wrap:wrap">
@@ -4193,9 +4220,64 @@ document.addEventListener('click', function(e) {
             }, 0);
         }
 
+        // ========== VITRINE PUBLIQUE ==========
+        // Etat lu au demarrage sur le backend (/settings/public). Quand la vitrine
+        // est fermee, le site ne montre ni le graphique d'accueil, ni la recherche,
+        // ni la liste des projets : un visiteur qui arrive par un lien partage voit
+        // son projet et rien d'autre. La cle d'administration presente dans
+        // localStorage rend la vue complete, comme avant.
+        //
+        // Le verrou reel est cote API (les routes exposees repondent 401). Ici on
+        // evite seulement d'afficher des liens qui ne meneraient nulle part.
+        var vitrineOuverte = true;
+        var vitrineConnue = false;
+
+        function estAdminLocal() {
+            try { return !!localStorage.getItem(ADM_STORAGE_KEY); } catch (e) { return false; }
+        }
+
+        function vitrineAutorise() {
+            return vitrineOuverte || estAdminLocal();
+        }
+
+        async function chargerReglages() {
+            try {
+                const res = await fetch(`${API}/settings/public`, { cache: 'no-store' });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const d = await res.json();
+                vitrineOuverte = d.vitrine_publique !== false;
+            } catch (e) {
+                // Backend injoignable : on garde l'affichage complet. Le verrou
+                // reel est cote API, donc rien ne fuit ; afficher une page vide
+                // pour une panne reseau serait pire.
+                vitrineOuverte = true;
+            }
+            vitrineConnue = true;
+        }
+
+        // Elements reserves a la vitrine ouverte (graphique, recherche, liste) et
+        // bloc de remplacement de l'accueil quand elle est fermee.
+        var VITRINE_ELEMENTS = ['home-hook', 'bubble-hero', 'home-scopes', 'nav-search',
+                                'nav-search-mobile', 'nav-explorer-mobile', 'nav-about'];
+        var VITRINE_BLOC_FERME = 'home-vitrine-fermee';
+
+        function appliquerVitrine() {
+            var complet = vitrineAutorise();
+            VITRINE_ELEMENTS.forEach(function (id) {
+                var el = document.getElementById(id);
+                if (el) el.style.display = complet ? '' : 'none';
+            });
+            var bloc = document.getElementById(VITRINE_BLOC_FERME);
+            if (bloc) bloc.style.display = complet ? 'none' : '';
+        }
+
         // ========== INIT ==========
         async function init() {
             console.log('[AUTH] init() start, authToken:', authToken ? 'present (' + authToken.substring(0,20) + '...)' : 'null');
+            // Etat de la vitrine AVANT tout affichage : on ne charge pas le
+            // graphique si elle est fermee (l'API repondrait 401).
+            await chargerReglages();
+            appliquerVitrine();
             initBubbles(); // start bubble chart on load
             if (authToken) {
                 try {
@@ -4250,6 +4332,9 @@ document.addEventListener('click', function(e) {
             document.getElementById('nav-logout').style.display = loggedIn ? '' : 'none';
             document.getElementById('nav-create').style.display = ''; // always visible — createOrLogin() handles redirect
             document.getElementById('nav-account').style.display = loggedIn ? '' : 'none';
+            // La connexion peut changer le droit de voir la vitrine (cle admin),
+            // donc on reapplique l'etat ici aussi.
+            if (typeof appliquerVitrine === 'function') appliquerVitrine();
         }
 
         function translateLocation(loc) {
@@ -4388,6 +4473,66 @@ document.addEventListener('click', function(e) {
             if (c) c.style.display = 'none';
         }
 
+        // ---------- Interrupteur « vitrine publique » ----------
+        // Un seul bouton, dans le tableau de bord, qui commande d'un coup le
+        // graphique d'accueil, la liste des projets, la recherche et le contenu du
+        // sitemap. L'etat vit en base (table Settings, cote backend) : la bascule
+        // est immediate, sans redeploiement.
+        function admVitrineRendre(v) {
+            var zone = document.getElementById('adm-vitrine');
+            if (!zone) return;
+            var ouvert = !v || v.vitrine_publique !== false;
+            var quand = (v && v.maj_le) ? admDate(v.maj_le) : null;
+            var cadre = 'padding:16px;border-radius:10px;border:2px solid ' + (ouvert ? 'var(--gold)' : '#e74c3c') +
+                        ';background:' + (ouvert ? 'var(--warm-2)' : '#fdecea');
+            zone.innerHTML =
+                '<div style="' + cadre + '">' +
+                '<div style="margin-bottom:12px">' +
+                (ouvert
+                    ? 'Vitrine <strong>ouverte</strong> : le graphique d\'accueil, la liste des projets et la recherche sont publics.'
+                    : 'Vitrine <strong>fermée</strong> : le graphique d\'accueil, la liste des projets et la recherche ne sont plus publics, et le sitemap cesse de publier les fiches projet. Un visiteur qui arrive par un lien partagé ne voit que son projet.') +
+                '</div>' +
+                '<button class="adm-btn" id="adm-vitrine-btn">' + (ouvert ? 'Fermer la vitrine' : 'Ouvrir la vitrine') + '</button>' +
+                '<div style="font-size:12px;color:var(--gray);margin-top:10px">' +
+                (quand ? 'Dernière bascule : ' + admEsc(quand) + (v.maj_par ? ' (' + admEsc(v.maj_par) + ')' : '')
+                       : 'Aucune bascule enregistrée : la vitrine est ouverte depuis la mise en service.') +
+                '</div>' +
+                '<div id="adm-vitrine-err" class="adm-err"></div>' +
+                '</div>';
+            var b = document.getElementById('adm-vitrine-btn');
+            if (b) b.addEventListener('click', function () { admVitrineBasculer(!ouvert, b); });
+        }
+
+        function admVitrineBasculer(valeur, bouton) {
+            if (!valeur) {
+                var ok = window.confirm('Fermer la vitrine publique ?\n\nLe graphique d\'accueil, la liste des projets et la recherche ne seront plus publics. Les moteurs de recherche cesseront de recevoir les fiches projet.');
+                if (!ok) return;
+            }
+            var err = document.getElementById('adm-vitrine-err');
+            if (err) err.textContent = '';
+            if (bouton) { bouton.disabled = true; bouton.textContent = 'Bascule…'; }
+            fetch(API + '/admin/settings', {
+                method: 'PATCH',
+                headers: { 'x-admin-key': admKey(), 'Content-Type': 'application/json' },
+                body: JSON.stringify({ vitrine_publique: valeur })
+            })
+                .then(function (r) {
+                    return r.json().then(function (d) { return { code: r.status, d: d }; });
+                })
+                .then(function (res) {
+                    if (res.code !== 200) throw new Error((res.d && res.d.error) || ('HTTP ' + res.code));
+                    admVitrineRendre(res.d);
+                    // L'interface suit tout de suite, sans recharger la page.
+                    if (typeof vitrineOuverte !== 'undefined') vitrineOuverte = res.d.vitrine_publique !== false;
+                    if (typeof appliquerVitrine === 'function') appliquerVitrine();
+                })
+                .catch(function (e) {
+                    var zone = document.getElementById('adm-vitrine-err');
+                    if (zone) zone.textContent = 'Bascule impossible : ' + (e && e.message ? e.message : e);
+                    if (bouton) { bouton.disabled = false; bouton.textContent = valeur ? 'Ouvrir la vitrine' : 'Fermer la vitrine'; }
+                });
+        }
+
         function initAdminPage() {
             // page interne : on demande aux moteurs de recherche de l'ignorer
             try {
@@ -4427,7 +4572,8 @@ document.addEventListener('click', function(e) {
                 fetch(API + '/admin/overview', { headers: h }).then(function (r) { return r.status === 401 ? { _refus: true } : r.json(); }),
                 fetch(API + '/admin/real-users', { headers: h }).then(function (r) { return r.status === 401 ? { _refus: true, utilisateurs: [] } : r.json(); }),
                 fetch(API + '/admin/ips', { headers: h }).then(function (r) { return r.status === 401 ? { _refus: true, adresses: [] } : r.json(); }),
-                fetch(API + '/admin/bots', { headers: h }).then(function (r) { return r.status === 401 ? { _refus: true, bots: [] } : r.json(); })
+                fetch(API + '/admin/bots', { headers: h }).then(function (r) { return r.status === 401 ? { _refus: true, bots: [] } : r.json(); }),
+                fetch(API + '/admin/settings', { headers: h }).then(function (r) { return r.status === 401 ? { _refus: true } : r.json(); })
             ]).then(function (res) {
                 var o = res[0], u = res[1], ip = res[2], bo = res[3];
                 if (o && o._refus) {
@@ -4448,6 +4594,7 @@ document.addEventListener('click', function(e) {
                 c += admCard(admN(o.engagements.valides) + ' / ' + admN(o.engagements.total), 'engagements validés');
                 c += admCard(admN(o.actions.seuils_incoherents) + ' / ' + admN(o.actions.total), 'seuils à revoir');
                 document.getElementById('adm-cards').innerHTML = c;
+                admVitrineRendre(res[4]);
 
                 var lignes = (u.utilisateurs || []).map(function (x) {
                     var idDet = 'adm-det-' + x.id;
@@ -4644,6 +4791,12 @@ document.addEventListener('click', function(e) {
         }
 
         function navigate(page, pushState = true) {
+            // Vitrine fermee : la liste des projets et la recherche n'existent pas
+            // pour un visiteur (y compris s'il tape l'adresse directement). On le
+            // ramene a l'accueil plutot que d'afficher une page vide ou cassee.
+            if ((page === 'projects' || page === 'search-actions') && typeof vitrineAutorise === 'function' && !vitrineAutorise()) {
+                page = 'home';
+            }
             document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
             const el = document.getElementById(`page-${page}`);
             if (el) el.classList.add('active');
@@ -6766,7 +6919,7 @@ document.addEventListener('click', function(e) {
 
                 container.innerHTML = `
                     <div class="project-header">
-                        <div style="margin-bottom:1rem;display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap">${project.ParentProject ? `<button class="btn btn-outline-light btn-small" href="${basePath}${avecLangue('/projets/' + project.ParentProject.id)}" onclick="event.preventDefault();viewProject('${project.ParentProject.id}')" style="font-size:0.8rem;padding:0.4rem 0.8rem">← ${escapeHtml((project.ParentProject.translations && project.ParentProject.translations[_lang] && project.ParentProject.translations[_lang].title) || project.ParentProject.title)}</button>` : `<button class="btn btn-outline-light btn-small" href="/projects" onclick="event.preventDefault();navigate('projects')" style="font-size:0.8rem;padding:0.4rem 0.8rem">← ${t('project.back-list')}</button>`}<span style="flex:1"></span><button id="net-link-${project.id}" class="btn btn-outline-light btn-small" onclick="navigateNetwork('${project.id}')" style="font-size:0.8rem;padding:0.4rem 0.8rem;display:none">${t('project.view-network')} ▸</button></div>
+                        <div style="margin-bottom:1rem;display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap">${project.ParentProject ? `<button class="btn btn-outline-light btn-small" href="${basePath}${avecLangue('/projets/' + project.ParentProject.id)}" onclick="event.preventDefault();viewProject('${project.ParentProject.id}')" style="font-size:0.8rem;padding:0.4rem 0.8rem">← ${escapeHtml((project.ParentProject.translations && project.ParentProject.translations[_lang] && project.ParentProject.translations[_lang].title) || project.ParentProject.title)}</button>` : ((typeof vitrineAutorise === 'function' && !vitrineAutorise()) ? '' : `<button class="btn btn-outline-light btn-small" href="/projects" onclick="event.preventDefault();navigate('projects')" style="font-size:0.8rem;padding:0.4rem 0.8rem">← ${t('project.back-list')}</button>`)}<span style="flex:1"></span><button id="net-link-${project.id}" class="btn btn-outline-light btn-small" onclick="navigateNetwork('${project.id}')" style="font-size:0.8rem;padding:0.4rem 0.8rem;display:none">${t('project.view-network')} ▸</button></div>
                         ${(() => {
                             const _labels = getLabelBadges(project.labels) || '';
                             const _chip = project.seekingCarrier
@@ -7089,7 +7242,11 @@ ${project.delegatedTo && project.DelegatedUser ? '<div class="dates" style="font
                 }
                 
                 // Load related projects from same collection
-                if (project.collection) {
+                // ⛔ Vitrine fermee : ce bloc est le SEUL lien interne qui sort de
+                // l'arbre du projet (il pointe vers tous les projets partageant la
+                // meme collection, jusqu'a 22). Il est donc retire, et l'appel a
+                // bubbleData n'est meme pas fait (la route repond 401).
+                if (project.collection && (typeof vitrineAutorise !== 'function' || vitrineAutorise())) {
                     setTimeout(async () => {
                         try {
                             // bubbleData suffit pour ce widget : il renvoie id, title et collection
@@ -8852,6 +9009,13 @@ async function cpDeleteProject() {
                 function initBubbles() {
                     const container = document.getElementById('bubble-container');
                     if (!container) return;
+                    // Vitrine fermee : on ne charge meme pas les donnees du graphique
+                    // (l'API repondrait 401). Le bloc d'accueil de remplacement est
+                    // affiche par appliquerVitrine().
+                    if (typeof vitrineAutorise === 'function' && !vitrineAutorise()) {
+                        container.innerHTML = '';
+                        return;
+                    }
                     container.innerHTML = '';
                     loadBubbleProjects();
                 }
@@ -8915,11 +9079,15 @@ async function cpDeleteProject() {
                         // sous-projet comme bulle a part entiere comptait donc deux fois la
                         // meme mobilisation sur l'accueil (mesure du 25 sept 2026 : 111 projets
                         // publies dont 63 sous-projets, jusqu'a 11 enfants sous un meme parent).
-                        // On ne garde que les RACINES — et les orphelins (enfant dont le parent
-                        // n'est pas publie, donc absent de l'index) pour qu'aucun projet ne
-                        // disparaisse silencieusement du graphique.
+                        // ⛔ AUCUNE EXCEPTION POUR LES ORPHELINS. La regle precedente gardait
+                        // l'enfant dont le parent n'est pas publie « pour qu'aucun projet ne
+                        // disparaisse du graphique » : ces enfants s'affichaient donc comme des
+                        // projets a part entiere (« Reboiser 15%... », « Restaurer le pH marin »)
+                        // alors qu'ils font partie d'un projet plus grand. Le graphique ne montre
+                        // plus que les racines ; un sous-projet ne s'atteint que par son parent,
+                        // par lien direct ou par partage.
                         const branchRoots = filteredProjects.filter(function(p) {
-                            return !p.parentProjectId || !_projIndex[p.parentProjectId];
+                            return !p.parentProjectId;
                         });
 
                         const stats = branchRoots.map(p => {

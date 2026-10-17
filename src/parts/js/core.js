@@ -349,9 +349,64 @@ document.addEventListener('click', function(e) {
             }, 0);
         }
 
+        // ========== VITRINE PUBLIQUE ==========
+        // Etat lu au demarrage sur le backend (/settings/public). Quand la vitrine
+        // est fermee, le site ne montre ni le graphique d'accueil, ni la recherche,
+        // ni la liste des projets : un visiteur qui arrive par un lien partage voit
+        // son projet et rien d'autre. La cle d'administration presente dans
+        // localStorage rend la vue complete, comme avant.
+        //
+        // Le verrou reel est cote API (les routes exposees repondent 401). Ici on
+        // evite seulement d'afficher des liens qui ne meneraient nulle part.
+        var vitrineOuverte = true;
+        var vitrineConnue = false;
+
+        function estAdminLocal() {
+            try { return !!localStorage.getItem(ADM_STORAGE_KEY); } catch (e) { return false; }
+        }
+
+        function vitrineAutorise() {
+            return vitrineOuverte || estAdminLocal();
+        }
+
+        async function chargerReglages() {
+            try {
+                const res = await fetch(`${API}/settings/public`, { cache: 'no-store' });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const d = await res.json();
+                vitrineOuverte = d.vitrine_publique !== false;
+            } catch (e) {
+                // Backend injoignable : on garde l'affichage complet. Le verrou
+                // reel est cote API, donc rien ne fuit ; afficher une page vide
+                // pour une panne reseau serait pire.
+                vitrineOuverte = true;
+            }
+            vitrineConnue = true;
+        }
+
+        // Elements reserves a la vitrine ouverte (graphique, recherche, liste) et
+        // bloc de remplacement de l'accueil quand elle est fermee.
+        var VITRINE_ELEMENTS = ['home-hook', 'bubble-hero', 'home-scopes', 'nav-search',
+                                'nav-search-mobile', 'nav-explorer-mobile', 'nav-about'];
+        var VITRINE_BLOC_FERME = 'home-vitrine-fermee';
+
+        function appliquerVitrine() {
+            var complet = vitrineAutorise();
+            VITRINE_ELEMENTS.forEach(function (id) {
+                var el = document.getElementById(id);
+                if (el) el.style.display = complet ? '' : 'none';
+            });
+            var bloc = document.getElementById(VITRINE_BLOC_FERME);
+            if (bloc) bloc.style.display = complet ? 'none' : '';
+        }
+
         // ========== INIT ==========
         async function init() {
             console.log('[AUTH] init() start, authToken:', authToken ? 'present (' + authToken.substring(0,20) + '...)' : 'null');
+            // Etat de la vitrine AVANT tout affichage : on ne charge pas le
+            // graphique si elle est fermee (l'API repondrait 401).
+            await chargerReglages();
+            appliquerVitrine();
             initBubbles(); // start bubble chart on load
             if (authToken) {
                 try {
@@ -406,6 +461,9 @@ document.addEventListener('click', function(e) {
             document.getElementById('nav-logout').style.display = loggedIn ? '' : 'none';
             document.getElementById('nav-create').style.display = ''; // always visible — createOrLogin() handles redirect
             document.getElementById('nav-account').style.display = loggedIn ? '' : 'none';
+            // La connexion peut changer le droit de voir la vitrine (cle admin),
+            // donc on reapplique l'etat ici aussi.
+            if (typeof appliquerVitrine === 'function') appliquerVitrine();
         }
 
         function translateLocation(loc) {
@@ -560,6 +618,12 @@ document.addEventListener('click', function(e) {
         }
 
         function navigate(page, pushState = true) {
+            // Vitrine fermee : la liste des projets et la recherche n'existent pas
+            // pour un visiteur (y compris s'il tape l'adresse directement). On le
+            // ramene a l'accueil plutot que d'afficher une page vide ou cassee.
+            if ((page === 'projects' || page === 'search-actions') && typeof vitrineAutorise === 'function' && !vitrineAutorise()) {
+                page = 'home';
+            }
             document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
             const el = document.getElementById(`page-${page}`);
             if (el) el.classList.add('active');

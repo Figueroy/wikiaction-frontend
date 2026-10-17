@@ -217,7 +217,12 @@ def main():
     # branche de travail), le deploiement part en PREVIEW et la production ne
     # bouge pas — sans la moindre erreur. Constaté le 2026-09-24.
     branch = ' --branch=staging' if target == 'staging' else ' --branch=main'
-    cmd = ('export NVM_DIR="%s" && [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh" && '
+    # ⛔ nvm n'existe pas sur toutes les machines du parc (sur hercules, wrangler
+    # est installe dans /usr/local/bin). L'ancienne version s'arretait en silence
+    # (`[ -s nvm.sh ] && ... && wrangler`) : code de sortie 1, aucune sortie, et un
+    # message final qui ne dit pas pourquoi. On charge nvm s'il est la, sinon on
+    # utilise le wrangler du PATH.
+    cmd = ('export NVM_DIR="%s"; [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"; '
            'cd %s && wrangler pages deploy . --project-name=%s%s --commit-dirty=true'
            % (nvm_dir(), os.path.join(ROOT, folder), PROJECT, branch))
     r = subprocess.run(['bash', '-lc', cmd], env=env, capture_output=True, text=True, timeout=900)

@@ -252,7 +252,7 @@
 
                 container.innerHTML = `
                     <div class="project-header">
-                        <div style="margin-bottom:1rem;display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap">${project.ParentProject ? `<button class="btn btn-outline-light btn-small" href="${basePath}${avecLangue('/projets/' + project.ParentProject.id)}" onclick="event.preventDefault();viewProject('${project.ParentProject.id}')" style="font-size:0.8rem;padding:0.4rem 0.8rem">← ${escapeHtml((project.ParentProject.translations && project.ParentProject.translations[_lang] && project.ParentProject.translations[_lang].title) || project.ParentProject.title)}</button>` : `<button class="btn btn-outline-light btn-small" href="/projects" onclick="event.preventDefault();navigate('projects')" style="font-size:0.8rem;padding:0.4rem 0.8rem">← ${t('project.back-list')}</button>`}<span style="flex:1"></span><button id="net-link-${project.id}" class="btn btn-outline-light btn-small" onclick="navigateNetwork('${project.id}')" style="font-size:0.8rem;padding:0.4rem 0.8rem;display:none">${t('project.view-network')} ▸</button></div>
+                        <div style="margin-bottom:1rem;display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap">${project.ParentProject ? `<button class="btn btn-outline-light btn-small" href="${basePath}${avecLangue('/projets/' + project.ParentProject.id)}" onclick="event.preventDefault();viewProject('${project.ParentProject.id}')" style="font-size:0.8rem;padding:0.4rem 0.8rem">← ${escapeHtml((project.ParentProject.translations && project.ParentProject.translations[_lang] && project.ParentProject.translations[_lang].title) || project.ParentProject.title)}</button>` : ((typeof vitrineAutorise === 'function' && !vitrineAutorise()) ? '' : `<button class="btn btn-outline-light btn-small" href="/projects" onclick="event.preventDefault();navigate('projects')" style="font-size:0.8rem;padding:0.4rem 0.8rem">← ${t('project.back-list')}</button>`)}<span style="flex:1"></span><button id="net-link-${project.id}" class="btn btn-outline-light btn-small" onclick="navigateNetwork('${project.id}')" style="font-size:0.8rem;padding:0.4rem 0.8rem;display:none">${t('project.view-network')} ▸</button></div>
                         ${(() => {
                             const _labels = getLabelBadges(project.labels) || '';
                             const _chip = project.seekingCarrier
@@ -575,7 +575,11 @@ ${project.delegatedTo && project.DelegatedUser ? '<div class="dates" style="font
                 }
                 
                 // Load related projects from same collection
-                if (project.collection) {
+                // ⛔ Vitrine fermee : ce bloc est le SEUL lien interne qui sort de
+                // l'arbre du projet (il pointe vers tous les projets partageant la
+                // meme collection, jusqu'a 22). Il est donc retire, et l'appel a
+                // bubbleData n'est meme pas fait (la route repond 401).
+                if (project.collection && (typeof vitrineAutorise !== 'function' || vitrineAutorise())) {
                     setTimeout(async () => {
                         try {
                             // bubbleData suffit pour ce widget : il renvoie id, title et collection
