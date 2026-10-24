@@ -23,7 +23,8 @@ ACCOUNT = '467c2cb1fd6c9debee232698d0f8e434'
 PROJECT = 'wikiaction'
 URLS = {'staging': 'https://staging.wikiaction.pages.dev',
         'prod': 'https://wikiaction.org'}
-TOKEN_PATHS = [os.path.expanduser('~/.hermes/secrets/cf_token.txt'),
+TOKEN_PATHS=[os.path.expanduser('~/.hermes/secrets/cf_token.txt'),
+               '/home/hermeswebui/.hermes/secrets/cf_token.txt',
                '/home/gaia/.hermes/secrets/cf_token.txt']
 
 
