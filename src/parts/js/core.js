@@ -22,7 +22,12 @@ document.addEventListener('click', function(e) {
         // ========== PWA SERVICE WORKER ==========
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
-                navigator.serviceWorker.register('/sw.js').catch(() => {});
+                // updateViaCache 'none' : le script du worker ne doit jamais etre lu
+                // depuis le cache HTTP. La zone Cloudflare reecrit l'en-tete de
+                // /sw.js en max-age=14400 (TTL navigateur de la zone), donc sans
+                // cette option une correction du worker pourrait mettre 4 h a
+                // atteindre les visiteurs deja abonnes.
+                navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).catch(() => {});
             });
         }
 
