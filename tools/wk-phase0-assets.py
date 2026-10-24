@@ -60,6 +60,9 @@ HEADERS = """/*
 /i18n/*
   Cache-Control: public, max-age=300, must-revalidate
 
+/sw.js
+  Cache-Control: no-cache
+
 /pages/*
   X-Robots-Tag: noindex, nofollow
   Cache-Control: public, max-age=600
