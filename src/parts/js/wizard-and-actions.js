@@ -92,7 +92,7 @@
                             _cpCountries.forEach(function(c) {
                                 var btn = document.createElement('div');
                                 btn.className = 'cp-country-tag metro-scope-btn' + (sel.includes(c[0]) ? ' selected' : '');
-                                btn.textContent = c[1];
+                                btn.textContent = nomPays(c[0], c[1]);
                                 btn.dataset.code = c[0];
                                 btn.dataset.name = c[1];
                                 btn.style.cssText = 'padding:0.4rem 0.8rem;font-size:0.85rem;cursor:pointer;min-width:auto';
@@ -104,7 +104,7 @@
                         var counter = document.getElementById('cp-country-counter');
                         if (counter) {
                             var n = (window._cpSelectedCountries || []).length;
-                            counter.textContent = n + ' pays sélectionné' + (n > 1 ? 's' : '');
+                            counter.textContent = t(n > 1 ? 'metro.countries-selected-plural' : 'metro.countries-selected', { n: n });
                         }
                     }
                     if (titleEl) { titleEl.textContent = t('metro.step2-title-intl') || 'Quels pays ?'; titleEl.removeAttribute('data-i18n'); }
@@ -181,7 +181,7 @@
 
             // Step 2+off: Description
             html += wrap(2+off, t('metro.act-q2-title') || "Description", t('metro.act-q2-hint') || "Ce qu'il faut faire concrètement.",
-                `<textarea id="act-edit-desc" class="metro-input" oninput="cpUpdateActionField(${idx}, 'desc', this.value)" placeholder="Décrivez l'action...">${escapeHtml(a.desc || '')}</textarea>`);
+                `<textarea id="act-edit-desc" class="metro-input" oninput="cpUpdateActionField(${idx}, 'desc', this.value)" placeholder="' + t('aw.describe-action') + '">${escapeHtml(a.desc || '')}</textarea>`);
             // Action inline translations (only for mondial/international scope)
             if (window._cpScope === 'mondiale' || window._cpScope === 'international') {
                 if (!cpActionLines[idx].translations) cpActionLines[idx].translations = {};
@@ -268,7 +268,7 @@
                         const depIds = a.actionDependanceIds || [];
                         for (let di = 0; di < cpActionLines.length; di++) {
                             if (di === idx) continue;
-                            const otherTitle = cpActionLines[di].title || ('Action ' + (di + 1));
+                            const otherTitle = cpActionLines[di].title || (t('action.word') + ' ' + (di + 1));
                             const checked = depIds.includes(String(di)) ? 'checked' : '';
                             depCheckboxes += '<label style="display:flex;align-items:center;gap:0.5rem;padding:0.4rem 0;cursor:pointer;font-size:0.9rem">';
                             depCheckboxes += '<input type="checkbox" ' + checked + ' onchange="cpToggleDepAction(' + idx + ',' + di + ',this)" style="width:18px;height:18px;accent-color:var(--gold)">';
@@ -333,7 +333,7 @@
                 (hasUnit ? '<div style="display:flex;flex-direction:column;gap:0.6rem">' +
                     '<div><label style="font-size:0.85rem;font-weight:600;color:var(--dark)">Nom de l\u2019unit\u00e9</label>' +
                     '<input type="text" class="metro-input" style="margin-top:0.3rem" value="' + escapeHtml(a.engagementUnit) + '" oninput="cpUpdateActionField(' + idx + ',\'engagementUnit\',this.value)" placeholder="ex: douzaine d\u2019\u0153ufs, panier, kg, arbre..."></div>' +
-                    '<div><label style="font-size:0.85rem;font-weight:600;color:var(--dark)">Maximum par personne <span style="font-weight:400;color:var(--gray)">(optionnel)</span></label>' +
+                    '<div><label style="font-size:0.85rem;font-weight:600;color:var(--dark)">' + t('aw.max-per-person') + ' <span style="font-weight:400;color:var(--gray)">' + t('aw.optional') + '</span></label>' +
                     '<input type="number" class="metro-input" style="margin-top:0.3rem" min="1" value="' + (a.maxPerPerson || '') + '" oninput="cpUpdateActionField(' + idx + ',\'maxPerPerson\',parseInt(this.value)||null)" placeholder="ex: 10"></div>' +
                     '</div>' : ''));
             }
@@ -444,8 +444,8 @@
             
             // Update text
             textEl.textContent = (cpActiveLine === 'project' 
-                ? ('\u00c9tape ' + currentStep + ' sur ' + totalSteps)
-                : ('Action ' + (cpEditingActionIdx + 1) + ' \u2014 \u00e9tape ' + cpActionStep + ' sur ' + getActionStepCount(cpEditingActionIdx)));
+                ? t('metro.step-counter', { num: currentStep, total: totalSteps })
+                : t('metro.action-step-counter', { num: cpEditingActionIdx + 1, step: cpActionStep, total: getActionStepCount(cpEditingActionIdx) }));
             
             // Build dots
             let dotsHtml = '';
@@ -644,11 +644,11 @@
 
         function cpValidateProjectStep(step) {
             switch (step) {
-                case 1: if (!window._cpScope) { toast('Choisissez une portée', 'error'); return false; } return true;
+                case 1: if (!window._cpScope) { toast(t('msg.choose-scope'), 'error'); return false; } return true;
                 case 2: if (window._cpScope === 'mondiale') { var li = document.getElementById('proj-location'); if (li && !li.value) li.value = 'Monde'; return true; } if (window._cpScope === 'international') { if (!window._cpSelectedCountries || window._cpSelectedCountries.length === 0) { toast('Sélectionnez au moins un pays', 'error'); return false; } return true; } if (!document.getElementById('proj-location').value.trim()) { toast('Indiquez le lieu', 'error'); return false; } return true;
-                case 3: if (!document.getElementById('proj-title').value.trim()) { toast('Donnez un titre', 'error'); return false; } return true;
-                case 4: if (!document.getElementById('proj-description').value.trim()) { toast('Décrivez le problème', 'error'); return false; } return true;
-                case 5: if (!document.getElementById('proj-solution').value.trim()) { toast('Décrivez la solution', 'error'); return false; } return true;
+                case 3: if (!document.getElementById('proj-title').value.trim()) { toast(t('msg.need-title'), 'error'); return false; } return true;
+                case 4: if (!document.getElementById('proj-description').value.trim()) { toast(t('msg.need-problem'), 'error'); return false; } return true;
+                case 5: if (!document.getElementById('proj-solution').value.trim()) { toast(t('msg.need-solution'), 'error'); return false; } return true;
                 case 6: if (!document.getElementById('proj-mobilization').value.trim()) { toast(t('create-project.toast-threshold') || 'Expliquez votre méthodologie de calcul du seuil', 'error'); return false; } return true;
                 case 7:
                     const timeless = document.getElementById('proj-timeless').checked;
@@ -736,12 +736,12 @@
             const step = awStep;
             if (step === 1) {
                 const t = document.getElementById('aw-title').value.trim();
-                if (!t || t.length < 5) { document.getElementById('aw-error').textContent = 'Le titre doit faire au moins 5 caractères'; return; }
+                if (!t || t.length < 5) { document.getElementById('aw-error').textContent = t('err.title-short'); return; }
                 awData.title = t;
             }
             if (step === 2) {
                 const c = document.getElementById('aw-contains').value.trim();
-                if (!c || c.length < 10) { document.getElementById('aw-error').textContent = 'La description doit faire au moins 10 caractères'; return; }
+                if (!c || c.length < 10) { document.getElementById('aw-error').textContent = t('err.desc-short'); return; }
                 awData.contains = c;
             }
             if (step === 3) {
@@ -751,11 +751,11 @@
             }
             if (step === 4) {
                 const t = document.getElementById('aw-peopleThreshold').value.trim();
-                if (!t) { document.getElementById('aw-error').textContent = 'Veuillez préciser le seuil'; return; }
+                if (!t) { document.getElementById('aw-error').textContent = t('err.need-threshold'); return; }
                 // Le seuil est compare a la somme des coefficients de credibilite : il doit
                 // etre un entier. Un pourcentage ("100%") donne NaN et ne se declenche jamais.
                 if (!/^[0-9]+$/.test(t) || parseInt(t, 10) < 1) {
-                    document.getElementById('aw-error').textContent = 'Le seuil doit être un nombre entier de personnes (ex. 100), pas un pourcentage';
+                    document.getElementById('aw-error').textContent = t('err.threshold-integer');
                     return;
                 }
                 awData.peopleThreshold = t;
@@ -788,8 +788,8 @@
         function awAfterDates() {
             const start = document.getElementById('aw-start').value;
             const end = document.getElementById('aw-end').value;
-            if (!start || !end) { document.getElementById('aw-error').textContent = 'Veuillez choisir les deux dates'; return; }
-            if (end <= start) { document.getElementById('aw-error').textContent = 'La date de fin doit être après la date de début'; return; }
+            if (!start || !end) { document.getElementById('aw-error').textContent = t('err.dates-required'); return; }
+            if (end <= start) { document.getElementById('aw-error').textContent = t('err.dates-order'); return; }
             awData.start = start;
             awData.end = end;
             if (awData.actionType === 'repeated') {
@@ -853,7 +853,7 @@
                 const project = data.project || data;
                 const actions = (project && project.Actions) ? project.Actions : [];
                 if (actions.length === 0) {
-                    list.innerHTML = '<p style="font-size:0.85rem;color:var(--gray)">Aucune autre action dans ce projet. Vous pouvez créer cette action comme autonome.</p>';
+                    list.innerHTML = '<p style="font-size:0.85rem;color:var(--gray)">' + t('project.no-other-actions') + '</p>';
                     document.getElementById('aw-submit-btn').style.display = 'inline-block';
                     return;
                 }
@@ -865,7 +865,7 @@
                 `).join('');
                 document.getElementById('aw-submit-btn').style.display = 'inline-block';
             } catch (e) {
-                list.innerHTML = '<p style="font-size:0.85rem;color:var(--danger)">Erreur de chargement</p>';
+                list.innerHTML = '<p style="font-size:0.85rem;color:var(--danger)">' + t('msg.load-error') + '</p>';
                 document.getElementById('aw-submit-btn').style.display = 'inline-block';
             }
         }
@@ -922,13 +922,13 @@
                 });
                 const data = await res.json();
                 if (res.ok) {
-                    toast('Action créée !', 'success');
+                    toast(t('msg.action-created'), 'success');
                     viewProject(awProjectId);
                 } else {
                     errEl.textContent = data.message || 'Erreur';
                 }
             } catch (e) {
-                errEl.textContent = 'Erreur de connexion';
+                errEl.textContent = t('msg.server-error');
             }
         }
 
@@ -974,7 +974,7 @@
             document.getElementById('engage-qty-display').textContent = _engageQty;
             var btn = document.getElementById('engage-submit-btn');
             if (btn && !btn.disabled) {
-                btn.textContent = 'Signer pour ' + _engageQty + ' ' + _engageUnit;
+                btn.textContent = t('engage.sign-for') + ' ' + _engageQty + ' ' + _engageUnit;
             }
         }
 
@@ -1050,7 +1050,13 @@
                     : "Me comprometo a " + verb + " con " + others + " otra" + (others > 1 ? "s" : "") + " persona" + (others > 1 ? "s" : ""),
                 it: others === 0 ? "Mi impegno a " + verb + " da solo/a"
                     : "Mi impegno a " + verb + " con " + others + " altr" + (others > 1 ? "e" : "a") + " person" + (others > 1 ? "e" : "a"),
-                hi: "\u092e\u0948\u0902 " + verb + " \u0915\u0947 \u0932\u093f\u090f " + others + " \u0905\u0928\u094d\u092f \u0932\u094b\u0917\u094b\u0902 \u0915\u0947 \u0938\u093e\u0925 \u092a\u094d\u0930\u0924\u093f\u092c\u0926\u094d\u0927 \u0939\u0942\u0901"
+                hi: "\u092e\u0948\u0902 " + verb + " \u0915\u0947 \u0932\u093f\u090f " + others + " \u0905\u0928\u094d\u092f \u0932\u094b\u0917\u094b\u0902 \u0915\u0947 \u0938\u093e\u0925 \u092a\u094d\u0930\u0924\u093f\u092c\u0926\u094d\u0927 \u0939\u0942\u0901",
+                de: others === 0 ? "Ich verpflichte mich, " + verb + " allein zu tun"
+                    : "Ich verpflichte mich, " + verb + " zusammen mit " + others + " weiteren Person" + (others > 1 ? "en" : "") + " zu tun",
+                ru: others === 0 ? "Я обязуюсь " + verb + " один/одна"
+                    : "Я обязуюсь " + verb + " вместе с " + others + " другим" + (others > 1 ? "и" : "") + " человек" + (others > 1 ? "ами" : "ом"),
+                zh: others === 0 ? "我承诺独自" + verb : "我承诺与其他 " + others + " 人一起" + verb,
+                ar: others === 0 ? "أتعهد بـ" + verb + " بمفردي" : "أتعهد بـ" + verb + " مع " + others + " شخصًا آخر"
             };
             return phrases[currentLang] || phrases.fr;
         }
@@ -1080,7 +1086,7 @@
                     const neededEl = document.getElementById('engage-action-needed');
                     const signedEl = document.getElementById('engage-action-signed');
                     detailEl.style.display = 'block';
-                    contentEl.textContent = 'Chargement...';
+                    contentEl.textContent = t('common.loading');
                     if (projectId) {
                         (async () => {
                             try {
@@ -1112,7 +1118,7 @@
                                     const action = project.Actions.find(a => a.id === actionId);
                                     if (action) {
                                         contentEl.textContent = action.contains || '';
-                                        neededEl.textContent = 'Seuil : ' + (action.peopleNeeded || '?') + ' ' + (action.engagementUnit || 'personnes');
+                                        neededEl.textContent = t('action.threshold-label') + ' : ' + (action.peopleNeeded || '?') + ' ' + (action.engagementUnit || t('action.engaged-label'));
                                         // Handle engagement unit stepper
                                         var stepperEl = document.getElementById('engage-unit-stepper');
                                         if (action.engagementUnit) {
@@ -1120,10 +1126,10 @@
                                             _engageMaxPerPerson = action.maxPerPerson || null;
                                             _engageQty = 1;
                                             document.getElementById('engage-qty-display').textContent = '1';
-                                            document.getElementById('engage-unit-label').textContent = action.engagementUnit + (action.maxPerPerson ? ' (max ' + action.maxPerPerson + ' par personne)' : '');
+                                            document.getElementById('engage-unit-label').textContent = action.engagementUnit + (action.maxPerPerson ? ' (max ' + action.maxPerPerson + ' ' + t('action.per-person') + ')' : '');
                                             if (stepperEl) stepperEl.style.display = 'block';
                                             var submitBtn = document.getElementById('engage-submit-btn');
-                                            if (submitBtn && !submitBtn.disabled) submitBtn.textContent = 'Signer pour 1 ' + action.engagementUnit;
+                                            if (submitBtn && !submitBtn.disabled) submitBtn.textContent = t('engage.sign-for') + ' 1 ' + action.engagementUnit;
                                         } else {
                                             _engageUnit = null;
                                             _engageMaxPerPerson = null;
@@ -1131,14 +1137,14 @@
                                             if (stepperEl) stepperEl.style.display = 'none';
                                         }
                                         const signedCount = getActionSignedCount(action);
-                                        signedEl.textContent = (action.engagementUnit ? 'Unités engagées : ' : 'Engagés : ') + signedCount + (action.engagementUnit ? ' ' + action.engagementUnit : '');
+                                        signedEl.textContent = (action.engagementUnit ? t('action.units-engaged') + ' : ' : t('action.engaged-label') + ' : ') + signedCount + (action.engagementUnit ? ' ' + action.engagementUnit : '');
                                         document.getElementById('engage-action-title').textContent = formatEngageCommitment(actionTitle, action.peopleNeeded);
                                         // Show paid badge
                                         var paidBadge = document.getElementById('engage-paid-badge');
                                         if (paidBadge) {
                                             if (action.isPaid) {
                                                 paidBadge.style.display = 'inline-block';
-                                                paidBadge.innerHTML = '💰 ' + escapeHtml(action.payDescription || 'Rémunéré');
+                                                paidBadge.innerHTML = '💰 ' + escapeHtml(action.payDescription || t('action.paid'));
                                             } else {
                                                 paidBadge.style.display = 'none';
                                             }
@@ -1160,7 +1166,7 @@
                                                 var depSigned = getActionSignedCount(depAction);
                                                 if (depSigned === 0) {
                                                     var depErr = document.getElementById('engage-error');
-                                                    depErr.innerHTML = "⚠️ Cette action sera automatiquement déclenchée dès qu'au moins 1 personne se sera engagée pour <b>" + escapeHtml(depAction.title) + "</b>. Engagez-vous d'abord pour la livraison !";
+                                                    depErr.innerHTML = t('engage.dependency-warning') + " <b>" + escapeHtml(depAction.title) + "</b>. Engagez-vous d'abord pour la livraison !";
                                                     depErr.style.color = '#e65100';
                                                 }
                                             }
@@ -1223,13 +1229,13 @@
                             const username = document.getElementById('engage-username').value.trim();
                             const password = document.getElementById('engage-password').value;
                             if (!username || username.length < 2) {
-                                errEl.textContent = 'Veuillez choisir un pseudo (au moins 2 caractères)';
+                                errEl.textContent = t('msg.pseudo-min');
                                 submitBtn.disabled = false;
                                 submitBtn.textContent = `Signer`;
                                 return;
                             }
                             if (!password || password.length < 8) {
-                                errEl.textContent = 'Veuillez choisir un mot de passe (au moins 8 caractères)';
+                                errEl.textContent = t('msg.password-min');
                                 submitBtn.disabled = false;
                                 submitBtn.textContent = `Signer`;
                                 return;
@@ -1243,7 +1249,7 @@
                             });
                             const signupData = await signupRes.json();
                             if (!signupRes.ok) {
-                                errEl.textContent = signupData.message || 'Erreur lors de la création du compte';
+                                errEl.textContent = signupData.message || t('msg.signup-error');
                                 submitBtn.disabled = false;
                                 submitBtn.textContent = `Signer`;
                                 return;
@@ -1257,7 +1263,7 @@
                             });
                             const loginData = await loginRes.json();
                             if (!loginRes.ok) {
-                                errEl.textContent = 'Compte créé mais erreur de connexion — réessayez';
+                                errEl.textContent = t('msg.signup-login-error');
                                 submitBtn.disabled = false;
                                 submitBtn.textContent = `Signer`;
                                 return;
@@ -1287,7 +1293,7 @@
                             toast(_nonVerifie ? '📧 ' + t('engage.confirm-email-needed') : '🎉 ' + t('engage.confirmed'), 'success', _nonVerifie ? 10000 : 3000);
                             setTimeout(() => { var ed = sessionStorage.getItem("engage_data"); if (ed) { try { var d = JSON.parse(ed); if (d.projectId) { viewProject(d.projectId); return; } } catch(e) {} } history.back(); }, _nonVerifie ? 10000 : 2000);
                         } else {
-                            errEl.textContent = signData.message || 'Erreur lors de la signature';
+                            errEl.textContent = signData.message || t('msg.engage-error');
                             submitBtn.disabled = false;
                             submitBtn.textContent = `Signer`;
                         }
@@ -1357,16 +1363,16 @@
                                 
                                 let badge = '';
                                 if (vBy) {
-                                    badge = '<span style="font-size:0.7rem;background:#e8f5e9;color:#2e7d32;padding:1px 6px;border-radius:8px;margin-left:4px">✅ Validé</span>';
+                                    badge = '<span style="font-size:0.7rem;background:#e8f5e9;color:#2e7d32;padding:1px 6px;border-radius:8px;margin-left:4px">✅ ' + t('validation.validated') + '</span>';
                                 } else if (realized) {
-                                    badge = '<span style="font-size:0.7rem;background:#fff3e0;color:#e65100;padding:1px 6px;border-radius:8px;margin-left:4px">🟠 Déclaré</span>';
+                                    badge = '<span style="font-size:0.7rem;background:#fff3e0;color:#e65100;padding:1px 6px;border-radius:8px;margin-left:4px">🟠 ' + t('validation.declared') + '</span>';
                                     // Show validate button only if action is triggered (immediate or threshold reached)
                                     const isTriggered = typeof act === 'object' ? act.isTriggered : false;
                                     if (actId && authToken && isTriggered) {
                                         badge += ' <button onclick="validateEngagement(\'' + actId + '\', ' + s.id + ')" style="font-size:0.65rem;background:var(--gold-light,#fdf0d5);color:var(--gold-dark,#8a6d2e);border:1px solid var(--gold);border-radius:4px;padding:1px 6px;cursor:pointer;margin-left:2px">✓ Valider</button>';
                                     }
                                 } else {
-                                    badge = '<span style="font-size:0.7rem;background:#f5f5f5;color:#888;padding:1px 6px;border-radius:8px;margin-left:4px">🟡 Engagé</span>';
+                                    badge = '<span style="font-size:0.7rem;background:#f5f5f5;color:#888;padding:1px 6px;border-radius:8px;margin-left:4px">🟡 ' + t('validation.engaged') + '</span>';
                                 }
                                 
                                 actionsHtml += '<div style="font-size:0.75rem;color:var(--gray);margin-left:8px;line-height:1.6">• ' + escapeHtml(actTitle) + badge + '</div>';
@@ -1752,7 +1758,7 @@ function openChatWithSigner(userId, username, projectName, actionsList) {
                 }
                 
                 if (!comments.length) {
-                    const empty = `<p style="color:var(--gray);text-align:center;padding:1rem">Aucun argument pour l'instant.</p>`;
+                    const empty = `<p style="color:var(--gray);text-align:center;padding:1rem">' + t('forum.no-arguments') + '</p>`;
                     topList.innerHTML = empty + (isPreview ? previewLock() : '');
                     recentList.innerHTML = empty;
                 } else {
@@ -1788,10 +1794,10 @@ function openChatWithSigner(userId, username, projectName, actionsList) {
                 if (res.ok && currentForumProjectId) {
                     loadForumPage(currentForumProjectId);
                 } else {
-                    toast(data.message || 'Erreur de vote', 'error');
+                    toast(data.message || t('msg.vote-error'), 'error');
                 }
             } catch (e) {
-                toast(`Erreur: ${e.message}`, 'error');
+                toast(t('common.error') + ' : ' + e.message, 'error');
             }
         }
 
@@ -1808,10 +1814,10 @@ function openChatWithSigner(userId, username, projectName, actionsList) {
                     loadForumPage(currentForumProjectId);
                     toast(data.message, 'success');
                 } else {
-                    toast(data.message || 'Erreur de suppression', 'error');
+                    toast(data.message || t('msg.delete-error'), 'error');
                 }
             } catch (e) {
-                toast(`Erreur: ${e.message}`, 'error');
+                toast(t('common.error') + ' : ' + e.message, 'error');
             }
         }
 
@@ -1820,7 +1826,7 @@ function openChatWithSigner(userId, username, projectName, actionsList) {
             const input = document.getElementById('forum-input');
             if (!input) { toast('Champ introuvable', 'error'); return; }
             const content = input.value.trim();
-            if (content.length < 10) { toast(`Votre argument doit faire au moins 10 caractères (${content.length} actuellement)`, 'error'); return; }
+            if (content.length < 10) { toast(t('forum.argument-too-short', { n: content.length }), 'error'); return; }
             
             try {
                 const res = await fetch(`${API}/comments/`, {
@@ -1831,13 +1837,13 @@ function openChatWithSigner(userId, username, projectName, actionsList) {
                 const data = await res.json();
                 if (res.ok) {
                     input.value = '';
-                    toast(data.comment?.status === 'Pending' ? 'Argument soumis — en attente de modération' : 'Argument publié !', 'success');
+                    toast(data.comment?.status === 'Pending' ? t('forum.argument-pending') : t('forum.argument-published'), 'success');
                     loadForumPage(currentForumProjectId);
                 } else {
                     toast(data.message || 'Erreur', 'error');
                 }
             } catch (e) {
-                toast(`Erreur: ${e.message}`, 'error');
+                toast(t('common.error') + ' : ' + e.message, 'error');
             }
         }        async function unsignAction(actionId) {
             if (!authToken) return;
@@ -1848,13 +1854,13 @@ function openChatWithSigner(userId, username, projectName, actionsList) {
                     body: JSON.stringify({ actionsData: [{ id: actionId, isSigned: false }] })
                 });
                 if (res.ok) {
-                    toast(`Désengagé de l'action`, 'success');
+                    toast(t('msg.unengaged'), 'success');
                     loadMyEngagements(); // refresh
                 } else {
-                    toast('Erreur lors du désengagement', 'error');
+                    toast(t('msg.unengage-error'), 'error');
                 }
             } catch (e) {
-                toast('Erreur de connexion', 'error');
+                toast(t('msg.server-error'), 'error');
             }
         }
 
@@ -1867,13 +1873,13 @@ function openChatWithSigner(userId, username, projectName, actionsList) {
                     body: JSON.stringify({ actionsData: [{ id: actionId, isSigned: false }] })
                 });
                 if (res.ok) {
-                    toast('Désengagé de l\'action', 'success');
+                    toast(t('msg.unengaged'), 'success');
                     viewProject(projectId);
                 } else {
-                    toast('Erreur lors du désengagement', 'error');
+                    toast(t('msg.unengage-error'), 'error');
                 }
             } catch (e) {
-                toast('Erreur de connexion', 'error');
+                toast(t('msg.server-error'), 'error');
             }
         }
 
@@ -1886,13 +1892,13 @@ function openChatWithSigner(userId, username, projectName, actionsList) {
                     body: JSON.stringify({ actionsData: [{ id: actionId, isSigned: false }] })
                 });
                 if (res.ok) {
-                    toast('Désengagé de l\'action', 'success');
+                    toast(t('msg.unengaged'), 'success');
                     viewProject(projectId);
                 } else {
-                    toast('Erreur lors du désengagement', 'error');
+                    toast(t('msg.unengage-error'), 'error');
                 }
             } catch (e) {
-                toast('Erreur de connexion', 'error');
+                toast(t('msg.server-error'), 'error');
             }
         }
 
@@ -1914,7 +1920,7 @@ function openChatWithSigner(userId, username, projectName, actionsList) {
 
         function generateCalendarLinks(action) {
             const title = (action.projectTitle ? action.projectTitle + ': ' : '') + (action.title || '');
-            const details = action.projectTitle ? 'Projet: ' + action.projectTitle + '\nWikiaction.org' : 'Wikiaction.org';
+            const details = action.projectTitle ? t('project.word') + ' : ' + action.projectTitle + '\nWikiaction.org' : 'Wikiaction.org';
             
             let startDate, endDate;
             if (action.actionType === 'repeated' && action.actionDays && action.actionDays.length > 0) {

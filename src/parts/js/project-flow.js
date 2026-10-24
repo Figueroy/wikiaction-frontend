@@ -114,7 +114,7 @@
             // Validate at least one complete action
             const completeActions = cpActionLines.filter((_, i) => isActionComplete(i));
             if (completeActions.length === 0) {
-                toast('Ajoutez au moins une action complète', 'error');
+                toast(t('msg.add-action-first'), 'error');
                 if (cpActionLines.length === 0) cpAddActionLine();
                 return;
             }
@@ -149,7 +149,7 @@
                 });
                 const data = await res.json();
                 if (res.ok) {
-                    toast(isEditing ? 'Projet modifié avec succès !' : 'Projet créé avec succès !', 'success');
+                    toast(isEditing ? t('msg.project-updated') : t('msg.project-created'), 'success');
                     const editedId = window._cpEditingProjectId;
                     // Reset
                     window._cpEditingProjectId = null;
@@ -167,10 +167,10 @@
                     if (titleEl) { titleEl.setAttribute('data-i18n', 'create-project.title'); applyI18n(); }
                     if (isEditing) { viewProject(editedId); } else if (window._cpParentProjectId) { var _ppid = window._cpParentProjectId; window._cpParentProjectId = null; viewProject(_ppid); } else { navigate('projects'); }
                 } else {
-                    toast(data.message || 'Erreur lors de la création', 'error');
+                    toast(data.message || t('msg.create-error'), 'error');
                 }
             } catch (err) {
-                toast('Erreur de connexion au serveur', 'error');
+                toast(t('msg.server-error'), 'error');
             }
         }
 
@@ -275,7 +275,7 @@ ${project.delegatedTo && project.DelegatedUser ? '<div class="dates" style="font
                             </div>
                             <div class="desc-gauge-col">
                                 <div class="eff-gauge" id="eff-gauge-${project.id}">
-                                    <div class="eff-bubble-outer" style="cursor:pointer" onclick="navigateStats('${project.id}')" title="Voir la progression">
+                                    <div class="eff-bubble-outer" style="cursor:pointer" onclick="navigateStats('${project.id}')" title="' + t('project.see-progress') + '">
                                         <div class="eff-bubble-inner" id="eff-inner-${project.id}" style="width:8px;height:8px"></div>
                                     </div>
                                     <div class="eff-label" id="eff-text-${project.id}">
@@ -340,7 +340,7 @@ ${project.delegatedTo && project.DelegatedUser ? '<div class="dates" style="font
                                 html += '<h3>' + escapeHtml(sub.title) + '</h3>';
                                 if (sub.location) html += '<div class="sub-location">' + escapeHtml(translateLocation(sub.location)) + '</div>';
                                 html += '<div class="sub-percent" id="sub-pct-' + sub.id + '" style="font-size:1.4rem;font-weight:700;color:var(--gold-dark)">—</div>';
-                                html += '<div class="sub-percent-label" id="sub-info-' + sub.id + '" style="font-size:0.75rem;color:var(--gray)">Chargement...</div>';
+                                html += '<div class="sub-percent-label" id="sub-info-' + sub.id + '" style="font-size:0.75rem;color:var(--gray)">' + t('common.loading') + '</div>';
                                 html += '<div class="sub-bar"><div class="sub-bar-fill" id="sub-bar-' + sub.id + '" style="width:0%"></div></div>';
                                 if (subLabels) html += '<div style="margin-top:0.5rem;display:flex;flex-wrap:wrap;gap:0.2rem">' + subLabels + '</div>';
                                 html += '</a>';
@@ -571,7 +571,7 @@ ${project.delegatedTo && project.DelegatedUser ? '<div class="dates" style="font
                 const badge = document.getElementById('badge-'+id);
                 if (badge && totalNeeded > 0 && totalSigned / totalNeeded >= 1) {
                     badge.className = 'badge badge-launched';
-                    badge.innerHTML = '🚀 Lancé';
+                    badge.innerHTML = '🚀 ' + t('badge.launched');
                 }
                 
                 // Load related projects from same collection
@@ -621,9 +621,9 @@ ${project.delegatedTo && project.DelegatedUser ? '<div class="dates" style="font
             var mapSection = document.createElement('div');
             mapSection.className = 'project-map-section';
             mapSection.style.marginTop = '2rem';
-            var mapTitle = 'Carte des participants';
-            var mapSub = 'Localisation approximative basée sur les codes postaux';
-            var msgNoSigners = 'Aucun participant géolocalisé pour le moment. La carte se remplira au fur et à mesure des engagements.';
+            var mapTitle = t('detail.map-title');
+            var mapSub = t('detail.map-sub');
+            var msgNoSigners = t('detail.map-empty');
             if (window._currentLang === 'en') {
                 mapTitle = 'Participants Map'; mapSub = 'Approximate location based on postal codes';
                 msgNoSigners = 'No geolocated participants yet. The map will fill up as people engage.';
@@ -706,7 +706,7 @@ ${project.delegatedTo && project.DelegatedUser ? '<div class="dates" style="font
                                 });
                                 html += '</span>';
                             } else if (!currentUser && m.signers && m.signers.length) {
-                                html += '<br><span style="font-size:0.75rem;color:#999;font-style:italic">Connectez-vous pour voir les participants</span>';
+                                html += '<br><span style="font-size:0.75rem;color:#999;font-style:italic">' + t('detail.login-to-see') + '</span>';
                             }
                             if (m.actions && m.actions.length) {
                                 html += '<br><span style="font-size:0.8rem;color:#666">';
@@ -752,7 +752,7 @@ ${project.delegatedTo && project.DelegatedUser ? '<div class="dates" style="font
                     toast(data.message || 'Erreur', 'error');
                 }
             } catch (e) {
-                toast('Erreur: ' + e.message, 'error');
+                toast(t('common.error') + ' : ' + e.message, 'error');
             }
         }
 
@@ -802,7 +802,7 @@ ${project.delegatedTo && project.DelegatedUser ? '<div class="dates" style="font
                     toast(data.message || t('dashboard.delegate-invalid') || 'Erreur', 'error');
                 }
             } catch (e) {
-                toast('Erreur: ' + e.message, 'error');
+                toast(t('common.error') + ' : ' + e.message, 'error');
             }
         }
 
@@ -854,7 +854,7 @@ ${project.delegatedTo && project.DelegatedUser ? '<div class="dates" style="font
             var dlBtn = document.createElement('button');
             dlBtn.className = 'btn btn-gold btn-small';
             dlBtn.style.cssText = 'margin-top:0.5rem';
-            dlBtn.textContent = '⬇ ' + (document.documentElement.lang === 'fr' ? 'Télécharger' : 'Download');
+            dlBtn.textContent = '⬇ ' + (t('project.download'));
             dlBtn.onclick = function() {
                 var link = document.createElement('a');
                 link.download = 'wikiaction-qr-' + projectId + '.png';
@@ -911,10 +911,10 @@ ${project.delegatedTo && project.DelegatedUser ? '<div class="dates" style="font
                 });
                 var data = await res.json();
                 if (!res.ok) throw new Error(data.message || 'Erreur');
-                toast('Action supprimée', 'success');
+                toast(t('msg.action-deleted'), 'success');
                 viewProject(projectId);
             } catch(e) {
-                toast('Erreur : ' + e.message, 'error');
+                toast(t('common.error') + ' : ' + e.message, 'error');
             }
         }
 
@@ -1055,7 +1055,7 @@ ${project.delegatedTo && project.DelegatedUser ? '<div class="dates" style="font
                             item.appendChild(info);
                             var linkBtn = document.createElement('button');
                             linkBtn.style.cssText = 'padding:0.3rem 0.8rem;font-size:0.8rem;background:var(--gold-dark);color:white;border:none;border-radius:6px;cursor:pointer';
-                            linkBtn.textContent = 'Lier';
+                            linkBtn.textContent = t('project.link');
                             linkBtn.onclick = async function() {
                                 linkBtn.disabled = true; linkBtn.textContent = '...';
                                 try {
@@ -1069,7 +1069,7 @@ ${project.delegatedTo && project.DelegatedUser ? '<div class="dates" style="font
                                     overlay.remove();
                                     toast('Projet li\u00e9 avec succ\u00e8s !', 'success');
                                     viewProject(parentProjectId);
-                                } catch(err) { alert('Erreur : ' + err.message); linkBtn.disabled = false; linkBtn.textContent = 'Lier'; }
+                                } catch(err) { alert('Erreur : ' + err.message); linkBtn.disabled = false; linkBtn.textContent = t('project.link'); }
                             };
                             item.appendChild(linkBtn);
                             listContainer.appendChild(item);
@@ -1078,7 +1078,7 @@ ${project.delegatedTo && project.DelegatedUser ? '<div class="dates" style="font
                     searchInput.oninput = function() { renderList(searchInput.value); };
                     renderList('');
                 } catch(e) {
-                    panel1.innerHTML = '<p style="color:#e74c3c;text-align:center;padding:1rem">Erreur de chargement : ' + e.message + '</p>';
+                    panel1.innerHTML = '<p style="color:#e74c3c;text-align:center;padding:1rem">' + t('msg.load-error') + ' : ' + e.message + '</p>';
                 }
             })();
 
@@ -1141,7 +1141,7 @@ ${project.delegatedTo && project.DelegatedUser ? '<div class="dates" style="font
                             item.appendChild(info);
                             var linkBtn = document.createElement('button');
                             linkBtn.style.cssText = 'padding:0.3rem 0.8rem;font-size:0.8rem;background:var(--gold-dark);color:white;border:none;border-radius:6px;cursor:pointer';
-                            linkBtn.textContent = 'Lier';
+                            linkBtn.textContent = t('project.link');
                             linkBtn.onclick = async function() {
                                 linkBtn.disabled = true; linkBtn.textContent = '...';
                                 try {
@@ -1155,7 +1155,7 @@ ${project.delegatedTo && project.DelegatedUser ? '<div class="dates" style="font
                                     overlay.remove();
                                     toast('Action li\u00e9e avec succ\u00e8s !', 'success');
                                     viewProject(parentProjectId);
-                                } catch(err) { alert('Erreur : ' + err.message); linkBtn.disabled = false; linkBtn.textContent = 'Lier'; }
+                                } catch(err) { alert('Erreur : ' + err.message); linkBtn.disabled = false; linkBtn.textContent = t('project.link'); }
                             };
                             item.appendChild(linkBtn);
                             listContainer2.appendChild(item);
@@ -1164,7 +1164,7 @@ ${project.delegatedTo && project.DelegatedUser ? '<div class="dates" style="font
                     searchInput2.oninput = function() { renderActionList(searchInput2.value); };
                     renderActionList('');
                 } catch(e) {
-                    panel2.innerHTML = '<p style="color:#e74c3c;text-align:center;padding:1rem">Erreur : ' + e.message + '</p>';
+                    panel2.innerHTML = '<p style="color:#e74c3c;text-align:center;padding:1rem">' + t('common.error') + ' : ' + e.message + '</p>';
                 }
             }
         }
@@ -1266,7 +1266,7 @@ async function cpDeleteProject() {
                 { key: 'title', label: 'Titre', ref: frTitle, type: 'input' },
                 { key: 'description', label: 'Description (probl\u00e8me)', ref: frDesc, type: 'textarea' },
                 { key: 'solution', label: 'Solution', ref: frSol, type: 'textarea' },
-                { key: 'mobilization', label: 'Mobilisation (seuil)', ref: frMob, type: 'textarea' }
+                { key: 'mobilization', label: t('project.mobilization-label'), ref: frMob, type: 'textarea' }
             ];
             
             var html = '';
@@ -1546,7 +1546,7 @@ async function cpDeleteProject() {
                     cpRenderCurrentView();
                 })
                 .catch(err => {
-                    toast('Erreur de chargement du projet', 'error');
+                    toast(t('msg.load-error'), 'error');
                     console.error(err);
                     window._cpEditingProjectId = null;
                     window._cpEditShowForm = false;
@@ -1574,13 +1574,13 @@ async function cpDeleteProject() {
                 });
                 const data = await res.json();
                 if (res.ok) {
-                    toast('Projet modifié !', 'success');
+                    toast(t('msg.project-updated'), 'success');
                     viewProject(projectId);
                 } else {
                     errEl.textContent = data.message || 'Erreur';
                 }
             } catch (e) {
-                errEl.textContent = 'Erreur de connexion';
+                errEl.textContent = t('msg.server-error');
             }
         }
 
@@ -1604,7 +1604,7 @@ async function cpDeleteProject() {
                     }
                 }
             } catch (e) {
-                toast('Erreur de connexion', 'error');
+                toast(t('msg.server-error'), 'error');
             }
         }
 
@@ -1638,7 +1638,7 @@ async function cpDeleteProject() {
                     <div class="aw-step" id="aw-step-2" style="display:none">
                         <p style="font-size:1.1rem;color:var(--dark);margin-bottom:0.3rem">Q2. Description détaillée</p>
                         <p style="font-size:0.85rem;color:var(--gray);margin-bottom:1rem" data-i18n="settings.skills-hint">Décrivez ce qu'il faut faire concrètement.</p>
-                        <textarea id="aw-contains" placeholder="Ce qu'il faut faire..." style="width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;font-size:1rem;min-height:100px"></textarea>
+                        <textarea id="aw-contains" placeholder="' + t('aw.contains-placeholder') + '" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;font-size:1rem;min-height:100px"></textarea>
                         <div style="margin-top:1.2rem;display:flex;gap:0.8rem">
                             <button type="button" class="btn btn-outline" onclick="awGoTo(1)"><span data-i18n="common.back">Retour</span></button>
                             <button type="button" class="btn btn-primary" onclick="awNext()">Suivant</button>
@@ -1659,7 +1659,7 @@ async function cpDeleteProject() {
                         <p style="font-size:1.1rem;color:var(--dark);margin-bottom:0.3rem">Q4. Seuil de participation</p>
                         <p style="font-size:0.85rem;color:var(--gray);margin-bottom:1rem" data-i18n="settings.skills-hint">Quel pourcentage ou nombre exact déclenche l'action ?</p>
                         <input type="number" id="aw-peopleThreshold" value="" min="1" step="1" placeholder="Ex: 100 (nombre de personnes)" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;font-size:1rem">
-                        <p style="font-size:0.78rem;color:var(--gray);margin-top:0.5rem">Nombre entier de personnes dont l'engagement déclenche l'action. Un pourcentage (« 100% ») ne peut jamais être atteint : le seuil est comparé à la somme des coefficients de crédibilité des signataires.</p>
+                        <p style="font-size:0.78rem;color:var(--gray);margin-top:0.5rem" data-i18n="aw.threshold-help">Nombre entier de personnes dont l'engagement déclenche l'action. Un pourcentage (« 100% ») ne peut jamais être atteint : le seuil est comparé à la somme des coefficients de crédibilité des signataires.</p>
                         <div style="margin-top:1.2rem;display:flex;gap:0.8rem">
                             <button type="button" class="btn btn-outline" onclick="awGoTo(3)"><span data-i18n="common.back">Retour</span></button>
                             <button type="button" class="btn btn-primary" onclick="awNext()">Suivant</button>
@@ -1682,8 +1682,8 @@ async function cpDeleteProject() {
                     <div class="aw-step" id="aw-step-6a" style="display:none">
                         <p style="font-size:1.1rem;color:var(--dark);margin-bottom:1rem">Q6. Période de l'action</p>
                         <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
-                            <div><label style="font-size:0.9rem;color:var(--gray)">Date de début</label><input type="date" id="aw-start" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;font-size:1rem"></div>
-                            <div><label style="font-size:0.9rem;color:var(--gray)">Date de fin</label><input type="date" id="aw-end" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;font-size:1rem"></div>
+                            <div><label style="font-size:0.9rem;color:var(--gray)">' + t('aw.start-date') + '</label><input type="date" id="aw-start" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;font-size:1rem"></div>
+                            <div><label style="font-size:0.9rem;color:var(--gray)">' + t('aw.end-date') + '</label><input type="date" id="aw-end" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;font-size:1rem"></div>
                         </div>
                         <div style="margin-top:1.2rem;display:flex;gap:0.8rem">
                             <button type="button" class="btn btn-outline" onclick="awGoTo(5)"><span data-i18n="common.back">Retour</span></button>
@@ -1737,7 +1737,7 @@ async function cpDeleteProject() {
                         </div>
                         <div id="aw-dep-actions" style="display:none;background:var(--warm-2);padding:1rem;border-radius:8px;margin-bottom:1rem">
                             <p style="font-size:0.9rem;color:var(--dark);margin-bottom:0.5rem">Lesquelles ?</p>
-                            <div id="aw-dep-actions-list"><p style="font-size:0.85rem;color:var(--gray)">Chargement...</p></div>
+                            <div id="aw-dep-actions-list"><p style="font-size:0.85rem;color:var(--gray)">' + t('common.loading') + '</p></div>
                         </div>
                         <div style="display:flex;gap:0.8rem">
                             <button type="button" class="btn btn-outline" onclick="awGoTo(9)"><span data-i18n="common.back">Retour</span></button>

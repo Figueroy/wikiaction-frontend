@@ -105,7 +105,7 @@
                                     return '<span class="cal-export">'
                                         + '<a class="cal-export-btn" href="' + links.gcal + '" target="_blank" rel="noopener" title="Google Calendar" onclick="event.stopPropagation()">📅</a>'
                                         + '<a class="cal-export-btn" href="' + links.outlook + '" target="_blank" rel="noopener" title="Outlook" onclick="event.stopPropagation()">📧</a>'
-                                        + '<span class="cal-export-btn" title="Télécharger .ics" onclick="event.stopPropagation();downloadIcs(\'' + a.id + '\')">💾</span>'
+                                        + '<span class="cal-export-btn" title="' + t('project.download-ics') + '" onclick="event.stopPropagation();downloadIcs(\'' + a.id + '\')">💾</span>'
                                         + '</span>';
                                 })()}
                             </div>
@@ -149,7 +149,7 @@
                     toast(data.message || t('stats.error'), 'error');
                 }
             } catch (e) {
-                toast('Erreur: ' + e.message, 'error');
+                toast(t('common.error') + ' : ' + e.message, 'error');
             }
         }
 
@@ -191,7 +191,7 @@
                 for (const pid in byProject) {
                     const pActions = byProject[pid];
                     const first = pActions[0];
-                    const projTitle = first.projectTitle || ('Projet ' + pid.substring(0,8));
+                    const projTitle = first.projectTitle || (t('project.word') + ' ' + pid.substring(0,8));
                     
                     html += '<div class="engagement-group" style="margin-bottom:1.2rem">';
                     html += '<div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.5rem;cursor:pointer" onclick="viewProject(\''+pid+'\')">';
@@ -205,9 +205,9 @@
                         const realizedChecked = a.realized ? 'checked' : '';
                         let realizedLabel = '';
                         if (a.validatedBy) {
-                            realizedLabel = ' <span style="font-size:0.7rem;color:#2e7d32;font-weight:600">✅ Validé</span>';
+                            realizedLabel = ' <span style="font-size:0.7rem;color:#2e7d32;font-weight:600">✅ ' + t('validation.validated') + '</span>';
                         } else if (a.realized) {
-                            realizedLabel = ' <span style="font-size:0.7rem;color:#e65100;font-weight:600">🟠 Déclaré</span>';
+                            realizedLabel = ' <span style="font-size:0.7rem;color:#e65100;font-weight:600">🟠 ' + t('validation.declared') + '</span>';
                         }
                         
                         html += '<div class="engagement-card" style="padding:0.6rem 0.8rem;margin-bottom:0.4rem;border-left:3px solid var(--gold);border-radius:4px;background:var(--card-bg,rgba(0,0,0,0.02))">';
@@ -252,7 +252,7 @@
                     toast(t('stats.error'), 'error');
                 }
             } catch (e) {
-                toast('Erreur: ' + e.message, 'error');
+                toast(t('common.error') + ' : ' + e.message, 'error');
             }
         }
         
@@ -296,7 +296,7 @@
                 var counter = document.getElementById('my-project-counter');
                 if (counter) {
                     if (projects.length === totalProjects) {
-                        counter.textContent = totalProjects + ' projets';
+                        counter.textContent = t('projects.count', { n: totalProjects });
                     } else {
                         counter.textContent = t('projects.count-of', { shown: projects.length, total: totalProjects });
                     }
@@ -939,7 +939,7 @@ function renderMarkdown(text) {
                 });
                 const data = await res.json();
                 if (res.ok) {
-                    toast('Engagement validé ✓', 'success');
+                    toast('✅ ' + t('msg.engagement-validated'), 'success');
                     // Refresh the modal if open
                     const overlay = document.getElementById('signers-overlay');
                     if (overlay) overlay.remove();
@@ -951,7 +951,7 @@ function renderMarkdown(text) {
                     toast(data.message || 'Erreur', 'error');
                 }
             } catch (e) {
-                toast('Erreur: ' + e.message, 'error');
+                toast(t('common.error') + ' : ' + e.message, 'error');
             }
         }
 
@@ -975,7 +975,7 @@ function renderMarkdown(text) {
                     if (btn) { btn.disabled = false; }
                 }
             } catch (e) {
-                toast('Erreur: ' + e.message, 'error');
+                toast(t('common.error') + ' : ' + e.message, 'error');
                 if (btn) btn.disabled = false;
             }
         }
@@ -1059,7 +1059,7 @@ async function loadPublicProfile(userId) {
         var _url = (typeof API !== 'undefined' ? API : '?') + '/user/public-profile?userId=' + userId;
         document.getElementById('profile-content').innerHTML =
             '<div style="text-align:center;padding:3rem;color:var(--gray)">'
-            + 'Erreur de chargement du profil<br><span style="font-size:0.85rem;opacity:0.75">'
+            + t('msg.profile-load-error') + '<br><span style="font-size:0.85rem;opacity:0.75">'
             + String(_detail).substring(0, 200) + '<br>' + _url + '</span></div>';
     }
 }
@@ -1320,7 +1320,7 @@ function showSkillFeedbacks(skillKey) {
             html += '<div style="padding:0.8rem;border-radius:10px;border:1px solid var(--gold-light);background:var(--warm-2);margin-bottom:0.5rem">';
             html += '<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-weight:600">' + (fb.fromUsername || '?') + '</span><span style="color:#f5a623;letter-spacing:2px">' + stars + '</span></div>';
             if (fb.comment) html += '<p style="margin:0.3rem 0 0;font-size:0.9rem;color:var(--dark-2)">"' + fb.comment + '"</p>';
-            if (fb.actionTitle) html += '<div style="font-size:0.75rem;color:var(--gray);margin-top:0.2rem">Sur : ' + fb.actionTitle + ' · ' + new Date(fb.createdAt).toLocaleDateString() + '</div>';
+            if (fb.actionTitle) html += '<div style="font-size:0.75rem;color:var(--gray);margin-top:0.2rem">' + t('forum.on') + ' : ' + fb.actionTitle + ' · ' + new Date(fb.createdAt).toLocaleDateString() + '</div>';
             html += '</div>';
         });
     }
@@ -1470,7 +1470,7 @@ function savePassword() {
     if (newPwd !== confirmPwd) {
         msgEl.style.display = 'block';
         msgEl.className = 'settings-msg settings-error';
-        msgEl.textContent = 'Les mots de passe ne correspondent pas';
+        msgEl.textContent = t('settings.password-mismatch');
         return;
     }
 
@@ -1756,7 +1756,7 @@ function initAutocompleteOnInputs() {
             }).addTo(map);
 
             var statusEl = document.getElementById('map-loading-status');
-            statusEl.textContent = 'Chargement...';
+            statusEl.textContent = t('common.loading');
 
             try {
                 var res = await fetch(API + '/project/mapMarkers', entetesSite());
@@ -1764,7 +1764,7 @@ function initAutocompleteOnInputs() {
                 var markers = data.markers || [];
                 var geocoded = markers.filter(function(m) { return m.lat !== null; });
                 var online = markers.filter(function(m) { return m.location === 'Online / Worldwide'; });
-                statusEl.textContent = geocoded.length + ' g\u00e9olocalis\u00e9s / ' + markers.length + ' projets';
+                statusEl.textContent = t('map.geocoded', { n: geocoded.length, total: markers.length });
 
                 var scopeColors = {
                     local: '#4caf50',
@@ -1849,7 +1849,7 @@ function initAutocompleteOnInputs() {
                 legend.addTo(map);
 
             } catch(e) {
-                statusEl.textContent = 'Erreur de chargement';
+                statusEl.textContent = t('msg.load-error');
                 console.error('Map error:', e);
             }
         }

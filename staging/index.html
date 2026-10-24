@@ -2699,7 +2699,7 @@ body.dark-theme .metro-tag-pill { background:#5a4a20; }
                 <div class="form-group" style="margin-top:0.5rem">
                     <label style="display:flex;align-items:flex-start;gap:0.5rem;font-size:0.85rem;cursor:pointer;line-height:1.4">
                         <input type="checkbox" id="signup-cgu" required style="width:18px;height:18px;margin-top:2px;accent-color:var(--gold)">
-                        <span>J'ai lu et j'accepte les <a href="/conditions" onclick="event.preventDefault();navigate('conditions')" style="color:var(--gold)">conditions d'utilisation et la charte</a> de Wikiaction.</span>
+                        <span data-i18n-html="signup.charter">J'ai lu et j'accepte les <a href="/conditions" onclick="event.preventDefault();navigate('conditions')" style="color:var(--gold)">conditions d'utilisation et la charte</a> de Wikiaction.</span>
                     </label>
                 </div>
                 <div id="signup-error" class="form-error"></div>
@@ -2714,7 +2714,7 @@ body.dark-theme .metro-tag-pill { background:#5a4a20; }
         <div class="form-container" style="max-width: 960px;">
             <div class="metro-title-row">
             <h2 data-i18n="create-project.title" style="font-size:1.6rem;margin-bottom:0.5rem;text-align:center;flex:1">Créer un projet</h2>
-            <div id="cp-parent-banner" style="display:none;background:var(--gold-light);border:1px solid var(--gold);border-radius:10px;padding:0.5rem 1rem;margin-bottom:0.8rem;font-size:0.85rem;color:var(--gold-dark);text-align:center">📋 Sous-projet de : <strong id="cp-parent-name"></strong></div>
+            <div id="cp-parent-banner" style="display:none;background:var(--gold-light);border:1px solid var(--gold);border-radius:10px;padding:0.5rem 1rem;margin-bottom:0.8rem;font-size:0.85rem;color:var(--gold-dark);text-align:center"><span data-i18n="cp.parent-of">📋 Sous-projet de :</span> <strong id="cp-parent-name"></strong></div>
             <button type="button" class="metro-delete-btn" id="metro-delete-project-btn" onclick="cpDeleteProject()" style="display:none" data-i18n="project.delete-project">🗑 Supprimer</button>
         </div>
 
@@ -2732,7 +2732,7 @@ body.dark-theme .metro-tag-pill { background:#5a4a20; }
                         <div class="metro-scope-btn" onclick="cpSetScope('mondiale', this)" style="grid-column: 1 / -1;" data-i18n="scope.mondiale">Monde entier</div>
                     </div>
                     <div id="cp-labels-section" style="margin-top:1rem">
-                        <div style="font-size:0.85rem;color:var(--gray);margin-bottom:0.5rem;font-weight:600">Labels thématiques (optionnel)</div>
+                        <div style="font-size:0.85rem;color:var(--gray);margin-bottom:0.5rem;font-weight:600" data-i18n="cp.labels-title">Labels thématiques (optionnel)</div>
                         <div id="cp-labels-grid" style="display:flex;flex-wrap:wrap;gap:0.4rem"></div>
                     </div>
                 </div>
@@ -2841,7 +2841,7 @@ body.dark-theme .metro-tag-pill { background:#5a4a20; }
 
             <!-- Charter reminder -->
             <div id="charter-reminder" style="max-width:620px;margin:1.5rem auto;padding:1rem;background:var(--card-bg, #f9f9f6);border-left:4px solid var(--gold);border-radius:0 8px 8px 0;font-size:0.85rem;line-height:1.5;color:var(--gray)">
-                <p style="margin:0">En publiant ce projet, vous confirmez &ecirc;tre l'auteur de son contenu et qu'il respecte la <a href="/conditions" onclick="event.preventDefault();navigate('conditions')" style="color:var(--gold)">charte de conduite</a> de Wikiaction. Vous en assumez l'enti&egrave;re responsabilit&eacute;.</p>
+                <p style="margin:0" data-i18n-html="cp.disclaimer">En publiant ce projet, vous confirmez &ecirc;tre l'auteur de son contenu et qu'il respecte la <a href="/conditions" onclick="event.preventDefault();navigate('conditions')" style="color:var(--gold)">charte de conduite</a> de Wikiaction. Vous en assumez l'enti&egrave;re responsabilit&eacute;.</p>
             </div>
 
             <!-- Mobile step indicator (hidden on desktop) -->
@@ -2890,7 +2890,7 @@ body.dark-theme .metro-tag-pill { background:#5a4a20; }
                     <span id="engage-paid-badge" style="display:none;background:#e8f5e9;color:#2e7d32;padding:2px 10px;border-radius:10px;font-weight:700;font-size:0.78rem">💰 Rémunéré</span>
                 </div>
                 <div id="engage-unit-stepper" style="display:none;margin-top:1rem;padding:0.8rem;background:white;border-radius:10px;border:1px solid #eee;text-align:center">
-                    <div style="font-size:0.85rem;color:var(--gray);margin-bottom:0.5rem">Quantité souhaitée</div>
+                    <div style="font-size:0.85rem;color:var(--gray);margin-bottom:0.5rem" data-i18n="engage.quantity">Quantité souhaitée</div>
                     <div style="display:flex;align-items:center;justify-content:center;gap:1rem">
                         <button type="button" onclick="engageQtyChange(-1)" style="width:36px;height:36px;border-radius:50%;border:1px solid #ddd;background:white;font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center">−</button>
                         <span id="engage-qty-display" style="font-size:1.4rem;font-weight:700;min-width:40px;text-align:center">1</span>
@@ -3029,7 +3029,7 @@ body.dark-theme .metro-tag-pill { background:#5a4a20; }
                 <span style="font-size:0.85rem;color:var(--gold-dark);font-weight:600" data-i18n="forum.title">💬 Débat</span>
             </div>
             <div id="forum-tabs" style="display:flex;gap:1rem;margin-bottom:0.8rem;padding-bottom:0">
-                <button class="forum-tab" data-tab="all" onclick="setForumTab('all')" style="background:none;border:none;border-bottom:2px solid var(--gold);color:var(--gold-dark);padding:0.4rem 0.8rem;cursor:pointer;font-weight:600;font-size:0.9rem">💬 Tout</button>
+                <button class="forum-tab" data-tab="all" onclick="setForumTab('all')" style="background:none;border:none;border-bottom:2px solid var(--gold);color:var(--gold-dark);padding:0.4rem 0.8rem;cursor:pointer;font-weight:600;font-size:0.9rem" data-i18n="forum.tab-all">💬 Tout</button>
                 <button class="forum-tab" data-tab="discussion" onclick="setForumTab('discussion')" style="background:none;border:none;border-bottom:2px solid transparent;color:var(--gray);padding:0.4rem 0.8rem;cursor:pointer;font-size:0.9rem">🗣️ Discussion</button>
                 <button class="forum-tab" data-tab="resource" onclick="setForumTab('resource')" style="background:none;border:none;border-bottom:2px solid transparent;color:var(--gray);padding:0.4rem 0.8rem;cursor:pointer;font-size:0.9rem">📎 Ressources</button>
             </div>
@@ -3278,7 +3278,7 @@ body.dark-theme .metro-tag-pill { background:#5a4a20; }
 
     <!-- CONDITIONS PAGE -->
     <div class="page" id="page-conditions">
-        <div style="max-width:760px;margin:0 auto;padding:2rem 1.5rem">
+        <div style="max-width:760px;margin:0 auto;padding:2rem 1.5rem" data-i18n-html="conditions.body">
             <h2>Conditions d'utilisation &amp; Charte</h2>
             <p style="color:var(--gray);font-size:0.85rem;margin-bottom:2rem">Derni&egrave;re mise &agrave; jour : septembre 2026</p>
 
@@ -3360,7 +3360,7 @@ body.dark-theme .metro-tag-pill { background:#5a4a20; }
     <!-- FOOTER -->
     <footer>
         <p data-i18n="home.intro" style="max-width:620px;margin:0 auto 0.8rem;font-size:0.9rem;line-height:1.6;text-align:center;color:var(--gray)">Wikiaction est une plateforme expérimentale d’engagement collectif. Au lieu de vous demander d’agir tout de suite, nous vous proposons de conditionner votre engagement à l’efficacité d’un projet collectif. Les engagements prennent effet lorsque suffisamment de personnes sont mobilisées.</p>
-        <p style="margin-bottom:0.5rem"><a href="/conditions" onclick="event.preventDefault();navigate('conditions')">Conditions d'utilisation &amp; Charte</a></p>
+        <p style="margin-bottom:0.5rem"><a href="/conditions" onclick="event.preventDefault();navigate('conditions')" data-i18n="footer.conditions">Conditions d'utilisation &amp; Charte</a></p>
         <p><a href="mailto:contact@wikiaction.org">contact@wikiaction.org</a></p>
     </footer>
 
@@ -3437,7 +3437,7 @@ document.addEventListener('click', function(e) {
         // Les langues autres que la langue par defaut ne sont PLUS dans le fichier
         // servi : elles sont chargees au besoin. Mesure : 25% du poids transfere
         // en moins. Le francais reste embarque car c'est le repli de `t()`.
-        const DICT_URLS = {"ar": "/i18n/ar.b699b092.js", "de": "/i18n/de.e9afd4fb.js", "en": "/i18n/en.82d72d95.js", "es": "/i18n/es.18f2dfa0.js", "hi": "/i18n/hi.c2fbd2cf.js", "it": "/i18n/it.12b7e661.js", "ru": "/i18n/ru.5b72a1fa.js", "zh": "/i18n/zh.cbd8fa60.js"};
+        const DICT_URLS = {"ar": "/i18n/ar.6887b7d0.js", "de": "/i18n/de.6cf1b41c.js", "en": "/i18n/en.1f844701.js", "es": "/i18n/es.6f3a1255.js", "hi": "/i18n/hi.112f2d86.js", "it": "/i18n/it.b9b272d3.js", "ru": "/i18n/ru.097ecde5.js", "zh": "/i18n/zh.5803335f.js"};
         const DICTS_EN_ECHEC = {};
         window.__DICT_URLS = DICT_URLS;
 
@@ -3932,7 +3932,91 @@ document.addEventListener('click', function(e) {
                 'project.search-project': 'Rechercher un projet',
                 'project.confirm-link': 'Confirmer la liaison',
                 'project.create-subproject': 'Créer un sous-projet',
-            },
+                            'conditions.body': '<h2>Conditions d\'utilisation &amp; Charte</h2>\n<p style="color:var(--gray);font-size:0.85rem;margin-bottom:2rem">Dernière mise à jour : septembre 2026</p>\n<h3 style="margin-top:2rem">1. Objet</h3>\n<p>Wikiaction est une plateforme citoyenne qui permet à des individus et organisations de créer, publier et promouvoir des projets d\'engagement collectif. Les présentes conditions régissent l\'utilisation de la plateforme.</p>\n<h3 style="margin-top:2rem">2. Statut de la plateforme</h3>\n<p>Wikiaction agit en qualité d\'<strong>hébergeur</strong>. La plateforme assure le stockage et la mise à disposition des contenus publiés par les utilisateurs, sans exercer de contrôle éditorial a priori.</p>\n<p>Wikiaction n\'est pas responsable des contenus publiés par les utilisateurs, sous réserve des obligations légales de retrait applicables.</p>\n<h3 style="margin-top:2rem">3. Responsabilité des utilisateurs</h3>\n<p>Chaque utilisateur est <strong>seul responsable</strong> des contenus qu\'il publie :</p>\n<ul><li>Projets (titre, description, actions, images)</li><li>Commentaires et ressources dans les forums</li><li>Messages via la messagerie</li><li>Informations de profil</li></ul>\n<p>L\'utilisateur garantit qu\'il détient les droits nécessaires sur tout contenu publié.</p>\n<h3 style="margin-top:2rem">4. Acceptation de la charte</h3>\n<p>L\'inscription implique l\'acceptation de la charte. La création d\'un projet constitue une confirmation supplémentaire.</p>\n<p>Wikiaction peut modifier la charte à tout moment.</p>\n<h3 style="margin-top:2rem">5. Modération</h3>\n<p>Wikiaction se réserve le droit de :</p>\n<ul><li>Supprimer tout contenu non conforme</li><li>Suspendre un compte temporairement</li><li>Bannir définitivement en cas de manquement grave</li><li>Signaler aux autorités tout contenu criminel</li></ul>\n<h3 style="margin-top:2rem">6. Signalement</h3>\n<p>Tout utilisateur peut signaler un contenu contraire à la charte. Wikiaction examine les signalements dans un délai raisonnable.</p>\n<h3 style="margin-top:2rem">7. Données personnelles</h3>\n<p>Traitement conformément à la Loi 25 (Québec) et au RGPD (UE).</p>\n<h3 style="margin-top:2rem">8. Propriété intellectuelle</h3>\n<p>Les éléments de la plateforme sont la propriété de Wikiaction. Les contenus utilisateurs restent leur propriété. En publiant, l\'utilisateur accorde une licence non exclusive de diffusion.</p>\n<h3 style="margin-top:2rem">9. Disponibilité</h3>\n<p>Wikiaction s\'efforce d\'assurer la disponibilité mais ne garantit pas un accès ininterrompu.</p>\n<h3 style="margin-top:2rem">10. Droit applicable</h3>\n<p>Droit québécois et canadien. Tribunaux compétents du Québec.</p>\n<hr style="margin:3rem 0;border:none;border-top:1px solid var(--gray-light)">\n<h2>Charte de conduite</h2>\n<h3 style="margin-top:1.5rem;color:var(--gold-dark)">Les projets doivent :</h3>\n<ul><li>✅ Viser un engagement citoyen réel et constructif</li><li>✅ Être décrits honnêtement et transparentement</li><li>✅ Respecter les lois en vigueur</li></ul>\n<h3 style="margin-top:1.5rem;color:#c62828">Sont strictement interdits :</h3>\n<ul><li>❌ <strong>Contenu illégal</strong></li><li>❌ <strong>Haine et discrimination</strong> (racisme, sexisme, homophobie...)</li><li>❌ <strong>Harcèlement et intimidation</strong></li><li>❌ <strong>Spam et publicité déguisée</strong></li><li>❌ <strong>Arnaques et fraudes</strong></li><li>❌ <strong>Désinformation</strong></li><li>❌ <strong>Liens malveillants</strong> (phishing, malware)</li><li>❌ <strong>Usurpation d\'identité</strong></li><li>❌ <strong>Atteinte à la vie privée</strong></li></ul>\n<h3 style="margin-top:1.5rem">Dans les forums :</h3>\n<ul><li>Privilégiez les <strong>arguments</strong> plutôt que les attaques personnelles</li><li>Citez vos sources</li><li>Le débat est encouragé, l\'agressivité non</li></ul>\n<h3 style="margin-top:1.5rem">Sanctions :</h3>\n<table style="width:100%;border-collapse:collapse;margin-top:1rem"><tr style="border-bottom:1px solid var(--gray-light)"><td style="padding:0.5rem;font-weight:600">1er manquement</td><td style="padding:0.5rem">Avertissement + suppression</td></tr><tr style="border-bottom:1px solid var(--gray-light)"><td style="padding:0.5rem;font-weight:600">Récidive</td><td style="padding:0.5rem">Suspension (7 à 30 jours)</td></tr><tr><td style="padding:0.5rem;font-weight:600">Grave ou répété</td><td style="padding:0.5rem">Bannissement permanent</td></tr></table>',
+                'footer.conditions': 'Conditions d\'utilisation & Charte',
+                'msg.server-error': 'Erreur de connexion au serveur',
+                'msg.load-error': 'Erreur de chargement',
+                'msg.add-action-first': 'Ajoutez au moins une action complète',
+                'msg.project-updated': 'Projet modifié avec succès !',
+                'msg.project-created': 'Projet créé avec succès !',
+                'msg.create-error': 'Erreur lors de la création',
+                'msg.action-created': 'Action créée !',
+                'msg.action-deleted': 'Action supprimée',
+                'msg.unengaged': 'Désengagé de l\'action',
+                'msg.unengage-error': 'Erreur lors du désengagement',
+                'msg.pseudo-min': 'Veuillez choisir un pseudo (au moins 2 caractères)',
+                'msg.password-min': 'Veuillez choisir un mot de passe (au moins 8 caractères)',
+                'msg.signup-error': 'Erreur lors de la création du compte',
+                'msg.signup-login-error': 'Compte créé mais erreur de connexion — réessayez',
+                'msg.engage-error': 'Erreur lors de la signature',
+                'forum.no-arguments': 'Aucun argument pour l\'instant.',
+                'forum.argument-too-short': 'Votre argument doit faire au moins 10 caractères ({n} actuellement)',
+                'forum.argument-pending': 'Argument soumis — en attente de modération',
+                'forum.argument-published': 'Argument publié !',
+                'msg.vote-error': 'Erreur de vote',
+                'msg.delete-error': 'Erreur de suppression',
+                'detail.map-title': 'Carte des participants',
+                'detail.map-sub': 'Localisation approximative basée sur les codes postaux',
+                'detail.map-empty': 'Aucun participant géolocalisé pour le moment. La carte se remplira au fur et à mesure des engagements.',
+                'detail.login-to-see': 'Connectez-vous pour voir les participants',
+                'project.link': 'Lier',
+                'metro.countries-selected': '{n} pays sélectionné',
+                'metro.countries-selected-plural': '{n} pays sélectionnés',
+                'metro.step-counter': 'Étape {num} sur {total}',
+                'metro.action-step-counter': 'Action {num} — étape {step} sur {total}',
+                'msg.choose-scope': 'Choisissez une portée',
+                'msg.need-title': 'Donnez un titre',
+                'msg.need-problem': 'Décrivez le problème',
+                'msg.need-solution': 'Décrivez la solution',
+                'err.title-short': 'Le titre doit faire au moins 5 caractères',
+                'err.desc-short': 'La description doit faire au moins 10 caractères',
+                'err.need-threshold': 'Veuillez préciser le seuil',
+                'err.threshold-integer': 'Le seuil doit être un nombre entier de personnes (ex. 100), pas un pourcentage',
+                'err.dates-required': 'Veuillez choisir les deux dates',
+                'err.dates-order': 'La date de fin doit être après la date de début',
+                'action.threshold-label': 'Seuil',
+                'action.engaged-label': 'Engagés',
+                'action.units-engaged': 'Unités engagées',
+                'action.per-person': 'par personne',
+                'engage.sign-for': 'Signer pour',
+                'engage.quantity': 'Quantité souhaitée',
+                'cp.labels-title': 'Labels thématiques (optionnel)',
+                'cp.parent-of': '📋 Sous-projet de :',
+                'cp.disclaimer': 'En publiant ce projet, vous confirmez être l\'auteur de son contenu et qu\'il respecte la <a href="/conditions" onclick="event.preventDefault();navigate(\'conditions\')" style="color:var(--gold)">charte de conduite</a> de Wikiaction. Vous en assumez l\'entière responsabilité.',
+                'forum.tab-all': '💬 Tout',
+                'signup.charter': 'J\'ai lu et j\'accepte les <a href="/conditions" onclick="event.preventDefault();navigate(\'conditions\')" style="color:var(--gold)">conditions d\'utilisation et la charte</a> de Wikiaction.',
+                'help.what-for': 'À quoi ça sert',
+                'msg.need-admin-key': 'Cette page demande la clé d\'administration. <a href="/admin">Ouvre d\'abord le tableau de bord</a>.',
+                'msg.bad-admin-key': 'Clé refusée. <a href="/admin">Retourne au tableau de bord</a> pour la saisir à nouveau.',
+                'msg.signup-confirm': 'Compte créé ! Un courriel de confirmation a été envoyé : confirmez votre adresse pour que vos engagements comptent dans les seuils.',
+                'msg.logged-in': 'Connecté !',
+                'msg.bad-credentials': 'Email ou mot de passe incorrect',
+                'msg.signup-error-short': 'Erreur lors de l\'inscription',
+                'empty.create-project': 'Créer un projet',
+                'common.error': 'Erreur',
+                'help.why-account': 'Pourquoi tu as un compte ici',
+                'help.cost': 'Ce que ça coûte',
+                'help.detail': 'Détail',
+                'project.see-progress': 'Voir la progression',
+                'project.download': 'Télécharger',
+                'project.download-ics': 'Télécharger .ics',
+                'project.mobilization-label': 'Mobilisation (seuil)',
+                'project.word': 'Projet',
+                'action.word': 'Action',
+                'map.geocoded': '{n} géolocalisés / {total} projets',
+                'forum.on': 'Sur',
+                'settings.password-mismatch': 'Les mots de passe ne correspondent pas',
+                'msg.profile-load-error': 'Erreur de chargement du profil',
+                'msg.engagement-validated': 'Engagement validé',
+                'aw.contains-placeholder': 'Ce qu\'il faut faire...',
+                'aw.describe-action': 'Décrivez l\'action...',
+                'aw.threshold-help': 'Nombre entier de personnes dont l\'engagement déclenche l\'action. Un pourcentage (« 100% ») ne peut jamais être atteint : le seuil est comparé à la somme des coefficients de crédibilité des signataires.',
+                'aw.start-date': 'Date de début',
+                'aw.end-date': 'Date de fin',
+                'aw.max-per-person': 'Maximum par personne',
+                'aw.optional': '(optionnel)',
+                'engage.dependency-warning': '⚠️ Cette action sera automatiquement déclenchée dès qu\'au moins 1 personne se sera engagée pour',
+},
         };        // Traduction des LIEUX (champ Projects.location) — libellés géographiques
         // affichés sur les cartes projets, la carte du monde et les listes.
         // Clé = valeur source telle que stockée en base (le plus souvent FR).
@@ -4056,10 +4140,26 @@ document.addEventListener('click', function(e) {
                 if (pid) loadStatsPage(pid);
             }
             else { navigate(page, false); }
+            // L'assistant de creation garde son etat : on le re-rend dans la nouvelle
+            // langue (etiquettes thematiques, pays, compteurs, questions).
+            try {
+                var _grid = document.getElementById('cp-labels-grid');
+                if (_grid) _grid.innerHTML = '';
+                var _cg = document.getElementById('cp-country-grid');
+                if (_cg) _cg.innerHTML = '';
+                if (typeof cpRenderLabels === 'function') cpRenderLabels();
+                if (document.getElementById('page-create-project') &&
+                    document.getElementById('page-create-project').classList.contains('active') &&
+                    typeof cpRenderCurrentView === 'function') cpRenderCurrentView();
+            } catch (e) {}
             // Update nav text
             // Update all data-i18n elements
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const key = el.getAttribute('data-i18n');
+                if (key) { el.innerHTML = t(key); }
+            });
+            document.querySelectorAll('[data-i18n-html]').forEach(el => {
+                const key = el.getAttribute('data-i18n-html');
                 if (key) { el.innerHTML = t(key); }
             });
             document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
@@ -4100,6 +4200,10 @@ document.addEventListener('click', function(e) {
                     if (key && TRANSLATIONS[currentLang]?.[key]) {
                         el.placeholder = t(key);
                     }
+                });
+                document.querySelectorAll('[data-i18n-html]').forEach(el => {
+                    const key = el.getAttribute('data-i18n-html');
+                    if (key && TRANSLATIONS[currentLang]?.[key]) el.innerHTML = t(key);
                 });
             }, 100);
         }
@@ -4364,6 +4468,10 @@ document.addEventListener('click', function(e) {
                     el.placeholder = t(key);
                 }
             });
+            document.querySelectorAll('[data-i18n-html]').forEach(el => {
+                const key = el.getAttribute('data-i18n-html');
+                if (key && TRANSLATIONS[currentLang]?.[key]) el.innerHTML = t(key);
+            });
                 // Refresh wizard dynamic text if on create-project page
                 if (document.getElementById('page-create-project')?.classList.contains('active') && typeof cpUpdateNav === 'function') {
                     cpUpdateNav();
@@ -4394,6 +4502,18 @@ document.addEventListener('click', function(e) {
             return (v && v !== '') ? v : loc;
         }
 
+        // Nom d'un pays dans la langue courante. La liste _cpCountries ne contient
+        // que des noms francais ; Intl.DisplayNames les traduit sans dictionnaire.
+        function nomPays(code, secours) {
+            try {
+                if (typeof Intl !== 'undefined' && Intl.DisplayNames) {
+                    var n = new Intl.DisplayNames([getLocale()], { type: 'region' }).of(code);
+                    if (n && n !== code) return n;
+                }
+            } catch (e) {}
+            return secours || code;
+        }
+
         function scopeLabel(scope, location) {
             // Certains projets portent une portée historique au feminin
             // ('internationale', 'nationale') : on la normalise.
@@ -4409,6 +4529,11 @@ document.addEventListener('click', function(e) {
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const key = el.getAttribute('data-i18n');
                 if (key) el.textContent = t(key);
+            });
+            // Blocs riches (CGU, mentions avec <strong>/<a>) : la valeur est du HTML.
+            document.querySelectorAll('[data-i18n-html]').forEach(el => {
+                const key = el.getAttribute('data-i18n-html');
+                if (key) el.innerHTML = t(key);
             });
             document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
                 const key = el.getAttribute('data-i18n-placeholder');
@@ -4818,10 +4943,10 @@ document.addEventListener('click', function(e) {
 
         function stFiche(s) {
             return '<h2 style="margin-top:0">' + admEsc(s.icone) + ' ' + admEsc(s.nom) + '</h2>' +
-                '<h3>À quoi ça sert</h3><p>' + admEsc(s.role) + '</p>' +
-                '<h3>Pourquoi tu as un compte ici</h3><p>' + admEsc(s.pourquoi_compte) + '</p>' +
-                '<h3>Ce que ça coûte</h3><p><strong>' + admEsc(s.cout) + '</strong></p>' +
-                (s.detail ? '<h3>Détail</h3><p>' + admEsc(s.detail) + '</p>' : '') +
+                '<h3>' + t('help.what-for') + '</h3><p>' + admEsc(s.role) + '</p>' +
+                '<h3>' + t('help.why-account') + '</h3><p>' + admEsc(s.pourquoi_compte) + '</p>' +
+                '<h3>' + t('help.cost') + '</h3><p><strong>' + admEsc(s.cout) + '</strong></p>' +
+                (s.detail ? '<h3>' + t('help.detail') + '</h3><p>' + admEsc(s.detail) + '</p>' : '') +
                 (s.lien ? '<p style="margin-top:14px"><a href="' + admEsc(s.lien) + '" target="_blank" rel="noopener">Ouvrir l\'espace ' + admEsc(s.nom) + ' →</a></p>' : '');
         }
 
@@ -4894,7 +5019,7 @@ document.addEventListener('click', function(e) {
             var cle = admKey();
             if (!cle) {
                 document.getElementById('st-resume').innerHTML =
-                    'Cette page demande la clé d\'administration. <a href="/admin">Ouvre d\'abord le tableau de bord</a>.';
+                    t('msg.need-admin-key');
                 return;
             }
             fetch(API + '/admin/stack', { headers: { 'x-admin-key': cle } })
@@ -4902,7 +5027,7 @@ document.addEventListener('click', function(e) {
                 .then(function (d) {
                     if (d._refus) {
                         document.getElementById('st-resume').innerHTML =
-                            'Clé refusée. <a href="/admin">Retourne au tableau de bord</a> pour la saisir à nouveau.';
+                            t('msg.bad-admin-key');
                         return;
                     }
                     stRendre(d);
@@ -5342,13 +5467,13 @@ document.addEventListener('click', function(e) {
                 });
                 const data = await res.json();
                 if (res.ok) {
-                    toast('Compte créé ! Un courriel de confirmation a été envoyé : confirmez votre adresse pour que vos engagements comptent dans les seuils.', 'success');
+                    toast(t('msg.signup-confirm'), 'success');
                     navigate('login');
                 } else {
-                    errEl.textContent = data.message || `Erreur lors de l'inscription`;
+                    errEl.textContent = data.message || t('msg.signup-error-short');
                 }
             } catch (e) {
-                errEl.textContent = 'Erreur de connexion au serveur';
+                errEl.textContent = t('msg.server-error');
             }
         }
 
@@ -5371,13 +5496,13 @@ document.addEventListener('click', function(e) {
                     localStorage.setItem('wikiaction_token', authToken);
                     currentUser = data.user || { email };
                     updateNav();
-                    toast('Connecté !', 'success');
+                    toast(t('msg.logged-in'), 'success');
                     navigate('projects');
                 } else {
-                    errEl.textContent = data.message || 'Email ou mot de passe incorrect';
+                    errEl.textContent = data.message || t('msg.bad-credentials');
                 }
             } catch (e) {
-                errEl.textContent = 'Erreur de connexion au serveur';
+                errEl.textContent = t('msg.server-error');
             }
         }
 
@@ -5569,7 +5694,7 @@ document.addEventListener('click', function(e) {
                             <div class="icon">🌱</div>
                             <h3>${t('projects.no-projects')}</h3>
                             <p>${t('projects.no-projects-sub')}</p>
-                            ${authToken ? '<button class="btn btn-primary" onclick="navigate(\'create-project\')" style="margin-top:1rem">Créer un projet</button>' : ''}
+                            ${authToken ? '<button class="btn btn-primary" onclick="navigate(\'create-project\')" style="margin-top:1rem">' + t('empty.create-project') + '</button>' : ''}
                         </div>
                     `;
                     return;
@@ -5846,7 +5971,7 @@ document.addEventListener('click', function(e) {
                     const spacing = (totalW - 2 * padX) / (sn - 1);
                     let svg = '';
 
-                    const rawLabel = action.title || ('Action ' + (idx + 1));
+                    const rawLabel = action.title || (t('action.word') + ' ' + (idx + 1));
                     const labelLines = wrapTextLines(rawLabel.toUpperCase(), 20);
                     const labelYStart = labelLines.length === 1 ? 26 : 16;
                     for (var li = 0; li < labelLines.length; li++) {
@@ -5907,7 +6032,7 @@ document.addEventListener('click', function(e) {
                 const yOffset = idx * lineHeight;
                 const cy = yOffset + 22;
 
-                const rawLabel = action.title || ('Action ' + (idx + 1));
+                const rawLabel = action.title || (t('action.word') + ' ' + (idx + 1));
                 const labelLines = wrapTextLines(rawLabel.toUpperCase(), 20);
                 const baseY = cy + 4;
                 const startY = labelLines.length === 1 ? baseY : baseY - 7;
@@ -6052,7 +6177,7 @@ document.addEventListener('click', function(e) {
             if (locInput) locInput.value = names.join(', ');
             // Update the counter
             var counter = document.getElementById('cp-country-counter');
-            if (counter) counter.textContent = window._cpSelectedCountries.length + ' pays sélectionné' + (window._cpSelectedCountries.length > 1 ? 's' : '');
+            if (counter) counter.textContent = t(window._cpSelectedCountries.length > 1 ? 'metro.countries-selected-plural' : 'metro.countries-selected', { n: window._cpSelectedCountries.length });
         }
         function cpFilterCountries(query) {
             var q = query.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -6168,7 +6293,7 @@ document.addEventListener('click', function(e) {
                             _cpCountries.forEach(function(c) {
                                 var btn = document.createElement('div');
                                 btn.className = 'cp-country-tag metro-scope-btn' + (sel.includes(c[0]) ? ' selected' : '');
-                                btn.textContent = c[1];
+                                btn.textContent = nomPays(c[0], c[1]);
                                 btn.dataset.code = c[0];
                                 btn.dataset.name = c[1];
                                 btn.style.cssText = 'padding:0.4rem 0.8rem;font-size:0.85rem;cursor:pointer;min-width:auto';
@@ -6180,7 +6305,7 @@ document.addEventListener('click', function(e) {
                         var counter = document.getElementById('cp-country-counter');
                         if (counter) {
                             var n = (window._cpSelectedCountries || []).length;
-                            counter.textContent = n + ' pays sélectionné' + (n > 1 ? 's' : '');
+                            counter.textContent = t(n > 1 ? 'metro.countries-selected-plural' : 'metro.countries-selected', { n: n });
                         }
                     }
                     if (titleEl) { titleEl.textContent = t('metro.step2-title-intl') || 'Quels pays ?'; titleEl.removeAttribute('data-i18n'); }
@@ -6257,7 +6382,7 @@ document.addEventListener('click', function(e) {
 
             // Step 2+off: Description
             html += wrap(2+off, t('metro.act-q2-title') || "Description", t('metro.act-q2-hint') || "Ce qu'il faut faire concrètement.",
-                `<textarea id="act-edit-desc" class="metro-input" oninput="cpUpdateActionField(${idx}, 'desc', this.value)" placeholder="Décrivez l'action...">${escapeHtml(a.desc || '')}</textarea>`);
+                `<textarea id="act-edit-desc" class="metro-input" oninput="cpUpdateActionField(${idx}, 'desc', this.value)" placeholder="' + t('aw.describe-action') + '">${escapeHtml(a.desc || '')}</textarea>`);
             // Action inline translations (only for mondial/international scope)
             if (window._cpScope === 'mondiale' || window._cpScope === 'international') {
                 if (!cpActionLines[idx].translations) cpActionLines[idx].translations = {};
@@ -6344,7 +6469,7 @@ document.addEventListener('click', function(e) {
                         const depIds = a.actionDependanceIds || [];
                         for (let di = 0; di < cpActionLines.length; di++) {
                             if (di === idx) continue;
-                            const otherTitle = cpActionLines[di].title || ('Action ' + (di + 1));
+                            const otherTitle = cpActionLines[di].title || (t('action.word') + ' ' + (di + 1));
                             const checked = depIds.includes(String(di)) ? 'checked' : '';
                             depCheckboxes += '<label style="display:flex;align-items:center;gap:0.5rem;padding:0.4rem 0;cursor:pointer;font-size:0.9rem">';
                             depCheckboxes += '<input type="checkbox" ' + checked + ' onchange="cpToggleDepAction(' + idx + ',' + di + ',this)" style="width:18px;height:18px;accent-color:var(--gold)">';
@@ -6409,7 +6534,7 @@ document.addEventListener('click', function(e) {
                 (hasUnit ? '<div style="display:flex;flex-direction:column;gap:0.6rem">' +
                     '<div><label style="font-size:0.85rem;font-weight:600;color:var(--dark)">Nom de l\u2019unit\u00e9</label>' +
                     '<input type="text" class="metro-input" style="margin-top:0.3rem" value="' + escapeHtml(a.engagementUnit) + '" oninput="cpUpdateActionField(' + idx + ',\'engagementUnit\',this.value)" placeholder="ex: douzaine d\u2019\u0153ufs, panier, kg, arbre..."></div>' +
-                    '<div><label style="font-size:0.85rem;font-weight:600;color:var(--dark)">Maximum par personne <span style="font-weight:400;color:var(--gray)">(optionnel)</span></label>' +
+                    '<div><label style="font-size:0.85rem;font-weight:600;color:var(--dark)">' + t('aw.max-per-person') + ' <span style="font-weight:400;color:var(--gray)">' + t('aw.optional') + '</span></label>' +
                     '<input type="number" class="metro-input" style="margin-top:0.3rem" min="1" value="' + (a.maxPerPerson || '') + '" oninput="cpUpdateActionField(' + idx + ',\'maxPerPerson\',parseInt(this.value)||null)" placeholder="ex: 10"></div>' +
                     '</div>' : ''));
             }
@@ -6520,8 +6645,8 @@ document.addEventListener('click', function(e) {
             
             // Update text
             textEl.textContent = (cpActiveLine === 'project' 
-                ? ('\u00c9tape ' + currentStep + ' sur ' + totalSteps)
-                : ('Action ' + (cpEditingActionIdx + 1) + ' \u2014 \u00e9tape ' + cpActionStep + ' sur ' + getActionStepCount(cpEditingActionIdx)));
+                ? t('metro.step-counter', { num: currentStep, total: totalSteps })
+                : t('metro.action-step-counter', { num: cpEditingActionIdx + 1, step: cpActionStep, total: getActionStepCount(cpEditingActionIdx) }));
             
             // Build dots
             let dotsHtml = '';
@@ -6720,11 +6845,11 @@ document.addEventListener('click', function(e) {
 
         function cpValidateProjectStep(step) {
             switch (step) {
-                case 1: if (!window._cpScope) { toast('Choisissez une portée', 'error'); return false; } return true;
+                case 1: if (!window._cpScope) { toast(t('msg.choose-scope'), 'error'); return false; } return true;
                 case 2: if (window._cpScope === 'mondiale') { var li = document.getElementById('proj-location'); if (li && !li.value) li.value = 'Monde'; return true; } if (window._cpScope === 'international') { if (!window._cpSelectedCountries || window._cpSelectedCountries.length === 0) { toast('Sélectionnez au moins un pays', 'error'); return false; } return true; } if (!document.getElementById('proj-location').value.trim()) { toast('Indiquez le lieu', 'error'); return false; } return true;
-                case 3: if (!document.getElementById('proj-title').value.trim()) { toast('Donnez un titre', 'error'); return false; } return true;
-                case 4: if (!document.getElementById('proj-description').value.trim()) { toast('Décrivez le problème', 'error'); return false; } return true;
-                case 5: if (!document.getElementById('proj-solution').value.trim()) { toast('Décrivez la solution', 'error'); return false; } return true;
+                case 3: if (!document.getElementById('proj-title').value.trim()) { toast(t('msg.need-title'), 'error'); return false; } return true;
+                case 4: if (!document.getElementById('proj-description').value.trim()) { toast(t('msg.need-problem'), 'error'); return false; } return true;
+                case 5: if (!document.getElementById('proj-solution').value.trim()) { toast(t('msg.need-solution'), 'error'); return false; } return true;
                 case 6: if (!document.getElementById('proj-mobilization').value.trim()) { toast(t('create-project.toast-threshold') || 'Expliquez votre méthodologie de calcul du seuil', 'error'); return false; } return true;
                 case 7:
                     const timeless = document.getElementById('proj-timeless').checked;
@@ -6903,7 +7028,7 @@ document.addEventListener('click', function(e) {
             // Validate at least one complete action
             const completeActions = cpActionLines.filter((_, i) => isActionComplete(i));
             if (completeActions.length === 0) {
-                toast('Ajoutez au moins une action complète', 'error');
+                toast(t('msg.add-action-first'), 'error');
                 if (cpActionLines.length === 0) cpAddActionLine();
                 return;
             }
@@ -6938,7 +7063,7 @@ document.addEventListener('click', function(e) {
                 });
                 const data = await res.json();
                 if (res.ok) {
-                    toast(isEditing ? 'Projet modifié avec succès !' : 'Projet créé avec succès !', 'success');
+                    toast(isEditing ? t('msg.project-updated') : t('msg.project-created'), 'success');
                     const editedId = window._cpEditingProjectId;
                     // Reset
                     window._cpEditingProjectId = null;
@@ -6956,10 +7081,10 @@ document.addEventListener('click', function(e) {
                     if (titleEl) { titleEl.setAttribute('data-i18n', 'create-project.title'); applyI18n(); }
                     if (isEditing) { viewProject(editedId); } else if (window._cpParentProjectId) { var _ppid = window._cpParentProjectId; window._cpParentProjectId = null; viewProject(_ppid); } else { navigate('projects'); }
                 } else {
-                    toast(data.message || 'Erreur lors de la création', 'error');
+                    toast(data.message || t('msg.create-error'), 'error');
                 }
             } catch (err) {
-                toast('Erreur de connexion au serveur', 'error');
+                toast(t('msg.server-error'), 'error');
             }
         }
 
@@ -7064,7 +7189,7 @@ ${project.delegatedTo && project.DelegatedUser ? '<div class="dates" style="font
                             </div>
                             <div class="desc-gauge-col">
                                 <div class="eff-gauge" id="eff-gauge-${project.id}">
-                                    <div class="eff-bubble-outer" style="cursor:pointer" onclick="navigateStats('${project.id}')" title="Voir la progression">
+                                    <div class="eff-bubble-outer" style="cursor:pointer" onclick="navigateStats('${project.id}')" title="' + t('project.see-progress') + '">
                                         <div class="eff-bubble-inner" id="eff-inner-${project.id}" style="width:8px;height:8px"></div>
                                     </div>
                                     <div class="eff-label" id="eff-text-${project.id}">
@@ -7129,7 +7254,7 @@ ${project.delegatedTo && project.DelegatedUser ? '<div class="dates" style="font
                                 html += '<h3>' + escapeHtml(sub.title) + '</h3>';
                                 if (sub.location) html += '<div class="sub-location">' + escapeHtml(translateLocation(sub.location)) + '</div>';
                                 html += '<div class="sub-percent" id="sub-pct-' + sub.id + '" style="font-size:1.4rem;font-weight:700;color:var(--gold-dark)">—</div>';
-                                html += '<div class="sub-percent-label" id="sub-info-' + sub.id + '" style="font-size:0.75rem;color:var(--gray)">Chargement...</div>';
+                                html += '<div class="sub-percent-label" id="sub-info-' + sub.id + '" style="font-size:0.75rem;color:var(--gray)">' + t('common.loading') + '</div>';
                                 html += '<div class="sub-bar"><div class="sub-bar-fill" id="sub-bar-' + sub.id + '" style="width:0%"></div></div>';
                                 if (subLabels) html += '<div style="margin-top:0.5rem;display:flex;flex-wrap:wrap;gap:0.2rem">' + subLabels + '</div>';
                                 html += '</a>';
@@ -7360,7 +7485,7 @@ ${project.delegatedTo && project.DelegatedUser ? '<div class="dates" style="font
                 const badge = document.getElementById('badge-'+id);
                 if (badge && totalNeeded > 0 && totalSigned / totalNeeded >= 1) {
                     badge.className = 'badge badge-launched';
-                    badge.innerHTML = '🚀 Lancé';
+                    badge.innerHTML = '🚀 ' + t('badge.launched');
                 }
                 
                 // Load related projects from same collection
@@ -7410,9 +7535,9 @@ ${project.delegatedTo && project.DelegatedUser ? '<div class="dates" style="font
             var mapSection = document.createElement('div');
             mapSection.className = 'project-map-section';
             mapSection.style.marginTop = '2rem';
-            var mapTitle = 'Carte des participants';
-            var mapSub = 'Localisation approximative basée sur les codes postaux';
-            var msgNoSigners = 'Aucun participant géolocalisé pour le moment. La carte se remplira au fur et à mesure des engagements.';
+            var mapTitle = t('detail.map-title');
+            var mapSub = t('detail.map-sub');
+            var msgNoSigners = t('detail.map-empty');
             if (window._currentLang === 'en') {
                 mapTitle = 'Participants Map'; mapSub = 'Approximate location based on postal codes';
                 msgNoSigners = 'No geolocated participants yet. The map will fill up as people engage.';
@@ -7495,7 +7620,7 @@ ${project.delegatedTo && project.DelegatedUser ? '<div class="dates" style="font
                                 });
                                 html += '</span>';
                             } else if (!currentUser && m.signers && m.signers.length) {
-                                html += '<br><span style="font-size:0.75rem;color:#999;font-style:italic">Connectez-vous pour voir les participants</span>';
+                                html += '<br><span style="font-size:0.75rem;color:#999;font-style:italic">' + t('detail.login-to-see') + '</span>';
                             }
                             if (m.actions && m.actions.length) {
                                 html += '<br><span style="font-size:0.8rem;color:#666">';
@@ -7541,7 +7666,7 @@ ${project.delegatedTo && project.DelegatedUser ? '<div class="dates" style="font
                     toast(data.message || 'Erreur', 'error');
                 }
             } catch (e) {
-                toast('Erreur: ' + e.message, 'error');
+                toast(t('common.error') + ' : ' + e.message, 'error');
             }
         }
 
@@ -7591,7 +7716,7 @@ ${project.delegatedTo && project.DelegatedUser ? '<div class="dates" style="font
                     toast(data.message || t('dashboard.delegate-invalid') || 'Erreur', 'error');
                 }
             } catch (e) {
-                toast('Erreur: ' + e.message, 'error');
+                toast(t('common.error') + ' : ' + e.message, 'error');
             }
         }
 
@@ -7643,7 +7768,7 @@ ${project.delegatedTo && project.DelegatedUser ? '<div class="dates" style="font
             var dlBtn = document.createElement('button');
             dlBtn.className = 'btn btn-gold btn-small';
             dlBtn.style.cssText = 'margin-top:0.5rem';
-            dlBtn.textContent = '⬇ ' + (document.documentElement.lang === 'fr' ? 'Télécharger' : 'Download');
+            dlBtn.textContent = '⬇ ' + (t('project.download'));
             dlBtn.onclick = function() {
                 var link = document.createElement('a');
                 link.download = 'wikiaction-qr-' + projectId + '.png';
@@ -7700,10 +7825,10 @@ ${project.delegatedTo && project.DelegatedUser ? '<div class="dates" style="font
                 });
                 var data = await res.json();
                 if (!res.ok) throw new Error(data.message || 'Erreur');
-                toast('Action supprimée', 'success');
+                toast(t('msg.action-deleted'), 'success');
                 viewProject(projectId);
             } catch(e) {
-                toast('Erreur : ' + e.message, 'error');
+                toast(t('common.error') + ' : ' + e.message, 'error');
             }
         }
 
@@ -7844,7 +7969,7 @@ ${project.delegatedTo && project.DelegatedUser ? '<div class="dates" style="font
                             item.appendChild(info);
                             var linkBtn = document.createElement('button');
                             linkBtn.style.cssText = 'padding:0.3rem 0.8rem;font-size:0.8rem;background:var(--gold-dark);color:white;border:none;border-radius:6px;cursor:pointer';
-                            linkBtn.textContent = 'Lier';
+                            linkBtn.textContent = t('project.link');
                             linkBtn.onclick = async function() {
                                 linkBtn.disabled = true; linkBtn.textContent = '...';
                                 try {
@@ -7858,7 +7983,7 @@ ${project.delegatedTo && project.DelegatedUser ? '<div class="dates" style="font
                                     overlay.remove();
                                     toast('Projet li\u00e9 avec succ\u00e8s !', 'success');
                                     viewProject(parentProjectId);
-                                } catch(err) { alert('Erreur : ' + err.message); linkBtn.disabled = false; linkBtn.textContent = 'Lier'; }
+                                } catch(err) { alert('Erreur : ' + err.message); linkBtn.disabled = false; linkBtn.textContent = t('project.link'); }
                             };
                             item.appendChild(linkBtn);
                             listContainer.appendChild(item);
@@ -7867,7 +7992,7 @@ ${project.delegatedTo && project.DelegatedUser ? '<div class="dates" style="font
                     searchInput.oninput = function() { renderList(searchInput.value); };
                     renderList('');
                 } catch(e) {
-                    panel1.innerHTML = '<p style="color:#e74c3c;text-align:center;padding:1rem">Erreur de chargement : ' + e.message + '</p>';
+                    panel1.innerHTML = '<p style="color:#e74c3c;text-align:center;padding:1rem">' + t('msg.load-error') + ' : ' + e.message + '</p>';
                 }
             })();
 
@@ -7930,7 +8055,7 @@ ${project.delegatedTo && project.DelegatedUser ? '<div class="dates" style="font
                             item.appendChild(info);
                             var linkBtn = document.createElement('button');
                             linkBtn.style.cssText = 'padding:0.3rem 0.8rem;font-size:0.8rem;background:var(--gold-dark);color:white;border:none;border-radius:6px;cursor:pointer';
-                            linkBtn.textContent = 'Lier';
+                            linkBtn.textContent = t('project.link');
                             linkBtn.onclick = async function() {
                                 linkBtn.disabled = true; linkBtn.textContent = '...';
                                 try {
@@ -7944,7 +8069,7 @@ ${project.delegatedTo && project.DelegatedUser ? '<div class="dates" style="font
                                     overlay.remove();
                                     toast('Action li\u00e9e avec succ\u00e8s !', 'success');
                                     viewProject(parentProjectId);
-                                } catch(err) { alert('Erreur : ' + err.message); linkBtn.disabled = false; linkBtn.textContent = 'Lier'; }
+                                } catch(err) { alert('Erreur : ' + err.message); linkBtn.disabled = false; linkBtn.textContent = t('project.link'); }
                             };
                             item.appendChild(linkBtn);
                             listContainer2.appendChild(item);
@@ -7953,7 +8078,7 @@ ${project.delegatedTo && project.DelegatedUser ? '<div class="dates" style="font
                     searchInput2.oninput = function() { renderActionList(searchInput2.value); };
                     renderActionList('');
                 } catch(e) {
-                    panel2.innerHTML = '<p style="color:#e74c3c;text-align:center;padding:1rem">Erreur : ' + e.message + '</p>';
+                    panel2.innerHTML = '<p style="color:#e74c3c;text-align:center;padding:1rem">' + t('common.error') + ' : ' + e.message + '</p>';
                 }
             }
         }
@@ -8055,7 +8180,7 @@ async function cpDeleteProject() {
                 { key: 'title', label: 'Titre', ref: frTitle, type: 'input' },
                 { key: 'description', label: 'Description (probl\u00e8me)', ref: frDesc, type: 'textarea' },
                 { key: 'solution', label: 'Solution', ref: frSol, type: 'textarea' },
-                { key: 'mobilization', label: 'Mobilisation (seuil)', ref: frMob, type: 'textarea' }
+                { key: 'mobilization', label: t('project.mobilization-label'), ref: frMob, type: 'textarea' }
             ];
             
             var html = '';
@@ -8335,7 +8460,7 @@ async function cpDeleteProject() {
                     cpRenderCurrentView();
                 })
                 .catch(err => {
-                    toast('Erreur de chargement du projet', 'error');
+                    toast(t('msg.load-error'), 'error');
                     console.error(err);
                     window._cpEditingProjectId = null;
                     window._cpEditShowForm = false;
@@ -8363,13 +8488,13 @@ async function cpDeleteProject() {
                 });
                 const data = await res.json();
                 if (res.ok) {
-                    toast('Projet modifié !', 'success');
+                    toast(t('msg.project-updated'), 'success');
                     viewProject(projectId);
                 } else {
                     errEl.textContent = data.message || 'Erreur';
                 }
             } catch (e) {
-                errEl.textContent = 'Erreur de connexion';
+                errEl.textContent = t('msg.server-error');
             }
         }
 
@@ -8393,7 +8518,7 @@ async function cpDeleteProject() {
                     }
                 }
             } catch (e) {
-                toast('Erreur de connexion', 'error');
+                toast(t('msg.server-error'), 'error');
             }
         }
 
@@ -8427,7 +8552,7 @@ async function cpDeleteProject() {
                     <div class="aw-step" id="aw-step-2" style="display:none">
                         <p style="font-size:1.1rem;color:var(--dark);margin-bottom:0.3rem">Q2. Description détaillée</p>
                         <p style="font-size:0.85rem;color:var(--gray);margin-bottom:1rem" data-i18n="settings.skills-hint">Décrivez ce qu'il faut faire concrètement.</p>
-                        <textarea id="aw-contains" placeholder="Ce qu'il faut faire..." style="width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;font-size:1rem;min-height:100px"></textarea>
+                        <textarea id="aw-contains" placeholder="' + t('aw.contains-placeholder') + '" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;font-size:1rem;min-height:100px"></textarea>
                         <div style="margin-top:1.2rem;display:flex;gap:0.8rem">
                             <button type="button" class="btn btn-outline" onclick="awGoTo(1)"><span data-i18n="common.back">Retour</span></button>
                             <button type="button" class="btn btn-primary" onclick="awNext()">Suivant</button>
@@ -8448,7 +8573,7 @@ async function cpDeleteProject() {
                         <p style="font-size:1.1rem;color:var(--dark);margin-bottom:0.3rem">Q4. Seuil de participation</p>
                         <p style="font-size:0.85rem;color:var(--gray);margin-bottom:1rem" data-i18n="settings.skills-hint">Quel pourcentage ou nombre exact déclenche l'action ?</p>
                         <input type="number" id="aw-peopleThreshold" value="" min="1" step="1" placeholder="Ex: 100 (nombre de personnes)" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;font-size:1rem">
-                        <p style="font-size:0.78rem;color:var(--gray);margin-top:0.5rem">Nombre entier de personnes dont l'engagement déclenche l'action. Un pourcentage (« 100% ») ne peut jamais être atteint : le seuil est comparé à la somme des coefficients de crédibilité des signataires.</p>
+                        <p style="font-size:0.78rem;color:var(--gray);margin-top:0.5rem" data-i18n="aw.threshold-help">Nombre entier de personnes dont l'engagement déclenche l'action. Un pourcentage (« 100% ») ne peut jamais être atteint : le seuil est comparé à la somme des coefficients de crédibilité des signataires.</p>
                         <div style="margin-top:1.2rem;display:flex;gap:0.8rem">
                             <button type="button" class="btn btn-outline" onclick="awGoTo(3)"><span data-i18n="common.back">Retour</span></button>
                             <button type="button" class="btn btn-primary" onclick="awNext()">Suivant</button>
@@ -8471,8 +8596,8 @@ async function cpDeleteProject() {
                     <div class="aw-step" id="aw-step-6a" style="display:none">
                         <p style="font-size:1.1rem;color:var(--dark);margin-bottom:1rem">Q6. Période de l'action</p>
                         <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
-                            <div><label style="font-size:0.9rem;color:var(--gray)">Date de début</label><input type="date" id="aw-start" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;font-size:1rem"></div>
-                            <div><label style="font-size:0.9rem;color:var(--gray)">Date de fin</label><input type="date" id="aw-end" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;font-size:1rem"></div>
+                            <div><label style="font-size:0.9rem;color:var(--gray)">' + t('aw.start-date') + '</label><input type="date" id="aw-start" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;font-size:1rem"></div>
+                            <div><label style="font-size:0.9rem;color:var(--gray)">' + t('aw.end-date') + '</label><input type="date" id="aw-end" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;font-size:1rem"></div>
                         </div>
                         <div style="margin-top:1.2rem;display:flex;gap:0.8rem">
                             <button type="button" class="btn btn-outline" onclick="awGoTo(5)"><span data-i18n="common.back">Retour</span></button>
@@ -8526,7 +8651,7 @@ async function cpDeleteProject() {
                         </div>
                         <div id="aw-dep-actions" style="display:none;background:var(--warm-2);padding:1rem;border-radius:8px;margin-bottom:1rem">
                             <p style="font-size:0.9rem;color:var(--dark);margin-bottom:0.5rem">Lesquelles ?</p>
-                            <div id="aw-dep-actions-list"><p style="font-size:0.85rem;color:var(--gray)">Chargement...</p></div>
+                            <div id="aw-dep-actions-list"><p style="font-size:0.85rem;color:var(--gray)">' + t('common.loading') + '</p></div>
                         </div>
                         <div style="display:flex;gap:0.8rem">
                             <button type="button" class="btn btn-outline" onclick="awGoTo(9)"><span data-i18n="common.back">Retour</span></button>
@@ -8562,12 +8687,12 @@ async function cpDeleteProject() {
             const step = awStep;
             if (step === 1) {
                 const t = document.getElementById('aw-title').value.trim();
-                if (!t || t.length < 5) { document.getElementById('aw-error').textContent = 'Le titre doit faire au moins 5 caractères'; return; }
+                if (!t || t.length < 5) { document.getElementById('aw-error').textContent = t('err.title-short'); return; }
                 awData.title = t;
             }
             if (step === 2) {
                 const c = document.getElementById('aw-contains').value.trim();
-                if (!c || c.length < 10) { document.getElementById('aw-error').textContent = 'La description doit faire au moins 10 caractères'; return; }
+                if (!c || c.length < 10) { document.getElementById('aw-error').textContent = t('err.desc-short'); return; }
                 awData.contains = c;
             }
             if (step === 3) {
@@ -8577,11 +8702,11 @@ async function cpDeleteProject() {
             }
             if (step === 4) {
                 const t = document.getElementById('aw-peopleThreshold').value.trim();
-                if (!t) { document.getElementById('aw-error').textContent = 'Veuillez préciser le seuil'; return; }
+                if (!t) { document.getElementById('aw-error').textContent = t('err.need-threshold'); return; }
                 // Le seuil est compare a la somme des coefficients de credibilite : il doit
                 // etre un entier. Un pourcentage ("100%") donne NaN et ne se declenche jamais.
                 if (!/^[0-9]+$/.test(t) || parseInt(t, 10) < 1) {
-                    document.getElementById('aw-error').textContent = 'Le seuil doit être un nombre entier de personnes (ex. 100), pas un pourcentage';
+                    document.getElementById('aw-error').textContent = t('err.threshold-integer');
                     return;
                 }
                 awData.peopleThreshold = t;
@@ -8614,8 +8739,8 @@ async function cpDeleteProject() {
         function awAfterDates() {
             const start = document.getElementById('aw-start').value;
             const end = document.getElementById('aw-end').value;
-            if (!start || !end) { document.getElementById('aw-error').textContent = 'Veuillez choisir les deux dates'; return; }
-            if (end <= start) { document.getElementById('aw-error').textContent = 'La date de fin doit être après la date de début'; return; }
+            if (!start || !end) { document.getElementById('aw-error').textContent = t('err.dates-required'); return; }
+            if (end <= start) { document.getElementById('aw-error').textContent = t('err.dates-order'); return; }
             awData.start = start;
             awData.end = end;
             if (awData.actionType === 'repeated') {
@@ -8679,7 +8804,7 @@ async function cpDeleteProject() {
                 const project = data.project || data;
                 const actions = (project && project.Actions) ? project.Actions : [];
                 if (actions.length === 0) {
-                    list.innerHTML = '<p style="font-size:0.85rem;color:var(--gray)">Aucune autre action dans ce projet. Vous pouvez créer cette action comme autonome.</p>';
+                    list.innerHTML = '<p style="font-size:0.85rem;color:var(--gray)">' + t('project.no-other-actions') + '</p>';
                     document.getElementById('aw-submit-btn').style.display = 'inline-block';
                     return;
                 }
@@ -8691,7 +8816,7 @@ async function cpDeleteProject() {
                 `).join('');
                 document.getElementById('aw-submit-btn').style.display = 'inline-block';
             } catch (e) {
-                list.innerHTML = '<p style="font-size:0.85rem;color:var(--danger)">Erreur de chargement</p>';
+                list.innerHTML = '<p style="font-size:0.85rem;color:var(--danger)">' + t('msg.load-error') + '</p>';
                 document.getElementById('aw-submit-btn').style.display = 'inline-block';
             }
         }
@@ -8748,13 +8873,13 @@ async function cpDeleteProject() {
                 });
                 const data = await res.json();
                 if (res.ok) {
-                    toast('Action créée !', 'success');
+                    toast(t('msg.action-created'), 'success');
                     viewProject(awProjectId);
                 } else {
                     errEl.textContent = data.message || 'Erreur';
                 }
             } catch (e) {
-                errEl.textContent = 'Erreur de connexion';
+                errEl.textContent = t('msg.server-error');
             }
         }
 
@@ -8800,7 +8925,7 @@ async function cpDeleteProject() {
             document.getElementById('engage-qty-display').textContent = _engageQty;
             var btn = document.getElementById('engage-submit-btn');
             if (btn && !btn.disabled) {
-                btn.textContent = 'Signer pour ' + _engageQty + ' ' + _engageUnit;
+                btn.textContent = t('engage.sign-for') + ' ' + _engageQty + ' ' + _engageUnit;
             }
         }
 
@@ -8876,7 +9001,13 @@ async function cpDeleteProject() {
                     : "Me comprometo a " + verb + " con " + others + " otra" + (others > 1 ? "s" : "") + " persona" + (others > 1 ? "s" : ""),
                 it: others === 0 ? "Mi impegno a " + verb + " da solo/a"
                     : "Mi impegno a " + verb + " con " + others + " altr" + (others > 1 ? "e" : "a") + " person" + (others > 1 ? "e" : "a"),
-                hi: "\u092e\u0948\u0902 " + verb + " \u0915\u0947 \u0932\u093f\u090f " + others + " \u0905\u0928\u094d\u092f \u0932\u094b\u0917\u094b\u0902 \u0915\u0947 \u0938\u093e\u0925 \u092a\u094d\u0930\u0924\u093f\u092c\u0926\u094d\u0927 \u0939\u0942\u0901"
+                hi: "\u092e\u0948\u0902 " + verb + " \u0915\u0947 \u0932\u093f\u090f " + others + " \u0905\u0928\u094d\u092f \u0932\u094b\u0917\u094b\u0902 \u0915\u0947 \u0938\u093e\u0925 \u092a\u094d\u0930\u0924\u093f\u092c\u0926\u094d\u0927 \u0939\u0942\u0901",
+                de: others === 0 ? "Ich verpflichte mich, " + verb + " allein zu tun"
+                    : "Ich verpflichte mich, " + verb + " zusammen mit " + others + " weiteren Person" + (others > 1 ? "en" : "") + " zu tun",
+                ru: others === 0 ? "Я обязуюсь " + verb + " один/одна"
+                    : "Я обязуюсь " + verb + " вместе с " + others + " другим" + (others > 1 ? "и" : "") + " человек" + (others > 1 ? "ами" : "ом"),
+                zh: others === 0 ? "我承诺独自" + verb : "我承诺与其他 " + others + " 人一起" + verb,
+                ar: others === 0 ? "أتعهد بـ" + verb + " بمفردي" : "أتعهد بـ" + verb + " مع " + others + " شخصًا آخر"
             };
             return phrases[currentLang] || phrases.fr;
         }
@@ -8906,7 +9037,7 @@ async function cpDeleteProject() {
                     const neededEl = document.getElementById('engage-action-needed');
                     const signedEl = document.getElementById('engage-action-signed');
                     detailEl.style.display = 'block';
-                    contentEl.textContent = 'Chargement...';
+                    contentEl.textContent = t('common.loading');
                     if (projectId) {
                         (async () => {
                             try {
@@ -8938,7 +9069,7 @@ async function cpDeleteProject() {
                                     const action = project.Actions.find(a => a.id === actionId);
                                     if (action) {
                                         contentEl.textContent = action.contains || '';
-                                        neededEl.textContent = 'Seuil : ' + (action.peopleNeeded || '?') + ' ' + (action.engagementUnit || 'personnes');
+                                        neededEl.textContent = t('action.threshold-label') + ' : ' + (action.peopleNeeded || '?') + ' ' + (action.engagementUnit || t('action.engaged-label'));
                                         // Handle engagement unit stepper
                                         var stepperEl = document.getElementById('engage-unit-stepper');
                                         if (action.engagementUnit) {
@@ -8946,10 +9077,10 @@ async function cpDeleteProject() {
                                             _engageMaxPerPerson = action.maxPerPerson || null;
                                             _engageQty = 1;
                                             document.getElementById('engage-qty-display').textContent = '1';
-                                            document.getElementById('engage-unit-label').textContent = action.engagementUnit + (action.maxPerPerson ? ' (max ' + action.maxPerPerson + ' par personne)' : '');
+                                            document.getElementById('engage-unit-label').textContent = action.engagementUnit + (action.maxPerPerson ? ' (max ' + action.maxPerPerson + ' ' + t('action.per-person') + ')' : '');
                                             if (stepperEl) stepperEl.style.display = 'block';
                                             var submitBtn = document.getElementById('engage-submit-btn');
-                                            if (submitBtn && !submitBtn.disabled) submitBtn.textContent = 'Signer pour 1 ' + action.engagementUnit;
+                                            if (submitBtn && !submitBtn.disabled) submitBtn.textContent = t('engage.sign-for') + ' 1 ' + action.engagementUnit;
                                         } else {
                                             _engageUnit = null;
                                             _engageMaxPerPerson = null;
@@ -8957,14 +9088,14 @@ async function cpDeleteProject() {
                                             if (stepperEl) stepperEl.style.display = 'none';
                                         }
                                         const signedCount = getActionSignedCount(action);
-                                        signedEl.textContent = (action.engagementUnit ? 'Unités engagées : ' : 'Engagés : ') + signedCount + (action.engagementUnit ? ' ' + action.engagementUnit : '');
+                                        signedEl.textContent = (action.engagementUnit ? t('action.units-engaged') + ' : ' : t('action.engaged-label') + ' : ') + signedCount + (action.engagementUnit ? ' ' + action.engagementUnit : '');
                                         document.getElementById('engage-action-title').textContent = formatEngageCommitment(actionTitle, action.peopleNeeded);
                                         // Show paid badge
                                         var paidBadge = document.getElementById('engage-paid-badge');
                                         if (paidBadge) {
                                             if (action.isPaid) {
                                                 paidBadge.style.display = 'inline-block';
-                                                paidBadge.innerHTML = '💰 ' + escapeHtml(action.payDescription || 'Rémunéré');
+                                                paidBadge.innerHTML = '💰 ' + escapeHtml(action.payDescription || t('action.paid'));
                                             } else {
                                                 paidBadge.style.display = 'none';
                                             }
@@ -8986,7 +9117,7 @@ async function cpDeleteProject() {
                                                 var depSigned = getActionSignedCount(depAction);
                                                 if (depSigned === 0) {
                                                     var depErr = document.getElementById('engage-error');
-                                                    depErr.innerHTML = "⚠️ Cette action sera automatiquement déclenchée dès qu'au moins 1 personne se sera engagée pour <b>" + escapeHtml(depAction.title) + "</b>. Engagez-vous d'abord pour la livraison !";
+                                                    depErr.innerHTML = t('engage.dependency-warning') + " <b>" + escapeHtml(depAction.title) + "</b>. Engagez-vous d'abord pour la livraison !";
                                                     depErr.style.color = '#e65100';
                                                 }
                                             }
@@ -9049,13 +9180,13 @@ async function cpDeleteProject() {
                             const username = document.getElementById('engage-username').value.trim();
                             const password = document.getElementById('engage-password').value;
                             if (!username || username.length < 2) {
-                                errEl.textContent = 'Veuillez choisir un pseudo (au moins 2 caractères)';
+                                errEl.textContent = t('msg.pseudo-min');
                                 submitBtn.disabled = false;
                                 submitBtn.textContent = `Signer`;
                                 return;
                             }
                             if (!password || password.length < 8) {
-                                errEl.textContent = 'Veuillez choisir un mot de passe (au moins 8 caractères)';
+                                errEl.textContent = t('msg.password-min');
                                 submitBtn.disabled = false;
                                 submitBtn.textContent = `Signer`;
                                 return;
@@ -9069,7 +9200,7 @@ async function cpDeleteProject() {
                             });
                             const signupData = await signupRes.json();
                             if (!signupRes.ok) {
-                                errEl.textContent = signupData.message || 'Erreur lors de la création du compte';
+                                errEl.textContent = signupData.message || t('msg.signup-error');
                                 submitBtn.disabled = false;
                                 submitBtn.textContent = `Signer`;
                                 return;
@@ -9083,7 +9214,7 @@ async function cpDeleteProject() {
                             });
                             const loginData = await loginRes.json();
                             if (!loginRes.ok) {
-                                errEl.textContent = 'Compte créé mais erreur de connexion — réessayez';
+                                errEl.textContent = t('msg.signup-login-error');
                                 submitBtn.disabled = false;
                                 submitBtn.textContent = `Signer`;
                                 return;
@@ -9113,7 +9244,7 @@ async function cpDeleteProject() {
                             toast(_nonVerifie ? '📧 ' + t('engage.confirm-email-needed') : '🎉 ' + t('engage.confirmed'), 'success', _nonVerifie ? 10000 : 3000);
                             setTimeout(() => { var ed = sessionStorage.getItem("engage_data"); if (ed) { try { var d = JSON.parse(ed); if (d.projectId) { viewProject(d.projectId); return; } } catch(e) {} } history.back(); }, _nonVerifie ? 10000 : 2000);
                         } else {
-                            errEl.textContent = signData.message || 'Erreur lors de la signature';
+                            errEl.textContent = signData.message || t('msg.engage-error');
                             submitBtn.disabled = false;
                             submitBtn.textContent = `Signer`;
                         }
@@ -9529,16 +9660,16 @@ async function cpDeleteProject() {
                                 
                                 let badge = '';
                                 if (vBy) {
-                                    badge = '<span style="font-size:0.7rem;background:#e8f5e9;color:#2e7d32;padding:1px 6px;border-radius:8px;margin-left:4px">✅ Validé</span>';
+                                    badge = '<span style="font-size:0.7rem;background:#e8f5e9;color:#2e7d32;padding:1px 6px;border-radius:8px;margin-left:4px">✅ ' + t('validation.validated') + '</span>';
                                 } else if (realized) {
-                                    badge = '<span style="font-size:0.7rem;background:#fff3e0;color:#e65100;padding:1px 6px;border-radius:8px;margin-left:4px">🟠 Déclaré</span>';
+                                    badge = '<span style="font-size:0.7rem;background:#fff3e0;color:#e65100;padding:1px 6px;border-radius:8px;margin-left:4px">🟠 ' + t('validation.declared') + '</span>';
                                     // Show validate button only if action is triggered (immediate or threshold reached)
                                     const isTriggered = typeof act === 'object' ? act.isTriggered : false;
                                     if (actId && authToken && isTriggered) {
                                         badge += ' <button onclick="validateEngagement(\'' + actId + '\', ' + s.id + ')" style="font-size:0.65rem;background:var(--gold-light,#fdf0d5);color:var(--gold-dark,#8a6d2e);border:1px solid var(--gold);border-radius:4px;padding:1px 6px;cursor:pointer;margin-left:2px">✓ Valider</button>';
                                     }
                                 } else {
-                                    badge = '<span style="font-size:0.7rem;background:#f5f5f5;color:#888;padding:1px 6px;border-radius:8px;margin-left:4px">🟡 Engagé</span>';
+                                    badge = '<span style="font-size:0.7rem;background:#f5f5f5;color:#888;padding:1px 6px;border-radius:8px;margin-left:4px">🟡 ' + t('validation.engaged') + '</span>';
                                 }
                                 
                                 actionsHtml += '<div style="font-size:0.75rem;color:var(--gray);margin-left:8px;line-height:1.6">• ' + escapeHtml(actTitle) + badge + '</div>';
@@ -9924,7 +10055,7 @@ function openChatWithSigner(userId, username, projectName, actionsList) {
                 }
                 
                 if (!comments.length) {
-                    const empty = `<p style="color:var(--gray);text-align:center;padding:1rem">Aucun argument pour l'instant.</p>`;
+                    const empty = `<p style="color:var(--gray);text-align:center;padding:1rem">' + t('forum.no-arguments') + '</p>`;
                     topList.innerHTML = empty + (isPreview ? previewLock() : '');
                     recentList.innerHTML = empty;
                 } else {
@@ -9960,10 +10091,10 @@ function openChatWithSigner(userId, username, projectName, actionsList) {
                 if (res.ok && currentForumProjectId) {
                     loadForumPage(currentForumProjectId);
                 } else {
-                    toast(data.message || 'Erreur de vote', 'error');
+                    toast(data.message || t('msg.vote-error'), 'error');
                 }
             } catch (e) {
-                toast(`Erreur: ${e.message}`, 'error');
+                toast(t('common.error') + ' : ' + e.message, 'error');
             }
         }
 
@@ -9980,10 +10111,10 @@ function openChatWithSigner(userId, username, projectName, actionsList) {
                     loadForumPage(currentForumProjectId);
                     toast(data.message, 'success');
                 } else {
-                    toast(data.message || 'Erreur de suppression', 'error');
+                    toast(data.message || t('msg.delete-error'), 'error');
                 }
             } catch (e) {
-                toast(`Erreur: ${e.message}`, 'error');
+                toast(t('common.error') + ' : ' + e.message, 'error');
             }
         }
 
@@ -9992,7 +10123,7 @@ function openChatWithSigner(userId, username, projectName, actionsList) {
             const input = document.getElementById('forum-input');
             if (!input) { toast('Champ introuvable', 'error'); return; }
             const content = input.value.trim();
-            if (content.length < 10) { toast(`Votre argument doit faire au moins 10 caractères (${content.length} actuellement)`, 'error'); return; }
+            if (content.length < 10) { toast(t('forum.argument-too-short', { n: content.length }), 'error'); return; }
             
             try {
                 const res = await fetch(`${API}/comments/`, {
@@ -10003,13 +10134,13 @@ function openChatWithSigner(userId, username, projectName, actionsList) {
                 const data = await res.json();
                 if (res.ok) {
                     input.value = '';
-                    toast(data.comment?.status === 'Pending' ? 'Argument soumis — en attente de modération' : 'Argument publié !', 'success');
+                    toast(data.comment?.status === 'Pending' ? t('forum.argument-pending') : t('forum.argument-published'), 'success');
                     loadForumPage(currentForumProjectId);
                 } else {
                     toast(data.message || 'Erreur', 'error');
                 }
             } catch (e) {
-                toast(`Erreur: ${e.message}`, 'error');
+                toast(t('common.error') + ' : ' + e.message, 'error');
             }
         }        async function unsignAction(actionId) {
             if (!authToken) return;
@@ -10020,13 +10151,13 @@ function openChatWithSigner(userId, username, projectName, actionsList) {
                     body: JSON.stringify({ actionsData: [{ id: actionId, isSigned: false }] })
                 });
                 if (res.ok) {
-                    toast(`Désengagé de l'action`, 'success');
+                    toast(t('msg.unengaged'), 'success');
                     loadMyEngagements(); // refresh
                 } else {
-                    toast('Erreur lors du désengagement', 'error');
+                    toast(t('msg.unengage-error'), 'error');
                 }
             } catch (e) {
-                toast('Erreur de connexion', 'error');
+                toast(t('msg.server-error'), 'error');
             }
         }
 
@@ -10039,13 +10170,13 @@ function openChatWithSigner(userId, username, projectName, actionsList) {
                     body: JSON.stringify({ actionsData: [{ id: actionId, isSigned: false }] })
                 });
                 if (res.ok) {
-                    toast('Désengagé de l\'action', 'success');
+                    toast(t('msg.unengaged'), 'success');
                     viewProject(projectId);
                 } else {
-                    toast('Erreur lors du désengagement', 'error');
+                    toast(t('msg.unengage-error'), 'error');
                 }
             } catch (e) {
-                toast('Erreur de connexion', 'error');
+                toast(t('msg.server-error'), 'error');
             }
         }
 
@@ -10058,13 +10189,13 @@ function openChatWithSigner(userId, username, projectName, actionsList) {
                     body: JSON.stringify({ actionsData: [{ id: actionId, isSigned: false }] })
                 });
                 if (res.ok) {
-                    toast('Désengagé de l\'action', 'success');
+                    toast(t('msg.unengaged'), 'success');
                     viewProject(projectId);
                 } else {
-                    toast('Erreur lors du désengagement', 'error');
+                    toast(t('msg.unengage-error'), 'error');
                 }
             } catch (e) {
-                toast('Erreur de connexion', 'error');
+                toast(t('msg.server-error'), 'error');
             }
         }
 
@@ -10086,7 +10217,7 @@ function openChatWithSigner(userId, username, projectName, actionsList) {
 
         function generateCalendarLinks(action) {
             const title = (action.projectTitle ? action.projectTitle + ': ' : '') + (action.title || '');
-            const details = action.projectTitle ? 'Projet: ' + action.projectTitle + '\nWikiaction.org' : 'Wikiaction.org';
+            const details = action.projectTitle ? t('project.word') + ' : ' + action.projectTitle + '\nWikiaction.org' : 'Wikiaction.org';
             
             let startDate, endDate;
             if (action.actionType === 'repeated' && action.actionDays && action.actionDays.length > 0) {
@@ -10238,7 +10369,7 @@ function openChatWithSigner(userId, username, projectName, actionsList) {
                                     return '<span class="cal-export">'
                                         + '<a class="cal-export-btn" href="' + links.gcal + '" target="_blank" rel="noopener" title="Google Calendar" onclick="event.stopPropagation()">📅</a>'
                                         + '<a class="cal-export-btn" href="' + links.outlook + '" target="_blank" rel="noopener" title="Outlook" onclick="event.stopPropagation()">📧</a>'
-                                        + '<span class="cal-export-btn" title="Télécharger .ics" onclick="event.stopPropagation();downloadIcs(\'' + a.id + '\')">💾</span>'
+                                        + '<span class="cal-export-btn" title="' + t('project.download-ics') + '" onclick="event.stopPropagation();downloadIcs(\'' + a.id + '\')">💾</span>'
                                         + '</span>';
                                 })()}
                             </div>
@@ -10282,7 +10413,7 @@ function openChatWithSigner(userId, username, projectName, actionsList) {
                     toast(data.message || t('stats.error'), 'error');
                 }
             } catch (e) {
-                toast('Erreur: ' + e.message, 'error');
+                toast(t('common.error') + ' : ' + e.message, 'error');
             }
         }
 
@@ -10324,7 +10455,7 @@ function openChatWithSigner(userId, username, projectName, actionsList) {
                 for (const pid in byProject) {
                     const pActions = byProject[pid];
                     const first = pActions[0];
-                    const projTitle = first.projectTitle || ('Projet ' + pid.substring(0,8));
+                    const projTitle = first.projectTitle || (t('project.word') + ' ' + pid.substring(0,8));
                     
                     html += '<div class="engagement-group" style="margin-bottom:1.2rem">';
                     html += '<div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.5rem;cursor:pointer" onclick="viewProject(\''+pid+'\')">';
@@ -10338,9 +10469,9 @@ function openChatWithSigner(userId, username, projectName, actionsList) {
                         const realizedChecked = a.realized ? 'checked' : '';
                         let realizedLabel = '';
                         if (a.validatedBy) {
-                            realizedLabel = ' <span style="font-size:0.7rem;color:#2e7d32;font-weight:600">✅ Validé</span>';
+                            realizedLabel = ' <span style="font-size:0.7rem;color:#2e7d32;font-weight:600">✅ ' + t('validation.validated') + '</span>';
                         } else if (a.realized) {
-                            realizedLabel = ' <span style="font-size:0.7rem;color:#e65100;font-weight:600">🟠 Déclaré</span>';
+                            realizedLabel = ' <span style="font-size:0.7rem;color:#e65100;font-weight:600">🟠 ' + t('validation.declared') + '</span>';
                         }
                         
                         html += '<div class="engagement-card" style="padding:0.6rem 0.8rem;margin-bottom:0.4rem;border-left:3px solid var(--gold);border-radius:4px;background:var(--card-bg,rgba(0,0,0,0.02))">';
@@ -10385,7 +10516,7 @@ function openChatWithSigner(userId, username, projectName, actionsList) {
                     toast(t('stats.error'), 'error');
                 }
             } catch (e) {
-                toast('Erreur: ' + e.message, 'error');
+                toast(t('common.error') + ' : ' + e.message, 'error');
             }
         }
         
@@ -10429,7 +10560,7 @@ function openChatWithSigner(userId, username, projectName, actionsList) {
                 var counter = document.getElementById('my-project-counter');
                 if (counter) {
                     if (projects.length === totalProjects) {
-                        counter.textContent = totalProjects + ' projets';
+                        counter.textContent = t('projects.count', { n: totalProjects });
                     } else {
                         counter.textContent = t('projects.count-of', { shown: projects.length, total: totalProjects });
                     }
@@ -11072,7 +11203,7 @@ function renderMarkdown(text) {
                 });
                 const data = await res.json();
                 if (res.ok) {
-                    toast('Engagement validé ✓', 'success');
+                    toast('✅ ' + t('msg.engagement-validated'), 'success');
                     // Refresh the modal if open
                     const overlay = document.getElementById('signers-overlay');
                     if (overlay) overlay.remove();
@@ -11084,7 +11215,7 @@ function renderMarkdown(text) {
                     toast(data.message || 'Erreur', 'error');
                 }
             } catch (e) {
-                toast('Erreur: ' + e.message, 'error');
+                toast(t('common.error') + ' : ' + e.message, 'error');
             }
         }
 
@@ -11108,7 +11239,7 @@ function renderMarkdown(text) {
                     if (btn) { btn.disabled = false; }
                 }
             } catch (e) {
-                toast('Erreur: ' + e.message, 'error');
+                toast(t('common.error') + ' : ' + e.message, 'error');
                 if (btn) btn.disabled = false;
             }
         }
@@ -11192,7 +11323,7 @@ async function loadPublicProfile(userId) {
         var _url = (typeof API !== 'undefined' ? API : '?') + '/user/public-profile?userId=' + userId;
         document.getElementById('profile-content').innerHTML =
             '<div style="text-align:center;padding:3rem;color:var(--gray)">'
-            + 'Erreur de chargement du profil<br><span style="font-size:0.85rem;opacity:0.75">'
+            + t('msg.profile-load-error') + '<br><span style="font-size:0.85rem;opacity:0.75">'
             + String(_detail).substring(0, 200) + '<br>' + _url + '</span></div>';
     }
 }
@@ -11453,7 +11584,7 @@ function showSkillFeedbacks(skillKey) {
             html += '<div style="padding:0.8rem;border-radius:10px;border:1px solid var(--gold-light);background:var(--warm-2);margin-bottom:0.5rem">';
             html += '<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-weight:600">' + (fb.fromUsername || '?') + '</span><span style="color:#f5a623;letter-spacing:2px">' + stars + '</span></div>';
             if (fb.comment) html += '<p style="margin:0.3rem 0 0;font-size:0.9rem;color:var(--dark-2)">"' + fb.comment + '"</p>';
-            if (fb.actionTitle) html += '<div style="font-size:0.75rem;color:var(--gray);margin-top:0.2rem">Sur : ' + fb.actionTitle + ' · ' + new Date(fb.createdAt).toLocaleDateString() + '</div>';
+            if (fb.actionTitle) html += '<div style="font-size:0.75rem;color:var(--gray);margin-top:0.2rem">' + t('forum.on') + ' : ' + fb.actionTitle + ' · ' + new Date(fb.createdAt).toLocaleDateString() + '</div>';
             html += '</div>';
         });
     }
@@ -11603,7 +11734,7 @@ function savePassword() {
     if (newPwd !== confirmPwd) {
         msgEl.style.display = 'block';
         msgEl.className = 'settings-msg settings-error';
-        msgEl.textContent = 'Les mots de passe ne correspondent pas';
+        msgEl.textContent = t('settings.password-mismatch');
         return;
     }
 
@@ -12091,7 +12222,7 @@ function initAutocompleteOnInputs() {
             }).addTo(map);
 
             var statusEl = document.getElementById('map-loading-status');
-            statusEl.textContent = 'Chargement...';
+            statusEl.textContent = t('common.loading');
 
             try {
                 var res = await fetch(API + '/project/mapMarkers', entetesSite());
@@ -12099,7 +12230,7 @@ function initAutocompleteOnInputs() {
                 var markers = data.markers || [];
                 var geocoded = markers.filter(function(m) { return m.lat !== null; });
                 var online = markers.filter(function(m) { return m.location === 'Online / Worldwide'; });
-                statusEl.textContent = geocoded.length + ' g\u00e9olocalis\u00e9s / ' + markers.length + ' projets';
+                statusEl.textContent = t('map.geocoded', { n: geocoded.length, total: markers.length });
 
                 var scopeColors = {
                     local: '#4caf50',
@@ -12184,7 +12315,7 @@ function initAutocompleteOnInputs() {
                 legend.addTo(map);
 
             } catch(e) {
-                statusEl.textContent = 'Erreur de chargement';
+                statusEl.textContent = t('msg.load-error');
                 console.error('Map error:', e);
             }
         }

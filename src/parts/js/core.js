@@ -206,10 +206,26 @@ document.addEventListener('click', function(e) {
                 if (pid) loadStatsPage(pid);
             }
             else { navigate(page, false); }
+            // L'assistant de creation garde son etat : on le re-rend dans la nouvelle
+            // langue (etiquettes thematiques, pays, compteurs, questions).
+            try {
+                var _grid = document.getElementById('cp-labels-grid');
+                if (_grid) _grid.innerHTML = '';
+                var _cg = document.getElementById('cp-country-grid');
+                if (_cg) _cg.innerHTML = '';
+                if (typeof cpRenderLabels === 'function') cpRenderLabels();
+                if (document.getElementById('page-create-project') &&
+                    document.getElementById('page-create-project').classList.contains('active') &&
+                    typeof cpRenderCurrentView === 'function') cpRenderCurrentView();
+            } catch (e) {}
             // Update nav text
             // Update all data-i18n elements
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const key = el.getAttribute('data-i18n');
+                if (key) { el.innerHTML = t(key); }
+            });
+            document.querySelectorAll('[data-i18n-html]').forEach(el => {
+                const key = el.getAttribute('data-i18n-html');
                 if (key) { el.innerHTML = t(key); }
             });
             document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
@@ -250,6 +266,10 @@ document.addEventListener('click', function(e) {
                     if (key && TRANSLATIONS[currentLang]?.[key]) {
                         el.placeholder = t(key);
                     }
+                });
+                document.querySelectorAll('[data-i18n-html]').forEach(el => {
+                    const key = el.getAttribute('data-i18n-html');
+                    if (key && TRANSLATIONS[currentLang]?.[key]) el.innerHTML = t(key);
                 });
             }, 100);
         }
@@ -514,6 +534,10 @@ document.addEventListener('click', function(e) {
                     el.placeholder = t(key);
                 }
             });
+            document.querySelectorAll('[data-i18n-html]').forEach(el => {
+                const key = el.getAttribute('data-i18n-html');
+                if (key && TRANSLATIONS[currentLang]?.[key]) el.innerHTML = t(key);
+            });
                 // Refresh wizard dynamic text if on create-project page
                 if (document.getElementById('page-create-project')?.classList.contains('active') && typeof cpUpdateNav === 'function') {
                     cpUpdateNav();
@@ -544,6 +568,18 @@ document.addEventListener('click', function(e) {
             return (v && v !== '') ? v : loc;
         }
 
+        // Nom d'un pays dans la langue courante. La liste _cpCountries ne contient
+        // que des noms francais ; Intl.DisplayNames les traduit sans dictionnaire.
+        function nomPays(code, secours) {
+            try {
+                if (typeof Intl !== 'undefined' && Intl.DisplayNames) {
+                    var n = new Intl.DisplayNames([getLocale()], { type: 'region' }).of(code);
+                    if (n && n !== code) return n;
+                }
+            } catch (e) {}
+            return secours || code;
+        }
+
         function scopeLabel(scope, location) {
             // Certains projets portent une portée historique au feminin
             // ('internationale', 'nationale') : on la normalise.
@@ -559,6 +595,11 @@ document.addEventListener('click', function(e) {
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const key = el.getAttribute('data-i18n');
                 if (key) el.textContent = t(key);
+            });
+            // Blocs riches (CGU, mentions avec <strong>/<a>) : la valeur est du HTML.
+            document.querySelectorAll('[data-i18n-html]').forEach(el => {
+                const key = el.getAttribute('data-i18n-html');
+                if (key) el.innerHTML = t(key);
             });
             document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
                 const key = el.getAttribute('data-i18n-placeholder');
@@ -592,10 +633,10 @@ document.addEventListener('click', function(e) {
 @@INCLUDE:parts/js/admin.js@@
         function stFiche(s) {
             return '<h2 style="margin-top:0">' + admEsc(s.icone) + ' ' + admEsc(s.nom) + '</h2>' +
-                '<h3>À quoi ça sert</h3><p>' + admEsc(s.role) + '</p>' +
-                '<h3>Pourquoi tu as un compte ici</h3><p>' + admEsc(s.pourquoi_compte) + '</p>' +
-                '<h3>Ce que ça coûte</h3><p><strong>' + admEsc(s.cout) + '</strong></p>' +
-                (s.detail ? '<h3>Détail</h3><p>' + admEsc(s.detail) + '</p>' : '') +
+                '<h3>' + t('help.what-for') + '</h3><p>' + admEsc(s.role) + '</p>' +
+                '<h3>' + t('help.why-account') + '</h3><p>' + admEsc(s.pourquoi_compte) + '</p>' +
+                '<h3>' + t('help.cost') + '</h3><p><strong>' + admEsc(s.cout) + '</strong></p>' +
+                (s.detail ? '<h3>' + t('help.detail') + '</h3><p>' + admEsc(s.detail) + '</p>' : '') +
                 (s.lien ? '<p style="margin-top:14px"><a href="' + admEsc(s.lien) + '" target="_blank" rel="noopener">Ouvrir l\'espace ' + admEsc(s.nom) + ' →</a></p>' : '');
         }
 
@@ -668,7 +709,7 @@ document.addEventListener('click', function(e) {
             var cle = admKey();
             if (!cle) {
                 document.getElementById('st-resume').innerHTML =
-                    'Cette page demande la clé d\'administration. <a href="/admin">Ouvre d\'abord le tableau de bord</a>.';
+                    t('msg.need-admin-key');
                 return;
             }
             fetch(API + '/admin/stack', { headers: { 'x-admin-key': cle } })
@@ -676,7 +717,7 @@ document.addEventListener('click', function(e) {
                 .then(function (d) {
                     if (d._refus) {
                         document.getElementById('st-resume').innerHTML =
-                            'Clé refusée. <a href="/admin">Retourne au tableau de bord</a> pour la saisir à nouveau.';
+                            t('msg.bad-admin-key');
                         return;
                     }
                     stRendre(d);
@@ -1116,13 +1157,13 @@ document.addEventListener('click', function(e) {
                 });
                 const data = await res.json();
                 if (res.ok) {
-                    toast('Compte créé ! Un courriel de confirmation a été envoyé : confirmez votre adresse pour que vos engagements comptent dans les seuils.', 'success');
+                    toast(t('msg.signup-confirm'), 'success');
                     navigate('login');
                 } else {
-                    errEl.textContent = data.message || `Erreur lors de l'inscription`;
+                    errEl.textContent = data.message || t('msg.signup-error-short');
                 }
             } catch (e) {
-                errEl.textContent = 'Erreur de connexion au serveur';
+                errEl.textContent = t('msg.server-error');
             }
         }
 
@@ -1145,13 +1186,13 @@ document.addEventListener('click', function(e) {
                     localStorage.setItem('wikiaction_token', authToken);
                     currentUser = data.user || { email };
                     updateNav();
-                    toast('Connecté !', 'success');
+                    toast(t('msg.logged-in'), 'success');
                     navigate('projects');
                 } else {
-                    errEl.textContent = data.message || 'Email ou mot de passe incorrect';
+                    errEl.textContent = data.message || t('msg.bad-credentials');
                 }
             } catch (e) {
-                errEl.textContent = 'Erreur de connexion au serveur';
+                errEl.textContent = t('msg.server-error');
             }
         }
 
@@ -1343,7 +1384,7 @@ document.addEventListener('click', function(e) {
                             <div class="icon">🌱</div>
                             <h3>${t('projects.no-projects')}</h3>
                             <p>${t('projects.no-projects-sub')}</p>
-                            ${authToken ? '<button class="btn btn-primary" onclick="navigate(\'create-project\')" style="margin-top:1rem">Créer un projet</button>' : ''}
+                            ${authToken ? '<button class="btn btn-primary" onclick="navigate(\'create-project\')" style="margin-top:1rem">' + t('empty.create-project') + '</button>' : ''}
                         </div>
                     `;
                     return;
@@ -1620,7 +1661,7 @@ document.addEventListener('click', function(e) {
                     const spacing = (totalW - 2 * padX) / (sn - 1);
                     let svg = '';
 
-                    const rawLabel = action.title || ('Action ' + (idx + 1));
+                    const rawLabel = action.title || (t('action.word') + ' ' + (idx + 1));
                     const labelLines = wrapTextLines(rawLabel.toUpperCase(), 20);
                     const labelYStart = labelLines.length === 1 ? 26 : 16;
                     for (var li = 0; li < labelLines.length; li++) {
@@ -1681,7 +1722,7 @@ document.addEventListener('click', function(e) {
                 const yOffset = idx * lineHeight;
                 const cy = yOffset + 22;
 
-                const rawLabel = action.title || ('Action ' + (idx + 1));
+                const rawLabel = action.title || (t('action.word') + ' ' + (idx + 1));
                 const labelLines = wrapTextLines(rawLabel.toUpperCase(), 20);
                 const baseY = cy + 4;
                 const startY = labelLines.length === 1 ? baseY : baseY - 7;
@@ -1826,7 +1867,7 @@ document.addEventListener('click', function(e) {
             if (locInput) locInput.value = names.join(', ');
             // Update the counter
             var counter = document.getElementById('cp-country-counter');
-            if (counter) counter.textContent = window._cpSelectedCountries.length + ' pays sélectionné' + (window._cpSelectedCountries.length > 1 ? 's' : '');
+            if (counter) counter.textContent = t(window._cpSelectedCountries.length > 1 ? 'metro.countries-selected-plural' : 'metro.countries-selected', { n: window._cpSelectedCountries.length });
         }
         function cpFilterCountries(query) {
             var q = query.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');

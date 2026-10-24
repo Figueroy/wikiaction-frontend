@@ -2,7 +2,7 @@
         <div class="form-container" style="max-width: 960px;">
             <div class="metro-title-row">
             <h2 data-i18n="create-project.title" style="font-size:1.6rem;margin-bottom:0.5rem;text-align:center;flex:1">Créer un projet</h2>
-            <div id="cp-parent-banner" style="display:none;background:var(--gold-light);border:1px solid var(--gold);border-radius:10px;padding:0.5rem 1rem;margin-bottom:0.8rem;font-size:0.85rem;color:var(--gold-dark);text-align:center">📋 Sous-projet de : <strong id="cp-parent-name"></strong></div>
+            <div id="cp-parent-banner" style="display:none;background:var(--gold-light);border:1px solid var(--gold);border-radius:10px;padding:0.5rem 1rem;margin-bottom:0.8rem;font-size:0.85rem;color:var(--gold-dark);text-align:center"><span data-i18n="cp.parent-of">📋 Sous-projet de :</span> <strong id="cp-parent-name"></strong></div>
             <button type="button" class="metro-delete-btn" id="metro-delete-project-btn" onclick="cpDeleteProject()" style="display:none" data-i18n="project.delete-project">🗑 Supprimer</button>
         </div>
 
@@ -20,7 +20,7 @@
                         <div class="metro-scope-btn" onclick="cpSetScope('mondiale', this)" style="grid-column: 1 / -1;" data-i18n="scope.mondiale">Monde entier</div>
                     </div>
                     <div id="cp-labels-section" style="margin-top:1rem">
-                        <div style="font-size:0.85rem;color:var(--gray);margin-bottom:0.5rem;font-weight:600">Labels thématiques (optionnel)</div>
+                        <div style="font-size:0.85rem;color:var(--gray);margin-bottom:0.5rem;font-weight:600" data-i18n="cp.labels-title">Labels thématiques (optionnel)</div>
                         <div id="cp-labels-grid" style="display:flex;flex-wrap:wrap;gap:0.4rem"></div>
                     </div>
                 </div>
@@ -129,7 +129,7 @@
 
             <!-- Charter reminder -->
             <div id="charter-reminder" style="max-width:620px;margin:1.5rem auto;padding:1rem;background:var(--card-bg, #f9f9f6);border-left:4px solid var(--gold);border-radius:0 8px 8px 0;font-size:0.85rem;line-height:1.5;color:var(--gray)">
-                <p style="margin:0">En publiant ce projet, vous confirmez &ecirc;tre l'auteur de son contenu et qu'il respecte la <a href="/conditions" onclick="event.preventDefault();navigate('conditions')" style="color:var(--gold)">charte de conduite</a> de Wikiaction. Vous en assumez l'enti&egrave;re responsabilit&eacute;.</p>
+                <p style="margin:0" data-i18n-html="cp.disclaimer">En publiant ce projet, vous confirmez &ecirc;tre l'auteur de son contenu et qu'il respecte la <a href="/conditions" onclick="event.preventDefault();navigate('conditions')" style="color:var(--gold)">charte de conduite</a> de Wikiaction. Vous en assumez l'enti&egrave;re responsabilit&eacute;.</p>
             </div>
 
             <!-- Mobile step indicator (hidden on desktop) -->
