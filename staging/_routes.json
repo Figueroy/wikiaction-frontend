@@ -17,7 +17,13 @@
     "/de/",
     "/ru/",
     "/zh/",
-    "/ar/"
+    "/ar/",
+    "/projects",
+    "/*/projects",
+    "/about",
+    "/*/about",
+    "/conditions",
+    "/*/conditions"
   ],
   "exclude": []
 }

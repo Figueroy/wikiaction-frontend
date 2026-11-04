@@ -77,6 +77,44 @@ async function pageDuBackend(chemin) {
     }
 }
 
+/**
+ * Page de contenu statique (A propos, Conditions) : la section est EXTRAITE du
+ * HTML de l'application, qui la porte deja en clair. Aucune copie a maintenir :
+ * si la page change, la version servie change avec elle.
+ */
+async function pageStatique(env, url, nom) {
+    try {
+        const r = await env.ASSETS.fetch(new URL('/index.html', url.origin));
+        if (!r.ok) return null;
+        const html = await r.text();
+        const marqueur = 'id="page-' + nom + '"';
+        const i = html.indexOf(marqueur);
+        if (i < 0) return null;
+        const debut = html.lastIndexOf('<div class="page"', i);
+        if (debut < 0) return null;
+        // La section va jusqu'au bloc de page suivant, et jamais au dela du
+        // premier script (sinon on embarquerait tout le JavaScript de l'app).
+        let fin = html.indexOf('<div class="page" id="page-', i + marqueur.length);
+        if (fin < 0) fin = html.length;
+        const script = html.indexOf('<script', i);
+        if (script > 0 && script < fin) fin = script;
+        let section = html.slice(debut, fin);
+        section = section.replace(/<script[\s\S]*?<\/script>/gi, '');
+        const titres = { about: 'A propos de Wikiaction', conditions: "Conditions d'utilisation et charte - Wikiaction" };
+        const titre = titres[nom] || ('Wikiaction - ' + nom);
+        return new Response('<!DOCTYPE html>\n<html lang="fr">\n<head>\n'
+            + '    <meta charset="UTF-8">\n    <meta name="viewport" content="width=device-width, initial-scale=1">\n'
+            + '    <title>' + titre + '</title>\n'
+            + '    <link rel="canonical" href="' + url.origin + '/' + (url.pathname.split('/')[1] || 'fr') + '/' + nom + '">\n'
+            + '    <style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;max-width:760px;margin:2em auto;padding:0 1em;color:#222;line-height:1.55}h1,h2,h3{color:#1a1a2e}a{color:#8a6d1f}.page{display:block}</style>\n'
+            + '</head>\n<body>\n' + section
+            + '\n<p><a href="' + url.origin + '/fr/">Retour a l\'accueil Wikiaction</a></p>\n</body>\n</html>',
+            { status: 200, headers: { 'content-type': 'text/html;charset=UTF-8', 'cache-control': 'public, max-age=300', 'vary': 'User-Agent', 'x-content-type-options': 'nosniff' } });
+    } catch (e) {
+        return null;
+    }
+}
+
 /** Les meta d'une fiche : langue demandee, puis defaut, puis la premiere dispo. */
 function metaPour(id, langue) {
     const fiche = PROJETS[id];
@@ -110,11 +148,16 @@ export async function onRequest(context) {
         // Une fiche projet -> sa page ; la racine (avec ou sans langue) -> l'accueil.
         const ua = request.headers.get('user-agent') || '';
         if (LECTEURS_SANS_JS.test(ua)) {
-            const fiche = url.pathname.match(new RegExp('^/(?:[a-z]{2}/)?projets/([0-9a-fA-F-]{36})/?$'));
-            const accueil = new RegExp('^/(?:[a-z]{2})?/?$').test(url.pathname);
-            const page = fiche
-                ? await pageDuBackend('/meta/project/' + fiche[1])
-                : (accueil ? await pageDuBackend('/meta/home') : null);
+            const chemin = url.pathname;
+            const fiche = chemin.match(new RegExp('^/(?:[a-z]{2}/)?projets/([0-9a-fA-F-]{36})/?$'));
+            const accueil = new RegExp('^/(?:[a-z]{2})?/?$').test(chemin);
+            const exploration = new RegExp('^/(?:[a-z]{2}/)?projects/?$').test(chemin);
+            const statique = chemin.match(new RegExp('^/(?:[a-z]{2}/)?(about|conditions)/?$'));
+            let page = null;
+            if (fiche) page = await pageDuBackend('/meta/project/' + fiche[1]);
+            else if (accueil) page = await pageDuBackend('/meta/home');
+            else if (exploration) page = await pageDuBackend('/meta/explorer');
+            else if (statique) page = await pageStatique(env, url, statique[1]);
             if (page) return page;
         }
         // Dictionnaire prefixe par la langue (`/fr/i18n/...`) : aucune fonction de route
