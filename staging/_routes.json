@@ -1,5 +1,23 @@
 {
   "version": 1,
-  "include": ["/projets/*", "/*/projets/*", "/llms.txt", "/sitemap.xml", "/robots.txt", "/i18n/*", "/*/i18n/*"],
+  "include": [
+    "/projets/*",
+    "/*/projets/*",
+    "/llms.txt",
+    "/sitemap.xml",
+    "/robots.txt",
+    "/i18n/*",
+    "/*/i18n/*",
+    "/",
+    "/fr/",
+    "/en/",
+    "/es/",
+    "/it/",
+    "/hi/",
+    "/de/",
+    "/ru/",
+    "/zh/",
+    "/ar/"
+  ],
   "exclude": []
 }

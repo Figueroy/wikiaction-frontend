@@ -42,6 +42,41 @@ const LOCALES = {
     de: 'de_DE', ru: 'ru_RU', zh: 'zh_CN', ar: 'ar_AR',
 };
 
+const BACKEND = 'https://wikiaction-backend-production.up.railway.app';
+
+// Lecteurs qui n'executent PAS le JavaScript (agents IA, apercus de lien) : ils
+// recoivent la page deja rendue par le backend, lisible telle quelle.
+const LECTEURS_SANS_JS = new RegExp(
+    'ClaudeBot|Claude-User|Claude-SearchBot|Claude-Web|anthropic-ai'
+    + '|GPTBot|ChatGPT-User|OAI-SearchBot|PerplexityBot|Perplexity-User'
+    + '|CCBot|meta-externalagent|Amazonbot|Applebot-Extended|cohere-ai'
+    + '|YouBot|Diffbot|Bytespider|PetalBot|Ai2Bot|DuckAssistBot|MistralAI-User', 'i');
+
+/**
+ * Recupere la page prerendue du backend (`/meta/...`). Renvoie null en cas de
+ * pepin : l'appelant retombe alors sur le comportement precedent, jamais sur une
+ * page cassee.
+ */
+async function pageDuBackend(chemin) {
+    try {
+        const r = await fetch(BACKEND + chemin, {
+            headers: { 'User-Agent': 'wikiaction-pages-prerender' },
+            cf: { cacheTtl: 300, cacheEverything: true },
+        });
+        if (!r.ok) return null;
+        const html = await r.text();
+        if (!/^<!DOCTYPE html>/i.test(html) || html.length < 200) return null;
+        const h = new Headers();
+        h.set('content-type', 'text/html;charset=UTF-8');
+        h.set('cache-control', 'public, max-age=300');
+        h.set('vary', 'User-Agent');
+        h.set('x-content-type-options', 'nosniff');
+        return new Response(html, { status: 200, headers: h });
+    } catch (e) {
+        return null;
+    }
+}
+
 /** Les meta d'une fiche : langue demandee, puis defaut, puis la premiere dispo. */
 function metaPour(id, langue) {
     const fiche = PROJETS[id];
@@ -71,6 +106,17 @@ export async function onRequest(context) {
     const { request, env, next } = context;
     try {
         const url = new URL(request.url);
+        // Lecteur sans JavaScript : on sert la page du backend, dynamique et lisible.
+        // Une fiche projet -> sa page ; la racine (avec ou sans langue) -> l'accueil.
+        const ua = request.headers.get('user-agent') || '';
+        if (LECTEURS_SANS_JS.test(ua)) {
+            const fiche = url.pathname.match(new RegExp('^/(?:[a-z]{2}/)?projets/([0-9a-fA-F-]{36})/?$'));
+            const accueil = new RegExp('^/(?:[a-z]{2})?/?$').test(url.pathname);
+            const page = fiche
+                ? await pageDuBackend('/meta/project/' + fiche[1])
+                : (accueil ? await pageDuBackend('/meta/home') : null);
+            if (page) return page;
+        }
         // Dictionnaire prefixe par la langue (`/fr/i18n/...`) : aucune fonction de route
         // n'existe pour ce chemin — une fonction Pages est routee par FICHIER, un motif
         // de `_routes.json` ne peut que RESTREINDRE l'appel, jamais creer la route.
