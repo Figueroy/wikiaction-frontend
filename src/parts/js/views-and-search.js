@@ -430,7 +430,7 @@ function renderMarkdown(text) {
     safe = safe.replace(/(\|[^\n]+\|\n\|[-| :]+\|\n(?:\|[^\n]+\|\n?)+)/gm, function(block) {
         var rows = block.trim().split('\n').filter(function(r) { return r.trim(); });
         if (rows.length < 3) return block;
-        var h = '<table class="project-table"><thead><tr>';
+        var h = '<div class="project-table-wrap"><table class="project-table"><thead><tr>';
         rows[0].split('|').filter(function(c){return c.trim();}).forEach(function(c){
             h += '<th>' + c.trim() + '</th>';
         });
@@ -441,7 +441,7 @@ function renderMarkdown(text) {
             cells.forEach(function(c){ h += '<td>' + c.trim() + '</td>'; });
             h += '</tr>';
         }
-        h += '</tbody></table>';
+        h += '</tbody></table></div>';
         return '\n' + h + '\n';
     });
     

@@ -46,6 +46,13 @@ INVARIANTS = [
      "l'accueil doit utiliser l'endpoint allege /project/bubbleData"),
     ("project/listData", True,
      "la liste doit utiliser l'endpoint allege /project/listData"),
+
+    ('class="project-table-wrap"', True,
+     "les tableaux markdown doivent etre enveloppes dans un conteneur scrollable, "
+     "sinon un tableau a 4 colonnes deborde la fiche projet sur cellulaire"),
+    (".desc-row { flex-direction: column; align-items: stretch; }", True,
+     "colonnes Probleme/Solution sur cellulaire : sans align-items:stretch elles se "
+     "dimensionnent au contenu (tableau large) et debordent de la carte"),
 ]
 
 

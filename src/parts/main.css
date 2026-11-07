@@ -782,7 +782,15 @@ body.dark-theme .btn-launch-project:disabled { background: #333A52; color: #7E83
         .desc-col h3 { font-size: 1.15rem; margin-bottom: 0.4rem; color: var(--dark); }
         .desc-col p { font-size: 1.1rem; color: var(--dark-2); line-height: 1.5; }
         /* Project prose — markdown rendering for description/solution/mobilization */
-        .project-prose { font-size: 1.1rem; color: var(--dark-2); line-height: 1.6; word-wrap: break-word; }
+        .project-prose { font-size: 1.1rem; color: var(--dark-2); line-height: 1.6; word-wrap: break-word; overflow-wrap: anywhere; }
+        /* Conteneur scrollable autour des tableaux markdown. Un tableau a 4
+           colonnes a une largeur MINIMALE d'environ 430 px : sur cellulaire
+           (carte d'environ 307 px de contenu), il debordait de la carte et
+           elargissait la page entiere — tout le texte de la fiche paraissait
+           coupe au bord droit de l'ecran. Le conteneur confine ce debordement
+           et donne au tableau sa propre barre de defilement. */
+        .project-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; margin: 1rem 0; }
+        .project-table-wrap .project-table { margin: 0; }
         .project-prose .project-table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.95rem; }
         .project-prose .project-table th { background: var(--gold-light, #f0e6d2); color: var(--gold-dark, #5c4a1e); padding: 0.6rem 0.8rem; text-align: left; font-weight: 700; border-bottom: 2px solid var(--gold, #d4a843); }
         .project-prose .project-table td { padding: 0.5rem 0.8rem; border-bottom: 1px solid rgba(0,0,0,0.08); }
@@ -904,8 +912,12 @@ body.dark-theme .btn-launch-project:disabled { background: #333A52; color: #7E83
             /* Full-width project page */
             .project-detail { max-width: 100% !important; padding: 0 0.6rem; }
             .section { padding: 0 0.8rem; box-sizing: border-box; }
-            .desc-row { flex-direction: column; }
-            .desc-col, .desc-col-solution { text-align: center !important; margin-bottom: 1.5rem; padding: 0; }
+            /* Colonnes Problème / Solution : en colonne, `align-items` agit sur
+               l'HORIZONTAL. Le `flex-start` du bureau les dimensionnait donc au
+               contenu (fit-content) au lieu de la largeur de la carte : un
+               tableau large les poussait a ~430 px et debordait. */
+            .desc-row { flex-direction: column; align-items: stretch; }
+            .desc-col, .desc-col-solution { text-align: center !important; margin-bottom: 1.5rem; padding: 0; max-width: 100%; }
             .desc-col h3 { text-align: center; }
             .project-detail { text-align: center; margin: 0 auto; }
             .desc-gauge-col { margin: 0 auto 1.5rem auto; }
@@ -2385,8 +2397,8 @@ body.dark-theme .metro-tag-pill { background:#5a4a20; }
         body.dark-theme .sub-projects-section h2 { color: var(--dark); }
 
         /* Mobile layout via JS class (catches e-readers, tablets, phones > 768px) */
-        body.is-mobile .desc-row { flex-direction: column; }
-        body.is-mobile .desc-col, body.is-mobile .desc-col-solution { text-align: center !important; margin-bottom: 1.5rem; padding: 0; }
+        body.is-mobile .desc-row { flex-direction: column; align-items: stretch; }
+        body.is-mobile .desc-col, body.is-mobile .desc-col-solution { text-align: center !important; margin-bottom: 1.5rem; padding: 0; max-width: 100%; }
         body.is-mobile .desc-col h3 { text-align: center; }
         body.is-mobile .desc-gauge-col { margin: 0 auto 1.5rem auto; order: -1; }
         body.is-mobile .eff-bubble-outer { width: 180px !important; height: 180px !important; min-width: 150px; flex-shrink: 0; }
