@@ -186,3 +186,12 @@ python3 tools/wk-phase0-assets.py    # régénère dans src/, puis build
   (`wk-check-inline-js.py`) avant chaque déploiement.
 - Le CSS suit une cascade où la **dernière règle gagne** à spécificité égale : les
   overrides (thème sombre, langue) doivent rester en fin de `<style>`.
+
+## Licence
+
+Ce dépôt est publié sous **GNU Affero General Public License v3.0** (AGPL-3.0).
+Voir le fichier [`LICENSE`](LICENSE).
+
+L'AGPL est une licence copyleft : toute personne qui fait tourner une version
+modifiée de ce logiciel et l'expose sur un réseau doit rendre son code source
+disponible aux utilisateurs de cette version.
