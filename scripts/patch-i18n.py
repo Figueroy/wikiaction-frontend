@@ -70,8 +70,18 @@ NODE = node()
 
 
 def js_echappe(v):
-    """Echappement d'une chaine pour un litteral JS a guillemets simples."""
-    return v.replace('\\', '\\\\').replace("'", "\\'")
+    """Echappement d'une chaine pour un litteral JS a guillemets simples.
+
+    Les sauts de ligne doivent etre echappes : `conditions.body` (conditions
+    d'utilisation, un bloc HTML multi-ligne) contient des \n. Sans ce
+    remplacement, le dictionnaire ecrit porte un vrai saut de ligne dans un
+    litteral a guillemets simples : le fichier est invalide en JS, la langue ne
+    se charge plus, et `t()` retombe silencieusement sur le francais.
+    """
+    return (v.replace('\\', '\\\\')
+             .replace("'", "\\'")
+             .replace('\r', '\\r')
+             .replace('\n', '\\n'))
 
 
 def patch_fr(valeurs, apres):

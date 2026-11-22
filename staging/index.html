@@ -3161,6 +3161,17 @@ body.dark-theme .metro-tag-pill { background:#5a4a20; }
             <div class="about-section">
                 <h2 data-i18n="about.n-ostrom">Sur quoi repose Wikiaction</h2>
                 <p data-i18n="about.n-ostrom-desc">Wikiaction s'appuie sur les travaux d'Elinor Ostrom, prix Nobel d'économie 2009, sur la gestion des biens communs. Elle a montré que la plupart des gens coopèrent s'ils savent que les autres coopéreront aussi, et que les collectifs durables partagent quelques règles : des limites claires, des règles décidées par ceux qui les appliquent, un suivi par les pairs, et la possibilité de régler les désaccords. Le seuil rend visible cet engagement conditionnel ; le forum de chaque projet permet à la communauté d'en ajuster les règles ; la validation par les pairs et la cote de crédibilité assurent le suivi.</p>
+                <p data-i18n="about.n-ostrom-intro">Les principes de conception que l'on retrouve dans les communs durables, et où ils se trouvent dans Wikiaction :</p>
+                <ul class="about-list">
+                    <li data-i18n="about.ostrom1">Limites claires : qui participe, et à quoi. Chaque action nomme ses participants et l'effort demandé à chacun.</li>
+                    <li data-i18n="about.ostrom2">Règles adaptées au contexte : chaque projet fixe ses propres règles, plutôt qu'un règlement unique imposé à tous.</li>
+                    <li data-i18n="about.ostrom3">Décision collective : les règles sont décidées par ceux qui les appliquent — le forum de chaque projet permet d'ajuster les seuils et le déroulement.</li>
+                    <li data-i18n="about.ostrom4">Surveillance : la validation des actions réalisées est faite par les participants eux-mêmes, pas par une autorité extérieure.</li>
+                    <li data-i18n="about.ostrom5">Sanctions graduées : la cote de crédibilité baisse avant toute exclusion, et remonte avec les engagements tenus.</li>
+                    <li data-i18n="about.ostrom6">Résolution des conflits : la messagerie et la modération du projet permettent de régler les désaccords sans quitter la plateforme.</li>
+                    <li data-i18n="about.ostrom7">Droit de s'organiser : chacun peut créer un projet, sans autorisation ni validation préalable.</li>
+                    <li data-i18n="about.ostrom8">Institutions imbriquées : les projets peuvent s'emboîter — sous-projets, projet parent — du quartier jusqu'à l'échelle mondiale.</li>
+                </ul>
             </div>
 
             <div class="about-section">
@@ -3184,8 +3195,14 @@ body.dark-theme .metro-tag-pill { background:#5a4a20; }
             </div>
 
             <div class="about-section">
+                <h2 data-i18n="about.n-opensource">Logiciel libre</h2>
+                <p><span data-i18n="about.n-opensource-desc">Le code de Wikiaction est libre et ouvert : il est publié sous licence GNU AGPL v3. Chacun peut le lire, le copier et l'améliorer, à condition que les améliorations restent elles aussi ouvertes. Le dépôt est public :</span> <a href="https://github.com/Figueroy/wikiaction-frontend">github.com/Figueroy/wikiaction-frontend</a></p>
+            </div>
+
+            <div class="about-section">
                 <h2 data-i18n="about.n-who">Qui est derrière et contact</h2>
-                <p data-i18n="about.n-who-desc">Wikiaction est un projet indépendant, créé et porté par une seule personne : André Michelet-Figueroa, à Montréal.</p>
+                <p data-i18n="about.n-who-desc">Wikiaction a été créé par André Michelet-Figueroa.</p>
+                <p data-i18n="about.n-who-team">La plateforme, le site et le code sont portés par l'équipe Wikiaction.</p>
                 <p><span data-i18n="about.n-who-contact">Pour toute question, suggestion ou proposition de projet :</span> <a href="mailto:contact@wikiaction.org">contact@wikiaction.org</a></p>
             </div>
 
@@ -3449,7 +3466,7 @@ document.addEventListener('click', function(e) {
         // Les langues autres que la langue par defaut ne sont PLUS dans le fichier
         // servi : elles sont chargees au besoin. Mesure : 25% du poids transfere
         // en moins. Le francais reste embarque car c'est le repli de `t()`.
-        const DICT_URLS = {"ar": "/i18n/ar.6887b7d0.js", "de": "/i18n/de.6cf1b41c.js", "en": "/i18n/en.1f844701.js", "es": "/i18n/es.6f3a1255.js", "hi": "/i18n/hi.112f2d86.js", "it": "/i18n/it.b9b272d3.js", "ru": "/i18n/ru.097ecde5.js", "zh": "/i18n/zh.5803335f.js"};
+        const DICT_URLS = {"ar": "/i18n/ar.6887b7d0.js", "de": "/i18n/de.6cf1b41c.js", "en": "/i18n/en.1f844701.js", "es": "/i18n/es.6f3a1255.js", "hi": "/i18n/hi.112f2d86.js", "it": "/i18n/it.9720198d.js", "ru": "/i18n/ru.097ecde5.js", "zh": "/i18n/zh.5803335f.js"};
         const DICTS_EN_ECHEC = {};
         window.__DICT_URLS = DICT_URLS;
 
@@ -3740,6 +3757,15 @@ document.addEventListener('click', function(e) {
                 'about.n-threshold-desc': 'Beaucoup de choses sont inutiles ou risquées quand on les fait seul, et faciles quand on est assez nombreux : refuser ensemble une hausse de loyer, quitter une application pour une autre avec tous ses contacts, lancer une petite production locale, réunir une chorale. Le seuil garantit qu\'aucun effort n\'est gaspillé.',
                 'about.n-ostrom': 'Sur quoi repose Wikiaction',
                 'about.n-ostrom-desc': 'Wikiaction s\'appuie sur les travaux d\'Elinor Ostrom, prix Nobel d\'économie 2009, sur la gestion des biens communs. Elle a montré que la plupart des gens coopèrent s\'ils savent que les autres coopéreront aussi, et que les collectifs durables partagent quelques règles : des limites claires, des règles décidées par ceux qui les appliquent, un suivi par les pairs, et la possibilité de régler les désaccords. Le seuil rend visible cet engagement conditionnel ; le forum de chaque projet permet à la communauté d\'en ajuster les règles ; la validation par les pairs et la cote de crédibilité assurent le suivi.',
+                'about.ostrom8': 'Institutions imbriquées : les projets peuvent s\'emboîter — sous-projets, projet parent — du quartier jusqu\'à l\'échelle mondiale.',
+                'about.ostrom7': 'Droit de s\'organiser : chacun peut créer un projet, sans autorisation ni validation préalable.',
+                'about.ostrom6': 'Résolution des conflits : la messagerie et la modération du projet permettent de régler les désaccords sans quitter la plateforme.',
+                'about.ostrom5': 'Sanctions graduées : la cote de crédibilité baisse avant toute exclusion, et remonte avec les engagements tenus.',
+                'about.ostrom4': 'Surveillance : la validation des actions réalisées est faite par les participants eux-mêmes, pas par une autorité extérieure.',
+                'about.ostrom3': 'Décision collective : les règles sont décidées par ceux qui les appliquent — le forum de chaque projet permet d\'ajuster les seuils et le déroulement.',
+                'about.ostrom2': 'Règles adaptées au contexte : chaque projet fixe ses propres règles, plutôt qu\'un règlement unique imposé à tous.',
+                'about.ostrom1': 'Limites claires : qui participe, et à quoi. Chaque action nomme ses participants et l\'effort demandé à chacun.',
+                'about.n-ostrom-intro': 'Les principes de conception que l\'on retrouve dans les communs durables, et où ils se trouvent dans Wikiaction :',
                 'about.n-distinct': 'Ce qui la distingue',
                 'about.n-distinct-desc': 'Ce n\'est pas une pétition : on ne signe pas une opinion, on s\'engage à agir. Ce n\'est pas du financement participatif : le seuil peut porter sur n\'importe quelle action, pas seulement sur de l\'argent, et réunir plusieurs types de participants. Ce n\'est pas un réseau social d\'attention : pas d\'images, pas de fil, pas de publicité ; le site ne contient que du texte, pour rester rapide partout, même avec une connexion faible. Des agents d\'intelligence artificielle peuvent aussi y participer, sur les actions qui les acceptent, en étant toujours signalés comme tels et rattachés à une personne responsable.',
                 'about.n-carriers': 'Des projets qui cherchent leur porteur',
@@ -3748,8 +3774,11 @@ document.addEventListener('click', function(e) {
                 'about.n-privacy-desc': 'Chaque membre agit sous un pseudo ; aucun nom n\'apparaît nulle part. Seul un code postal est demandé, pour situer les projets de façon approximative. Chacun choisit s\'il affiche ou non les actions qu\'il a signées et réalisées.',
                 'about.n-model': 'Modèle et statut',
                 'about.n-model-desc': 'Wikiaction est gratuit, sans publicité, et ne revend aucune donnée. C\'est une plateforme expérimentale, en version bêta : elle évolue avec ses utilisateurs.',
+                'about.n-opensource-desc': 'Le code de Wikiaction est libre et ouvert : il est publié sous licence GNU AGPL v3. Chacun peut le lire, le copier et l\'améliorer, à condition que les améliorations restent elles aussi ouvertes. Le dépôt est public :',
+                'about.n-opensource': 'Logiciel libre',
                 'about.n-who': 'Qui est derrière et contact',
-                'about.n-who-desc': 'Wikiaction est un projet indépendant, créé et porté par une seule personne : André Michelet-Figueroa, à Montréal.',
+                'about.n-who-desc': 'Wikiaction a été créé par André Michelet-Figueroa.',
+                'about.n-who-team': 'La plateforme, le site et le code sont portés par l\'équipe Wikiaction.',
                 'about.n-who-contact': 'Pour toute question, suggestion ou proposition de projet :',
                 'project.created-by': 'Créé le {date} par {user}',
                 'project.seeking-carrier': 'Cherche un porteur',
