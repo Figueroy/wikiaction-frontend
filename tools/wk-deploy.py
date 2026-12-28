@@ -223,9 +223,14 @@ def main():
     # (`[ -s nvm.sh ] && ... && wrangler`) : code de sortie 1, aucune sortie, et un
     # message final qui ne dit pas pourquoi. On charge nvm s'il est la, sinon on
     # utilise le wrangler du PATH.
-    cmd = ('export NVM_DIR="%s"; [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"; '
+    # ⛔ `bash -lc` ouvre un shell de CONNEXION : il recharge /etc/profile et
+    # ~/.profile, donc le PATH du processus appelant est perdu. Sur une machine
+    # ou wrangler vient d'un Node telecharge hors nvm (pas de nvm.sh), le script
+    # echouait alors sur `wrangler: command not found` — exactement le cas que le
+    # commentaire ci-dessous dit gerer. On réinjecte donc le PATH courant.
+    cmd = ('export PATH="%s:$PATH"; export NVM_DIR="%s"; [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"; '
            'cd %s && wrangler pages deploy . --project-name=%s%s --commit-dirty=true'
-           % (nvm_dir(), os.path.join(ROOT, folder), PROJECT, branch))
+           % (os.environ.get('PATH', ''), nvm_dir(), os.path.join(ROOT, folder), PROJECT, branch))
     r = subprocess.run(['bash', '-lc', cmd], env=env, capture_output=True, text=True, timeout=900)
     print(r.stdout[-800:] if r.returncode == 0 else r.stdout[-300:] + r.stderr[-800:])
     if r.returncode != 0:
