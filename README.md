@@ -3,6 +3,11 @@
 SPA vanilla HTML/CSS/JS pour la plateforme Wikiaction.
 Frontend = Cloudflare Pages, source de vérité = ce dépôt GitHub. Le backend est sur Railway.
 
+**Vous voulez faire tourner votre propre Wikiaction ?** Ne recréez pas l'infrastructure à la
+main : le dépôt **`wikiaction-selfhosted`** installe une copie complète (site, API, base,
+courriels captifs, jeu de démonstration) avec `docker compose up -d`, sans compte chez Railway,
+Cloudflare ni aucun autre fournisseur. C'est la voie recommandée pour reprendre le projet.
+
 ## Structure
 
 - **`src/`** — **la source unique.** C'est le seul endroit où on édite.
