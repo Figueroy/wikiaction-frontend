@@ -7,3 +7,6 @@
 
 # Logs
 *.log
+
+# Artefacts de build wrangler (ne jamais versionner)
+.wrangler/

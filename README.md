@@ -186,3 +186,19 @@ python3 tools/wk-phase0-assets.py    # régénère dans src/, puis build
   (`wk-check-inline-js.py`) avant chaque déploiement.
 - Le CSS suit une cascade où la **dernière règle gagne** à spécificité égale : les
   overrides (thème sombre, langue) doivent rester en fin de `<style>`.
+
+## Licence
+
+Logiciel libre sous **GNU AGPL v3** (ou toute version ultérieure) — voir `LICENSE`.
+Copyright (C) 2026 André Michelet-Figueroa.
+
+Pourquoi l'AGPL et pas une licence permissive : Wikiaction doit rester un commun.
+Une version modifiée proposée comme service en ligne doit publier son code source,
+donc aucune amélioration ne peut être confisquée. En même temps, n'importe qui —
+personne, coopérative, municipalité, université — peut reprendre ce travail,
+l'héberger et le modifier sans demander la permission de qui que ce soit, y compris
+après la disparition du fondateur.
+
+Les contributions sont acceptées sous la même licence. Aucun accord de cession
+n'est demandé : en proposant une modification, vous acceptez qu'elle soit publiée
+sous AGPL v3.
