@@ -6,6 +6,38 @@
             <button type="button" class="metro-delete-btn" id="metro-delete-project-btn" onclick="cpDeleteProject()" style="display:none" data-i18n="project.delete-project">🗑 Supprimer</button>
         </div>
 
+            <!-- Preparation assistee (facultative) : on decrit son idee, on copie une
+                 consigne dans l'assistant qu'on utilise deja, on colle sa reponse,
+                 le formulaire est prerempli puis relu etape par etape. Aucune
+                 donnee n'est envoyee par Wikiaction, aucune cle n'est requise.
+                 Masque pendant la modification d'un projet existant. -->
+            <details class="assist-import" id="assist-import">
+                <summary data-i18n="assist.title">Préparer un brouillon avec mon IA</summary>
+                <div class="assist-body">
+                    <p class="assist-intro" data-i18n="assist.intro">Décrivez votre idée en quelques phrases : Wikiaction prépare une consigne à coller dans votre assistant habituel (ChatGPT, Claude, Gemini…). Sa réponse remplira le formulaire, que vous relirez ensuite étape par étape.</p>
+                    <label class="assist-label" for="assist-idea" data-i18n="assist.idea-label">Que voulez-vous faire ensemble ?</label>
+                    <textarea id="assist-idea" class="metro-input" rows="3" data-i18n-placeholder="assist.idea-ph" placeholder="Par exemple : une permanence de réparation le samedi, si quatre voisins se relaient."></textarea>
+                    <p class="assist-hint" data-i18n="assist.no-personal">N'écrivez ici ni nom ni coordonnée : ces champs servent seulement à préparer votre projet.</p>
+                    <div class="assist-actions">
+                        <button type="button" class="btn btn-primary" id="assist-copy" data-i18n="assist.copy">1. Copier la consigne</button>
+                        <button type="button" class="btn btn-ghost" id="assist-example" data-i18n="assist.example">Essayer un exemple</button>
+                    </div>
+                    <textarea id="assist-prompt" class="metro-input assist-prompt" rows="6" readonly hidden aria-label="Consigne à copier dans votre assistant"></textarea>
+                    <label class="assist-label" for="assist-answer" data-i18n="assist.answer-label">2. Réponse de votre assistant</label>
+                    <textarea id="assist-answer" class="metro-input" rows="4" data-i18n-placeholder="assist.answer-ph" placeholder="Collez ici sa réponse complète (l'objet JSON demandé)."></textarea>
+                    <div class="assist-actions">
+                        <button type="button" class="btn btn-ghost" id="assist-review" data-i18n="assist.review">3. Relire le brouillon</button>
+                    </div>
+                    <div id="assist-review-zone" hidden>
+                        <div class="assist-review-title" data-i18n="assist.review-title">Vérifiez les chiffres et les hypothèses</div>
+                        <div id="assist-fields"></div>
+                        <p class="assist-hint" data-i18n="assist.review-note">Il restera à préciser le lieu, les dates, les unités, la contrepartie et les modalités de chaque action. Rien n'est publié.</p>
+                        <button type="button" class="btn btn-primary" id="assist-apply" data-i18n="assist.apply">Préremplir le formulaire</button>
+                    </div>
+                    <p class="assist-status" id="assist-status" role="status" aria-live="polite"></p>
+                </div>
+            </details>
+
             <!-- PROJECT LINE STEPS (stations 1-7) -->
             <div id="project-steps">
                 <div class="metro-step active" id="proj-step-1">

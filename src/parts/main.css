@@ -151,24 +151,18 @@
         .page { display: none; animation: fadeIn 0.3s ease; }
         .page.active { display: block; }
         #page-home.page.active { display: flex; flex-direction: column; height: calc(100vh - 70px); overflow: hidden; }
-        /* Accroche de l'accueil : la phrase seule sur une ligne courte, puis les
-           trois etapes en pastilles sur une seconde ligne. Deux lignes courtes se
-           lisent mieux qu'une ligne de 90rem ou les etapes se perdaient dans le
-           gris. Hauteur contenue (le hero reste en flex:1, min-height:0) et
-           pastilles teintees or translucide : lisibles en clair comme en sombre. */
+        /* Accroche de l'accueil : la phrase seule, plus grande et semi-grasse.
+           Les trois pastilles d'etapes ont ete retirees (elles ressemblaient a des
+           boutons sans en etre, et suggeraient un parcours obligatoire) : la phrase
+           reprend leur place. Hauteur contenue, le hero reste en flex:1. */
         .home-hook {
             flex: 0 0 auto; margin: 0.5rem auto 0; padding: 0 1rem;
             display: flex; flex-direction: column; align-items: center;
             gap: 0.5rem; text-align: center;
         }
-        .home-hook-line { max-width: 44rem; font-size: 1rem; line-height: 1.45; color: var(--dark); }
-        .home-hook-steps { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; }
-        .home-hook-steps > span {
-            padding: 0.22rem 0.7rem; border-radius: 999px;
-            background: rgba(221,169,101,0.10);
-            box-shadow: inset 0 0 0 1px rgba(221,169,101,0.58);
-            color: var(--dark); font-size: 0.82rem; font-weight: 600;
-            white-space: nowrap;
+        .home-hook-line {
+            max-width: 44rem; font-size: 1.12rem; line-height: 1.45; font-weight: 600;
+            color: var(--dark); text-wrap: balance;
         }
         #page-home #bubble-hero { flex: 1; min-height: 0; display: flex; align-items: stretch; }
         #page-home .section { flex-shrink: 0; padding-top: 0.25rem; padding-bottom: 0.25rem; }
@@ -670,11 +664,10 @@ body.dark-theme .btn-launch-project:disabled { background: #333A52; color: #7E83
             .project-detail { max-width: 100% !important; padding: 0 0.6rem; }
             .section { padding: 0 0.8rem; box-sizing: border-box; }
             .hero h1 { font-size: 2rem; }
-            /* Accroche de l'accueil : plus compacte sur telephone, les trois etapes
-               passent a la ligne (elles restent une seule ligne sur grand ecran). */
+            /* Accroche de l'accueil : une seule phrase desormais (les pastilles
+               d'etapes sont retirees), donc on peut la laisser plus grande. */
             .home-hook { margin-top: 0.3rem; padding: 0 0.7rem; gap: 0.35rem; }
-            .home-hook-line { font-size: 0.85rem; }
-            .home-hook-steps > span { font-size: 0.72rem; padding: 0.18rem 0.5rem; }
+            .home-hook-line { font-size: 1rem; }
             .hero p { font-size: 1rem; }
             nav { padding: 0.8rem 1rem; }
             nav .nav-links { gap: 0.5rem; }
@@ -1380,6 +1373,26 @@ body.dark-theme .btn-launch-project:disabled { background: #333A52; color: #7E83
         .bubble:hover {
             transform: scale(1.2);
             z-index: 10;
+        }
+        /* Zone tactile des bulles sur telephone.
+           La taille d'une bulle encode le taux d'engagement : on ne peut pas la
+           grossir sans mentir sur la donnee. Releve du 2026-12-28 en 390x844 :
+           9 bulles sur 12 faisaient moins de 44 px de diametre, dont une de 16 px,
+           donc difficiles a viser au doigt. On etend donc la zone CLIQUABLE sous
+           le doigt a 44 px minimum, sans toucher au dessin. Deux bulles voisines
+           peuvent se chevaucher : c'est celle du dessus (ordre du DOM) qui repond,
+           comme avant. A verifier sur un vrai telephone avant de generaliser. */
+        @media (max-width: 600px) {
+            .bubble::after {
+                content: '';
+                position: absolute;
+                left: 50%;
+                top: 50%;
+                transform: translate(-50%, -50%);
+                width: max(100%, 44px);
+                height: max(100%, 44px);
+                border-radius: 50%;
+            }
         }
         .bubble::before {
             content: '';
@@ -2442,3 +2455,51 @@ body.dark-theme .metro-tag-pill { background:#5a4a20; }
         /* Meme symbole dans le tiroir mobile : c'est un SVG, pas un caractere,
            donc on agrandit ses dimensions (16 x 1,8 = 29). */
         .nav-theme-toggle svg { width: 29px; height: 29px; }
+
+        /* ---------------------------------------------------------------
+           Bloc « Preparer un brouillon avec mon IA » (page de creation).
+           Styles locaux au bloc, sans dependance externe : il reste utilisable
+           meme si le reste de la feuille evolue. Champs a 16 px minimum, sinon
+           iOS declenche un zoom automatique a la mise au point.
+           --------------------------------------------------------------- */
+        .assist-import {
+            max-width: 960px; margin: 0 auto 1rem; padding: 0 0.2rem;
+            border-top: 1px solid rgba(221,169,101,0.55);
+            border-bottom: 1px solid rgba(221,169,101,0.55);
+        }
+        .assist-import > summary {
+            cursor: pointer; padding: 0.85rem 0.2rem; font-weight: 600;
+            font-size: 0.98rem; color: var(--dark);
+        }
+        .assist-body { padding: 0 0.2rem 1.1rem; }
+        .assist-intro, .assist-hint {
+            font-size: 0.88rem; line-height: 1.5; color: var(--gray); margin: 0.4rem 0 0.6rem;
+        }
+        .assist-label {
+            display: block; font-weight: 600; font-size: 0.9rem;
+            color: var(--dark); margin: 0.9rem 0 0.35rem;
+        }
+        .assist-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.7rem 0; }
+        .assist-import .metro-input { font-size: 1rem; min-height: 44px; }
+        .assist-prompt {
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 0.82rem; line-height: 1.45;
+        }
+        .assist-review-title {
+            font-weight: 700; font-size: 0.95rem; color: var(--dark); margin: 0.8rem 0 0.5rem;
+        }
+        .assist-field { display: block; margin-bottom: 0.7rem; }
+        .assist-field > span {
+            display: block; font-size: 0.8rem; font-weight: 600;
+            color: var(--gray); margin-bottom: 0.2rem;
+        }
+        .assist-field input, .assist-field textarea {
+            width: 100%; box-sizing: border-box; font: inherit; font-size: 1rem;
+            color: var(--dark); background: white;
+            border: 1px solid rgba(0,0,0,0.25); border-radius: 8px; padding: 0.5rem 0.6rem;
+        }
+        .assist-field textarea { min-height: 72px; resize: vertical; }
+        .assist-status { min-height: 1.2rem; font-size: 0.86rem; color: var(--gold-dark); margin: 0.4rem 0 0; }
+        body.dark-theme .assist-field input, body.dark-theme .assist-field textarea {
+            background: #1b2340; color: #e8e8e8; border-color: #2a2a4a;
+        }

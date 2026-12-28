@@ -149,18 +149,15 @@
 
     <!-- HOME PAGE -->
     <div class="page active" id="page-home">
-        <!-- Accroche + les trois etapes, au-dessus du graphique. Deux lignes
-             courtes (la phrase, puis les etapes en pastilles) remplacent l'unique
-             ligne de 90rem qui traversait tout l'ecran et ou les etapes se
-             noyaient dans le gris. Les libelles des etapes restent ceux de la
-             page A propos (home.step1-title...), aucune formulation nouvelle. -->
+        <!-- Accroche de l'accueil : une seule phrase, au-dessus du graphique.
+             Les trois pastilles d'etapes (1. Creez un projet / 2. Ajoutez des
+             actions / 3. Engagez-vous) ont ete retirees : elles suggeraient un
+             parcours obligatoire alors que la plupart des visiteurs viennent
+             explorer et s'engager, et elles ressemblaient a des boutons sans en
+             etre. Libelles des etapes : conserves sur la page A propos
+             (home.step1-title...). -->
         <div class="home-hook" id="home-hook">
             <span class="home-hook-line" data-i18n="home.hook">Chaque bulle est un projet. Il ne démarre que lorsque assez de personnes s'engagent.</span>
-            <span class="home-hook-steps">
-                <span data-i18n="home.step1-title">1. Créez un projet</span>
-                <span data-i18n="home.step2-title">2. Ajoutez des actions</span>
-                <span data-i18n="home.step3-title">3. Engagez-vous</span>
-            </span>
         </div>
         <div class="hero" id="bubble-hero">
             <div id="bubble-container"></div>
@@ -196,6 +193,6 @@
     @@INCLUDE:parts/html/projects.html@@@@INCLUDE:parts/html/login.html@@@@INCLUDE:parts/html/signup.html@@@@INCLUDE:parts/html/create-project.html@@@@INCLUDE:parts/html/project-detail.html@@@@INCLUDE:parts/html/engage.html@@@@INCLUDE:parts/html/account.html@@@@INCLUDE:parts/html/forum.html@@@@INCLUDE:parts/html/reseau.html@@@@INCLUDE:parts/html/stats.html@@@@INCLUDE:parts/html/search-actions.html@@@@INCLUDE:parts/html/about.html@@<div class="page" id="page-admin"></div><div class="page" id="page-admin-stack"></div>@@INCLUDE:parts/html/profile.html@@@@INCLUDE:parts/html/conditions.html@@    <script>
 // Mobile detection — adds .is-mobile class to body for CSS
 (function() {
-@@INCLUDE:parts/js/core.js@@@@INCLUDE:parts/js/wizard-and-actions.js@@@@INCLUDE:parts/js/views-and-search.js@@</script>
+@@INCLUDE:parts/js/core.js@@@@INCLUDE:parts/js/wizard-and-actions.js@@@@INCLUDE:parts/js/assist-import.js@@@@INCLUDE:parts/js/views-and-search.js@@</script>
 </body>
 </html>

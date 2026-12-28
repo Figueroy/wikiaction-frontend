@@ -177,24 +177,18 @@
         .page { display: none; animation: fadeIn 0.3s ease; }
         .page.active { display: block; }
         #page-home.page.active { display: flex; flex-direction: column; height: calc(100vh - 70px); overflow: hidden; }
-        /* Accroche de l'accueil : la phrase seule sur une ligne courte, puis les
-           trois etapes en pastilles sur une seconde ligne. Deux lignes courtes se
-           lisent mieux qu'une ligne de 90rem ou les etapes se perdaient dans le
-           gris. Hauteur contenue (le hero reste en flex:1, min-height:0) et
-           pastilles teintees or translucide : lisibles en clair comme en sombre. */
+        /* Accroche de l'accueil : la phrase seule, plus grande et semi-grasse.
+           Les trois pastilles d'etapes ont ete retirees (elles ressemblaient a des
+           boutons sans en etre, et suggeraient un parcours obligatoire) : la phrase
+           reprend leur place. Hauteur contenue, le hero reste en flex:1. */
         .home-hook {
             flex: 0 0 auto; margin: 0.5rem auto 0; padding: 0 1rem;
             display: flex; flex-direction: column; align-items: center;
             gap: 0.5rem; text-align: center;
         }
-        .home-hook-line { max-width: 44rem; font-size: 1rem; line-height: 1.45; color: var(--dark); }
-        .home-hook-steps { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; }
-        .home-hook-steps > span {
-            padding: 0.22rem 0.7rem; border-radius: 999px;
-            background: rgba(221,169,101,0.10);
-            box-shadow: inset 0 0 0 1px rgba(221,169,101,0.58);
-            color: var(--dark); font-size: 0.82rem; font-weight: 600;
-            white-space: nowrap;
+        .home-hook-line {
+            max-width: 44rem; font-size: 1.12rem; line-height: 1.45; font-weight: 600;
+            color: var(--dark); text-wrap: balance;
         }
         #page-home #bubble-hero { flex: 1; min-height: 0; display: flex; align-items: stretch; }
         #page-home .section { flex-shrink: 0; padding-top: 0.25rem; padding-bottom: 0.25rem; }
@@ -696,11 +690,10 @@ body.dark-theme .btn-launch-project:disabled { background: #333A52; color: #7E83
             .project-detail { max-width: 100% !important; padding: 0 0.6rem; }
             .section { padding: 0 0.8rem; box-sizing: border-box; }
             .hero h1 { font-size: 2rem; }
-            /* Accroche de l'accueil : plus compacte sur telephone, les trois etapes
-               passent a la ligne (elles restent une seule ligne sur grand ecran). */
+            /* Accroche de l'accueil : une seule phrase desormais (les pastilles
+               d'etapes sont retirees), donc on peut la laisser plus grande. */
             .home-hook { margin-top: 0.3rem; padding: 0 0.7rem; gap: 0.35rem; }
-            .home-hook-line { font-size: 0.85rem; }
-            .home-hook-steps > span { font-size: 0.72rem; padding: 0.18rem 0.5rem; }
+            .home-hook-line { font-size: 1rem; }
             .hero p { font-size: 1rem; }
             nav { padding: 0.8rem 1rem; }
             nav .nav-links { gap: 0.5rem; }
@@ -1406,6 +1399,26 @@ body.dark-theme .btn-launch-project:disabled { background: #333A52; color: #7E83
         .bubble:hover {
             transform: scale(1.2);
             z-index: 10;
+        }
+        /* Zone tactile des bulles sur telephone.
+           La taille d'une bulle encode le taux d'engagement : on ne peut pas la
+           grossir sans mentir sur la donnee. Releve du 2026-12-28 en 390x844 :
+           9 bulles sur 12 faisaient moins de 44 px de diametre, dont une de 16 px,
+           donc difficiles a viser au doigt. On etend donc la zone CLIQUABLE sous
+           le doigt a 44 px minimum, sans toucher au dessin. Deux bulles voisines
+           peuvent se chevaucher : c'est celle du dessus (ordre du DOM) qui repond,
+           comme avant. A verifier sur un vrai telephone avant de generaliser. */
+        @media (max-width: 600px) {
+            .bubble::after {
+                content: '';
+                position: absolute;
+                left: 50%;
+                top: 50%;
+                transform: translate(-50%, -50%);
+                width: max(100%, 44px);
+                height: max(100%, 44px);
+                border-radius: 50%;
+            }
         }
         .bubble::before {
             content: '';
@@ -2468,6 +2481,54 @@ body.dark-theme .metro-tag-pill { background:#5a4a20; }
         /* Meme symbole dans le tiroir mobile : c'est un SVG, pas un caractere,
            donc on agrandit ses dimensions (16 x 1,8 = 29). */
         .nav-theme-toggle svg { width: 29px; height: 29px; }
+
+        /* ---------------------------------------------------------------
+           Bloc « Preparer un brouillon avec mon IA » (page de creation).
+           Styles locaux au bloc, sans dependance externe : il reste utilisable
+           meme si le reste de la feuille evolue. Champs a 16 px minimum, sinon
+           iOS declenche un zoom automatique a la mise au point.
+           --------------------------------------------------------------- */
+        .assist-import {
+            max-width: 960px; margin: 0 auto 1rem; padding: 0 0.2rem;
+            border-top: 1px solid rgba(221,169,101,0.55);
+            border-bottom: 1px solid rgba(221,169,101,0.55);
+        }
+        .assist-import > summary {
+            cursor: pointer; padding: 0.85rem 0.2rem; font-weight: 600;
+            font-size: 0.98rem; color: var(--dark);
+        }
+        .assist-body { padding: 0 0.2rem 1.1rem; }
+        .assist-intro, .assist-hint {
+            font-size: 0.88rem; line-height: 1.5; color: var(--gray); margin: 0.4rem 0 0.6rem;
+        }
+        .assist-label {
+            display: block; font-weight: 600; font-size: 0.9rem;
+            color: var(--dark); margin: 0.9rem 0 0.35rem;
+        }
+        .assist-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.7rem 0; }
+        .assist-import .metro-input { font-size: 1rem; min-height: 44px; }
+        .assist-prompt {
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 0.82rem; line-height: 1.45;
+        }
+        .assist-review-title {
+            font-weight: 700; font-size: 0.95rem; color: var(--dark); margin: 0.8rem 0 0.5rem;
+        }
+        .assist-field { display: block; margin-bottom: 0.7rem; }
+        .assist-field > span {
+            display: block; font-size: 0.8rem; font-weight: 600;
+            color: var(--gray); margin-bottom: 0.2rem;
+        }
+        .assist-field input, .assist-field textarea {
+            width: 100%; box-sizing: border-box; font: inherit; font-size: 1rem;
+            color: var(--dark); background: white;
+            border: 1px solid rgba(0,0,0,0.25); border-radius: 8px; padding: 0.5rem 0.6rem;
+        }
+        .assist-field textarea { min-height: 72px; resize: vertical; }
+        .assist-status { min-height: 1.2rem; font-size: 0.86rem; color: var(--gold-dark); margin: 0.4rem 0 0; }
+        body.dark-theme .assist-field input, body.dark-theme .assist-field textarea {
+            background: #1b2340; color: #e8e8e8; border-color: #2a2a4a;
+        }
 </style>
 
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous" />
@@ -2593,18 +2654,15 @@ body.dark-theme .metro-tag-pill { background:#5a4a20; }
 
     <!-- HOME PAGE -->
     <div class="page active" id="page-home">
-        <!-- Accroche + les trois etapes, au-dessus du graphique. Deux lignes
-             courtes (la phrase, puis les etapes en pastilles) remplacent l'unique
-             ligne de 90rem qui traversait tout l'ecran et ou les etapes se
-             noyaient dans le gris. Les libelles des etapes restent ceux de la
-             page A propos (home.step1-title...), aucune formulation nouvelle. -->
+        <!-- Accroche de l'accueil : une seule phrase, au-dessus du graphique.
+             Les trois pastilles d'etapes (1. Creez un projet / 2. Ajoutez des
+             actions / 3. Engagez-vous) ont ete retirees : elles suggeraient un
+             parcours obligatoire alors que la plupart des visiteurs viennent
+             explorer et s'engager, et elles ressemblaient a des boutons sans en
+             etre. Libelles des etapes : conserves sur la page A propos
+             (home.step1-title...). -->
         <div class="home-hook" id="home-hook">
             <span class="home-hook-line" data-i18n="home.hook">Chaque bulle est un projet. Il ne démarre que lorsque assez de personnes s'engagent.</span>
-            <span class="home-hook-steps">
-                <span data-i18n="home.step1-title">1. Créez un projet</span>
-                <span data-i18n="home.step2-title">2. Ajoutez des actions</span>
-                <span data-i18n="home.step3-title">3. Engagez-vous</span>
-            </span>
         </div>
         <div class="hero" id="bubble-hero">
             <div id="bubble-container"></div>
@@ -2729,6 +2787,38 @@ body.dark-theme .metro-tag-pill { background:#5a4a20; }
             <div id="cp-parent-banner" style="display:none;background:var(--gold-light);border:1px solid var(--gold);border-radius:10px;padding:0.5rem 1rem;margin-bottom:0.8rem;font-size:0.85rem;color:var(--gold-dark);text-align:center"><span data-i18n="cp.parent-of">📋 Sous-projet de :</span> <strong id="cp-parent-name"></strong></div>
             <button type="button" class="metro-delete-btn" id="metro-delete-project-btn" onclick="cpDeleteProject()" style="display:none" data-i18n="project.delete-project">🗑 Supprimer</button>
         </div>
+
+            <!-- Preparation assistee (facultative) : on decrit son idee, on copie une
+                 consigne dans l'assistant qu'on utilise deja, on colle sa reponse,
+                 le formulaire est prerempli puis relu etape par etape. Aucune
+                 donnee n'est envoyee par Wikiaction, aucune cle n'est requise.
+                 Masque pendant la modification d'un projet existant. -->
+            <details class="assist-import" id="assist-import">
+                <summary data-i18n="assist.title">Préparer un brouillon avec mon IA</summary>
+                <div class="assist-body">
+                    <p class="assist-intro" data-i18n="assist.intro">Décrivez votre idée en quelques phrases : Wikiaction prépare une consigne à coller dans votre assistant habituel (ChatGPT, Claude, Gemini…). Sa réponse remplira le formulaire, que vous relirez ensuite étape par étape.</p>
+                    <label class="assist-label" for="assist-idea" data-i18n="assist.idea-label">Que voulez-vous faire ensemble ?</label>
+                    <textarea id="assist-idea" class="metro-input" rows="3" data-i18n-placeholder="assist.idea-ph" placeholder="Par exemple : une permanence de réparation le samedi, si quatre voisins se relaient."></textarea>
+                    <p class="assist-hint" data-i18n="assist.no-personal">N'écrivez ici ni nom ni coordonnée : ces champs servent seulement à préparer votre projet.</p>
+                    <div class="assist-actions">
+                        <button type="button" class="btn btn-primary" id="assist-copy" data-i18n="assist.copy">1. Copier la consigne</button>
+                        <button type="button" class="btn btn-ghost" id="assist-example" data-i18n="assist.example">Essayer un exemple</button>
+                    </div>
+                    <textarea id="assist-prompt" class="metro-input assist-prompt" rows="6" readonly hidden aria-label="Consigne à copier dans votre assistant"></textarea>
+                    <label class="assist-label" for="assist-answer" data-i18n="assist.answer-label">2. Réponse de votre assistant</label>
+                    <textarea id="assist-answer" class="metro-input" rows="4" data-i18n-placeholder="assist.answer-ph" placeholder="Collez ici sa réponse complète (l'objet JSON demandé)."></textarea>
+                    <div class="assist-actions">
+                        <button type="button" class="btn btn-ghost" id="assist-review" data-i18n="assist.review">3. Relire le brouillon</button>
+                    </div>
+                    <div id="assist-review-zone" hidden>
+                        <div class="assist-review-title" data-i18n="assist.review-title">Vérifiez les chiffres et les hypothèses</div>
+                        <div id="assist-fields"></div>
+                        <p class="assist-hint" data-i18n="assist.review-note">Il restera à préciser le lieu, les dates, les unités, la contrepartie et les modalités de chaque action. Rien n'est publié.</p>
+                        <button type="button" class="btn btn-primary" id="assist-apply" data-i18n="assist.apply">Préremplir le formulaire</button>
+                    </div>
+                    <p class="assist-status" id="assist-status" role="status" aria-live="polite"></p>
+                </div>
+            </details>
 
             <!-- PROJECT LINE STEPS (stations 1-7) -->
             <div id="project-steps">
@@ -3449,7 +3539,7 @@ document.addEventListener('click', function(e) {
         // Les langues autres que la langue par defaut ne sont PLUS dans le fichier
         // servi : elles sont chargees au besoin. Mesure : 25% du poids transfere
         // en moins. Le francais reste embarque car c'est le repli de `t()`.
-        const DICT_URLS = {"ar": "/i18n/ar.6887b7d0.js", "de": "/i18n/de.6cf1b41c.js", "en": "/i18n/en.1f844701.js", "es": "/i18n/es.6f3a1255.js", "hi": "/i18n/hi.112f2d86.js", "it": "/i18n/it.b9b272d3.js", "ru": "/i18n/ru.097ecde5.js", "zh": "/i18n/zh.5803335f.js"};
+        const DICT_URLS = {"ar": "/i18n/ar.6887b7d0.js", "de": "/i18n/de.6cf1b41c.js", "en": "/i18n/en.71ef1e87.js", "es": "/i18n/es.759dc344.js", "hi": "/i18n/hi.7baba708.js", "it": "/i18n/it.f0c7d7fa.js", "ru": "/i18n/ru.097ecde5.js", "zh": "/i18n/zh.5803335f.js"};
         const DICTS_EN_ECHEC = {};
         window.__DICT_URLS = DICT_URLS;
 
@@ -4028,6 +4118,41 @@ document.addEventListener('click', function(e) {
                 'aw.max-per-person': 'Maximum par personne',
                 'aw.optional': '(optionnel)',
                 'engage.dependency-warning': '⚠️ Cette action sera automatiquement déclenchée dès qu\'au moins 1 personne se sera engagée pour',
+                /* Préparation assistée d'un projet (bloc « avec mon IA » de la page
+                   de création). Le brouillon est relu avant toute insertion : un
+                   nombre de personnes inventé par un modèle ne doit jamais devenir
+                   un seuil sans qu'un humain l'ait vu. */
+                'assist.title': 'Préparer un brouillon avec mon IA',
+                'assist.intro': 'Décrivez votre idée en quelques phrases : Wikiaction prépare une consigne à coller dans votre assistant habituel (ChatGPT, Claude, Gemini…). Sa réponse remplira le formulaire, que vous relirez ensuite étape par étape. Aucune donnée n\'est envoyée par Wikiaction.',
+                'assist.idea-label': 'Que voulez-vous faire ensemble ?',
+                'assist.idea-ph': 'Par exemple : une permanence de réparation le samedi, si quatre voisins se relaient.',
+                'assist.no-personal': 'N\'écrivez ici ni nom ni coordonnée : ces champs servent seulement à préparer votre projet.',
+                'assist.copy': '1. Copier la consigne',
+                'assist.copied': 'Consigne copiée. Collez-la dans votre assistant, puis rapportez sa réponse ci-dessous.',
+                'assist.copy-manual': 'Copiez la consigne affichée ci-dessous, collez-la dans votre assistant, puis rapportez sa réponse.',
+                'assist.need-idea': 'Décrivez d\'abord votre idée.',
+                'assist.example': 'Essayer un exemple',
+                'assist.example-confirm': 'Remplacer la réponse déjà collée par un exemple ?',
+                'assist.answer-label': '2. Réponse de votre assistant',
+                'assist.answer-ph': 'Collez ici sa réponse complète (l\'objet JSON demandé).',
+                'assist.review': '3. Relire le brouillon',
+                'assist.review-title': 'Vérifiez les chiffres et les hypothèses',
+                'assist.review-note': 'Il restera à préciser le lieu, les dates, les unités, la contrepartie et les modalités de chaque action. Rien n\'est publié.',
+                'assist.apply': 'Préremplir le formulaire',
+                'assist.applied': 'Brouillon inséré. Corrigez maintenant chaque étape du formulaire.',
+                'assist.busy': 'Un projet est déjà en cours : aucun champ n\'a été remplacé.',
+                'assist.f-title': 'Titre',
+                'assist.f-problem': 'Problème',
+                'assist.f-solution': 'Solution',
+                'assist.f-threshold': 'Pourquoi ce seuil ?',
+                'assist.f-action': 'Action {n}',
+                'assist.f-desc': 'Description',
+                'assist.f-people': 'Personnes nécessaires',
+                'assist.bad-json': 'Réponse illisible : collez uniquement l\'objet JSON complet.',
+                'assist.bad-text': 'Chaque texte doit être renseigné, sans balise, et faire moins de 5 000 caractères.',
+                'assist.bad-count': 'Il faut entre 1 et 20 actions.',
+                'assist.bad-people': '« personnes » doit être un nombre entier positif, ou null si le nombre est inconnu.',
+                'assist.prompt': 'Aide-moi à formaliser un projet Wikiaction. Wikiaction est une plateforme d\'engagement conditionnel : « je m\'engage à participer seulement si le seuil est atteint ; sinon rien ne se passe et personne n\'a rien perdu ». Pose-moi les questions nécessaires, une par une : ce qui bloque aujourd\'hui, le strict minimum pour démarrer, qui fait quoi, ce que chaque personne y gagne, et comment on vérifiera ensuite que l\'action a bien eu lieu. Après mes réponses, retourne UNIQUEMENT un objet JSON en français, sans texte autour et sans balise, au format exact suivant : {modele}. Une entrée par action (1 à 20 maximum). Le champ « personnes » est un nombre entier positif, ou null si le nombre est inconnu : ne le déduis jamais d\'un nombre d\'heures, de foyers ou de dollars. N\'invente aucun chiffre, aucun soutien obtenu et aucun fait : distingue clairement ce qui est vérifié de ce qui reste une hypothèse. N\'écris aucune donnée personnelle (nom, adresse, courriel, téléphone). Mon idée : {idee}',
 },
         };        // Traduction des LIEUX (champ Projects.location) — libellés géographiques
         // affichés sur les cartes projets, la carte du monde et les listes.
@@ -10274,6 +10399,217 @@ function openChatWithSigner(userId, username, projectName, actionsList) {
             
             return { gcal, outlook, ics, title };
         }
+        /* ---------------------------------------------------------------
+           Assistance a la creation de projet.
+
+           Principe : la personne decrit son idee en une phrase, Wikiaction
+           prepare une consigne a coller dans l'assistant qu'elle utilise deja
+           (ChatGPT, Claude, Gemini, Mistral...), elle rapporte la reponse, et le
+           formulaire est prerempli. Elle relit ensuite chaque etape.
+
+           Pourquoi ainsi, et pas un modele integre : aucun appel reseau, aucune
+           cle, aucun cout d'inference, aucune dependance a un fournisseur. La
+           fonction survit donc a la disparition du fondateur comme a celle d'une
+           API, ce qui est exactement ce qu'on cherche pour un outil destine a
+           durer.
+
+           Regle non negociable : un brouillon est TOUJOURS relu champ par champ
+           avant d'entrer dans le formulaire. Un nombre de personnes invente par
+           un modele ne doit jamais devenir un seuil sans qu'un humain l'ait vu.
+           --------------------------------------------------------------- */
+        (function () {
+            var MAX_TEXTE = 5000;   // au-dela, ce n'est plus un brouillon
+            var MAX_ACTIONS = 20;
+            var MODELE = {
+                titre: '', probleme: '', solution: '', justification: '',
+                actions: [{ titre: '', description: '', personnes: null }]
+            };
+            var CHAMPS = ['titre', 'probleme', 'solution', 'justification'];
+            var CIBLES = ['proj-title', 'proj-description', 'proj-solution', 'proj-mobilization'];
+            var CLE_CHAMP = ['assist.f-title', 'assist.f-problem', 'assist.f-solution', 'assist.f-threshold'];
+            var EXEMPLE = {
+                titre: 'Une permanence de réparation le samedi',
+                probleme: 'Des voisins ont des objets à réparer mais aucun lieu ni outil partagé.',
+                solution: 'Ouvrir une permanence de réparation un samedi par mois, en binôme.',
+                justification: 'Hypothèse à vérifier : deux binômes suffisent pour se relayer sans s\'épuiser.',
+                actions: [{
+                    titre: 'Tenir la permanence de réparation',
+                    description: 'Accueillir les voisins et les aider à réparer leurs objets, à deux.',
+                    personnes: 4
+                }]
+            };
+
+            function el(id) { return document.getElementById('assist-' + id); }
+            function dire(msg) { var z = el('status'); if (z) z.textContent = msg || ''; }
+
+            function texte(v) {
+                if (typeof v !== 'string' || !v.trim() || v.length > MAX_TEXTE || /[<>]/.test(v)) {
+                    throw new Error(t('assist.bad-text'));
+                }
+                return v.trim();
+            }
+
+            function verifierBrouillon(p) {
+                if (!p || !Array.isArray(p.actions) || !p.actions.length || p.actions.length > MAX_ACTIONS) {
+                    throw new Error(t('assist.bad-count'));
+                }
+                var propre = {};
+                CHAMPS.forEach(function (k) { propre[k] = texte(p[k]); });
+                propre.actions = p.actions.map(function (a) {
+                    var n = a ? a.personnes : null;
+                    if (n !== null && (typeof n !== 'number' || !isFinite(n) || n < 1 || Math.floor(n) !== n)) {
+                        throw new Error(t('assist.bad-people'));
+                    }
+                    return { titre: texte(a.titre), description: texte(a.description), personnes: n };
+                });
+                return propre;
+            }
+
+            function lireJson(brut) {
+                var s = String(brut || '').trim().replace(/^```[a-zA-Z]*\s*/, '').replace(/\s*```$/, '');
+                try { return JSON.parse(s); }
+                catch (e) { throw new Error(t('assist.bad-json')); }
+            }
+
+            /* Un champ visible par valeur du brouillon, modifiable avant l'insertion. */
+            function champ(etiquette, valeur, type) {
+                var boite = document.createElement('label');
+                boite.className = 'assist-field';
+                var nom = document.createElement('span');
+                nom.textContent = etiquette;
+                var entree = document.createElement(type === 'long' ? 'textarea' : 'input');
+                if (type === 'nombre') { entree.type = 'number'; entree.min = '1'; entree.placeholder = '?'; }
+                entree.value = valeur === null || valeur === undefined ? '' : valeur;
+                boite.appendChild(nom);
+                boite.appendChild(entree);
+                el('fields').appendChild(boite);
+                return function () {
+                    if (type === 'nombre') return entree.value === '' ? null : Number(entree.value);
+                    return entree.value;
+                };
+            }
+
+            var relire = null;
+
+            function afficherRevue(p) {
+                el('fields').textContent = '';
+                var lireChamps = CHAMPS.map(function (k, i) {
+                    return champ(t(CLE_CHAMP[i]), p[k], i === 0 ? 'court' : 'long');
+                });
+                var lireActions = p.actions.map(function (a, i) {
+                    return [
+                        champ(t('assist.f-action', { n: i + 1 }), a.titre, 'court'),
+                        champ(t('assist.f-desc'), a.description, 'long'),
+                        champ(t('assist.f-people'), a.personnes, 'nombre')
+                    ];
+                });
+                relire = function () {
+                    return verifierBrouillon({
+                        titre: lireChamps[0](), probleme: lireChamps[1](),
+                        solution: lireChamps[2](), justification: lireChamps[3](),
+                        actions: lireActions.map(function (g) {
+                            return { titre: g[0](), description: g[1](), personnes: g[2]() };
+                        })
+                    });
+                };
+                el('review-zone').hidden = false;
+                var premier = el('fields').querySelector('input, textarea');
+                if (premier) premier.focus();
+            }
+
+            /* Insere le brouillon relu dans le formulaire existant, sans publier. */
+            function appliquer(p) {
+                if (window._cpEditingProjectId || (typeof cpActionLines !== 'undefined' && cpActionLines.length)) {
+                    toast(t('assist.busy'), 'error');
+                    return;
+                }
+                var occupe = CIBLES.some(function (id) {
+                    var z = document.getElementById(id);
+                    return z && z.value.trim();
+                });
+                if (occupe) { toast(t('assist.busy'), 'error'); return; }
+
+                CIBLES.forEach(function (id, i) {
+                    var z = document.getElementById(id);
+                    if (z) z.value = p[CHAMPS[i]];
+                });
+                if (typeof cpAddActionLine === 'function') {
+                    p.actions.forEach(function (a) {
+                        cpAddActionLine();
+                        var ligne = cpActionLines[cpActionLines.length - 1];
+                        ligne.title = a.titre;
+                        ligne.desc = a.description;
+                        ligne.peopleNeeded = a.personnes === null ? 0 : a.personnes;
+                    });
+                }
+                if (typeof cpGoToProjectStep === 'function') cpGoToProjectStep(1);
+                if (typeof cpRefreshCounters === 'function') cpRefreshCounters();
+                var bloc = document.getElementById('assist-import');
+                if (bloc) bloc.open = false;
+                toast(t('assist.applied'), 'success');
+            }
+
+            function brancher() {
+                var bloc = document.getElementById('assist-import');
+                if (!bloc || bloc.dataset.branche) return;
+                bloc.dataset.branche = '1';
+
+                var copier = el('copy');
+                if (copier) copier.addEventListener('click', function () {
+                    var idee = el('idea').value.trim();
+                    if (!idee) { el('idea').focus(); dire(t('assist.need-idea')); return; }
+                    var sortie = el('prompt');
+                    sortie.value = t('assist.prompt', { modele: JSON.stringify(MODELE), idee: idee });
+                    sortie.hidden = false;
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(sortie.value).then(function () {
+                            dire(t('assist.copied'));
+                        }).catch(function () {
+                            sortie.select(); dire(t('assist.copy-manual'));
+                        });
+                    } else {
+                        sortie.select(); dire(t('assist.copy-manual'));
+                    }
+                });
+
+                var exemple = el('example');
+                if (exemple) exemple.addEventListener('click', function () {
+                    var reponse = el('answer');
+                    if (reponse.value.trim() && !window.confirm(t('assist.example-confirm'))) return;
+                    reponse.value = JSON.stringify(EXEMPLE, null, 2);
+                    el('review').click();
+                });
+
+                var revue = el('review');
+                if (revue) revue.addEventListener('click', function () {
+                    el('review-zone').hidden = true;
+                    dire('');
+                    try { afficherRevue(verifierBrouillon(lireJson(el('answer').value))); }
+                    catch (e) { dire(e.message); }
+                });
+
+                var reponse2 = el('answer');
+                if (reponse2) reponse2.addEventListener('input', function () {
+                    el('review-zone').hidden = true; dire('');
+                });
+
+                var appliquerBtn = el('apply');
+                if (appliquerBtn) appliquerBtn.addEventListener('click', function () {
+                    try { appliquer(relire()); } catch (e) { dire(e.message); }
+                });
+
+                /* Le bloc n'a de sens que pour un NOUVEAU projet : en modification,
+                   il disparait. On l'evalue a l'entree dans la page plutot que
+                   d'accrocher les endroits qui basculent le mode edition. */
+                var page = document.getElementById('page-create-project');
+                if (page) ['focusin', 'click'].forEach(function (evt) {
+                    page.addEventListener(evt, function () { bloc.hidden = !!window._cpEditingProjectId; });
+                });
+            }
+
+            if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', brancher);
+            else brancher();
+        })();
         
         function downloadIcs(actionId) {
             const calItems = window._calendarActions || [];

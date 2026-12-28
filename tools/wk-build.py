@@ -309,7 +309,29 @@ def main():
             with open(b, 'wb') as f:
                 f.write(attendu)
             ecrits += 1
-        print('  %-8s %2d fichier(s) ecrit(s), %2d inchange(s)' % (t, ecrits, inchanges))
+        # Elagage : un dictionnaire dont l'empreinte a change (nouveau SEL ou
+        # contenu modifie) laisse son ancien fichier derriere lui. Le build ne
+        # doit pas seulement ecrire les fichiers attendus, il doit aussi retirer
+        # ceux qui ne le sont plus, sinon `--check` (et donc la CI) refuse le
+        # commit pour un fichier « en trop » que personne n'a ecrit a la main.
+        # On ne touche QU'AUX fichiers presents dans la liste des dictionnaires
+        # generates : tout le reste de l'arborescence est laisse intact.
+        attendus = set(fichiers)
+        purges = 0
+        for dp, dn, fn in os.walk(cible):
+            for f in fn:
+                if f.startswith('.'):
+                    continue
+                rel = os.path.relpath(os.path.join(dp, f), cible)
+                if rel in attendus:
+                    continue
+                if os.path.dirname(rel) != 'i18n' or not re.match(r'^[a-z]{2}\.[0-9a-f]{8}\.js$', f):
+                    continue
+                os.remove(os.path.join(dp, f))
+                purges += 1
+        print('  %-8s %2d fichier(s) ecrit(s), %2d inchange(s)%s'
+              % (t, ecrits, inchanges,
+                 ', %d ancien(s) dictionnaire(s) retire(s)' % purges if purges else ''))
 
     restant = [d for t in TARGETS for d in derive(t)]
     if restant:
