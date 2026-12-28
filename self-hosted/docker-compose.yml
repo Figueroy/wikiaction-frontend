@@ -1,0 +1,134 @@
+# Wikiaction, installé chez vous.
+#
+#   cp .env.example .env      # puis remplissez JWTKEY et les mots de passe
+#   ./fetch-sources.sh        # récupère le site et l'API à côté de ce fichier
+#   docker compose up -d
+#   docker compose run --rm migrate        # crée les tables
+#   docker compose --profile demo run --rm demo   # (facultatif) jeu de démonstration
+#
+# Ensuite : http://localhost:8080
+#
+# Rien de ce fichier ne dépend de Railway, de Cloudflare ou d'un compte chez un
+# fournisseur. C'est le but : une copie de Wikiaction qui survit à son fondateur,
+# à ses hébergeurs et à son domaine.
+
+name: wikiaction
+
+services:
+    # ------------------------------------------------------------------ base
+    db:
+        image: postgres:16-alpine
+        restart: unless-stopped
+        environment:
+            POSTGRES_USER: ${DB_USER:-wikiaction}
+            POSTGRES_PASSWORD: ${DB_PASSWORD:?définissez DB_PASSWORD dans .env}
+            POSTGRES_DB: ${DB_NAME:-wikiaction}
+        volumes:
+            - donnees-db:/var/lib/postgresql/data
+        healthcheck:
+            test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-wikiaction} -d ${DB_NAME:-wikiaction}"]
+            interval: 10s
+            timeout: 5s
+            retries: 10
+
+    # ------------------------------------------------------------------ api
+    backend:
+        build:
+            context: ${API_DIR:-../wikiaction-backend}
+        restart: unless-stopped
+        depends_on:
+            db:
+                condition: service_healthy
+        environment:
+            # development = variables DB_* sans TLS ; « production » exigerait une
+            # base en SSL (DATABASE_URL), ce qui n'a pas de sens sur une base locale.
+            NODE_ENV: development
+            PORT: 3000
+            DB_HOST: db
+            DB_USER: ${DB_USER:-wikiaction}
+            DB_PASSWORD: ${DB_PASSWORD:?définissez DB_PASSWORD dans .env}
+            DB_NAME: ${DB_NAME:-wikiaction}
+            JWTKEY: ${JWTKEY:?définissez JWTKEY dans .env}
+            # Même origine que le site : voir docker/nginx.conf du site.
+            CORS_ORIGIN: ${SITE_URL:-http://localhost:8080}
+            CRON_SECRET: ${CRON_SECRET:-changez-moi}
+            # Les comptes du jeu de démonstration ne comptent jamais dans les
+            # chiffres publics sans cet interrupteur.
+            AFFICHER_SIMULES: ${AFFICHER_SIMULES:-false}
+            AFFICHER_SIMULES_WRITE: "false"
+            # Courriel : SMTP, parce qu'une installation autonome a un serveur SMTP
+            # (celui de son hébergeur, un Postfix local, ou Mailpit ci-dessous)
+            # plutôt qu'un compte chez un expéditeur commercial.
+            EMAIL_PROVIDER: ${EMAIL_PROVIDER:-smtp}
+            EMAIL_FROM_NAME: ${EMAIL_FROM_NAME:-Wikiaction}
+            EMAIL_FROM_TRANSACTIONAL: ${EMAIL_FROM_TRANSACTIONAL:-noreply@localhost}
+            EMAIL_FROM_BULK: ${EMAIL_FROM_BULK:-noreply@localhost}
+            EMAIL_TRACKING: "off"
+            SMTP_HOST: ${SMTP_HOST:-mailpit}
+            SMTP_PORT: ${SMTP_PORT:-1025}
+            SMTP_SECURE: ${SMTP_SECURE:-off}
+            SMTP_USER: ${SMTP_USER:-}
+            SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+
+    # ------------------------------------------------------------- migrations
+    # Service à lancer à la main (pas au démarrage) : une migration ne doit jamais
+    # partir toute seule sur une base qu'on ne regarde pas.
+    migrate:
+        build:
+            context: ${API_DIR:-../wikiaction-backend}
+        depends_on:
+            db:
+                condition: service_healthy
+        environment:
+            NODE_ENV: development
+            DB_HOST: db
+            DB_USER: ${DB_USER:-wikiaction}
+            DB_PASSWORD: ${DB_PASSWORD:?définissez DB_PASSWORD dans .env}
+            DB_NAME: ${DB_NAME:-wikiaction}
+        command: ["node", "tools/init-db.js"]
+        restart: "no"
+
+    # -------------------------------------------------------- jeu de démonstration
+    # Facultatif. Crée des projets et des engagements MARQUÉS « simulé » : ils
+    # n'entrent jamais dans les chiffres publics d'une instance réelle, et ils se
+    # suppriment d'un coup (`--force`).
+    demo:
+        build:
+            context: ${API_DIR:-../wikiaction-backend}
+        profiles: ["demo"]
+        depends_on:
+            db:
+                condition: service_healthy
+        environment:
+            NODE_ENV: development
+            DB_HOST: db
+            DB_USER: ${DB_USER:-wikiaction}
+            DB_PASSWORD: ${DB_PASSWORD:?définissez DB_PASSWORD dans .env}
+            DB_NAME: ${DB_NAME:-wikiaction}
+        command: ["node", "seeds/demo.js", "--force"]
+        restart: "no"
+
+    # ------------------------------------------------------------------ site
+    web:
+        build:
+            context: ${SITE_DIR:-../wikiaction-frontend}
+        restart: unless-stopped
+        depends_on:
+            - backend
+        ports:
+            - "${WEB_PORT:-8080}:80"
+
+    # ---------------------------------------------------- courriel de test
+    # Attrape TOUS les courriels au lieu de les envoyer : indispensable pour
+    # vérifier une inscription sans risquer d'écrire à de vraies personnes.
+    # Interface : http://localhost:8025
+    mailpit:
+        image: axllent/mailpit:latest
+        restart: unless-stopped
+        ports:
+            - "${MAILPIT_PORT:-8025}:8025"
+        environment:
+            MP_MAX_MESSAGES: 500
+
+volumes:
+    donnees-db:

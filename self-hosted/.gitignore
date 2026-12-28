@@ -1,0 +1,6 @@
+.env
+*.log
+# Les sauvegardes ne se versionnent JAMAIS : elles contiennent des données
+# personnelles, et un dépôt n'est pas un lieu de conservation.
+sauvegardes/
+*.dump
